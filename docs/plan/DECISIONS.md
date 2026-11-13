@@ -1,0 +1,69 @@
+# DECISIONS — Architecture Decision Records (ADRs)
+
+> **เอกสารแผน Stage 1 (`DECISIONS.md`)** · บันทึกการตัดสินใจเชิงสถาปัตยกรรม ค่าเริ่มต้น และผลการตรวจ MANIFEST
+
+---
+
+### ADR-001: โครงสร้าง Monorepo และฐาน MANIFEST 957 → 961 ไฟล์ (+0.4%)
+- **บริบท**: ตาราง A4 ในไฟล์ 1/4 ประมาณ ~807 ไฟล์ (±25%) ขณะที่ไฟล์ 3/4 และ 4/4 ระบุรายการละเอียดครบ 957 ไฟล์ (482 source, 360 test, 115 config/doc/asset) พร้อมคำสั่งให้ยึด 957 ไฟล์เป็นเกณฑ์หลัก ต่อมาผู้ใช้ยืนยันการใช้ self-hosted SearXNG และ Lightning AI Studio จึงเพิ่มไฟล์รองรับอีก 4 ไฟล์
+- **การตัดสินใจ**: ใช้ฐาน 957 ไฟล์เป็นแกนหลักของ `docs/plan/MANIFEST.md` และ `docs/plan/manifest.json` แล้วขยายอย่างเป็นระบบเป็น **961 ไฟล์** (`483 source`, `361 test`, `117 config/doc/asset`) โดยเพิ่ม +4 ไฟล์ SearXNG & Lightning (`packages/tools/web/search_providers/searxng.py`, `tests/unit/tools/web/search_providers/test_searxng.py`, `infra/searxng/settings.yml`, `infra/lightning/start.sh`) แบ่งครบ 50 batches (`B01`–`B50`)
+- **ผลกระทบ**: เพิ่มขึ้น `+0.4%` (`+4` จาก `957`) ซึ่งอยู่ในเกณฑ์ `±10%` อย่างชัดเจน และคง unit test คู่กับโค้ดทุกโมดูลตั้งแต่วันแรก
+
+### ADR-002: Dependency Inversion ด้วย Protocol Ports เพื่อรักษา Layering
+- **บริบท**: คำอธิบายบางไฟล์ในไฟล์ 3–4 อ้างถึงชั้นบนกว่า ซึ่งจะขัดกฎ `.importlinter`:
+  1. `tools` (`todo_update`, `ask_user`, `notify_user`, `spawn_subagent`, `finish`) ห้าม import `agent_core` หรือ `apps/api`
+  2. `security/audit.py` ต้องไม่ import `packages/db` (`security` import ได้แค่ `contracts, config`)
+  3. `llm/usage_recorder.py` ต้องไม่ import `packages/db` (`llm` import ได้แค่ `contracts, config, security, observability`)
+  4. `context/summarizer.py` ต้องไม่ import `agent_core/prompts/compaction.md` โดยตรง
+- **การตัดสินใจ**: นิยาม Protocol ports ใน `packages/contracts/tool.py` (`EventEmitterPort`, `PlanPort`, `SubagentPort`, `FinishPort`, `AuditSink`, `UsageSink`) และส่ง `compaction_prompt: str` เข้า `summarizer` จาก `agent_core/context_builder.py`; `agent_core/runtime.py` และ `worker/runtime_factory.py` เป็นผู้ประกอบ concrete implementation เข้าด้วยกัน
+- **ผลกระทบ**: Dependency graph เป็น DAG 100% ตรวจสอบผ่านตั้งแต่ Stage 1 และ `.importlinter` ใน CI
+
+### ADR-003: แยก Tool Server ออกจาก DB และ Secrets ภายใน Sandbox
+- **บริบท**: `packages/sandbox` มีทั้งฝั่ง host (`manager.py`, `pool.py`, `reaper.py`) ที่คุยกับ DB และฝั่งใน sandbox (`packages/sandbox/toolserver/*`) ที่รันใน container ที่ LLM เข้าถึงได้
+- **การตัดสินใจ**: `packages/sandbox/toolserver/*` ห้าม import `packages/db` หรือ `packages/config/secrets` เด็ดขาด โดยใช้เฉพาะ `contracts/sandbox.py`, `security/path_guard.py`, และ stdlib/FastAPI ภายใน sandbox เท่านั้น; การเรียก LLM/Web Search จากภายใน sandbox ให้ผ่าน server-side proxy token อายุสั้น
+- **ผลกระทบ**: ต่อให้ sandbox ถูกเจาะ จะไม่มี database credential หรือ LLM/Search API key ให้ขโมย
+
+### ADR-004: ค่าเริ่มต้น LLM Layer และ Model Routing
+- **การตัดสินใจ**:
+  - Primary provider: `AnthropicProvider` (`claude-sonnet-4-6` / configurable), Secondary: `GeminiProvider`, Tertiary: `OpenAICompatProvider`
+  - Role routing: `planner` และ `judge` ใช้โมเดลใหญ่; `executor` ใช้โมเดลหลัก; `summarizer` ใช้โมเดลเล็กเร็วราคาถูก — ทั้งหมดอ่านจาก `packages/config/model_catalog.yaml`
+  - Prompt caching breakpoint วางหลัง `system` → `tools` → `notes/plan` เพื่อรักษา prefix คงที่ตลอด task
+
+### ADR-005: Sandbox Provider — Hardened Docker Local/Dev First พร้อม Pluggable Protocol (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed)
+- **การตัดสินใจ**:
+  - ใช้ `DockerProvider` แบบ hardened เป็นค่าเริ่มต้นหลักตั้งแต่ local/dev/MVP (`SANDBOX_PROVIDER=docker`: non-root, `cap_drop=ALL`, `seccomp.json`, read-only rootfs + tmpfs, `pids`/`cpu`/`mem` limits, `network=restricted` ใน `B07`–`B14`)
+  - คง `SandboxProvider` protocol (`packages/sandbox/providers/base.py`) แบบ pluggable ให้ remote providers (`E2B`, `Fly Machines` ใน `B45`) เป็นทางเลือกเสริมในภายหลัง (optional) แทนที่จะบังคับใช้ตั้งแต่ MVP
+  - ห้ามเมานต์ `docker.sock` ใน worker container สำหรับ multi-tenant production และห้ามส่ง `SEARXNG_URL` หรือ search/system secrets เข้าไปใน sandbox (สอดคล้อง ADR-003 และ ADR-006; ดูหมายเหตุ non-Docker fallback สำหรับ Lightning AI Studio ใน ADR-007)
+
+### ADR-006: Search Provider Chain — Self-hosted SearXNG (Admin-only) + Fallback (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed)
+- **การตัดสินใจ**:
+  - ใช้ **Self-hosted SearXNG** (JSON API ผ่าน `packages/tools/web/search_providers/searxng.py`, `GET {SEARXNG_URL}/search?format=json`) เป็น **primary `SearchProvider`** ก่อน provider อื่น (`B22`)
+  - **`SEARXNG_URL` เป็น config ฝั่งผู้ดูแลระบบ (admin-only) เท่านั้น** ใน `packages/config/settings.py` (พร้อม `SEARXNG_LANG`, `SEARXNG_CATEGORIES`) — **ห้ามผู้ใช้ปลายทางหรือ LLM tool arguments ตั้งค่าหรือ override `SEARXNG_URL` เด็ดขาด** เพื่อป้องกัน SSRF
+  - ใช้ `infra/searxng/settings.yml` (`search.formats: [html, json]`, `limiter: false`) สำหรับ Docker Compose / Lightning; หาก instance ปิด `format=json` ต้องคืน error ที่ระบุสาเหตุชัดเจน (ไม่ล้มเหลวเงียบ)
+  - รองรับ **fallback chain** ใน `packages/tools/web_search/tool.py` ผ่าน `SearchProvider` modules ใน `packages/tools/web/search_providers/` (`searxng.py` → `brave.py` → `tavily.py` → `serper.py`) พร้อม **optional DuckDuckGo (`ddg`) fallback** ภายใน `web_search/tool.py` เมื่อ SearXNG ไม่ได้ตั้งค่าหรือ instance/tunnel ล่ม (และใช้ mock/`respx` ใน `tests/unit/tools/web/search_providers/test_searxng.py` และ `tests/unit/tools/web_search/test_tool.py`) — จึงคง provider modules 4 ตัว (`searxng`, `brave`, `tavily`, `serper`) โดยไม่เพิ่ม module ของ DuckDuckGo แยกต่างหากใน `search_providers/`
+  - **ผลต่อ MANIFEST**: เพิ่ม +4 ไฟล์ (`searxng.py`, `test_searxng.py`, `infra/searxng/settings.yml`, `infra/lightning/start.sh`) ขยาย MANIFEST อย่างสะอาดจาก `957 → 961` ไฟล์ (`+0.4%` ภายในเป้า `±10%`)
+
+### ADR-007: Cloud-Agnostic Deployment — Docker Compose, Lightning AI Studio และ Render (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed)
+- **การตัดสินใจ**: ออกแบบระบบให้ **Cloud-agnostic** รองรับ 3 เป้าหมายหลักโดยไม่ผูกขาด vendor:
+  1. **Docker Compose (`infra/docker-compose.yml`, `B02`)**: สำหรับ local dev และ self-hosted VPS (Postgres + Redis + MinIO + API + Worker + Web + optional SearXNG ใช้ `infra/searxng/settings.yml`) คู่กับ hardened `SANDBOX_PROVIDER=docker`
+  2. **Lightning AI Studio (`infra/lightning/start.sh`, `B49`)**: Supervisor script รัน API, Worker, Web บน Studio เดียว พร้อมตัวเลือก **internal SearXNG `:8099`** (`format=json` เปิดอยู่ ลดการพึ่ง Colab/tunnel) — **Non-Docker Fallback Note**: เนื่องจาก Lightning AI Studio ไม่มี Docker daemon ภายใน Studio จึงไม่สามารถรัน `DockerProvider` ใน Studio โดยตรง; แนวทาง fallback คือต่อเชื่อม remote `SandboxProvider` (`E2B`/`Fly`/remote Docker host over TLS) สำหรับ multi-tenant หรือใช้โหมด local-subprocess แบบจำกัดสิทธิ์เฉพาะ single-user dev เท่านั้น
+  3. **Render (`infra/render/render.yaml`, `B49`)**: Managed cloud Blueprint (web API + background worker + Next.js web + managed Redis + Postgres, `envVars` `sync: false` สำหรับ secrets) ใช้ external `SEARXNG_URL` (หรือ fallback search providers) คู่กับ optional remote `SandboxProvider`
+
+### ADR-008: Multi-user + OAuth + Quota ตั้งแต่ต้น พร้อม DEV_SINGLE_USER_BYPASS สำหรับ Phase 1 (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed)
+- **การตัดสินใจ**: ออกแบบและบังคับใช้ **Multi-user + OAuth (Google/GitHub PKCE) + Quota** ตั้งแต่เริ่มต้น (`users`, `api_keys`, `rls_policies`, quota & rate limit ใน `B03`, `B39`–`B42`) โดยมี `DEV_SINGLE_USER_BYPASS=true` เฉพาะสำหรับ Phase 1 CLI (`apps/cli`) และ local dev เท่านั้น (ต้องปิดเป็น `false` ใน deployment ที่เปิดให้ผู้ใช้หลายราย)
+
+### ADR-009: ภาษา UI เริ่มต้น (th/en) และ Cost Guard (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed)
+- **การตัดสินใจ**: ภาษา UI เริ่มต้น **`th`** พร้อมตัวสลับภาษา **`en`** ผ่าน `next-intl` (บังคับ key parity 100% ระหว่าง `th.json` และ `en.json`); Cost Guard ค่าเริ่มต้นต่อ task คือ **`$1.00 USD` / `30 minutes` (`1800s`) / `80 steps`** แจ้งเตือนที่ `80%` และ `95%` แล้วหยุดเมื่อครบ `100%`
+
+### ADR-010: นโยบายการตรวจสอบ Manifest & Test Mapping
+- **การตัดสินใจ**: ไฟล์ primary ทั้งหมด **637 ไฟล์** (`source 483 + config/doc/asset 117 + integration/security/e2e 37`) บวก unit test `🧪` **324 ไฟล์** = **961 ไฟล์** (ขยายจากฐาน 957 ไฟล์ +4 ไฟล์ = `+0.4%`); ไฟล์โค้ดที่ไม่มี test แยกต่างหาก (เช่น `schema.py`, `models/*.py`, `migrations/*`, `__init__.py`, `contracts-ts/*`, `app/*/page.tsx`, `components/ui/*`) ต้องระบุ `test_file` ร่วมหรือ `no_test_reason` ชัดเจนใน `manifest.json`
+
+### ADR-011: Agent Core ContextPort & Dynamic Router Registration Across Batches
+- **การตัดสินใจ**: เพื่อให้ `B11`–`B14` (`agent_core` CLI MVP) ทำงานได้ก่อน `B15`–`B17` (`context`) และ `B19` (`apps/api` core) ทำงานได้ก่อน `B39`–`B42` (auth/quota/billing/uploads):
+  - `agent_core/context_builder.py` (`B12`) ใช้ `ContextPort` protocol พร้อม fallback window แบบง่ายใน B12–B14 และเชื่อม `packages/context/ContextManager` ใน `B17`/`B19`
+  - `apps/api/routers/__init__.py` (`B19`) mount core routers (`health`, `tasks`, `messages`, `events`, `replay`) และเพิ่ม auth/usage/share/admin/uploads routers ใน `B39`–`B42`
