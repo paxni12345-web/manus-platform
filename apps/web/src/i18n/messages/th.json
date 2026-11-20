@@ -1,0 +1,245 @@
+{
+  "common": {
+    "appName": "Manus Platform",
+    "loading": "กำลังโหลด...",
+    "retry": "ลองใหม่",
+    "cancel": "ยกเลิก",
+    "confirm": "ยืนยัน",
+    "save": "บันทึก",
+    "close": "ปิด",
+    "copy": "คัดลอก",
+    "copied": "คัดลอกแล้ว",
+    "delete": "ลบ",
+    "download": "ดาวน์โหลด",
+    "search": "ค้นหา",
+    "filter": "ตัวกรอง",
+    "all": "ทั้งหมด",
+    "back": "ย้อนกลับ",
+    "next": "ถัดไป",
+    "previous": "ก่อนหน้า",
+    "open": "เปิด",
+    "showMore": "ดูเพิ่ม",
+    "showLess": "ย่อลง",
+    "unknownError": "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ",
+    "offline": "ขาดการเชื่อมต่อเครือข่าย",
+    "locale": { "th": "ไทย", "en": "English" },
+    "theme": { "light": "สว่าง", "dark": "มืด", "system": "ตามระบบ" }
+  },
+  "nav": {
+    "home": "หน้าหลัก",
+    "tasks": "งานทั้งหมด",
+    "newTask": "งานใหม่",
+    "settings": "ตั้งค่า",
+    "apiKeys": "คีย์ API",
+    "usage": "การใช้งานและโควตา",
+    "logout": "ออกจากระบบ",
+    "login": "เข้าสู่ระบบ",
+    "toggleSidebar": "สลับแถบด้านข้าง",
+    "skipToContent": "ข้ามไปยังเนื้อหาหลัก"
+  },
+  "auth": {
+    "title": "เข้าสู่ระบบ Manus Platform",
+    "subtitle": "ผู้ช่วย AI อัตโนมัติพร้อม Sandbox ส่วนตัวที่ปลอดภัย",
+    "continueWithGoogle": "ดำเนินการต่อด้วย Google",
+    "continueWithGithub": "ดำเนินการต่อด้วย GitHub",
+    "signingIn": "กำลังเข้าสู่ระบบ...",
+    "sessionExpired": "เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่อีกครั้ง",
+    "unauthorized": "กรุณาเข้าสู่ระบบเพื่อเข้าถึงหน้านี้",
+    "devBypassNotice": "กำลังใช้งานโหมดพัฒนาแบบผู้ใช้เดี่ยว (Dev Bypass)",
+    "errors": {
+      "oauth_failed": "การยืนยันตัวตน OAuth ล้มเหลว",
+      "state_mismatch": "ตรวจสอบสถานะความปลอดภัยไม่ผ่าน กรุณาลองใหม่",
+      "access_denied": "การอนุญาตสิทธิ์ถูกยกเลิก",
+      "unknown": "ไม่สามารถเข้าสู่ระบบได้ในขณะนี้"
+    }
+  },
+  "home": {
+    "heroTitle": "สั่งให้เอเจนต์ทำงานแทนคุณ",
+    "heroSubtitle": "ค้นคว้าข้อมูล วิเคราะห์ไฟล์ เขียนโค้ด และสร้างผลลัพธ์ใน Sandbox แยกส่วน",
+    "promptPlaceholder": "พิมพ์งานที่ต้องการให้ทำ เช่น วิเคราะห์ไฟล์ CSV และสร้างกราฟสรุป...",
+    "startTask": "เริ่มงาน",
+    "examplesTitle": "ตัวอย่างงานเริ่มต้น",
+    "recentTasksTitle": "งานล่าสุด",
+    "examples": {
+      "research": "สรุปข่าว AI ล่าสุด 5 ข่าว พร้อมลิงก์อ้างอิงเป็น Markdown",
+      "dataAnalysis": "วิเคราะห์ยอดขายจากไฟล์ CSV และสร้างกราฟแท่งรายเดือน",
+      "webpage": "สร้างหน้าเว็บ Landing Page ที่รองรับมือถือและดูตัวอย่างทันที",
+      "document": "จัดทำรายงานสรุปเชิงลึกเป็นไฟล์ PDF พร้อมข้อมูลอ้างอิง"
+    }
+  },
+  "task": {
+    "status": {
+      "queued": "รอคิว",
+      "running": "กำลังทำงาน",
+      "waiting_user": "รอผู้ใช้ตอบ",
+      "done": "เสร็จสิ้น",
+      "failed": "ล้มเหลว",
+      "cancelled": "ยกเลิกแล้ว"
+    },
+    "mode": {
+      "fast": "เร็ว (Fast)",
+      "fastDesc": "เหมาะกับงานทั่วไป ตอบไว ประหยัดงบ",
+      "deep": "ลึก (Deep)",
+      "deepDesc": "วางแผนหลายขั้น ค้นคว้าละเอียด และใช้ Subagent"
+    },
+    "actions": {
+      "stop": "หยุดงาน",
+      "stopping": "กำลังหยุด...",
+      "share": "แชร์",
+      "copyShareLink": "คัดลอกลิงก์แชร์",
+      "shareRevoked": "ยกเลิกลิงก์แชร์แล้ว",
+      "replay": "ดูย้อนหลัง",
+      "backToLive": "กลับสู่สด",
+      "newTask": "สร้างงานใหม่"
+    },
+    "budget": {
+      "title": "Cost Guard",
+      "spent": "ใช้ไป {spent} / {limit}",
+      "steps": "{count} / {max} ขั้น",
+      "time": "เหลือ {seconds} วินาที",
+      "warning80": "ใช้งบประมาณถึง {pct}% ของขีดจำกัดแล้ว ({spent} / {limit})",
+      "warning95": "ใกล้เต็มงบประมาณแล้ว ({pct}%): {spent} / {limit}",
+      "exceeded": "ถึงขีดจำกัด Cost Guard แล้ว",
+      "costGuardNote": "ค่าเริ่มต้นต่อ 1 งาน: $1.00 USD · 80 ขั้น · 30 นาที"
+    },
+    "list": {
+      "title": "ประวัติงาน",
+      "empty": "ยังไม่มีประวัติงาน",
+      "emptyHint": "เริ่มสั่งงานแรกของคุณจากหน้าหลักหรือเลือกตัวอย่างด้านล่าง",
+      "searchPlaceholder": "ค้นหาชื่องานหรือคำสั่ง...",
+      "filterStatus": "กรองตามสถานะ",
+      "loadMore": "โหลดเพิ่มเติม"
+    },
+    "errors": {
+      "notFound": "ไม่พบงานที่คุณต้องการ",
+      "loadFailed": "ไม่สามารถโหลดข้อมูลงานได้",
+      "cancelFailed": "ไม่สามารถยกเลิกงานได้"
+    }
+  },
+  "chat": {
+    "title": "สนทนาและแผนงาน",
+    "thinking": "กำลังคิด...",
+    "runningTool": "กำลังรัน {tool}...",
+    "waitingUser": "รอการตอบกลับจากคุณ",
+    "emptyConversation": "ยังไม่มีข้อความในงานนี้",
+    "jumpToLatest": "เลื่อนไปล่างสุด",
+    "composer": {
+      "placeholder": "อธิบายงานที่ต้องการให้เอเจนต์ทำ...",
+      "placeholderRunning": "ส่งข้อความแทรกหรือคำแนะนำเพิ่มเติมระหว่างทำงาน...",
+      "attach": "แนบไฟล์",
+      "send": "ส่ง",
+      "sending": "กำลังส่ง...",
+      "shiftEnterHint": "กด Enter เพื่อส่ง · Shift+Enter ขึ้นบรรทัดใหม่",
+      "fileTooLarge": "ไฟล์ {name} มีขนาดใหญ่เกินขีดจำกัด",
+      "unsupportedFile": "ไม่รองรับชนิดไฟล์ {name}"
+    },
+    "askUser": {
+      "title": "เอเจนต์ต้องการข้อมูลเพิ่มเติม",
+      "placeholder": "พิมพ์คำตอบของคุณ...",
+      "submit": "ส่งคำตอบ",
+      "submitted": "ส่งคำตอบแล้ว"
+    },
+    "approval": {
+      "title": "ขออนุมัติการดำเนินการ",
+      "riskLabel": "ระดับความเสี่ยง",
+      "risk": { "low": "ต่ำ", "medium": "ปานกลาง", "high": "สูง" },
+      "approve": "อนุมัติ",
+      "deny": "ปฏิเสธ",
+      "approved": "อนุมัติแล้ว",
+      "denied": "ปฏิเสธแล้ว",
+      "expired": "คำขออนุมัติหมดอายุแล้ว",
+      "expiresIn": "หมดอายุใน {seconds} วินาที"
+    },
+    "deliverables": {
+      "title": "ไฟล์ส่งมอบ",
+      "download": "ดาวน์โหลดไฟล์",
+      "downloading": "กำลังเตรียมลิงก์...",
+      "expiredRefresh": "ลิงก์หมดอายุ กำลังขอลิงก์ใหม่..."
+    }
+  },
+  "plan": {
+    "title": "แผนการดำเนินงาน",
+    "progress": "{done} / {total} รายการ",
+    "empty": "ยังไม่มีรายการแผนงาน",
+    "status": {
+      "pending": "รอดำเนินการ",
+      "in_progress": "กำลังทำ",
+      "done": "เสร็จแล้ว",
+      "blocked": "ติดขัด"
+    }
+  },
+  "computer": {
+    "tabs": { "terminal": "เทอร์มินัล", "browser": "เบราว์เซอร์", "files": "ไฟล์", "preview": "ตัวอย่างเว็บ" },
+    "autoSwitchPaused": "หยุดสลับแท็บอัตโนมัติ (เลือกดูด้วยตนเอง)",
+    "resumeAutoSwitch": "เปิดสลับอัตโนมัติ",
+    "terminal": { "empty": "ยังไม่มีผลลัพธ์จากเทอร์มินัล", "copyOutput": "คัดลอกผลลัพธ์", "clear": "ล้างมุมมอง" },
+    "browser": { "empty": "ยังไม่มีภาพหน้าจอจากเบราว์เซอร์", "readOnlyUrl": "URL (อ่านอย่างเดียว)" },
+    "files": { "empty": "ยังไม่มีไฟล์ใน workspace", "treeTitle": "โครงสร้างไฟล์", "previewEmpty": "เลือกไฟล์เพื่อดูเนื้อหา", "unsupportedBinary": "ไม่สามารถแสดงตัวอย่างไฟล์ไบนารีได้" },
+    "preview": { "empty": "ยังไม่มีพอร์ตเว็บที่เปิดให้ดูตัวอย่าง", "sandboxNotice": "แสดงผลใน sandbox iframe ที่จำกัดสิทธิ์เพื่อความปลอดภัย", "openExternal": "เปิดในแท็บใหม่" },
+    "timeline": { "replayMode": "โหมดย้อนดู (Replay)", "live": "สด (Live)", "stepOf": "เหตุการณ์ที่ {current} / {total}", "play": "เล่น", "pause": "หยุดชั่วคราว", "speed": "ความเร็ว {rate}x" },
+    "takeover": { "title": "ต้องการความช่วยเหลือจากผู้ใช้", "description": "เอเจนต์พบหน้าต่างที่ต้องดำเนินการด้วยตนเอง เช่น การยืนยันตัวตนหรือ CAPTCHA", "resolve": "ดำเนินการต่อ" }
+  },
+  "settings": {
+    "title": "ตั้งค่าบัญชีและความปลอดภัย",
+    "profile": "ข้อมูลส่วนตัว",
+    "nameLabel": "ชื่อที่แสดง",
+    "emailLabel": "อีเมล",
+    "languageLabel": "ภาษาของระบบ",
+    "themeLabel": "ธีมการแสดงผล",
+    "saveSuccess": "บันทึกการตั้งค่าเรียบร้อยแล้ว",
+    "apiKeys": {
+      "title": "จัดการคีย์ API",
+      "create": "สร้างคีย์ใหม่",
+      "nameLabel": "ชื่อคีย์",
+      "namePlaceholder": "เช่น CLI Local หรือ CI Runner",
+      "scopesLabel": "สิทธิ์การใช้งาน",
+      "revoke": "เพิกถอน",
+      "revokeConfirm": "ยืนยันการเพิกถอนคีย์ {name}? การกระทำนี้ไม่สามารถย้อนกลับได้",
+      "oneTimeWarning": "กรุณาคัดลอกคีย์ตอนนี้ ระบบจะแสดงค่าเต็มเพียงครั้งเดียวเท่านั้น",
+      "empty": "ยังไม่มีคีย์ API",
+      "prefix": "คำนำหน้า",
+      "createdAt": "สร้างเมื่อ",
+      "lastUsed": "ใช้ล่าสุด",
+      "revoked": "เพิกถอนแล้ว"
+    },
+    "usage": {
+      "title": "โควตาและสรุปค่าใช้จ่าย",
+      "plan": "แพ็กเกจปัจจุบัน",
+      "monthlyQuota": "งบประมาณรายเดือน",
+      "concurrentTasks": "งานที่ทำงานพร้อมกัน",
+      "costBreakdown": "รายละเอียดค่าใช้จ่าย",
+      "byModel": "แยกตามโมเดล",
+      "byTool": "แยกตามเครื่องมือ",
+      "noData": "ยังไม่มีข้อมูลการใช้งาน",
+      "tableFallbackCaption": "ตารางข้อมูลค่าใช้จ่ายรายวันเพื่อการเข้าถึง"
+    }
+  },
+  "errors": {
+    "AUTH_UNAUTHORIZED": "ไม่ได้รับอนุญาต กรุณาเข้าสู่ระบบ",
+    "AUTH_TOKEN_EXPIRED": "โทเคนหมดอายุ กรุณาเข้าสู่ระบบใหม่",
+    "AUTH_FORBIDDEN": "คุณไม่มีสิทธิ์ดำเนินการนี้",
+    "QUOTA_EXCEEDED": "ใช้งานเกินโควตารายเดือนแล้ว",
+    "QUOTA_CONCURRENT_LIMIT": "ถึงขีดจำกัดจำนวนงานที่รันพร้อมกันแล้ว",
+    "RATE_LIMITED": "ส่งคำขอถี่เกินไป กรุณารอสักครู่",
+    "VALIDATION_ERROR": "ข้อมูลไม่ถูกต้องตามรูปแบบ",
+    "INVALID_TRANSITION": "สถานะงานไม่อนุญาตให้เปลี่ยนในขั้นตอนนี้",
+    "PATH_TRAVERSAL": "เส้นทางไฟล์ไม่อยู่ในพื้นที่ที่อนุญาต",
+    "NOT_FOUND_TASK": "ไม่พบงานที่ระบุ",
+    "NOT_FOUND_FILE": "ไม่พบไฟล์ที่ระบุ",
+    "SANDBOX_UNAVAILABLE": "Sandbox ไม่พร้อมใช้งานชั่วคราว",
+    "SANDBOX_TIMEOUT": "คำสั่งใน Sandbox ทำงานเกินเวลาที่กำหนด",
+    "LLM_RATE_LIMITED": "ผู้ให้บริการโมเดลจำกัดอัตราชั่วคราว",
+    "LLM_OVERLOADED": "ผู้ให้บริการโมเดลมีภาระสูงชั่วคราว",
+    "LLM_CONTEXT_TOO_LONG": "บริบทยาวเกินขนาดหน้าต่างของโมเดล",
+    "TOOL_POLICY_DENIED": "นโยบายความปลอดภัยไม่อนุญาตให้ใช้เครื่องมือนี้",
+    "TOOL_NEEDS_APPROVAL": "การดำเนินการนี้ต้องได้รับอนุมัติจากผู้ใช้",
+    "TOOL_TIMEOUT": "การทำงานของเครื่องมือเกินเวลาที่กำหนด",
+    "INTERNAL_ERROR": "เกิดข้อผิดพลาดภายในระบบ"
+  },
+  "plurals": {
+    "stepsCount": "{count, plural, =0 {ยังไม่มีขั้นตอน} other {{count} ขั้นตอน}}",
+    "filesCount": "{count, plural, =0 {ไม่มีไฟล์} other {{count} ไฟล์}}",
+    "minutesLeft": "{count, plural, =0 {น้อยกว่า 1 นาที} other {เหลือ {count} นาที}}",
+    "secondsLeft": "{count, plural, =0 {0 วินาที} other {เหลือ {count} วินาที}}"
+  }
+}
