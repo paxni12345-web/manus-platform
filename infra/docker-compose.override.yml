@@ -1,0 +1,80 @@
+# ==============================================================================
+# Manus Platform — Development Docker Compose Override
+# ==============================================================================
+# Enables local loopback port bindings, source bind-mounts with hot reload,
+# and dev-only Docker socket access for local SANDBOX_PROVIDER=docker (ADR-005).
+# NEVER deploy this override file in multi-tenant production.
+
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+  redis:
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+
+  minio:
+    ports:
+      - "127.0.0.1:${MINIO_API_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+
+  searxng:
+    ports:
+      - "127.0.0.1:${SEARXNG_PORT:-8080}:8080"
+
+  api:
+    environment:
+      APP_ENV: development
+      DEV_SINGLE_USER_BYPASS: ${DEV_SINGLE_USER_BYPASS:-true}
+      LOG_FORMAT: ${LOG_FORMAT:-console}
+    volumes:
+      - ..:/app
+    command:
+      - /app/infra/scripts/migrate_and_start.sh
+      - uvicorn
+      - apps.api.main:create_app
+      - --factory
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+
+  worker:
+    environment:
+      APP_ENV: development
+      SANDBOX_PROVIDER: ${SANDBOX_PROVIDER:-docker}
+      SANDBOX_DOCKER_NETWORK: ${SANDBOX_DOCKER_NETWORK:-manus_sandbox_net}
+      DEV_SINGLE_USER_BYPASS: ${DEV_SINGLE_USER_BYPASS:-true}
+      LOG_FORMAT: ${LOG_FORMAT:-console}
+    volumes:
+      - ..:/app
+      # Dev-only: allows local hardened DockerProvider to spawn sandbox containers.
+      - /var/run/docker.sock:/var/run/docker.sock
+    command:
+      - /app/infra/scripts/wait_for_services.sh
+      - --
+      - python
+      - -m
+      - apps.worker.main
+
+  web:
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ..:/app
+      - /app/node_modules
+      - /app/apps/web/node_modules
+      - /app/apps/web/.next
+    command:
+      - pnpm
+      - --filter
+      - "@agent/web"
+      - exec
+      - next
+      - dev
+      - -H
+      - 0.0.0.0
+      - -p
+      - "3000"

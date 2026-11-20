@@ -1,0 +1,84 @@
+# ==============================================================================
+# Manus Platform — Prometheus Alerting Rules (B46)
+# ==============================================================================
+# Covers: task error rate, Redis queue lag, LLM outage, sandbox create failure,
+# and abnormal cost spikes.
+
+groups:
+  - name: manus-platform-core
+    interval: 30s
+    rules:
+      - alert: HighTaskErrorRate
+        expr: >
+          (
+            sum(rate(tasks_total{status="failed"}[10m]))
+            /
+            clamp_min(sum(rate(tasks_total{status=~"done|failed"}[10m])), 1e-9)
+          ) > 0.10
+          and sum(rate(tasks_total{status=~"done|failed"}[10m])) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+          component: worker
+        annotations:
+          summary: "High task failure rate (> 10%)"
+          description: "Task failure ratio has exceeded 10% over the last 10 minutes ({{ $value | humanizePercentage }})."
+
+      - alert: TaskQueueLagHigh
+        expr: max(redis_stream_pending_tasks) > 50 or max(redis_stream_lag_seconds) > 120
+        for: 5m
+        labels:
+          severity: warning
+          component: queue
+        annotations:
+          summary: "Redis task queue lag elevated"
+          description: "Pending task queue lag has exceeded threshold (> 50 pending or > 120s age)."
+
+      - alert: LLMProviderOutage
+        expr: >
+          (
+            sum by (provider) (rate(llm_errors_total[5m]))
+            /
+            clamp_min(sum by (provider) (rate(llm_requests_total[5m])), 1e-9)
+          ) > 0.50
+          or max by (provider) (llm_circuit_breaker_open) == 1
+        for: 3m
+        labels:
+          severity: critical
+          component: llm
+        annotations:
+          summary: "LLM provider outage or circuit breaker open ({{ $labels.provider }})"
+          description: "LLM provider {{ $labels.provider }} error rate > 50% or circuit breaker is open."
+
+      - alert: SandboxCreateFailureSpike
+        expr: >
+          (
+            sum(rate(sandbox_create_errors_total[10m]))
+            /
+            clamp_min(sum(rate(sandbox_create_seconds_count[10m])), 1e-9)
+          ) > 0.05
+          and sum(rate(sandbox_create_seconds_count[10m])) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+          component: sandbox
+        annotations:
+          summary: "Sandbox creation failures exceed 5%"
+          description: "Sandbox provisioning error rate is {{ $value | humanizePercentage }} over the last 10m."
+
+      - alert: AbnormalLLMCostSpike
+        expr: >
+          sum(rate(llm_cost_usd_total[15m])) * 3600 > 25
+          or
+          (
+            sum(increase(llm_cost_usd_total[1h]))
+            >
+            3 * clamp_min(avg_over_time(sum(increase(llm_cost_usd_total[1h]))[24h:1h]), 1)
+          )
+        for: 10m
+        labels:
+          severity: warning
+          component: cost-guard
+        annotations:
+          summary: "Abnormal LLM cost spike detected"
+          description: "Hourly LLM spend exceeded $25/h or 3x the 24h hourly baseline."

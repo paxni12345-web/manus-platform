@@ -1,0 +1,185 @@
+# ==============================================================================
+# Manus Platform — Render Cloud Blueprint (ADR-007, B49)
+# ==============================================================================
+# Managed Postgres 16 + Redis + Web API + Background Worker + Next.js Web UI.
+# All sensitive credentials and admin-only SEARXNG_URL use `sync: false`.
+
+databases:
+  - name: manus-postgres
+    databaseName: manus_platform
+    user: manus
+    postgresMajorVersion: "16"
+    plan: starter
+
+services:
+  - type: redis
+    name: manus-redis
+    plan: starter
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
+
+  - type: web
+    name: manus-api
+    runtime: docker
+    dockerfilePath: ./infra/docker/api.Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEFAULT_LOCALE
+        value: th
+      - key: DEV_SINGLE_USER_BYPASS
+        value: "false"
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: SANDBOX_PROVIDER
+        value: e2b
+      - key: DEFAULT_TASK_BUDGET_USD
+        value: "1.00"
+      - key: DEFAULT_TASK_MAX_STEPS
+        value: "80"
+      - key: DEFAULT_TASK_MAX_SECONDS
+        value: "1800"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: manus-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: manus-redis
+          property: connectionString
+      - key: SEARXNG_URL
+        sync: false
+      - key: SEARXNG_LANG
+        value: th-TH
+      - key: SEARXNG_CATEGORIES
+        value: general
+      - key: JWT_SECRET
+        sync: false
+      - key: SANDBOX_TOKEN_SECRET
+        sync: false
+      - key: BILLING_WEBHOOK_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: E2B_API_KEY
+        sync: false
+      - key: FLY_API_TOKEN
+        sync: false
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: OAUTH_GOOGLE_CLIENT_ID
+        sync: false
+      - key: OAUTH_GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: OAUTH_GITHUB_CLIENT_ID
+        sync: false
+      - key: OAUTH_GITHUB_CLIENT_SECRET
+        sync: false
+      - key: BRAVE_SEARCH_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+
+  - type: worker
+    name: manus-worker
+    runtime: docker
+    dockerfilePath: ./infra/docker/worker.Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEFAULT_LOCALE
+        value: th
+      - key: DEV_SINGLE_USER_BYPASS
+        value: "false"
+      - key: RUN_MIGRATIONS
+        value: "false"
+      - key: SANDBOX_PROVIDER
+        value: e2b
+      - key: DEFAULT_TASK_BUDGET_USD
+        value: "1.00"
+      - key: DEFAULT_TASK_MAX_STEPS
+        value: "80"
+      - key: DEFAULT_TASK_MAX_SECONDS
+        value: "1800"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: manus-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: manus-redis
+          property: connectionString
+      - key: SEARXNG_URL
+        sync: false
+      - key: SEARXNG_LANG
+        value: th-TH
+      - key: SEARXNG_CATEGORIES
+        value: general
+      - key: SANDBOX_TOKEN_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: E2B_API_KEY
+        sync: false
+      - key: FLY_API_TOKEN
+        sync: false
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: BRAVE_SEARCH_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+
+  - type: web
+    name: manus-web
+    runtime: docker
+    dockerfilePath: ./infra/docker/web.Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_DEFAULT_LOCALE
+        value: th
+      - key: NEXT_PUBLIC_API_BASE_URL
+        sync: false
+      - key: API_INTERNAL_URL
+        fromService:
+          type: web
+          name: manus-api
+          property: hostport

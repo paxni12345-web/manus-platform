@@ -1,0 +1,65 @@
+[importlinter]
+root_packages =
+    apps
+    packages
+include_external_packages = False
+
+[importlinter:contract:architecture-layers]
+name = Enforce unidirectional architecture DAG across apps and packages
+type = layers
+layers =
+    apps.api | apps.worker | apps.cli
+    packages.agent_core
+    packages.tools | packages.context
+    packages.sandbox | packages.llm
+    packages.security | packages.db | packages.observability
+    packages.config
+    packages.contracts
+
+[importlinter:contract:api-isolated-from-agent-core]
+name = API gateway must dispatch via queue and never import agent_core or tool/llm/sandbox internals
+type = forbidden
+source_modules =
+    apps.api
+forbidden_modules =
+    packages.agent_core
+    packages.tools
+    packages.llm
+    packages.context
+    packages.sandbox
+
+[importlinter:contract:tools-no-agent-core-or-apps]
+name = Tools must communicate via contracts Protocol ports and never import agent_core or apps
+type = forbidden
+source_modules =
+    packages.tools
+forbidden_modules =
+    packages.agent_core
+    apps
+
+[importlinter:contract:security-and-llm-no-db]
+name = Security and LLM packages must use AuditSink/UsageSink ports instead of importing packages.db
+type = forbidden
+source_modules =
+    packages.security
+    packages.llm
+forbidden_modules =
+    packages.db
+
+[importlinter:contract:toolserver-no-db-or-secrets]
+name = Sandbox toolserver must remain isolated from database and config secrets (ADR-003)
+type = forbidden
+source_modules =
+    packages.sandbox.toolserver
+forbidden_modules =
+    packages.db
+    packages.config.secrets
+
+[importlinter:contract:context-no-agent-core-or-apps]
+name = Context package must receive prompts via ContextPort and never import agent_core or apps
+type = forbidden
+source_modules =
+    packages.context
+forbidden_modules =
+    packages.agent_core
+    apps

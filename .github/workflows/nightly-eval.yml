@@ -1,0 +1,112 @@
+name: Nightly Agent Eval
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Eval mode (mock, replay, or live)"
+        required: true
+        default: "mock"
+        type: choice
+        options:
+          - mock
+          - replay
+          - live
+      suite:
+        description: "Eval suite (all or subset)"
+        required: true
+        default: "all"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  agent-eval:
+    name: Run 25-Task Agent Eval (${{ inputs.mode || 'mock' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
+
+      - name: Determine eval mode & run evals
+        env:
+          EVAL_MODE: ${{ inputs.mode || 'mock' }}
+          EVAL_SUITE: ${{ inputs.suite || 'all' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SEARXNG_URL: ${{ secrets.SEARXNG_URL }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          DEV_SINGLE_USER_BYPASS: "true"
+        run: |
+          mkdir -p reports
+          MODE="${EVAL_MODE}"
+          if [ "${MODE}" = "live" ] && [ -z "${ANTHROPIC_API_KEY:-}" ] && [ -z "${OPENAI_API_KEY:-}" ]; then
+            echo "::warning::No live LLM API key configured; falling back to replay mode."
+            MODE="replay"
+          fi
+          .venv/bin/python -m evals.runner \
+            --suite "${EVAL_SUITE}" \
+            --mode "${MODE}" \
+            --output reports/eval-results.json
+          .venv/bin/python -m evals.report \
+            --input reports/eval-results.json \
+            --markdown-out reports/eval-summary.md
+
+      - name: Enforce pass rate & Cost Guard thresholds
+        env:
+          EVAL_MODE: ${{ inputs.mode || 'mock' }}
+        run: |
+          .venv/bin/python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          data = json.loads(Path("reports/eval-results.json").read_text(encoding="utf-8"))
+          results = data.get("results", data.get("tasks", []))
+          total = len(results)
+          passed = sum(1 for r in results if r.get("passed"))
+          pass_rate = (passed / total) if total else 0.0
+          avg_cost = sum(float(r.get("cost_usd", 0.0)) for r in results) / max(total, 1)
+
+          mode = os.environ.get("EVAL_MODE", "mock")
+          min_rate = 0.85 if mode == "live" else 1.00
+          print(f"Eval mode={mode}: {passed}/{total} ({pass_rate:.1%}), avg_cost=${avg_cost:.4f}")
+
+          if total == 0 or pass_rate < min_rate:
+              raise SystemExit(f"Eval regression: {pass_rate:.1%} < required {min_rate:.0%}")
+          if avg_cost > 1.00:
+              raise SystemExit(f"Cost Guard violation: avg_cost ${avg_cost:.4f} > $1.00")
+          PY
+
+      - name: Publish eval summary to GitHub Step Summary
+        if: always()
+        run: |
+          if [ -f reports/eval-summary.md ]; then
+            cat reports/eval-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload eval report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-eval-report-${{ github.run_id }}
+          path: reports/
+          retention-days: 30

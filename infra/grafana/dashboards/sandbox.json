@@ -1,0 +1,89 @@
+{
+  "uid": "manus-sandbox-health",
+  "title": "Manus Platform — Sandbox Pool & Resources",
+  "tags": ["manus", "sandbox", "docker"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Active Sandboxes",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [
+        { "refId": "A", "expr": "sum(sandboxes_active{state=~\"ready|busy\"})" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Warm Pool Available",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "targets": [
+        { "refId": "A", "expr": "sum(sandboxes_warm_pool_ready)" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Orphan Sandboxes Reaped (1h)",
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "targets": [
+        { "refId": "A", "expr": "sum(increase(sandboxes_reaped_total{reason=\"orphan\"}[1h]))" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Sandbox Create Failure Rate (15m)",
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1 } },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(sandbox_create_errors_total[15m])) / clamp_min(sum(rate(sandbox_create_seconds_count[15m])), 1e-9)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Sandbox Create Latency p50 / p95 (seconds)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "p50",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(sandbox_create_seconds_bucket[5m])))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "p95",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(sandbox_create_seconds_bucket[5m])))"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Sandbox Memory & CPU Utilization",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "mem_bytes ({{sandbox_id}})",
+          "expr": "sandbox_memory_usage_bytes"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "cpu_ratio ({{sandbox_id}})",
+          "expr": "sandbox_cpu_utilization_ratio"
+        }
+      ]
+    }
+  ]
+}

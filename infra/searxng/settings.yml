@@ -1,0 +1,43 @@
+# ==============================================================================
+# Manus Platform — Self-Hosted SearXNG Settings (ADR-006, ADR-007)
+# ==============================================================================
+# Shared defaults for internal Docker Compose (:8080) and Lightning AI (:8099).
+# Security:
+#   - Do NOT hardcode secret_key here; inject SEARXNG_SECRET via environment.
+#   - Override port/bind at runtime with SEARXNG_PORT and SEARXNG_BIND_ADDRESS:
+#       * Docker Compose: SEARXNG_PORT=8080 SEARXNG_BIND_ADDRESS=0.0.0.0
+#       * Lightning AI:   SEARXNG_PORT=8099 SEARXNG_BIND_ADDRESS=127.0.0.1
+
+use_default_settings: true
+
+general:
+  debug: false
+  instance_name: "Manus Platform Search"
+  privacypolicy_url: false
+  donation_url: false
+  contact_url: false
+  enable_metrics: false
+
+search:
+  safe_search: 1
+  autocomplete: ""
+  default_lang: "auto"
+  formats:
+    - html
+    - json
+
+server:
+  # Safe localhost + :8080 default; overridden by SEARXNG_PORT / SEARXNG_BIND_ADDRESS.
+  port: 8080
+  bind_address: "127.0.0.1"
+  method: "GET"
+  limiter: false
+  public_instance: false
+  image_proxy: false
+  # secret_key is intentionally omitted here and supplied via SEARXNG_SECRET env var.
+
+outgoing:
+  request_timeout: 5.0
+  max_request_timeout: 10.0
+  pool_connections: 64
+  pool_maxsize: 32

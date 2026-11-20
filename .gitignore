@@ -1,0 +1,44 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage & test artifacts
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+playwright-report/
+test-results/
+
+# Node / TypeScript / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+.turbo/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local runtime data, sandbox workspaces & temporary cassettes
+data/
+.sandbox-workspaces/
+tmp/
+*.cassette.tmp
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

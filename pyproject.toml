@@ -1,0 +1,115 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manus-platform"
+version = "0.1.0"
+description = "Full-stack autonomous agent platform (API, worker, sandbox tools, web UI)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiobotocore>=2.15",
+    "aiosqlite>=0.20",
+    "alembic>=1.14",
+    "anthropic>=0.42",
+    "asyncpg>=0.30",
+    "beautifulsoup4>=4.12",
+    "boto3>=1.35",
+    "docker>=7.1",
+    "email-validator>=2.2",
+    "fastapi>=0.115",
+    "google-genai>=1.0",
+    "greenlet>=3.1",
+    "httpx>=0.28",
+    "openai>=1.58",
+    "openpyxl>=3.1",
+    "opentelemetry-api>=1.29",
+    "opentelemetry-sdk>=1.29",
+    "passlib[bcrypt]>=1.7.4",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.6",
+    "PyJWT[crypto]>=2.10",
+    "pypdf>=5.1",
+    "python-docx>=1.1",
+    "python-multipart>=0.0.19",
+    "python-ulid>=3.0",
+    "pyyaml>=6.0.2",
+    "redis>=5.2",
+    "sqlalchemy>=2.0.36",
+    "structlog>=24.4",
+    "uvicorn[standard]>=0.32",
+]
+
+[project.optional-dependencies]
+dev = [
+    "fakeredis>=2.26",
+    "import-linter>=2.1",
+    "locust>=2.32",
+    "mypy>=1.14",
+    "pre-commit>=4.0",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "pytest-cov>=6.0",
+    "respx>=0.22",
+    "ruff>=0.9",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["packages*", "apps*", "evals*"]
+exclude = ["tests*", "docs*", "infra*", "scripts*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-exclude = [".venv", "node_modules", "dist", ".next"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S"]
+ignore = ["UP040", "UP046"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "S108"]
+"evals/**/*.py" = ["S101"]
+"packages/contracts/api.py" = ["S105"]
+"packages/contracts/errors.py" = ["S105"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+namespace_packages = true
+explicit_package_bases = true
+warn_unused_ignores = true
+warn_unreachable = true
+exclude = ["^\\.venv/", "^node_modules/"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--import-mode=importlib"
+markers = [
+    "unit: Fast pure-unit tests (no network, Docker, or DB)",
+    "integration: Integration tests using Postgres, Redis, or MinIO",
+    "e2e: End-to-end multi-service flow tests",
+    "security: Security guardrail, SSRF, auth, and isolation tests",
+    "chaos: Fault injection, crash recovery, and resilience tests",
+    "load: Performance, throughput, and Locust stress tests",
+    "eval: Agent evaluation suite tasks",
+]
+
+[tool.coverage.run]
+source = ["packages", "apps"]
+branch = true
+omit = ["tests/*", "*/__pycache__/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@(abc\\.)?abstractmethod",
+]

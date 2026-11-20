@@ -1,0 +1,293 @@
+# ==============================================================================
+# Manus Platform — Base / Production Docker Compose Stack
+# ==============================================================================
+# Security invariants (ADR-003, ADR-005, ADR-006):
+#   - NO hardcoded secrets anywhere in this file; read from .env / environment.
+#   - NO /var/run/docker.sock mounted on production worker (dev override only).
+#   - Isolated `sandbox` network separates sandbox containers from `backend`
+#     services (postgres, redis, minio, searxng).
+#   - SEARXNG_URL is admin-only server configuration; never pass into sandboxes.
+
+name: manus-platform
+
+networks:
+  backend:
+    driver: bridge
+  sandbox:
+    name: ${SANDBOX_DOCKER_NETWORK:-manus_sandbox_net}
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+
+x-core-deps: &core-deps
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+  minio-init:
+    condition: service_completed_successfully
+
+x-common-env: &common-env
+  APP_ENV: ${APP_ENV:-production}
+  APP_NAME: ${APP_NAME:-manus-platform}
+  DEFAULT_LOCALE: ${DEFAULT_LOCALE:-th}
+  DEV_SINGLE_USER_BYPASS: ${DEV_SINGLE_USER_BYPASS:-false}
+  POSTGRES_HOST: ${COMPOSE_POSTGRES_HOST:-postgres}
+  POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+  POSTGRES_DB: ${POSTGRES_DB:-manus_platform}
+  POSTGRES_USER: ${POSTGRES_USER:-manus}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+  DATABASE_URL: ${COMPOSE_DATABASE_URL:-postgresql+asyncpg://${POSTGRES_USER:-manus}:${POSTGRES_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-manus_platform}}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+  DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-20}
+  REDIS_HOST: ${COMPOSE_REDIS_HOST:-redis}
+  REDIS_PORT: ${REDIS_PORT:-6379}
+  REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+  # When REDIS_PASSWORD is set, also set COMPOSE_REDIS_URL=redis://:<password>@redis:6379/0.
+  REDIS_URL: ${COMPOSE_REDIS_URL:-redis://redis:6379/0}
+  S3_ENDPOINT_URL: ${COMPOSE_S3_ENDPOINT_URL:-http://minio:9000}
+  S3_REGION: ${S3_REGION:-us-east-1}
+  S3_BUCKET: ${S3_BUCKET:-manus-artifacts}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  S3_USE_PATH_STYLE: ${S3_USE_PATH_STYLE:-true}
+  SEARXNG_URL: ${SEARXNG_URL:-http://searxng:8080}
+  SEARXNG_LANG: ${SEARXNG_LANG:-th-TH}
+  SEARXNG_CATEGORIES: ${SEARXNG_CATEGORIES:-general}
+  BRAVE_SEARCH_API_KEY: ${BRAVE_SEARCH_API_KEY:-}
+  TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+  SERPER_API_KEY: ${SERPER_API_KEY:-}
+  ENABLE_DDG_FALLBACK: ${ENABLE_DDG_FALLBACK:-true}
+  SANDBOX_PROVIDER: ${SANDBOX_PROVIDER:-docker}
+  SANDBOX_DOCKER_IMAGE: ${SANDBOX_DOCKER_IMAGE:-manus-sandbox:latest}
+  SANDBOX_DOCKER_NETWORK: ${SANDBOX_DOCKER_NETWORK:-manus_sandbox_net}
+  SANDBOX_IDLE_TTL_SECONDS: ${SANDBOX_IDLE_TTL_SECONDS:-900}
+  SANDBOX_HARD_TTL_SECONDS: ${SANDBOX_HARD_TTL_SECONDS:-14400}
+  SANDBOX_WARM_POOL_SIZE: ${SANDBOX_WARM_POOL_SIZE:-2}
+  SANDBOX_TOKEN_SECRET: ${SANDBOX_TOKEN_SECRET:-}
+  E2B_API_KEY: ${E2B_API_KEY:-}
+  FLY_API_TOKEN: ${FLY_API_TOKEN:-}
+  FLY_APP_NAME: ${FLY_APP_NAME:-}
+  LLM_PRIMARY_PROVIDER: ${LLM_PRIMARY_PROVIDER:-anthropic}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+  LLM_DEFAULT_PLANNER_MODEL: ${LLM_DEFAULT_PLANNER_MODEL:-claude-sonnet-4-6}
+  LLM_DEFAULT_EXECUTOR_MODEL: ${LLM_DEFAULT_EXECUTOR_MODEL:-claude-sonnet-4-6}
+  LLM_DEFAULT_SUMMARIZER_MODEL: ${LLM_DEFAULT_SUMMARIZER_MODEL:-claude-haiku-4-5}
+  DEFAULT_TASK_BUDGET_USD: ${DEFAULT_TASK_BUDGET_USD:-1.00}
+  DEFAULT_TASK_MAX_STEPS: ${DEFAULT_TASK_MAX_STEPS:-80}
+  DEFAULT_TASK_MAX_SECONDS: ${DEFAULT_TASK_MAX_SECONDS:-1800}
+  MAX_TOOL_OUTPUT_BYTES: ${MAX_TOOL_OUTPUT_BYTES:-20480}
+  MAX_SUBAGENT_DEPTH: ${MAX_SUBAGENT_DEPTH:-2}
+  MAX_SUBAGENT_PARALLEL: ${MAX_SUBAGENT_PARALLEL:-4}
+  FEATURE_SUBAGENTS_ENABLED: ${FEATURE_SUBAGENTS_ENABLED:-true}
+  FEATURE_BROWSER_ENABLED: ${FEATURE_BROWSER_ENABLED:-true}
+  FEATURE_DEPLOY_SITE_ENABLED: ${FEATURE_DEPLOY_SITE_ENABLED:-false}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  LOG_FORMAT: ${LOG_FORMAT:-json}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  SENTRY_DSN: ${SENTRY_DSN:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-manus_platform}
+      POSTGRES_USER: ${POSTGRES_USER:-manus}
+      # Set POSTGRES_PASSWORD in .env (Postgres refuses to boot if empty).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - backend
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER:-manus}" -d "$${POSTGRES_DB:-manus_platform}"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      # Set REDIS_PASSWORD in .env; passed at runtime via --requirepass.
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command:
+      - sh
+      - -c
+      - |
+        if [ -n "$${REDIS_PASSWORD:-}" ]; then
+          exec redis-server /usr/local/etc/redis/redis.conf --requirepass "$$REDIS_PASSWORD"
+        fi
+        exec redis-server /usr/local/etc/redis/redis.conf
+    volumes:
+      - redis_data:/data
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    networks:
+      - backend
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          if [ -n "$${REDIS_PASSWORD:-}" ]; then
+            REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG
+          else
+            redis-cli ping | grep -q PONG
+          fi
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      # Set S3_ACCESS_KEY_ID / S3_SECRET_ACCESS_KEY (or MINIO_ROOT_*) in .env.
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-${S3_ACCESS_KEY_ID:-}}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-${S3_SECRET_ACCESS_KEY:-}}
+    volumes:
+      - minio_data:/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: "no"
+    environment:
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-${S3_ACCESS_KEY_ID:-}}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-${S3_SECRET_ACCESS_KEY:-}}
+      S3_BUCKET: ${S3_BUCKET:-manus-artifacts}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - ./minio/init.sh:/usr/local/bin/minio-init.sh:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if command -v bash >/dev/null 2>&1; then
+          exec bash /usr/local/bin/minio-init.sh
+        fi
+        while IFS= read -r line; do
+          case "$$line" in
+            "set -euo pipefail") printf '%s\n' "set -eu" ;;
+            *) printf '%s\n' "$$line" ;;
+          esac
+        done < /usr/local/bin/minio-init.sh > /tmp/minio-init.sh
+        exec /bin/sh /tmp/minio-init.sh
+    networks:
+      - backend
+
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      SEARXNG_PORT: "8080"
+      SEARXNG_BIND_ADDRESS: "0.0.0.0"
+      # Set SEARXNG_SECRET_KEY (or SEARXNG_SECRET) in .env (e.g. openssl rand -hex 32).
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-${SEARXNG_SECRET_KEY:-}}
+      SEARXNG_BASE_URL: ${SEARXNG_BASE_URL:-http://searxng:8080/}
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    networks:
+      - backend
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - python3 -c "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8080/search?q=ping&format=json', timeout=4); raise SystemExit(0 if r.status == 200 else 1)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    restart: unless-stopped
+    depends_on: *core-deps
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      <<: *common-env
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      API_BASE_URL: ${API_BASE_URL:-http://localhost:8000}
+      WEB_BASE_URL: ${WEB_BASE_URL:-http://localhost:3000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_ACCESS_TTL_SECONDS: ${JWT_ACCESS_TTL_SECONDS:-900}
+      JWT_REFRESH_TTL_SECONDS: ${JWT_REFRESH_TTL_SECONDS:-2592000}
+      OAUTH_GOOGLE_CLIENT_ID: ${OAUTH_GOOGLE_CLIENT_ID:-}
+      OAUTH_GOOGLE_CLIENT_SECRET: ${OAUTH_GOOGLE_CLIENT_SECRET:-}
+      OAUTH_GITHUB_CLIENT_ID: ${OAUTH_GITHUB_CLIENT_ID:-}
+      OAUTH_GITHUB_CLIENT_SECRET: ${OAUTH_GITHUB_CLIENT_SECRET:-}
+      BILLING_WEBHOOK_SECRET: ${BILLING_WEBHOOK_SECRET:-}
+    command: ["/app/infra/scripts/migrate_and_start.sh", "uvicorn", "apps.api.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test: ["CMD", "/app/infra/scripts/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    networks:
+      - backend
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/docker/worker.Dockerfile
+    restart: unless-stopped
+    depends_on: *core-deps
+    # Production worker MUST NOT mount /var/run/docker.sock (ADR-005).
+    # Use a remote SandboxProvider (e2b/fly) or TLS-protected remote DOCKER_HOST.
+    environment:
+      <<: *common-env
+      RUN_MIGRATIONS: "false"
+      DOCKER_HOST: ${DOCKER_HOST:-}
+    command: ["/app/infra/scripts/wait_for_services.sh", "--", "python", "-m", "apps.worker.main"]
+    networks:
+      - backend
+      - sandbox
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:8000}
+      NEXT_PUBLIC_DEFAULT_LOCALE: ${NEXT_PUBLIC_DEFAULT_LOCALE:-${DEFAULT_LOCALE:-th}}
+    networks:
+      - backend

@@ -1,0 +1,149 @@
+name: Security
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  dependency-audit:
+    name: Dependency Audit (pip-audit & pnpm audit)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Audit Python dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]" || uv pip install --python .venv/bin/python pip-audit
+          uv pip install --python .venv/bin/python pip-audit
+          .venv/bin/pip-audit --strict --progress-spinner off
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "10.6.5"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Audit Node dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm audit --audit-level=high
+
+  secret-scan:
+    name: Secret Scan (detect-secrets)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv & detect-secrets
+        uses: astral-sh/setup-uv@v5
+
+      - name: Scan repository for hardcoded secrets
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python detect-secrets
+          .venv/bin/detect-secrets scan \
+            --exclude-files '^\.venv/|node_modules/|\.git/|pnpm-lock\.yaml$' \
+            --all-files > /tmp/secrets-scan.json
+          .venv/bin/python - <<'PY'
+          import json
+          report = json.load(open("/tmp/secrets-scan.json", encoding="utf-8"))
+          results = report.get("results", {})
+          if results:
+              for path, findings in results.items():
+                  print(f"Potential secret in {path}: {len(findings)} finding(s)")
+              raise SystemExit(1)
+          print("detect-secrets: 0 secrets found")
+          PY
+
+  security-suite:
+    name: Security Test Suite (pytest -m security)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies & run security suite
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
+          .venv/bin/pytest -m security -v
+
+  container-scan:
+    name: Trivy Container Image Scan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: api
+            context: .
+            dockerfile: infra/docker/api.Dockerfile
+          - name: worker
+            context: .
+            dockerfile: infra/docker/worker.Dockerfile
+          - name: web
+            context: .
+            dockerfile: infra/docker/web.Dockerfile
+          - name: sandbox
+            context: packages/sandbox/image
+            dockerfile: packages/sandbox/image/Dockerfile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build image for scan
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          load: true
+          push: false
+          tags: manus-scan/${{ matrix.name }}:ci
+
+      - name: Run Trivy vulnerability scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: manus-scan/${{ matrix.name }}:ci
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
