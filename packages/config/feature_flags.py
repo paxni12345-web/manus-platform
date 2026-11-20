@@ -1,0 +1,160 @@
+"""Environment and DB-overridable feature flags controlling optional tool visibility.
+
+Callers: Config settings, tools catalog/registry, and agent_core mode policies.
+Constraints: Disabled flags must hide gated tools from exposed toolsets.
+"""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Callable, Iterable, Mapping
+from typing import Final, Protocol, TypeVar
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from packages.contracts.task import TaskMode
+
+BROWSER_TOOL_NAMES: Final[frozenset[str]] = frozenset(
+    {
+        "browser_navigate",
+        "browser_view",
+        "browser_click",
+        "browser_type",
+        "browser_scroll",
+        "browser_key",
+        "browser_console",
+    }
+)
+
+TOOL_FEATURE_FLAGS: Final[dict[str, str]] = {
+    "spawn_subagent": "subagents",
+    "deploy_site": "deploy_site",
+    **dict.fromkeys(BROWSER_TOOL_NAMES, "browser"),
+}
+
+_BUILTIN_FLAGS: Final[frozenset[str]] = frozenset(
+    {"subagents", "browser", "deploy_site"}
+)
+_TRUE_VALUES: Final[frozenset[str]] = frozenset({"1", "true", "yes", "on"})
+_FALSE_VALUES: Final[frozenset[str]] = frozenset({"0", "false", "no", "off"})
+
+
+class NamedTool(Protocol):
+    """Structural protocol for Tool/ToolSpec objects exposing a name attribute."""
+
+    @property
+    def name(self) -> str:
+        """Unique registered tool name."""
+
+
+ToolT = TypeVar("ToolT", bound=NamedTool)
+
+
+def _parse_bool_env(name: str, raw: str) -> bool:
+    """Parse boolean environment strings strictly."""
+    normalized = raw.strip().lower()
+    if normalized in _TRUE_VALUES:
+        return True
+    if normalized in _FALSE_VALUES:
+        return False
+    raise ValueError(f"Invalid boolean value for {name}: {raw!r}")
+
+
+class FeatureFlags(BaseModel):
+    """Feature flags loaded from env with optional DB/per-tenant overrides."""
+
+    model_config = ConfigDict(frozen=True)
+
+    subagents: bool = True
+    browser: bool = True
+    deploy_site: bool = False
+    overrides: dict[str, bool] = Field(default_factory=dict)
+
+    def is_enabled(self, flag_name: str, *, mode: TaskMode | None = None) -> bool:
+        """Return True if flag_name is enabled under the optional TaskMode."""
+        if flag_name in self.overrides:
+            enabled = self.overrides[flag_name]
+        elif flag_name in _BUILTIN_FLAGS:
+            enabled = bool(getattr(self, flag_name))
+        else:
+            enabled = False
+
+        if flag_name == "subagents" and mode == TaskMode.fast:
+            return False
+        return enabled
+
+    def is_tool_enabled(self, tool_name: str, *, mode: TaskMode | None = None) -> bool:
+        """Return True if tool_name is allowed by feature flags and optional mode."""
+        flag_name = TOOL_FEATURE_FLAGS.get(tool_name)
+        if flag_name is None:
+            return True
+        return self.is_enabled(flag_name, mode=mode)
+
+    def filter_tool_names(
+        self,
+        tool_names: Iterable[str],
+        *,
+        mode: TaskMode | None = None,
+    ) -> list[str]:
+        """Return only tool names whose gating feature flags are enabled."""
+        return [name for name in tool_names if self.is_tool_enabled(name, mode=mode)]
+
+    def filter_tools(
+        self,
+        tools: Iterable[ToolT],
+        *,
+        name_getter: Callable[[ToolT], str] | None = None,
+        mode: TaskMode | None = None,
+    ) -> list[ToolT]:
+        """Filter Tool/ToolSpec objects, hiding any tool gated by a disabled flag."""
+        resolve_name = name_getter if name_getter is not None else lambda t: t.name
+        return [
+            tool
+            for tool in tools
+            if self.is_tool_enabled(resolve_name(tool), mode=mode)
+        ]
+
+    def with_overrides(self, db_overrides: Mapping[str, bool]) -> FeatureFlags:
+        """Return a copy of FeatureFlags merged with DB or tenant overrides."""
+        updates: dict[str, object] = {}
+        extra_overrides = dict(self.overrides)
+        for key, value in db_overrides.items():
+            if key in _BUILTIN_FLAGS:
+                updates[key] = value
+            else:
+                extra_overrides[key] = value
+        updates["overrides"] = extra_overrides
+        return self.model_copy(update=updates)
+
+    @classmethod
+    def from_env(
+        cls,
+        environ: Mapping[str, str] | None = None,
+        *,
+        db_overrides: Mapping[str, bool] | None = None,
+    ) -> FeatureFlags:
+        """Build FeatureFlags from FEATURE_* env vars plus optional DB overrides."""
+        env = os.environ if environ is None else environ
+        env_map = {
+            "subagents": "FEATURE_SUBAGENTS_ENABLED",
+            "browser": "FEATURE_BROWSER_ENABLED",
+            "deploy_site": "FEATURE_DEPLOY_SITE_ENABLED",
+        }
+        kwargs: dict[str, bool] = {}
+        for field_name, env_key in env_map.items():
+            raw = env.get(env_key)
+            if raw is not None and raw.strip():
+                kwargs[field_name] = _parse_bool_env(env_key, raw)
+
+        flags = cls.model_validate(kwargs)
+        if db_overrides:
+            return flags.with_overrides(db_overrides)
+        return flags
+
+
+__all__ = [
+    "BROWSER_TOOL_NAMES",
+    "TOOL_FEATURE_FLAGS",
+    "FeatureFlags",
+    "NamedTool",
+]

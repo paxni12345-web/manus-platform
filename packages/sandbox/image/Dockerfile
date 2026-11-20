@@ -1,0 +1,78 @@
+# ==============================================================================
+# Manus Platform — Hardened Linux Sandbox Image (B07)
+# ==============================================================================
+# Build context: packages/sandbox/image (matches `make sandbox-image`)
+# Contains: Ubuntu 22.04, Python 3.12, Node 20, Chromium + Playwright, ffmpeg,
+# LibreOffice, pandoc, ImageMagick, git, ripgrep, Thai fonts, non-root user.
+
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers \
+    MPLBACKEND=Agg
+
+# System utilities, build essentials for PPA/pip, media & document tools
+RUN apt-get update -qq && \
+    apt-get install -y --no-install-recommends \
+      software-properties-common \
+      ca-certificates \
+      curl \
+      gnupg \
+      tini \
+      git \
+      ripgrep \
+      ffmpeg \
+      pandoc \
+      imagemagick \
+      libreoffice-writer \
+      libreoffice-calc \
+      libreoffice-impress \
+      unzip \
+      jq && \
+    add-apt-repository -y ppa:deadsnakes/ppa && \
+    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get update -qq && \
+    apt-get install -y --no-install-recommends \
+      nodejs \
+      python3.12 \
+      python3.12-venv \
+      python3.12-dev && \
+    ln -sf /usr/bin/python3.12 /usr/local/bin/python3 && \
+    ln -sf /usr/bin/python3.12 /usr/local/bin/python && \
+    curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3.12 - --no-cache-dir && \
+    rm -rf /var/lib/apt/lists/*
+
+# Thai & Unicode fonts (Noto Sans Thai, Sarabun, fonts-thai-tlwg)
+COPY install_fonts.sh /tmp/install_fonts.sh
+RUN chmod +x /tmp/install_fonts.sh && \
+    /tmp/install_fonts.sh && \
+    rm -f /tmp/install_fonts.sh
+
+# Python sandbox & toolserver runtime packages
+COPY requirements.txt /tmp/requirements.txt
+RUN python3 -m pip install --no-cache-dir -r /tmp/requirements.txt && \
+    rm -f /tmp/requirements.txt
+
+# Playwright Chromium + OS deps in shared read-only browser cache
+RUN mkdir -p "${PLAYWRIGHT_BROWSERS_PATH}" && \
+    python3 -m playwright install chromium --with-deps && \
+    chmod -R a+rX "${PLAYWRIGHT_BROWSERS_PATH}" && \
+    rm -rf /var/lib/apt/lists/*
+
+# Non-root user (`sandbox`, UID/GID 10001) + writable workspace mountpoint
+RUN groupadd --gid 10001 sandbox && \
+    useradd --uid 10001 --gid 10001 --create-home --shell /bin/bash sandbox && \
+    mkdir -p /workspace /opt/toolserver && \
+    chown -R sandbox:sandbox /workspace /opt/toolserver
+
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod 0755 /usr/local/bin/entrypoint.sh
+
+USER sandbox
+WORKDIR /workspace
+
+EXPOSE 8081
+
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
