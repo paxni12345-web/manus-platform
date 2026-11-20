@@ -67,3 +67,23 @@
 - **การตัดสินใจ**: เพื่อให้ `B11`–`B14` (`agent_core` CLI MVP) ทำงานได้ก่อน `B15`–`B17` (`context`) และ `B19` (`apps/api` core) ทำงานได้ก่อน `B39`–`B42` (auth/quota/billing/uploads):
   - `agent_core/context_builder.py` (`B12`) ใช้ `ContextPort` protocol พร้อม fallback window แบบง่ายใน B12–B14 และเชื่อม `packages/context/ContextManager` ใน `B17`/`B19`
   - `apps/api/routers/__init__.py` (`B19`) mount core routers (`health`, `tasks`, `messages`, `events`, `replay`) และเพิ่ม auth/usage/share/admin/uploads routers ใน `B39`–`B42`
+
+### ADR-012: Confirmed Phase 2 Extension Scope, Default-OFF Feature Flags & Base Gate Waiver (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed ตามคำสั่ง `"เอาค่าแนะนำทั้งหมด"`)
+- **การตัดสินใจ**:
+  - **Selected Packs (12 Packs, 55 Active Batches, `1,449` ไฟล์ใหม่ + `68` scoped base edits)**: รวม `E0`, `E1` (core + MCP + **7 connectors**: `gmail`, `google_calendar`, `google_drive`, `slack`, `github`, `notion`, `line`), `E3`, `E6`, `E2`, `E4`, `E7`, `E5`, `E8-basic` (Orgs/RBAC/Policy/Workspaces/BYOK), `E10` (Notifications/PDPA/Flags/Kill Switch), `E12-web-ui` (`packages/ui` + `apps/web` ext), และ `E16` (**98 eval YAML tasks** `E001`–`E100` ยกเว้น `E089`–`E090`, graders, fake servers, int/sec/chaos/load/e2e, ext docs)
+  - **Excluded / Deferred Packs**: ตัด `E9` (Billing/Stripe), `E8-enterprise` (SSO/SCIM/`audit_export`/`data_residency`), `E11` (K8s operator/Firecracker/egress proxy), `E12-admin` (`apps/admin` + `admin_*` routers), `E13` (Expo mobile), `E14` (Python/TS SDK/docs-site), `E15` (Terraform/Helm/ArgoCD), และ 9 connectors ที่ไม่ได้เลือก พร้อมสงวนเลข migration `0014_billing.py` ไว้สำหรับอนาคต (Alembic เชื่อม `0013 -> 0015`)
+  - **Default-OFF Feature Flags & Base Gate Waiver**: อนุญาตให้เริ่มเขียนโค้ดส่วนขยายตั้งแต่ `B51` โดยทุก pack ปิดด้วย feature flag (`False` เริ่มต้น) แม้ Base Gate ด้าน live Docker sandbox / live LLM 25-task eval / pilot feedback ของ Phase 1 (`94e4bc4`) ยังอยู่ในสถานะ pending live verification แต่ **ห้ามเปิด flag ใน production** จนกว่าทั้ง Base Live Gates และ Per-Pack Acceptance Gates (`docs/plan/ext/04-ext-acceptance.md`) จะผ่านครบ
+
+### ADR-013: Layer Isolation Extensions — Takeover Gateway Decoupling & ToolContext DI (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed)
+- **การตัดสินใจ**:
+  - **`apps/api` ยังคงห้าม import `agent_core` และ `sandbox` ตาม Phase 1**: Router `apps/api/routers/takeover.py` (`B86`) ใช้ `packages/db/repositories/takeover_repo.py`, `packages/contracts/takeover.py`, และ `packages/security/signed_urls.py` ออก signed token / gateway URL ไปยัง sandbox toolserver โดยไม่ import `packages/sandbox/*`
+  - **`ToolContext` Dependency Injection**: `packages/tools/*` ห้าม import `connectors`, `memory`, หรือ `scheduler` โดยตรง รับ capability ports ผ่าน `ToolContext` ที่ `agent_core/runtime.py` / `worker/runtime_factory.py` inject ให้ตอนรัน
+  - **`agent_core` ↔ `orgs`**: `agent_core/safety/policy_engine.py` เรียกใช้ได้เฉพาะ read-only `PolicyEvaluator` ของ `packages/orgs/policy.py` และ `connectors/mcp/transports/stdio.py` รัน child process ได้เฉพาะใน sandbox container ผ่าน `toolserver`
+
+### ADR-014: Dual Manifest (`manifest.json` + `manifest-ext.json`) & 3-Digit Batch Tracking (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed)
+- **การตัดสินใจ**:
+  - คง `docs/plan/manifest.json` (`961` ไฟล์ Phase 1) ไว้ไม่ปะปน และเก็บแผนส่วนขยายทั้งหมด (`1,449` ไฟล์) ใน `docs/plan/manifest-ext.json`
+  - ขยาย `scripts/check_manifest.py` ให้โหลดทั้งสองไฟล์รวมเป็นกราฟเดียว ตรวจ duplicate/broken dep/cycles/layer hierarchy (รวมชั้น `ui`, `docgen`, `orgs`, `connectors`, `memory`, `notifications`, `platform`, `scheduler`, `skills` และกฎ `tools` / `ui`) และรองรับ batch IDs 3 หลัก (`B\d{2,3}` สำหรับ `B100`–`B130`) ใน `docs/plan/PROGRESS.md` รวมทั้งหมด `2,410` tracked files

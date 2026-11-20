@@ -311,3 +311,96 @@
 - **Prerequisites**: B49, B38 · **Parallelizable with**: -
 - **Exit Criteria**: All 8 Quality Gates & Definition of Done verified 100%
 - **Files**: `docs/guides/local-dev.md`, `docs/guides/add-a-tool.md`, `docs/guides/add-an-llm-provider.md`, `docs/guides/sandbox-providers.md`, `docs/guides/writing-agent-prompts.md`, `docs/runbooks/worker-stuck.md`, `docs/runbooks/sandbox-leak.md`, `docs/runbooks/llm-outage.md`, `docs/runbooks/cost-spike.md`, `docs/runbooks/db-migration.md`, `docs/runbooks/incident-response.md`, `docs/security/threat-model.md`, `docs/security/sandbox-hardening.md`, `docs/api/api-overview.md`
+
+---
+
+# Phase 2 Extension Batches (`B51`–`B130` · Selected Packs)
+
+> ต่อยอดจาก Base (`B01`–`B50`, `961` ไฟล์) ตาม [manifest-ext.json](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/manifest-ext.json) และ [00-ext-vision.md](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/ext/00-ext-vision.md) · รวม **55 active batches (`1,449` ไฟล์ใหม่)** + `25` skipped batch slots (`E9`, `E8-ent`, `E11`, `E12-admin`, `E13`, `E14`, `E15`, และ 9 connectors)
+
+## สรุปตาราง 55 Active Extension Batches (`B51`–`B130`)
+
+| Batch | Scope (Pack) | ไฟล์ | Prerequisites | Parallel With | Exit Criteria (ตรวจได้จริง) |
+|---|---|---:|---|---|---|
+| `B51` | `E0` Stage 1 Docs (`7`), Ext Contracts Pt1 (`6`+tests) & Migrations `0009`–`0013` | 33 | `B50` | - | Stage 1 docs + `check_manifest.py --allow-planned` ผ่าน; contracts part 1 + migrations `0009`–`0013` up/down ผ่าน |
+| `B52` | `E0` Ext Contracts Pt2 (`6`+tests), DB Models (`25`), Migrations `0015`–`0020` & Seeds (`2`) | 47 | `B51` | - | Migration chain `0008->0013->0015->0020` up/down + RLS IDOR test + idempotent seeds ผ่าน 100% |
+| `B53` | `E0` DB Repositories (`21` repos + unit tests for key repos) | 23 | `B52` | - | Repository CRUD + owner isolation + `SKIP LOCKED` concurrency unit tests ผ่าน |
+| `B54` | `E1` Connectors Core (`base`, `registry`, `service`, `vault`, `http`, `oauth/*`, rate-limit, audit) | 34 | `B53` | `B61`, `B68`, `B71` | Vault envelope encrypt/rotate + single-flight token refresh + PKCE state unit tests ผ่าน |
+| `B55` | `E1` MCP Client (`client`, `stdio`/`http`/`sse` transports, `adapter`, `manager`, `allowlist`, `health`) | 21 | `B54` | `B58` | `stdio` sandbox-only test + HTTP SSRF block + rug-pull hash-change detection ผ่าน |
+| `B58` | `E1` Connectors Group 1 (`gmail`, `google_calendar`, `google_drive`, `slack` + tests) | 32 | `B54` | `B55`, `B59` | Mock `respx` + `fake_oauth` 401/403/429 + `untrusted_wrapper` + write/send approval tests ผ่าน |
+| `B59` | `E1` Connectors Group 2 (`github`, `notion`, `line` + tests) | 24 | `B54` | `B55`, `B58` | 7/7 selected connectors schema, pagination, least-privilege & risk classification tests ผ่าน |
+| `B61` | `E3` Memory Store (`pgvector`, `fake`), Scopes, Access Control & Embedding Providers | 27 | `B53` | `B54`, `B68`, `B71` | VectorStore owner isolation + Gemini/Voyage/OpenAI-compat/cache `respx` unit tests ผ่าน |
+| `B62` | `E3` Thai-Aware Chunking (`text`, `markdown`, `code`, `table`) & Ingestion Pipeline (`pipeline`, `extractors`, `dedupe`) | 21 | `B61` | - | Thai text non-midword split + multi-format extraction + resume/dedupe ingestion tests ผ่าน |
+| `B63` | `E3` Hybrid Retrieval (`bm25`, `retriever` RRF, `rerank`, `mmr`, `citations`) & User Memory Policy | 25 | `B62` | - | Thai BM25+vector RRF + `user_memory/policy.py` blocks PII/cards + hard `forget` removes embeddings |
+| `B64` | `E3` Memory Service Facade & 4 Tools (`memory_search`, `memory_save`, `memory_forget`, `knowledge_search`) | 19 | `B63` | - | `ToolContext` DI tool tests (no direct `memory` import in `tools`) + citation accuracy tests ผ่าน |
+| `B65` | `E6` Scheduler Core (`cron` TZ/DST, `misfire`, `concurrency`, `quotas`, `failure_policy`, `runner`, `schedule_service`) | 19 | `B53` | `B61`, `B68` | DST transition tests + `FOR UPDATE SKIP LOCKED` dual-runner single-fire test ผ่าน |
+| `B66` | `E6` Trigger System (`trigger_registry`, `event_matching`, `payload_templating`, `webhook`, `email`, `connector_event`) | 15 | `B65`, `B54` | - | Safe DSL matching (no eval) + HMAC webhook 401/dedupe + untrusted trigger payload wrapping ผ่าน |
+| `B67` | `E6` Scheduler Tools (`schedule_create/list/cancel`) & Worker Loops (`scheduler_loop`, `trigger_ingest_worker`) | 16 | `B66` | - | High-risk `schedule_create` approval + Redis leader lock failover tests ผ่าน |
+| `B68` | `E2` Skills Validator, Signing (`ed25519`), Permissions, Manifest & Versioning | 14 | `B53` | `B54`, `B61`, `B71` | 10+ malicious skill cases + invalid `ed25519`/hash rejected by validator tests |
+| `B69` | `E2` Skills Loader (Progressive Disclosure), Matcher, Installer, Sandbox Sync & 2 Tools (`list_skills`, `read_skill`) | 18 | `B68` | - | Minimal context load (`name+desc`) + path-guarded `read_skill` + RO sandbox sync tests ผ่าน |
+| `B70` | `E2` 10 Builtin Skills (`docx`, `pptx`, `xlsx`, `pdf`, `web-research`, `data-analysis`, `coding-python`, `frontend-design`, `deep-report`, `spreadsheet-modeling`) | 20 | `B69` | - | All 5 helper script tests (`inspect_docx`, `render_preview`, `scan_formulas`, `check_thai_glyphs`, `profile_csv`) ผ่าน |
+| `B71` | `E4` Docgen Common (`theme`, `fonts`, `layout`, `images`, `validators`) & PPTX Builder/Preview/Validator | 28 | `B53` | `B54`, `B68` | WCAG AA contrast + Thai line-break + PPTX deck/layout/overflow validator unit tests ผ่าน |
+| `B72` | `E4` Docgen DOCX (`builder`, `styles`, `toc`, `tables`, `citations`, `validator`) & XLSX (`builder`, `formulas`, `formatting`, `charts`, `validator`) | 26 | `B71` | - | DOCX TOC/tables/citations + XLSX formula allowlist & `#REF!` scanner unit tests ผ่าน |
+| `B73` | `E4` Docgen PDF (`builder`, `thai_shaping`, `templates`, `from_html`, `merge_split`, `validator`) & Charts (`chart_spec`, `matplotlib`, `plotly`, `palettes`) | 21 | `B71` | `B72` | Thai glyph shaping/embedding check + colorblind-safe chart Thai labels tests ผ่าน |
+| `B74` | `E4` Docgen HTML Reports (`builder`, `report`/`dashboard`/`article.html.j2`), Thumbnails & Convert | 10 | `B71` | `B72`, `B73` | Offline single-file HTML report + multi-format thumbnail + timeout conversion tests ผ่าน |
+| `B75` | `E4` Document & Media Tools Pt1 (`docx_create`, `pptx_create`, `xlsx_create`, `pdf_create`, `chart_create`, `file_convert`, `image_generate`, `image_edit` + `image_generate/providers`) | 42 | `B74` | `B76` | Prompt moderation blocks violations + `respx` image provider mocks + validator feedback tests ผ่าน |
+| `B76` | `E4` Media/Data Tools Pt2 (`ocr_extract`, `audio_transcribe`, `tts_speak`, `video_compose`, `data_profile`, `sql_query`, `email_send` + STT/TTS providers) | 42 | `B74`, `B58` | `B75` | Read-only DuckDB blocks writes/ATTACH + high-risk `email_send` approval + STT/TTS mocks ผ่าน |
+| `B77` | `E7` Agent Orchestration (`graph`, `executor`, `map_reduce`, `shard`, `aggregator`, `progress`, `budget_split`) | 16 | `B53` | `B78`, `B79` | Cycle rejection + `N=50` mock wide-research bounded concurrency/budget split tests ผ่าน |
+| `B78` | `E7` Agent Quality (`self_check`, `citation_check`, `fact_cross_check`, `hallucination_guard`, `language_quality`, `rubrics`) | 14 | `B77` | `B79` | `self_check` revises missing sections `<= 2` rounds + uncited number/Thai-EN mismatch detection ผ่าน |
+| `B79` | `E7` Agent Safety (`moderation`, `policy_engine`, `pii_guard`, `egress_audit`) | 9 | `B53` | `B77`, `B78` | `PolicyDenied` on disallowed tool + outbound PII/card check + egress audit record tests ผ่าน |
+| `B80` | `E7` Learning (`feedback_ingest`, `trajectory_export`, `prompt_registry`, `ab_assign`, `regression_guard`) & Long Horizon (`wake_scheduler`, `compaction`, `handoff`, `resume_policy`) | 20 | `B79` | `B81` | Regression blocker test + consent-gated PII-free export + sleep/wake worker release tests ผ่าน |
+| `B81` | `E7` Templates (`library`, `renderer`, `12 builtin YAMLs`), `modes_ext`, Agent Prompts (`6`) & Integration Flows (`connector`/`skills`/`memory`, excl. `billing_flow`) | 29 | `B59`, `B64`, `B70`, `B80` | - | 12 templates instantiate + untrusted var wrapping + flows work with `E9` excluded cleanly |
+| `B82` | `E5` Browser Extension Tools (`tabs`, `upload_file`, `download_wait`, `select_option`, `hover`, `drag`, `screenshot_full`, `request_takeover`) | 31 | `B53` | `B83` | Path-guarded upload/download quarantine + `request_takeover` pauses loop without CAPTCHA bypass ผ่าน |
+| `B83` | `E5` Toolserver Takeover Core (`display_server`, `vnc_server`, `novnc_proxy`, `input_injector`, `takeover_state`, `captcha_detector`, `browser_profile`, `tab_manager`, `file_chooser`) | 18 | `B82` | `B84` | Read-only x11vnc default + input rate-limit drop + loopback websockify + CAPTCHA detector ผ่าน |
+| `B84` | `E5` Toolserver Recordings/Safety (`download_manager`, `har_recorder`, `screen_recorder`, `permission_prompts`), Routers (`takeover`, `recordings`), `profile_vault`, `takeover_gateway`, `profile_sync_worker` | 16 | `B83` | - | HAR auth/cookie redaction + encrypted profile vault + signed short-TTL WS URL gateway tests ผ่าน |
+| `B85` | `API+Worker` `E1`/`E2`/`E3` (`connectors`, `mcp`, `skills`, `memory`, `knowledge` routers, `connector_service`, `ingestion_worker`) | 14 | `B55`, `B64`, `B69` | `B86` | API routers + SSRF/secret protection + resumable Redis ingestion worker unit tests ผ่าน |
+| `B86` | `API+Worker` `E5`/`E6`/`E7` (`schedules`, `triggers`, `templates`, `feedback`, `takeover` routers, `template`/`feedback_service`, `wake_worker`, `template_repo` checks) | 16 | `B67`, `B81`, `B84` | `B85` | `ADR-013` verified (`api` never imports `agent_core`/`sandbox`) + webhook 401/413 + takeover WS tests ผ่าน |
+| `B87` | `API` Auth & Middleware Ext (`plan_limits`, `idempotency`, `maintenance`, `session_cookies`, `device_flow`) | 8 | `B53` | `B88`, `B89` | `Idempotency-Key` 24h replay + CSRF double-submit + 503 maintenance write-block tests ผ่าน |
+| `B88` | `API` Sharing Service (`apps/api/services/share_service.py` + unit test) | 2 | `B53` | `B87` | Token-hashed public replay share link create & immediate revocation unit test ผ่าน |
+| `B89` | `E10` Notifications Package (excl. `credit_low.j2`), Channels (`email`, `webpush`, `in_app`, `slack`, `line`, `webhook`), Router & `notification_worker` | 35 | `B53`, `B58` | `B90` | Matrix preferences + dedupe window + Jinja HTML escaping + async notification worker tests ผ่าน |
+| `B90` | `E10` Platform Core (`feature_flags`, `webhooks_out`, `analytics`, `kill_switch`, `maintenance_mode`, `status`, `server_messages` th/en), Routers (`webhook_endpoints`, `status`) & `webhook_dispatch_worker` | 40 | `B53`, `B87` | `B89` | Env override flags + HMAC/SSRF outbound webhook dispatcher + `<=5s` kill-switch test ผ่าน |
+| `B91` | `E10` Retention & PDPA Compliance (`legal_hold`, `anonymizer`, `export_builder`, `jobs`, `pdpa`), `retention_worker`, `privacy` Router & Service | 17 | `B90` | - | PDPA export completeness + legal hold block + anonymized audit retention unit tests ผ่าน |
+| `B92` | `E8-basic` Orgs Core (`permissions`, `rbac`, `policy`, `policy_cache`, `org_service`, `member_service`, `invitation_service`, `workspace_service`, `sharing`, `seat_management`, `byok`) | 23 | `B91` | - | Complete role×permission matrix + deny-wins `PolicyEvaluator` + Redis pub/sub policy cache + BYOK ผ่าน |
+| `B93` | `E8-basic` Org API Layer (`org_context` middleware, `orgs`, `members`, `invitations`, `policies`, `workspaces` routers) | 12 | `B92` | - | Non-member `403` + policy optimistic lock `409` + last-owner deletion guard + single-use invite ผ่าน |
+| `B98` | `E12-web-ui` `@agent/ui` Core (`package.json`, Storybook, tokens, utils, axe helper) + Batch 1 Components (`Button`..`Dropdown` 7 dirs) | 49 | `B51` | `B54`–`B93` | Storybook builds + WCAG-AA color/Thai typography token tests + 7 component Vitest+axe suites ผ่าน |
+| `B99` | `E12-web-ui` `@agent/ui` Batch 2 (`Accordion`, `Alert`, `Avatar`, `Badge`, `Banner`, `Breadcrumb`, `Calendar`, `Checkbox`, `Chip`) | 36 | `B98` | - | Thai BE Calendar locale + keyboard nav + 9 component Vitest+axe suites ผ่าน |
+| `B100` | `E12-web-ui` `@agent/ui` Batch 3 (`Combobox`, `CommandPalette`, `DataTable`, `DatePicker`, `Drawer`, `EmptyState`, `FileDropzone`, `Form`, `Kbd`) | 34 | `B98` | `B99` | Thai IME Combobox + 10k-row DataTable virtualization + ⌘K palette Vitest+axe suites ผ่าน |
+| `B101` | `E12-web-ui` `@agent/ui` Batch 4 (`Menu`, `Pagination`, `Popover`, `Progress`, `RadioGroup`, `SearchInput`, `Select`, `Slider`) | 31 | `B98` | `B99`, `B100` | Typeahead Select + debounced SearchInput + slider/radio keyboard Vitest+axe suites ผ่าน |
+| `B102` | `E12-web-ui` `@agent/ui` Batch 5 (`Spinner`, `Stepper`, `Switch`, `Table`, `Textarea`, `Timeline`, `TreeView`, `VirtualList`) | 32 | `B98` | `B101` | Grapheme Thai counter Textarea + 5k VirtualList + TreeView a11y Vitest+axe suites ผ่าน |
+| `B104` | `E12-web-ui` Web Stores (`org`/`notification`/`command`), i18n Catalogs (`7` locales + `check-keys`), `lib` (`6`), `hooks` (`13`, excl. `use-billing`) | 46 | `B102`, `B85`–`B93` | - | `check-keys.test.ts` 100% key parity across 7 locales + cron-human + takeover-socket + hook tests ผ่าน |
+| `B105` | `E12-web-ui` Web Connectors & Skills Pages (`5` App Router pages + `12` components) | 26 | `B104` | `B106`, `B107` | OAuth least-privilege dialog + MCP HTTPS/env_refs form + skill install consent tests ผ่าน |
+| `B106` | `E12-web-ui` Web Memory, Knowledge, Schedules & Templates Pages (`7` App Router pages + `15` components) | 33 | `B104` | `B105`, `B107` | Memory delete confirmation + live ingestion status + CronBuilder next-5 runs + template vars ผ่าน |
+| `B107` | `E12-web-ui` Web Onboarding, Org, Notifications, Privacy/Vault/Webhooks & Status Pages (`9` pages + `13` components, excl. sso/audit/billing) | 31 | `B104` | `B105`, `B106` | PolicyEditor preview + PreferenceMatrix + PDPA DataRequestPanel + ErrorBoundary Vitest suites ผ่าน |
+| `B108` | `E12-web-ui` Web Takeover Page + Chat & Computer Extensions (`takeover/page.tsx` + `15` components, excl. `CreditLowBanner`) | 26 | `B104` | `B105`–`B107` | `VncViewer` / `TakeoverPanel` + `WideResearchProgress` + `CitationList` + `FeedbackBar` tests ผ่าน |
+| `B126` | `E16` Eval Infra (`10` graders, `8` suites excl. `cost.yaml`, `7` rubrics, `6` datasets, `4` harness tools + tests, `9` fake servers excl. `fake_stripe`, `3` fixtures) | 61 | `B53` | Parallel across packs | All 10 grader & 4 eval harness unit tests ผ่าน + fake OAuth/Gmail/Slack/MCP/SMTP harness ready |
+| `B127` | `E16` Eval YAML Tasks Pt1 (`E001`–`E050`: Thai, Connectors, MCP, Memory, Scheduler, Docs/Media) | 50 | `B126` | Parallel per pack | Tasks `E001`–`E050` validate cleanly and pass mock/live pack gates as each pack activates |
+| `B128` | `E16` Eval YAML Tasks Pt2 (`E051`–`E088`, `E091`–`E100`: Coding, Browser, Security, Wide Research, Long-Horizon, PDPA; excl. `E089`–`E090`) | 48 | `B126`, `B127` | Parallel per pack | Tasks `E051`–`E100` (excl. `E089`–`E090`) pass `security`/`long_horizon`/`regression` suites |
+| `B129` | `E16` Extension Test Suites (`15` integration, `9` security, `2` chaos, `1` Locust load, `8` Playwright E2E incl. a11y & visual) | 35 | `B93`, `B108`, `B128` | - | Full integration + security (`cross_org_idor`, `takeover_hijack`, `mcp_malicious`, `token_vault`) + Playwright ผ่าน |
+| `B130` | `E16` Extension Guides (`4`), Runbooks (`5`) & Security Docs (`5`) | 14 | `B129` | - | 14 operational docs complete, linked, and verified against implemented packs; full regression gate passed |
+| **Total** | **55 Active Extension Batches (`12` Selected Packs)** | **1,449** | - | - | `check_manifest.py` (combined `2,410`), `loc_report --max-loc 300 --strict`, `lint-imports`, `pytest`, Playwright, `E001`–`E100` |
+
+## ตาราง Deferred / Skipped Batch Slots (`25` Slots Excluded by Confirmed Scope)
+
+| Slot Range | Deferred Pack / Scope | Reason | Future Activation Note |
+|---|---|---|---|
+| `B56`–`B57`, `B60` | `E1-unselected` (9 connectors: `google_docs`, `google_sheets`, `discord`, `linear`, `jira`, `outlook`, `onedrive`, `dropbox`, `airtable`) | โฟกัส 7 connectors หลักก่อน | Add independently using `docs/guides/add-a-connector.md` |
+| `B94` | `E8-enterprise` (SSO OIDC/SAML, SCIM, `audit_export`, `data_residency`, `sso`/`audit` UI pages) | ยังไม่ขายองค์กรระดับ Enterprise SSO/SCIM | Unlocks on top of `B92`–`B93` |
+| `B95`–`B97` | `E9` (Billing, Credits, Stripe, PromptPay, `credit_ledger`, `0014_billing.py`, `cost.yaml`, `E089`–`E090`) | ยังไม่เปิดรับชำระเงินในรอบนี้ | Reserved DB migration `0014` slot documented in `05-migration-plan.md` |
+| `B103`, `B109`–`B111` | `E12-admin` (`apps/admin/*` App Router pages, `admin_service`, `admin_*` routers) | ลดภาระ admin portal แยก | Use API/CLI & Grafana dashboards meanwhile |
+| `B112`–`B118` | `E11` (K8s operator, Firecracker, gVisor, egress proxy, image variants) & `E15` (Terraform, Helm, ArgoCD, K8s ops) | คง Docker/E2B/Fly/Render จาก Phase 1 | Keeps runtime simple before high-scale multi-tenant |
+| `B119`–`B121` | `E14` (Python SDK, TS SDK, CLI ext, examples, docs-site) | ใช้ REST/SSE API และ Web UI โดยตรงก่อน | Builds on stabilized `/v1` OpenAPI contracts |
+| `B122`–`B125` | `E13` (Expo mobile app, Maestro mobile E2E) | ใช้ responsive web + PWA จาก `apps/web` | Consumes same `/v1` SSE/Auth APIs later |
+
+## ลำดับ Pack-by-Pack Promotion Gates (ดูรายละเอียดใน `04-ext-acceptance.md`)
+1. `E0` (`B51`–`B53`): Migrations `0009`–`0013` & `0015`–`0020` + RLS isolation ผ่าน
+2. `E1` (`B54`–`B55`, `B58`–`B59`, `B85`): OAuth vault + sandboxed stdio MCP + 7 connectors (`ext_connectors`, `ext_mcp`)
+3. `E3` (`B61`–`B64`, `B85`): Real pgvector + Thai citation + forget (`ext_memory`, `ext_knowledge`)
+4. `E6` (`B65`–`B67`, `B86`): Single-fire leader lock + DST/misfire + signed webhooks (`ext_scheduler`, `ext_triggers`)
+5. `E2` (`B68`–`B70`, `B85`): Signed skills + RO sandbox mount + 10 builtin skills (`ext_skills`)
+6. `E4` (`B71`–`B76`): LibreOffice Thai glyph + `#REF!` check + read-only DuckDB + moderation (`ext_docgen`, `ext_media`)
+7. `E7` (`B77`–`B81`, `B86`): Wide research bounded `N=50` + `self_check <= 2` + `PolicyEvaluator` (`ext_wide_research`, `ext_templates`)
+8. `E5` (`B82`–`B84`, `B86`): Authenticated Xvfb/noVNC takeover + encrypted profile + MP4 (`ext_takeover`)
+9. `E10` (`B87`–`B91`): PDPA zip/wipe + outbound webhook SSRF + `<=5s` kill switch (`ext_notifications`, `ext_pdpa`)
+10. `E8-basic` (`B92`–`B93`): RBAC matrix + optimistic policy lock + cross-org IDOR zero leaks (`ext_orgs`)
+11. `E12-web-ui` (`B98`–`B102`, `B104`–`B108`): Storybook + `axe` 0 violations + 7-locale key parity + Playwright E2E
+12. `E16` (`B126`–`B130`): Smoke/Security PR gates + 98 nightly eval benchmarks + 14 runbooks/security docs

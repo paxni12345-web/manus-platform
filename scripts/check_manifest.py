@@ -26,8 +26,10 @@ IGNORED_DIRS = frozenset(
 IGNORED_FILES = frozenset("pnpm-lock.yaml uv.lock .env .coverage .DS_Store".split())
 IGNORED_SUFFIXES = (".pyc", ".pyo", ".tsbuildinfo")
 _LAYERS = (
-    "contracts root docs|config contracts-ts|security db observability infra|"
-    "sandbox llm|tools context scripts|agent_core web|"
+    "contracts root docs ui|config contracts-ts|security db observability infra|"
+    "sandbox llm docgen|orgs connectors memory|"
+    "notifications platform scheduler tools|"
+    "skills context scripts|agent_core web|"
     "api worker cli evals web-e2e|eval-tasks tests"
 )
 LAYER_RANK: dict[str, int] = {
@@ -35,14 +37,15 @@ LAYER_RANK: dict[str, int] = {
 }
 FORBIDDEN_DEPS: dict[str, frozenset[str]] = {
     "contracts": frozenset(k for k in LAYER_RANK if k != "contracts"),
+    "ui": frozenset(k for k in LAYER_RANK if k != "ui"),
     "api": frozenset({"agent_core", "tools", "llm", "context", "sandbox"}),
-    "tools": frozenset({"agent_core", "api", "worker", "cli"}),
+    "tools": frozenset("agent_core api worker cli connectors memory scheduler".split()),
     "security": frozenset({"db"}),
     "llm": frozenset({"db"}),
     "context": frozenset({"agent_core", "api", "worker", "cli"}),
 }
 _BATCH_ROW_RE = re.compile(
-    r"^(\|\s*`(B\d{2})`\s*\|\s*[^|]+\|\s*)\d+(\s*\|\s*)\d+(\s*\|\s*)\d+"
+    r"^(\|\s*`(B\d{2,3})`\s*\|\s*[^|]+\|\s*)\d+(\s*\|\s*)\d+(\s*\|\s*)\d+"
     r"(\s*\|\s*)\d+(\s*\|\s*)\d+(\s*\|\s*)\S+(?:\s*\([^)]+\))?(\s*\|\s*)$"
 )
 _TOTAL_LINE_RE = re.compile(
@@ -79,14 +82,12 @@ class ManifestReport:
 
     def has_errors(self, *, allow_planned: bool = False) -> bool:
         """Return True if any blocking validation issue was detected."""
-        structural = any(
-            (
-                self.duplicate_paths,
-                self.broken_depends,
-                self.cycles,
-                self.layer_violations,
-                self.extra_repo_files,
-            )
+        structural = bool(
+            self.duplicate_paths
+            or self.broken_depends
+            or self.cycles
+            or self.layer_violations
+            or self.extra_repo_files
         )
         return structural if allow_planned else (structural or bool(self.missing_files))
 
@@ -127,19 +128,24 @@ def scan_repo_files(root: Path) -> set[str]:
 
 
 def load_manifest_entries(manifest_path: Path) -> list[ManifestEntry]:
-    """Load and parse file entries from manifest.json."""
-    raw = json.loads(manifest_path.read_text(encoding="utf-8"))
-    items: list[dict[str, Any]] = raw["files"] if isinstance(raw, dict) else raw
+    """Load manifest.json and optional sibling manifest-ext.json entries."""
+    ext = manifest_path.with_name("manifest-ext.json")
+    paths = [manifest_path, *([ext] if ext.is_file() else [])]
+    items: list[dict[str, Any]] = [
+        x
+        for r in (json.loads(p.read_text("utf-8")) for p in paths)
+        for x in (r["files"] if isinstance(r, dict) else r)
+    ]
     return [
         ManifestEntry(
-            str(item["path"]),
-            str(item.get("layer", "root")),
-            str(item.get("kind", "source")),
-            str(item.get("batch", "")),
-            str(item.get("status", "planned")),
-            tuple(str(d) for d in item.get("depends_on", [])),
+            str(x["path"]),
+            str(x.get("layer", "root")),
+            str(x.get("kind", "source")),
+            str(x.get("batch", "")),
+            str(x.get("status", "planned")),
+            tuple(str(d) for d in x.get("depends_on", [])),
         )
-        for item in items
+        for x in items
     ]
 
 
@@ -185,8 +191,9 @@ def _check_layer_violations(
             if dep.layer == "tests" or dep.kind == "test":
                 violations.append(f"{entry.path} ({entry.layer}) -> test {dep_path}")
             elif dep.layer in forbidden or ts_bad or dst_rank > src_rank:
-                msg = f"{entry.path} ({entry.layer}) -> {dep_path} ({dep.layer})"
-                violations.append(msg)
+                violations.append(
+                    f"{entry.path} ({entry.layer}) -> {dep_path} ({dep.layer})"
+                )
     return violations
 
 
@@ -216,18 +223,16 @@ def update_progress_markdown(
     progress_path: Path, entries: Sequence[ManifestEntry], root: Path
 ) -> str:
     """Recompute batch & overall counts in PROGRESS.md from disk + manifest."""
-    empty = {"total": 0, "written": 0, "planned": 0, "tested": 0, "reviewed": 0}
-    stats: dict[str, dict[str, int]] = defaultdict(lambda: dict(empty))
-    totals = dict(empty)
+    empty = dict.fromkeys(("total", "written", "planned", "tested", "reviewed"), 0)
+    stats: dict[str, dict[str, int]] = defaultdict(empty.copy)
+    totals = empty.copy()
     for e in entries:
         on_disk = (root / e.path).is_file()
         for bucket in (totals, stats[e.batch]):
             bucket["total"] += 1
             bucket["written" if on_disk else "planned"] += 1
-            if on_disk and e.status in {"tested", "reviewed"}:
-                bucket["tested"] += 1
-            if on_disk and e.status == "reviewed":
-                bucket["reviewed"] += 1
+            bucket["tested"] += int(on_disk and e.status in {"tested", "reviewed"})
+            bucket["reviewed"] += int(on_disk and e.status == "reviewed")
 
     lines: list[str] = []
     for line in progress_path.read_text(encoding="utf-8").splitlines():
@@ -239,11 +244,9 @@ def update_progress_markdown(
             )
         elif (rm := _BATCH_ROW_RE.match(line)) and rm.group(2) in stats:
             s = stats[rm.group(2)]
-            st = (
-                "complete"
-                if s["planned"] == 0 and s["total"] > 0
-                else ("in_progress" if s["written"] > 0 else "planned")
-            )
+            st = "in_progress" if s["written"] > 0 else "planned"
+            if s["planned"] == 0 and s["total"] > 0:
+                st = "complete"
             line = (
                 f"{rm.group(1)}{s['total']}{rm.group(3)}{s['planned']}{rm.group(4)}"
                 f"{s['written']}{rm.group(5)}{s['tested']}{rm.group(6)}{s['reviewed']}"
@@ -261,8 +264,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     for flag in ("--allow-planned", "--update-progress"):
         p.add_argument(flag, action="store_true")
     p.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
-    p.add_argument("--manifest", type=Path, default=None)
-    p.add_argument("--progress", type=Path, default=None)
+    for flag in ("--manifest", "--progress"):
+        p.add_argument(flag, type=Path, default=None)
     args = p.parse_args(argv)
 
     root: Path = args.root.resolve()
@@ -278,15 +281,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"dups={len(rep.duplicate_paths)} broken={len(rep.broken_depends)} "
         f"cycles={len(rep.cycles)} layer_err={len(rep.layer_violations)}"
     )
-    errs = [
-        *(f"DUP: {x}" for x in rep.duplicate_paths),
-        *(f"BROKEN: {x}" for x in rep.broken_depends),
-        *(f"CYCLE: {' -> '.join(x)}" for x in rep.cycles),
-        *(f"LAYER: {x}" for x in rep.layer_violations),
-        *(f"EXTRA: {x}" for x in rep.extra_repo_files),
-    ]
-    for err in errs:
-        print(err, file=sys.stderr)
+    for tag, vals in (
+        ("DUP", rep.duplicate_paths),
+        ("BROKEN", rep.broken_depends),
+        ("CYCLE", [" -> ".join(x) for x in rep.cycles]),
+        ("LAYER", rep.layer_violations),
+        ("EXTRA", rep.extra_repo_files),
+    ):
+        for err in vals:
+            print(f"{tag}: {err}", file=sys.stderr)
     return 1 if rep.has_errors(allow_planned=args.allow_planned) else 0
 
 

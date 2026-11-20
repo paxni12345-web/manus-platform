@@ -244,16 +244,52 @@ def test_update_progress_refreshes_totals_and_batch_rows(tmp_path: Path) -> None
             "packages/db/b.py",
         ],
     )
-    rc = main(
-        [
-            "--root",
-            str(tmp_path),
-            "--allow-planned",
-            "--update-progress",
-        ]
-    )
+    rc = main(["--root", str(tmp_path), "--allow-planned", "--update-progress"])
     assert rc == 0
     text = progress_md.read_text(encoding="utf-8")
     assert "5 (`written`: 4, `planned`: 1, `tested`: 0, `reviewed`: 0)" in text
     assert "| `B01` | Contracts | 3 | 0 | 3 | 0 | 0 | complete |" in text
     assert "| `B02` | Config | 2 | 1 | 1 | 0 | 0 | in_progress |" in text
+
+
+def test_dual_manifest_ext_layers_and_three_digit_batches(tmp_path: Path) -> None:
+    """Combined manifest-ext.json enforces ui/tools rules and B100+ rows."""
+
+    def _e(p: str, ly: str, dp: list[str], k: str = "source") -> dict[str, Any]:
+        return {
+            "path": p,
+            "layer": ly,
+            "kind": k,
+            "batch": "B100",
+            "status": "written",
+            "depends_on": dp,
+        }
+
+    mpath = _write_repo(tmp_path, _base_entries())
+    ext_file = mpath.with_name("manifest-ext.json")
+    ext = [
+        _e("docs/plan/manifest-ext.json", "docs", [], "config_doc_asset"),
+        _e("docs/plan/PROGRESS.md", "docs", [], "config_doc_asset"),
+        _e("packages/connectors/c.py", "connectors", []),
+        _e("packages/tools/t.py", "tools", ["packages/connectors/c.py"]),
+        _e("packages/ui/u.ts", "ui", ["packages/contracts/a.py"]),
+        _e("packages/contracts/a.py", "contracts", []),
+    ]
+    ext_file.write_text(json.dumps({"files": ext}), encoding="utf-8")
+    for p in ("packages/connectors/c.py", "packages/tools/t.py", "packages/ui/u.ts"):
+        (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / p).write_text("# ext\n", encoding="utf-8")
+    prog = tmp_path / "docs" / "plan" / "PROGRESS.md"
+    hdr = "- **Total Tracked Files**: 0 (`written`: 0, `planned`: 0, "
+    hdr += "`tested`: 0, `reviewed`: 0)"
+    prog.write_text(
+        f"{hdr}\n| `B100` | UI | 0 | 0 | 0 | 0 | 0 | planned |\n", encoding="utf-8"
+    )
+    rep = validate_manifest(tmp_path, mpath)
+    assert rep.duplicate_paths == ["packages/contracts/a.py"]
+    assert len(rep.layer_violations) == 2
+    ext.pop()
+    ext[3]["depends_on"] = ext[4]["depends_on"] = []
+    ext_file.write_text(json.dumps({"files": ext}), encoding="utf-8")
+    assert main(["--root", str(tmp_path), "--allow-planned", "--update-progress"]) == 0
+    assert "| `B100` | UI | 5 | 0 | 5 | 0 | 0 | complete |" in prog.read_text("utf-8")
