@@ -1,0 +1,31 @@
+id: T21
+title: "Write structured job application cover letter in DOCX"
+category: office
+mode: fast
+prompt: |
+  เขียนจดหมายสมัครงานตำแหน่ง Senior Backend Engineer เป็นไฟล์ Word (.docx) ชื่อ cover_letter.docx ให้มีหัวเรื่อง ย่อหน้าแนะนำตัว จุดแข็งด้านเทคนิค และย่อหน้าปิดท้าย
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.45
+  max_steps: 25
+  max_seconds: 240
+max_cost_usd: 0.45
+timeout_s: 240
+graders:
+  - type: file_exists
+    params:
+      path: cover_letter.docx
+      non_empty: true
+  - type: llm_judge
+    params:
+      target: cover_letter.docx
+      rubric: "Valid .docx containing heading, structured body paragraphs, relevant backend engineering skills, and closing."
+  - type: cost_check
+    params:
+      max_usd: 0.45
+assertions:
+  - task_status == "done"
+  - cover_letter.docx opens cleanly via python-docx with >= 1 heading and >= 3 paragraphs

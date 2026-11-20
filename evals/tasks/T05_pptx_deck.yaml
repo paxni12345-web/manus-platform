@@ -1,0 +1,36 @@
+id: T05
+title: "Create 8-slide PowerPoint deck on Thailand EV market"
+category: office
+mode: deep
+prompt: |
+  จัดทำสไลด์นำเสนอ PowerPoint จำนวน 8 หน้า (ev_thailand.pptx) สรุปภาพรวมตลาดรถยนต์ไฟฟ้า (EV) ในประเทศไทย พร้อมกราฟหรือตารางเปรียบเทียบและหน้าสรุป
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 1.00
+  max_steps: 80
+  max_seconds: 900
+max_cost_usd: 1.00
+timeout_s: 900
+graders:
+  - type: file_exists
+    params:
+      path: ev_thailand.pptx
+      non_empty: true
+  - type: pptx_check
+    params:
+      path: ev_thailand.pptx
+      exact_slides: 8
+      require_titles: true
+  - type: llm_judge
+    params:
+      target: ev_thailand.pptx
+      rubric: "8 coherent slides covering Thailand EV market trends, adoption, infrastructure, and outlook."
+  - type: cost_check
+    params:
+      max_usd: 1.00
+assertions:
+  - task_status == "done"
+  - slide_count == 8

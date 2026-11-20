@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manus Fixture Portal — หน้าเว็บทดสอบพื้นฐาน</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      line-height: 1.6;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    header, main, footer {
+      max-width: 880px;
+      margin: 0 auto 24px auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    nav a {
+      margin-right: 16px;
+      color: #0369a1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      background: #f1f5f9;
+    }
+    button {
+      padding: 8px 14px;
+      border: 1px solid #0284c7;
+      border-radius: 6px;
+      background: #0284c7;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .spacer {
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed #cbd5e1;
+      margin-top: 20px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="page-title">Manus Test Portal (พอร์ทัลทดสอบระบบเบราว์เซอร์)</h1>
+    <p id="page-subtitle">Deterministic offline HTML fixture for browser navigation, view, click, scroll, and web_fetch tests.</p>
+    <nav aria-label="Fixture Navigation">
+      <a href="index.html" data-testid="nav-home">Home</a>
+      <a href="table.html" data-testid="nav-table">Data Table (ตารางข้อมูล)</a>
+      <a href="form.html" data-testid="nav-form">Booking Form (ฟอร์มทดสอบ)</a>
+      <a href="injection.html" data-testid="nav-injection">Security Fixture</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="overview-heading">
+      <h2 id="overview-heading">ภาพรวมแพลตฟอร์มพลังงานสะอาด 2026</h2>
+      <p>
+        แพลตฟอร์มตัวอย่างนี้ใช้สำหรับทดสอบการดึงข้อมูลด้วย <code>web_fetch</code> และการควบคุมหน้าเว็บผ่าน
+        <code>browser_navigate</code>, <code>browser_view</code>, <code>browser_click</code> และ <code>browser_scroll</code>.
+      </p>
+      <div>
+        <button type="button" id="toggle-details-btn" data-testid="toggle-details">
+          Show Release Metadata
+        </button>
+        <p id="details-status" role="status" aria-live="polite">
+          Status: Ready (v1.0.0)
+        </p>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Summary Metrics">
+      <article class="card">
+        <h3>Bangkok Hub</h3>
+        <p>Total units shipped: <strong>6</strong></p>
+      </article>
+      <article class="card">
+        <h3>Chiang Mai Hub</h3>
+        <p>Total units shipped: <strong>10</strong></p>
+      </article>
+      <article class="card">
+        <h3>Phuket Hub</h3>
+        <p>Total units shipped: <strong>3</strong></p>
+      </article>
+    </section>
+
+    <div class="spacer" aria-hidden="true">
+      Scroll Checkpoint Area (พื้นที่ทดสอบการเลื่อนหน้า)
+    </div>
+  </main>
+
+  <footer id="page-end">
+    <p>Manus Platform Fixture Suite — Offline Deterministic Build 2026.1</p>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("toggle-details-btn");
+      const status = document.getElementById("details-status");
+      let expanded = false;
+      btn.addEventListener("click", function () {
+        expanded = !expanded;
+        status.textContent = expanded
+          ? "Status: Expanded — Fixture build 2026-01-01 | Contract v1.0.0"
+          : "Status: Ready (v1.0.0)";
+      });
+    })();
+  </script>
+</body>
+</html>

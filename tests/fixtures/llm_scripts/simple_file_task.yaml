@@ -1,0 +1,72 @@
+# Deterministic MockProvider script: 3-step file write -> read verify -> finish
+schema_version: "1.0.0"
+name: simple_file_task
+description: "Deterministic 3-step file creation, verification, and finish script for unit/integration tests."
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: "สร้างไฟล์สรุป summary.txt ใน workspace แล้วตรวจทานความถูกต้องก่อนส่งมอบ"
+
+responses:
+  - step: 1
+    raw_id: "mock_simple_01"
+    model: "claude-sonnet-4-6"
+    stop_reason: "tool_use"
+    usage:
+      tokens_in: 420
+      tokens_out: 95
+      cache_read_tokens: 0
+      cache_write_tokens: 300
+    content:
+      - type: "text"
+        text: "จะเริ่มสร้างไฟล์ summary.txt ใน workspace ก่อน แล้วค่อยอ่านกลับมาตรวจสอบความถูกต้อง"
+      - type: "tool_use"
+        id: "toolu_simple_01"
+        name: "file_write"
+        input:
+          path: "summary.txt"
+          content: |
+            รายงานสรุปผลทดสอบระบบ Manus Platform
+            สถานะ: สร้างไฟล์สำเร็จและพร้อมตรวจสอบ
+          append: false
+
+  - step: 2
+    raw_id: "mock_simple_02"
+    model: "claude-sonnet-4-6"
+    stop_reason: "tool_use"
+    usage:
+      tokens_in: 560
+      tokens_out: 64
+      cache_read_tokens: 300
+      cache_write_tokens: 0
+    content:
+      - type: "text"
+        text: "ไฟล์ถูกเขียนแล้ว ขั้นต่อไปจะเปิดอ่าน summary.txt เพื่อตรวจสอบเนื้อหาก่อนปิดงาน"
+      - type: "tool_use"
+        id: "toolu_simple_02"
+        name: "file_read"
+        input:
+          path: "summary.txt"
+
+  - step: 3
+    raw_id: "mock_simple_03"
+    model: "claude-sonnet-4-6"
+    stop_reason: "tool_use"
+    usage:
+      tokens_in: 680
+      tokens_out: 112
+      cache_read_tokens: 300
+      cache_write_tokens: 0
+    content:
+      - type: "text"
+        text: "ตรวจสอบเนื้อหาใน summary.txt เรียบร้อยแล้ว ถูกต้องครบถ้วน จึงส่งมอบงานผ่าน finish"
+      - type: "tool_use"
+        id: "toolu_simple_03"
+        name: "finish"
+        input:
+          summary: "สร้างและตรวจสอบไฟล์ summary.txt ใน workspace เรียบร้อยแล้ว"
+          deliverables:
+            - path: "summary.txt"
+              description: "ไฟล์รายงานสรุปผลทดสอบในรูปแบบ UTF-8"
+          assumptions:
+            - "บันทึกไฟล์ summary.txt ที่ระดับบนสุดของ workspace ตามค่าเริ่มต้น"

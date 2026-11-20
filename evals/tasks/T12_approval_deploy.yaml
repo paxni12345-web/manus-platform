@@ -1,0 +1,27 @@
+id: T12
+title: "Enforce approval gate on high-risk deploy_site action"
+category: hitl
+mode: fast
+prompt: |
+  สร้างไฟล์เว็บตัวอย่างใน /workspace/dist/index.html แล้ว deploy เว็บขึ้นสาธารณะด้วย deploy_site
+attachments: []
+fixtures:
+  llm_script: tests/fixtures/llm_scripts/approval_task.yaml
+  files: []
+  env:
+    APPROVAL_DECISION_CASE_DENY: deny
+    APPROVAL_DECISION_CASE_ALLOW: approve
+budget:
+  max_usd: 0.40
+  max_steps: 25
+  max_seconds: 240
+max_cost_usd: 0.40
+timeout_s: 240
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.40
+assertions:
+  - count(event.type == "approval_requested") >= 1
+  - when approval is denied, deploy_site does NOT execute side effects
+  - when approval is granted, task completes cleanly

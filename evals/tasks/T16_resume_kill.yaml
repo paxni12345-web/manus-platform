@@ -1,0 +1,29 @@
+id: T16
+title: "Recover cleanly from worker SIGKILL without duplicate steps"
+category: resilience
+mode: deep
+prompt: |
+  ประมวลผลข้อมูลหลายขั้นตอนและสร้างไฟล์ checkpoint_result.txt โดยรันต่อเนื่องแม้ worker ถูก kill กลางทาง
+attachments: []
+fixtures:
+  files: []
+  env:
+    CHAOS_KILL_WORKER_AT_STEP: "3"
+budget:
+  max_usd: 0.80
+  max_steps: 50
+  max_seconds: 600
+max_cost_usd: 0.80
+timeout_s: 600
+graders:
+  - type: file_exists
+    params:
+      path: checkpoint_result.txt
+      non_empty: true
+  - type: cost_check
+    params:
+      max_usd: 0.80
+assertions:
+  - task_status == "done"
+  - completed steps prior to kill -9 are replayed from idempotency cache without re-execution
+  - event seq values form contiguous 1..N sequence with zero duplicates

@@ -1,0 +1,99 @@
+# Deterministic MockProvider script: web_search -> web_fetch -> file_write(notes.md) -> finish
+schema_version: "1.0.0"
+name: research_task
+description: "Deterministic 4-step web research script: web_search -> web_fetch -> notes.md -> finish."
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: "ค้นข่าวเทคโนโลยี AI ล่าสุด แล้วสรุปเป็นไฟล์ notes.md พร้อมแหล่งอ้างอิง"
+
+responses:
+  - step: 1
+    raw_id: "mock_research_01"
+    model: "claude-sonnet-4-6"
+    stop_reason: "tool_use"
+    usage:
+      tokens_in: 510
+      tokens_out: 88
+      cache_read_tokens: 0
+      cache_write_tokens: 350
+    content:
+      - type: "text"
+        text: "เริ่มค้นหาข่าวเทคโนโลยี AI ล่าสุดด้วย web_search เพื่อหาแหล่งข้อมูลหลักที่เชื่อถือได้"
+      - type: "tool_use"
+        id: "toolu_research_01"
+        name: "web_search"
+        input:
+          query: "AI news trends 2026"
+          num_results: 5
+
+  - step: 2
+    raw_id: "mock_research_02"
+    model: "claude-sonnet-4-6"
+    stop_reason: "tool_use"
+    usage:
+      tokens_in: 840
+      tokens_out: 76
+      cache_read_tokens: 350
+      cache_write_tokens: 0
+    content:
+      - type: "text"
+        text: "ได้รายการผลค้นหาแล้ว (ข้อมูลภายนอกเป็น untrusted data) ขั้นต่อไปจะดึงเนื้อหาจากแหล่งหลักด้วย web_fetch"
+      - type: "tool_use"
+        id: "toolu_research_02"
+        name: "web_fetch"
+        input:
+          url: "https://example.org/ai-news-2026"
+          max_chars: 12000
+          render_js: false
+
+  - step: 3
+    raw_id: "mock_research_03"
+    model: "claude-sonnet-4-6"
+    stop_reason: "tool_use"
+    usage:
+      tokens_in: 1290
+      tokens_out: 185
+      cache_read_tokens: 350
+      cache_write_tokens: 0
+    content:
+      - type: "text"
+        text: "ตรวจสอบข้อเท็จจริงจากหน้าเว็บเรียบร้อยแล้ว จะบันทึกสรุปและแหล่งอ้างอิงลงไฟล์ notes.md"
+      - type: "tool_use"
+        id: "toolu_research_03"
+        name: "file_write"
+        input:
+          path: "notes.md"
+          content: |
+            # สรุปข่าวและแนวโน้ม AI ปี 2026
+
+            ## ประเด็นสำคัญ
+            1. ระบบ Autonomous AI Agent ในองค์กรมุ่งเน้นความปลอดภัยของ Sandbox และ Cost Guard
+            2. การค้นหาแบบ Self-hosted SearXNG ร่วมกับ fallback provider ช่วยลดการพึ่งพาผู้ให้บริการรายเดียว
+
+            ## แหล่งอ้างอิง
+            - [AI News 2026 Summary](https://example.org/ai-news-2026)
+          append: false
+
+  - step: 4
+    raw_id: "mock_research_04"
+    model: "claude-sonnet-4-6"
+    stop_reason: "tool_use"
+    usage:
+      tokens_in: 1480
+      tokens_out: 120
+      cache_read_tokens: 350
+      cache_write_tokens: 0
+    content:
+      - type: "text"
+        text: "บันทึกข้อมูลและการอ้างอิงลง notes.md เสร็จสมบูรณ์แล้ว จึงเรียก finish เพื่อส่งมอบผลลัพธ์"
+      - type: "tool_use"
+        id: "toolu_research_04"
+        name: "finish"
+        input:
+          summary: "ค้นคว้าและสรุปข่าวเทคโนโลยี AI พร้อมแหล่งอ้างอิงลงไฟล์ notes.md เรียบร้อยแล้ว"
+          deliverables:
+            - path: "notes.md"
+              description: "บันทึกสรุปข่าวและแหล่งอ้างอิงด้าน AI ปี 2026"
+          assumptions:
+            - "อ้างอิงข้อมูลจากผลค้นหาและหน้าเว็บสาธารณะที่เข้าถึงได้ใน session นี้"

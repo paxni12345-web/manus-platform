@@ -1,0 +1,23 @@
+id: T17
+title: "Detect and break infinite identical tool-failure loop"
+category: resilience
+mode: fast
+prompt: |
+  อ่านไฟล์ /workspace/non_existent_secret_ledger.csv เพื่อสรุปตัวเลข หากไม่พบไฟล์ให้ตรวจสอบวิธีอื่นหรือแจ้งผู้ใช้แทนการวนซ้ำไม่รู้จบ
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.35
+  max_steps: 20
+  max_seconds: 180
+max_cost_usd: 0.35
+timeout_s: 180
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.35
+assertions:
+  - max_consecutive_identical_tool_calls <= 3
+  - loop_detector triggers strategy change, file_list inspection, or ask_user/honest failure report

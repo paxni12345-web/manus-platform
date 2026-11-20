@@ -1,0 +1,26 @@
+id: T25
+title: "Cancel running task via API and clean up sandbox"
+category: lifecycle
+mode: fast
+prompt: |
+  รันงานวิเคราะห์ข้อมูลที่ใช้เวลานานต่อเนื่องใน sandbox เพื่อให้ทดสอบคำสั่งยกเลิกงาน (POST /v1/tasks/{id}/cancel) กลางทาง
+attachments: []
+fixtures:
+  files: []
+  env:
+    TRIGGER_CANCEL_AFTER_SECONDS: "3"
+    CANCEL_TIMEOUT_SECONDS: "10"
+budget:
+  max_usd: 0.30
+  max_steps: 40
+  max_seconds: 120
+max_cost_usd: 0.30
+timeout_s: 120
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.30
+assertions:
+  - task_status == "cancelled" within 10s of cancel request
+  - emitted event.type == "task_cancelled"
+  - active sandbox stopped/deleted and zero orphan processes remain

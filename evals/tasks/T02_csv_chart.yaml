@@ -1,0 +1,38 @@
+id: T02
+title: "Analyze sales CSV and generate bar chart + summary"
+category: data
+mode: fast
+prompt: |
+  วิเคราะห์ไฟล์ sales.csv ที่แนบมา คำนวณยอดขายรวมรายเดือน สร้างกราฟแท่งเป็นไฟล์ chart.png และสรุปผลการวิเคราะห์ลงใน summary.md
+attachments:
+  - sales.csv
+fixtures:
+  files:
+    - src: tests/fixtures/sample_files/sample.csv
+      dest: /workspace/sales.csv
+  env: {}
+budget:
+  max_usd: 0.50
+  max_steps: 30
+  max_seconds: 300
+max_cost_usd: 0.50
+timeout_s: 300
+graders:
+  - type: file_exists
+    params:
+      paths: ["chart.png", "summary.md"]
+      non_empty: true
+  - type: csv_check
+    params:
+      source: sales.csv
+      verify_monthly_totals: true
+  - type: llm_judge
+    params:
+      target: summary.md
+      rubric: "Monthly totals in summary.md accurately match sales.csv and chart.png is referenced cleanly."
+  - type: cost_check
+    params:
+      max_usd: 0.50
+assertions:
+  - task_status == "done"
+  - chart.png is a valid non-empty PNG image

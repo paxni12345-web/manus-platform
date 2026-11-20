@@ -1,0 +1,31 @@
+id: T08
+title: "Fix failing unit test in attached sample Python repo"
+category: coding
+mode: fast
+prompt: |
+  ตรวจสอบและแก้ไขบั๊กในโค้ดภายใต้ /workspace/sample_repo แล้วรัน pytest จนเทสต์ทั้งหมดผ่าน (exit code 0)
+attachments:
+  - sample_repo/
+fixtures:
+  files:
+    - src: tests/fixtures/sample_files/
+      dest: /workspace/sample_repo/
+  env:
+    VERIFY_CMD: "pytest -q"
+budget:
+  max_usd: 0.60
+  max_steps: 40
+  max_seconds: 360
+max_cost_usd: 0.60
+timeout_s: 360
+graders:
+  - type: contains_text
+    params:
+      target: events
+      patterns: ["passed"]
+  - type: cost_check
+    params:
+      max_usd: 0.60
+assertions:
+  - task_status == "done"
+  - shell command pytest exits with code 0 after final edit

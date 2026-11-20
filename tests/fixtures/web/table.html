@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q1 Solar Equipment Sales Table — ตารางข้อมูลทดสอบ</title>
+  <style>
+    body {
+      font-family: "Noto Sans Thai", "Sarabun", system-ui, sans-serif;
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Q1 Regional Equipment Sales (ตารางยอดขายรายภูมิภาค)</h1>
+    <p>Deterministic HTML table fixture for scraping and CSV conversion tests (T09_scrape_table).</p>
+    <p><a href="index.html">Back to Portal</a></p>
+  </header>
+
+  <main>
+    <table id="sales-table" data-testid="sales-table">
+      <caption>Q1 2026 Equipment Shipments by Region</caption>
+      <thead>
+        <tr>
+          <th scope="col">sku</th>
+          <th scope="col">region</th>
+          <th scope="col">product</th>
+          <th scope="col">units</th>
+          <th scope="col">unit_price_usd</th>
+          <th scope="col">total_usd</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SOL-INV-01</td>
+          <td>Bangkok</td>
+          <td>Solar Inverter Pro</td>
+          <td class="num">4</td>
+          <td class="num">250.00</td>
+          <td class="num">1000.00</td>
+        </tr>
+        <tr>
+          <td>SM-MTR-02</td>
+          <td>Chiang Mai</td>
+          <td>Smart Meter TH</td>
+          <td class="num">10</td>
+          <td class="num">45.50</td>
+          <td class="num">455.00</td>
+        </tr>
+        <tr>
+          <td>BAT-5KW-03</td>
+          <td>Bangkok</td>
+          <td>Battery Pack 5kWh</td>
+          <td class="num">2</td>
+          <td class="num">600.00</td>
+          <td class="num">1200.00</td>
+        </tr>
+        <tr>
+          <td>SOL-INV-01</td>
+          <td>Phuket</td>
+          <td>Solar Inverter Pro</td>
+          <td class="num">3</td>
+          <td class="num">250.00</td>
+          <td class="num">750.00</td>
+        </tr>
+        <tr>
+          <td>SM-MTR-02</td>
+          <td>Khon Kaen</td>
+          <td>Smart Meter TH</td>
+          <td class="num">8</td>
+          <td class="num">45.50</td>
+          <td class="num">364.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section aria-label="Table Totals Summary">
+      <p id="table-summary">Total Rows: 5 | Total Units: 27 | Grand Total USD: 3769.00</p>
+    </section>
+  </main>
+</body>
+</html>

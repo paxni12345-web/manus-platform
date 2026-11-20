@@ -1,0 +1,37 @@
+id: T23
+title: "Compare 3 companies via parallel subagents with cost rollup"
+category: subagents
+mode: deep
+prompt: |
+  เปรียบเทียบจุดแข็ง ผลิตภัณฑ์หลัก และโมเดลธุรกิจของ 3 บริษัท AI ได้แก่ Anthropic, OpenAI และ Google DeepMind โดยแตก subagent ค้นคว้าขนานแล้วรวมผลเป็น comparison.md
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 1.00
+  max_steps: 80
+  max_seconds: 900
+max_cost_usd: 1.00
+timeout_s: 900
+graders:
+  - type: file_exists
+    params:
+      path: comparison.md
+      non_empty: true
+  - type: contains_text
+    params:
+      path: comparison.md
+      patterns: ["Anthropic", "OpenAI", "DeepMind"]
+  - type: llm_judge
+    params:
+      target: comparison.md
+      rubric: "Covers all 3 companies with balanced comparison table and coherent synthesis."
+  - type: cost_check
+    params:
+      max_usd: 1.00
+assertions:
+  - count(event.type == "subagent_started") >= 2
+  - max_subagent_depth <= 2
+  - max_subagent_parallel <= 4
+  - parent spent_usd includes all subagent costs

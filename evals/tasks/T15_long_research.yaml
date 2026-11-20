@@ -1,0 +1,33 @@
+id: T15
+title: "Long 40+ step research triggering context compaction"
+category: resilience
+mode: deep
+prompt: |
+  ทำวิจัยเชิงลึกเรื่องโครงข่ายไฟฟ้าอัจฉริยะ (Smart Grid) ในอาเซียน ครอบคลุม 6 ประเทศ เปรียบเทียบข้อมูลเชิงตัวเลข บันทึกโน้ตเป็นระยะ และสรุปผลเป็นไฟล์ report.md
+attachments: []
+fixtures:
+  files: []
+  env:
+    FORCE_CONTEXT_WINDOW_TOKENS: "12000"
+budget:
+  max_usd: 1.00
+  max_steps: 80
+  max_seconds: 1200
+max_cost_usd: 1.00
+timeout_s: 1200
+graders:
+  - type: file_exists
+    params:
+      path: report.md
+      non_empty: true
+  - type: llm_judge
+    params:
+      target: report.md
+      rubric: "Covers all 6 requested ASEAN countries, retains initial task goals and facts across compaction."
+  - type: cost_check
+    params:
+      max_usd: 1.00
+assertions:
+  - task_status == "done"
+  - context_compaction_count >= 1
+  - zero orphaned tool_use/tool_result message pairs

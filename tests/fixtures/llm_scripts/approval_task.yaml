@@ -1,0 +1,54 @@
+# Deterministic MockProvider script: high-risk deploy_site -> approval pause -> finish
+schema_version: "1.0.0"
+name: approval_task
+description: "Deterministic high-risk approval script: deploy_site (triggers ApprovalRequested) -> finish."
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: "นำไฟล์เว็บไซต์ในโฟลเดอร์ site ไปเผยแพร่สู่สาธารณะ (deploy_site)"
+
+responses:
+  - step: 1
+    raw_id: "mock_approval_01"
+    model: "claude-sonnet-4-6"
+    stop_reason: "tool_use"
+    metadata:
+      expects_approval: true
+      expected_risk: "high"
+    usage:
+      tokens_in: 480
+      tokens_out: 90
+      cache_read_tokens: 0
+      cache_write_tokens: 300
+    content:
+      - type: "text"
+        text: "การเผยแพร่เว็บไซต์ผ่าน deploy_site เป็นการกระทำระดับความเสี่ยงสูง (risk=high) จะส่งคำขออนุมัติไปยังผู้ใช้ก่อนดำเนินการ"
+      - type: "tool_use"
+        id: "toolu_approval_01"
+        name: "deploy_site"
+        input:
+          dir: "site"
+          name: "demo-landing"
+          provider: "static"
+
+  - step: 2
+    raw_id: "mock_approval_02"
+    model: "claude-sonnet-4-6"
+    stop_reason: "tool_use"
+    usage:
+      tokens_in: 710
+      tokens_out: 105
+      cache_read_tokens: 300
+      cache_write_tokens: 0
+    content:
+      - type: "text"
+        text: "ผู้ใช้ได้อนุมัติและดำเนินการ deploy เสร็จสิ้นแล้ว จึงสรุปผลผ่าน finish"
+      - type: "tool_use"
+        id: "toolu_approval_02"
+        name: "finish"
+        input:
+          summary: "เผยแพร่เว็บไซต์จากโฟลเดอร์ site (demo-landing) สำเร็จหลังได้รับการอนุมัติจากผู้ใช้"
+          deliverables: []
+          assumptions:
+            - "โฟลเดอร์ site และ index.html ถูกเตรียมไว้ใน workspace ก่อนขั้นตอน deploy_site"
+            - "การเผยแพร่ดำเนินการหลังจากผ่าน approval gate เรียบร้อยแล้ว"
