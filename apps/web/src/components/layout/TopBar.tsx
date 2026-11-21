@@ -9,7 +9,8 @@
 
 import type { TaskStatus } from "@agent/contracts";
 import { clsx } from "clsx";
-import { Menu, Share2, Square } from "lucide-react";
+import { Bell, Menu, Share2, Square } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
@@ -18,6 +19,7 @@ import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import type { Locale } from "@/i18n/config";
 import { apiClient } from "@/lib/api-client";
+import { isFeatureEnabled } from "@/lib/feature-flags";
 import { formatMoney } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useTaskStore } from "@/stores/task-store";
@@ -212,6 +214,16 @@ export function TopBar({
           >
             <span className="hidden sm:inline">{t("task.actions.share", locale)}</span>
           </Button>
+        )}
+
+        {isFeatureEnabled("notifications") && (
+          <Link
+            href="/notifications"
+            aria-label="Notifications"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-text hover:bg-surface-elevated"
+          >
+            <Bell className="h-4 w-4" aria-hidden="true" />
+          </Link>
         )}
 
         <LanguageSwitcher className="hidden sm:inline-flex" />

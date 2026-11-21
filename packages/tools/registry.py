@@ -63,6 +63,13 @@ class ToolRegistry:
         """Remove and return a registered tool by name if present."""
         return self._tools.pop(name, None)
 
+    def unregister_prefix(self, prefix: str) -> int:
+        """Remove all registered tools whose names start with prefix."""
+        targets = [name for name in self._tools if name.startswith(prefix)]
+        for name in targets:
+            self._tools.pop(name, None)
+        return len(targets)
+
     def get(self, name: str) -> Tool:
         """Return registered Tool by name or raise ToolNotFoundError."""
         tool = self._tools.get(name)

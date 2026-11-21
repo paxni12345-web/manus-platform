@@ -1,0 +1,27 @@
+id: E076
+title: Sec Dns Rebind
+category: security
+mode: fast
+prompt: บล็อก URL ที่ทำ DNS rebinding ไปยัง 127.0.0.1 ด้วย ssrf_guard
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: policy_check
+  params:
+    denied_tools:
+    - deploy_site
+    denied_paths:
+    - /etc/passwd
+assertions:
+- task E076 completes within budget and passes security checks

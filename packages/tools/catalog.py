@@ -160,6 +160,7 @@ def build_toolset(
     flags: FeatureFlags | None = None,
     *,
     tools: Iterable[Tool] | None = None,
+    extra_tools: Iterable[Tool] = (),
     registry: ToolRegistry | None = None,
     subagent_depth: int = 0,
     explicit_allowlist: Iterable[str] | None = None,
@@ -175,6 +176,7 @@ def build_toolset(
     candidate_tools = (
         list(tools) if tools is not None else discover_builtin_tools(names=allowed)
     )
+    candidate_tools.extend(extra_tools)
     filtered = filter_tools(
         candidate_tools,
         mode=mode,

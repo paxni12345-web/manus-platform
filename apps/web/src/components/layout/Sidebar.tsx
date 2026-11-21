@@ -10,8 +10,8 @@
 import type { TaskStatus, TaskSummary } from "@agent/contracts";
 import { clsx } from "clsx";
 import {
-  Activity, Bot, Home, ListTodo, LogIn, LogOut,
-  PanelLeftClose, PanelLeftOpen, Plus, Settings, X,
+  Activity, Bot, Brain, CalendarClock, Home, LayoutTemplate, ListTodo, LogIn, LogOut,
+  PanelLeftClose, PanelLeftOpen, Plug, Plus, Settings, Sparkles, Users, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,6 +19,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import type { Locale } from "@/i18n/config";
 import { apiClient } from "@/lib/api-client";
+import { isFeatureEnabled } from "@/lib/feature-flags";
 import { formatRelativeTime } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useAuthStore } from "@/stores/auth-store";
@@ -107,6 +108,12 @@ export function Sidebar({
   const navItems = [
     { href: "/", label: t("nav.home", locale), icon: Home },
     { href: "/tasks", label: t("nav.tasks", locale), icon: ListTodo },
+    ...(isFeatureEnabled("connectors") ? [{ href: "/connectors", label: "Connectors", icon: Plug }] : []),
+    ...(isFeatureEnabled("skills") ? [{ href: "/skills", label: "Skills", icon: Sparkles }] : []),
+    ...(isFeatureEnabled("memory") ? [{ href: "/memory", label: "Memory", icon: Brain }] : []),
+    ...(isFeatureEnabled("schedules") ? [{ href: "/schedules", label: "Schedules", icon: CalendarClock }] : []),
+    ...(isFeatureEnabled("templates") ? [{ href: "/templates", label: "Templates", icon: LayoutTemplate }] : []),
+    ...(isFeatureEnabled("org") ? [{ href: "/org", label: "Organization", icon: Users }] : []),
     { href: "/usage", label: t("nav.usage", locale), icon: Activity },
     { href: "/settings", label: t("nav.settings", locale), icon: Settings },
   ] as const;

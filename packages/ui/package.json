@@ -1,0 +1,59 @@
+{
+  "name": "@agent/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Manus Platform shared accessible design system and UI component library",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./preset": {
+      "types": "./tailwind.preset.ts",
+      "import": "./tailwind.preset.ts",
+      "default": "./tailwind.preset.ts"
+    },
+    "./themes.css": "./src/tokens/themes.css"
+  },
+  "files": [
+    "src",
+    "tailwind.preset.ts"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --environment jsdom --globals --testTimeout=15000",
+    "test:watch": "vitest --environment jsdom --globals",
+    "clean": "rm -rf dist coverage tsconfig.tsbuildinfo"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.13.6",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.487.0",
+    "tailwind-merge": "^3.2.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "axe-core": "^4.10.0",
+    "jsdom": "^26.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vitest": "^3.1.1"
+  }
+}

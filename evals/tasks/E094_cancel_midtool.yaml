@@ -1,0 +1,24 @@
+id: E094
+title: Cancel Midtool
+category: resilience
+mode: fast
+prompt: ยกเลิกงานระหว่างรัน tool ยาวให้หยุดภายใน 10 วินาที
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: latency_check
+  params:
+    max_seconds: 10.0
+assertions:
+- task E094 completes within budget and passes resilience checks

@@ -73,6 +73,23 @@ category_thresholds:
   lifecycle:
     mock: 1.00
     live: 1.00
+  connectors:
+    mock: 1.00
+    live: 0.85
+  mcp:
+    mock: 1.00
+    live: 1.00
+  memory:
+    mock: 1.00
+    live: 0.90
+  scheduler:
+    mock: 1.00
+    live: 0.90
+  long_horizon:
+    mock: 0.85
+    live: 0.85
+
+suites_dir: evals/suites
 
 judge:
   model: claude-sonnet-4-6

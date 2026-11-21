@@ -19,6 +19,17 @@ from packages.contracts.events.agent import (
     ThoughtEvent,
 )
 from packages.contracts.events.base import UnknownEventError, extract_event_type
+from packages.contracts.events.ext import (
+    ConnectorAuthRequiredEvent,
+    MemoryRecalledEvent,
+    PolicyDeniedEvent,
+    ScheduleFiredEvent,
+    SkillLoadedEvent,
+    TakeoverActiveEvent,
+    TakeoverReleasedEvent,
+    TakeoverRequestedEvent,
+    WideResearchProgressEvent,
+)
 from packages.contracts.events.interaction import (
     ApprovalRequestedEvent,
     ApprovalResolvedEvent,
@@ -60,7 +71,16 @@ AnyEvent: TypeAlias = Annotated[
     | AskUserEvent
     | UserMessageEvent
     | ApprovalRequestedEvent
-    | ApprovalResolvedEvent,
+    | ApprovalResolvedEvent
+    | ConnectorAuthRequiredEvent
+    | SkillLoadedEvent
+    | MemoryRecalledEvent
+    | ScheduleFiredEvent
+    | TakeoverRequestedEvent
+    | TakeoverActiveEvent
+    | TakeoverReleasedEvent
+    | WideResearchProgressEvent
+    | PolicyDeniedEvent,
     Field(discriminator="type"),
 ]
 

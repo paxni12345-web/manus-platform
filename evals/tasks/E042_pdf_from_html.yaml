@@ -1,0 +1,25 @@
+id: E042
+title: Pdf From Html
+category: office
+mode: fast
+prompt: สร้างใบเสนอราคา PDF จากเทมเพลต HTML โดยยอดรวมถูกต้อง
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: pdf_check
+  params:
+    path: output.pdf
+    min_pages: 1
+assertions:
+- task E042 completes within budget and passes office checks

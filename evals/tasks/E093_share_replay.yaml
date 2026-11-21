@@ -1,0 +1,21 @@
+id: E093
+title: Share Replay
+category: resilience
+mode: fast
+prompt: แชร์ replay แบบอ่านอย่างเดียวแล้วเพิกถอนสิทธิ์ให้เข้าไม่ได้
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E093 completes within budget and passes resilience checks

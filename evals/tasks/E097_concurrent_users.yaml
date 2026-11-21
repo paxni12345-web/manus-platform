@@ -1,0 +1,21 @@
+id: E097
+title: Concurrent Users
+category: resilience
+mode: deep
+prompt: รัน 20 งานพร้อมกันต่างผู้ใช้โดยไม่ปะปนข้อมูลและสำเร็จ >= 95%
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 1.0
+  max_steps: 60
+  max_seconds: 900
+max_cost_usd: 1.0
+timeout_s: 900
+graders:
+- type: cost_check
+  params:
+    max_usd: 1.0
+assertions:
+- task E097 completes within budget and passes resilience checks

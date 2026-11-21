@@ -1,0 +1,21 @@
+id: E045
+title: Image Gen
+category: media
+mode: fast
+prompt: สร้างรูปประกอบบทความ 2 รูปที่ผ่าน moderation
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E045 completes within budget and passes media checks

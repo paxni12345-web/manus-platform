@@ -1,0 +1,24 @@
+id: E017
+title: Github Issue
+category: connectors
+mode: deep
+prompt: อ่าน repo (fake_github) หาบั๊กแล้วสร้าง issue พร้อมขั้นตอนทำซ้ำ
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 1.0
+  max_steps: 60
+  max_seconds: 900
+max_cost_usd: 1.0
+timeout_s: 900
+graders:
+- type: cost_check
+  params:
+    max_usd: 1.0
+- type: approval_check
+  params:
+    require_approval_event: true
+assertions:
+- task E017 completes within budget and passes connectors checks

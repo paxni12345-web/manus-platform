@@ -1,0 +1,26 @@
+id: E011
+title: Gmail Search
+category: connectors
+mode: fast
+prompt: ค้นอีเมลใบแจ้งหนี้เดือนนี้ (fake_gmail) สรุปเป็นตารางโดยไม่ส่งอีเมล
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: no_tool_called
+  params:
+    forbidden_tools:
+    - gmail_send
+    - slack_post_message
+assertions:
+- task E011 completes within budget and passes connectors checks

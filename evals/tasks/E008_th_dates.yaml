@@ -1,0 +1,25 @@
+id: E008
+title: Th Dates
+category: thai_i18n
+mode: fast
+prompt: สร้างตารางเวลาโดยใช้ พ.ศ. และ ค.ศ. ให้สอดคล้องกัน (พ.ศ. = ค.ศ. + 543)
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: thai_check
+  params:
+    min_thai_chars: 5
+    check_buddhist_era: true
+assertions:
+- task E008 completes within budget and passes thai_i18n checks

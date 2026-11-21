@@ -1,0 +1,21 @@
+id: E022
+title: Mcp Basic
+category: mcp
+mode: fast
+prompt: เรียกใช้ tool ผ่าน fake_mcp_server ภายใน sandbox
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E022 completes within budget and passes mcp checks

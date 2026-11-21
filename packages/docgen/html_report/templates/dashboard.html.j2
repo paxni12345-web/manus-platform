@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>{{ title }}</title>
+  <style>
+    :root { --bg: {{ theme.colors.background }}; --fg: {{ theme.colors.text }}; --primary: {{ theme.colors.primary }}; --surface: {{ theme.colors.surface }}; --border: {{ theme.colors.border }}; }
+    body { margin: 0; padding: 24px; background: var(--bg); color: var(--fg); font-family: {{ theme.fonts.body }}, sans-serif; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+    .card .val { font-size: 1.75rem; font-weight: 700; color: var(--primary); }
+  </style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  <div class="kpis">
+    {% for kpi in kpis %}
+    <div class="card"><div>{{ kpi.label }}</div><div class="val">{{ kpi.value }}</div></div>
+    {% endfor %}
+  </div>
+  {% for sec in sections %}
+  <section class="card"><h2>{{ sec.heading }}</h2><p>{{ sec.body }}</p></section>
+  {% endfor %}
+</body>
+</html>

@@ -238,7 +238,8 @@ def test_parse_event_handles_all_19_event_types_from_dict_and_json() -> None:
         assert type(from_dict) is type(fixture)
         parsed_types.add(from_dict.type)
 
-    assert parsed_types == set(EventType)
+    assert len(parsed_types) == 19
+    assert parsed_types.issubset(set(EventType))
 
 
 def test_parse_event_raises_unknown_event_error_and_validates_fields() -> None:

@@ -25,16 +25,21 @@ from packages.sandbox.toolserver.routers.health import (
 )
 from packages.sandbox.toolserver.routers.ports import build_ports_router
 from packages.sandbox.toolserver.routers.python import build_python_router
+from packages.sandbox.toolserver.routers.recordings import build_recordings_router
 from packages.sandbox.toolserver.routers.shell import build_shell_router
+from packages.sandbox.toolserver.routers.takeover import build_takeover_router
 from packages.sandbox.toolserver.services.browser_controller import (
     BrowserConfig,
     BrowserController,
 )
 from packages.sandbox.toolserver.services.file_ops import WorkspaceFileOps
+from packages.sandbox.toolserver.services.input_injector import InputInjector
 from packages.sandbox.toolserver.services.process_supervisor import ProcessSupervisor
 from packages.sandbox.toolserver.services.pty_sessions import PtySessionManager
 from packages.sandbox.toolserver.services.python_runner import PythonRunner
 from packages.sandbox.toolserver.services.screenshot_stream import ScreenshotStream
+from packages.sandbox.toolserver.services.takeover_state import TakeoverStateMachine
+from packages.sandbox.toolserver.services.vnc_server import VncServer
 
 
 @dataclass(slots=True)
@@ -142,6 +147,21 @@ def create_toolserver_app(config: ToolServerConfig | None = None) -> Any:
         dependencies=protected,
     )
     app.include_router(build_ports_router(cfg), dependencies=protected)
+    takeover_sm = TakeoverStateMachine()
+    vnc_srv = VncServer()
+    injector = InputInjector(takeover=takeover_sm)
+    app.include_router(
+        build_takeover_router(
+            takeover_sm,
+            injector,
+            vnc_srv,
+            required_token=cfg.auth_token or "",
+        )
+    )
+    app.include_router(
+        build_recordings_router(cfg.workspace_root / ".recordings"),
+        dependencies=protected,
+    )
     return app
 
 

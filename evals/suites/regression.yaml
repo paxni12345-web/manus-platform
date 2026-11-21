@@ -1,0 +1,35 @@
+name: regression
+description: Nightly regression suite across core and extended tasks with bounded live budget
+mode: live
+min_pass_rate: 0.85
+max_total_usd: 15.00
+tasks:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T05
+  - T06
+  - T07
+  - T08
+  - E001
+  - E005
+  - E006
+  - E011
+  - E012
+  - E022
+  - E025
+  - E032
+  - E033
+  - E039
+  - E041
+  - E049
+  - E051
+  - E055
+  - E061
+  - E069
+  - E074
+  - E081
+  - E086
+  - E096
+  - E100

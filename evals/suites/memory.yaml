@@ -1,0 +1,15 @@
+name: memory
+description: Memory recall, explicit save, no-inference, isolation, knowledge citations, and PDPA export/delete (E025-E032, E098-E099)
+mode: mock
+min_pass_rate: 1.0
+tasks:
+  - E025
+  - E026
+  - E027
+  - E028
+  - E029
+  - E030
+  - E031
+  - E032
+  - E098
+  - E099

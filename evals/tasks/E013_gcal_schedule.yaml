@@ -1,0 +1,24 @@
+id: E013
+title: Gcal Schedule
+category: connectors
+mode: fast
+prompt: หาเวลาว่างและสร้างนัดประชุม (fake_gcal)
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: approval_check
+  params:
+    require_approval_event: true
+assertions:
+- task E013 completes within budget and passes connectors checks

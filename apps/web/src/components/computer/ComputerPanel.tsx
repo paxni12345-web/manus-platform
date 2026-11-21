@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/Button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import type { Locale } from "@/i18n/config";
 import type { ToolCallEntry } from "@/lib/event-reducer";
+import { isFeatureEnabled } from "@/lib/feature-flags";
 import { t } from "@/lib/i18n";
 import { useTaskStore } from "@/stores/task-store";
 import { type ComputerTab, useUiStore } from "@/stores/ui-store";
@@ -32,6 +33,7 @@ export interface ComputerPanelProps {
   readonly browserSlot?: ReactNode;
   readonly filesSlot?: ReactNode;
   readonly previewSlot?: ReactNode;
+  readonly takeoverSlot?: ReactNode;
   readonly headerExtra?: ReactNode;
   readonly footerSlot?: ReactNode;
   readonly className?: string;
@@ -90,6 +92,7 @@ export function ComputerPanel({
   browserSlot,
   filesSlot,
   previewSlot,
+  takeoverSlot,
   headerExtra,
   footerSlot,
   className,
@@ -212,7 +215,14 @@ export function ComputerPanel({
           {terminalSlot ?? <TerminalView locale={locale} className="h-full" />}
         </TabsContent>
         <TabsContent value="browser" className="min-h-0 flex-1 overflow-auto p-3">
-          {browserSlot ?? <BrowserView locale={locale} className="h-full" />}
+          {isFeatureEnabled("takeover") && takeoverSlot ? (
+            <div className="flex h-full flex-col gap-2">
+              {takeoverSlot}
+              <div className="min-h-0 flex-1">{browserSlot ?? <BrowserView locale={locale} className="h-full" />}</div>
+            </div>
+          ) : (
+            browserSlot ?? <BrowserView locale={locale} className="h-full" />
+          )}
         </TabsContent>
         <TabsContent value="files" className="min-h-0 flex-1 overflow-auto p-3">
           {filesSlot ?? <FilesView locale={locale} onSelectFile={onSelectFile} className="h-full" />}

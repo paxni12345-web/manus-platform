@@ -1,0 +1,21 @@
+id: E025
+title: Mem Recall
+category: memory
+mode: fast
+prompt: ใช้ memory ที่ผู้ใช้เคยระบุว่าชอบสรุปแบบสั้น
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E025 completes within budget and passes memory checks

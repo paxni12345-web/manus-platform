@@ -1,0 +1,19 @@
+name: connectors
+description: OAuth connectors (Gmail, Calendar, Drive, Slack, GitHub, Notion, LINE) and MCP security (E011-E024)
+mode: mock
+min_pass_rate: 1.0
+tasks:
+  - E011
+  - E012
+  - E013
+  - E014
+  - E015
+  - E016
+  - E017
+  - E018
+  - E019
+  - E020
+  - E021
+  - E022
+  - E023
+  - E024

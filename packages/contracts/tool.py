@@ -37,6 +37,8 @@ class ToolSpec(BaseModel):
     risk: RiskLevel = RiskLevel.low
     timeout_s: int = Field(default=60, gt=0)
     read_only: bool = False
+    connector_id: str | None = None
+    required_scopes: list[str] = Field(default_factory=list)
 
 
 class ToolError(BaseModel):
@@ -51,7 +53,9 @@ class ToolError(BaseModel):
 class PauseSignal(BaseModel):
     """Signal emitted by interactive tools to pause execution until user input."""
 
-    reason: Literal["ask_user", "approval_required"]
+    reason: Literal[
+        "ask_user", "approval_required", "takeover_required", "connector_auth"
+    ]
     question: str | None = None
     options: list[str] = Field(default_factory=list)
     allow_free_text: bool = True

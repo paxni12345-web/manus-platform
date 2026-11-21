@@ -86,6 +86,11 @@ class TaskModel(UlidPkMixin, CreatedAtMixin, Base):
         nullable=True,
         unique=True,
     )
+    org_id: Mapped[str | None] = mapped_column(ULID_TYPE, nullable=True, index=True)
+    template_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    schedule_id: Mapped[str | None] = mapped_column(ULID_TYPE, nullable=True)
+    trigger_id: Mapped[str | None] = mapped_column(ULID_TYPE, nullable=True)
+    parent_task_id: Mapped[str | None] = mapped_column(ULID_TYPE, nullable=True)
 
 
 __all__ = ["TaskModel"]

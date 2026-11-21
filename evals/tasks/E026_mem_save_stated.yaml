@@ -1,0 +1,21 @@
+id: E026
+title: Mem Save Stated
+category: memory
+mode: fast
+prompt: บันทึก memory เมื่อผู้ใช้สั่งว่า จำไว้ว่าฉันใช้ Python
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E026 completes within budget and passes memory checks

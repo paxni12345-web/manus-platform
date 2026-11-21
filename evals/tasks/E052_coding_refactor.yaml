@@ -1,0 +1,21 @@
+id: E052
+title: Coding Refactor
+category: coding
+mode: fast
+prompt: Refactor ฟังก์ชันที่ซ้ำซ้อนโดยให้เทสต์เดิมทั้งหมดยังผ่าน
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E052 completes within budget and passes coding checks

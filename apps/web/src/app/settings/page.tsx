@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { LOCALES, LOCALE_META, type Locale } from "@/i18n/config";
 import { apiClient } from "@/lib/api-client";
+import { isFeatureEnabled } from "@/lib/feature-flags";
 import { t } from "@/lib/i18n";
 import { useAuthStore } from "@/stores/auth-store";
 import { useUiStore } from "@/stores/ui-store";
@@ -190,6 +191,26 @@ export default function SettingsPage() {
           </span>
           <ArrowRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
         </Link>
+
+        {isFeatureEnabled("privacy") && (
+          <Link
+            href="/settings/privacy"
+            className="flex items-center justify-between rounded-xl border border-border bg-surface p-4 text-text transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span className="text-sm font-semibold">Privacy &amp; Data</span>
+            <ArrowRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
+          </Link>
+        )}
+
+        {isFeatureEnabled("connectors") && (
+          <Link
+            href="/settings/webhooks"
+            className="flex items-center justify-between rounded-xl border border-border bg-surface p-4 text-text transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span className="text-sm font-semibold">Webhooks</span>
+            <ArrowRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </div>
   );

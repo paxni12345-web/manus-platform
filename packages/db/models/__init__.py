@@ -9,31 +9,81 @@ from packages.db.base import Base
 from packages.db.models.api_key import ApiKeyModel
 from packages.db.models.approval import ApprovalModel
 from packages.db.models.audit_log import AuditLogModel
+from packages.db.models.browser_profile import BrowserProfileModel
 from packages.db.models.checkpoint import CheckpointModel
+from packages.db.models.connector_account import ConnectorAccountModel
+from packages.db.models.connector_token import ConnectorTokenModel
+from packages.db.models.document import DocumentModel
 from packages.db.models.event import EventModel
+from packages.db.models.feature_flag import FeatureFlagModel
+from packages.db.models.feedback import FeedbackModel
 from packages.db.models.file import FileModel
+from packages.db.models.invitation import InvitationModel
+from packages.db.models.job_run import JobRunModel
+from packages.db.models.mcp_server import McpServerModel
+from packages.db.models.member import MemberModel
+from packages.db.models.memory_chunk import MemoryChunkModel
+from packages.db.models.memory_item import MemoryItemModel
 from packages.db.models.message import MessageModel
+from packages.db.models.notification import NotificationModel
+from packages.db.models.notification_pref import NotificationPrefModel
+from packages.db.models.org_policy import OrgPolicyModel
+from packages.db.models.organization import OrganizationModel
+from packages.db.models.retention_job import RetentionJobModel
 from packages.db.models.sandbox import SandboxModel
+from packages.db.models.schedule import ScheduleModel
+from packages.db.models.share_link import ShareLinkModel
+from packages.db.models.skill import SkillModel
 from packages.db.models.step import StepModel
 from packages.db.models.subscription import PlanModel, SubscriptionModel
+from packages.db.models.takeover_session import TakeoverSessionModel
 from packages.db.models.task import TaskModel
+from packages.db.models.task_template import TaskTemplateModel
+from packages.db.models.trigger import TriggerModel
 from packages.db.models.usage_ledger import UsageLedgerModel
 from packages.db.models.user import UserModel
+from packages.db.models.webhook_delivery import WebhookDeliveryModel
+from packages.db.models.webhook_endpoint import WebhookEndpointModel
 
 __all__ = [
     "ApiKeyModel",
     "ApprovalModel",
     "AuditLogModel",
     "Base",
+    "BrowserProfileModel",
     "CheckpointModel",
+    "ConnectorAccountModel",
+    "ConnectorTokenModel",
+    "DocumentModel",
     "EventModel",
+    "FeatureFlagModel",
+    "FeedbackModel",
     "FileModel",
+    "InvitationModel",
+    "JobRunModel",
+    "McpServerModel",
+    "MemberModel",
+    "MemoryChunkModel",
+    "MemoryItemModel",
     "MessageModel",
+    "NotificationModel",
+    "NotificationPrefModel",
+    "OrgPolicyModel",
+    "OrganizationModel",
     "PlanModel",
+    "RetentionJobModel",
     "SandboxModel",
+    "ScheduleModel",
+    "ShareLinkModel",
+    "SkillModel",
     "StepModel",
     "SubscriptionModel",
+    "TakeoverSessionModel",
     "TaskModel",
+    "TaskTemplateModel",
+    "TriggerModel",
     "UsageLedgerModel",
     "UserModel",
+    "WebhookDeliveryModel",
+    "WebhookEndpointModel",
 ]

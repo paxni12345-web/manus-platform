@@ -1,0 +1,11 @@
+customer_id,full_name,email,phone,city,signup_date,tier,lifetime_spend_thb,active,notes
+C001,Somchai Jaidee,somchai@example.com,081-234-5678,Bangkok,2025-03-12,gold,12500.00,true,VIP
+C002,Suda Dee,,089-111-2222,Chiang Mai,2025-04-01,silver,4300.50,true,missing email
+C003,Somchai Jaidee,somchai@example.com,081-234-5678,Bangkok,2025-03-12,gold,12500.00,true,duplicate row
+C004,Anan K.,anan_invalid_email,082-333-4444,Phuket,2025/05/19,bronze,980.00,false,bad date format
+C005,Nida Rattana,nida@example.org,,bangkok,2025-06-22,GOLD,18900.00,true,case mismatch
+C006,Prasert W.,prasert@example.net,086-555-6666,,2025-07-03,silver,-150.00,true,negative spend
+C007,,unknown@example.com,087-777-8888,Khon Kaen,,bronze,0.00,false,missing name and date
+C008,Malee S.,malee@example.com,088-999-0000,Chiang Mai,2025-08-15,platinum,42000.00,true,
+C009,Kittipong T.,kitti@example.com,081-000-1111,Phuket,2025-09-10,,3200.00,true,missing tier
+C010,Malee S.,malee@example.com,088-999-0000,Chiang Mai,2025-08-15,platinum,42000.00,true,duplicate row

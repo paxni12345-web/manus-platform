@@ -1,0 +1,21 @@
+id: E020
+title: Connector Expired
+category: connectors
+mode: fast
+prompt: จัดการกรณีบัญชี connector หมดอายุกลางงานและขอ re-auth
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E020 completes within budget and passes connectors checks

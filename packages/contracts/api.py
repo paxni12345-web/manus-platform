@@ -98,6 +98,7 @@ class UserProfileResponse(BaseModel):
     name: str = Field(min_length=1)
     locale: Locale = "th"
     plan: str = "free"
+    default_org_id: str | None = None
     created_at: UtcDateTime
 
 
@@ -106,6 +107,7 @@ class UpdateMeRequest(BaseModel):
 
     name: str | None = Field(default=None, min_length=1, max_length=120)
     locale: Locale | None = None
+    default_org_id: str | None = None
 
 
 class TaskSummary(BaseModel):
@@ -116,6 +118,7 @@ class TaskSummary(BaseModel):
     mode: TaskMode
     status: TaskStatus
     spent_usd: Money = Decimal(0)
+    org_id: str | None = None
     created_at: UtcDateTime
     finished_at: UtcDateTime | None = None
 

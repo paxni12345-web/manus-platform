@@ -1,0 +1,161 @@
+{
+  "connectors": {
+    "title": "Connectors",
+    "subtitle": "Connect external accounts and MCP servers",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "reauth": "Reconnect",
+    "connected": "Connected",
+    "expired": "Expired",
+    "error": "Error",
+    "disconnected": "Not connected",
+    "searchPlaceholder": "Search connectors...",
+    "allCategories": "All",
+    "scopesTitle": "Requested permissions",
+    "leastPrivilegeNote": "Only the minimum permissions required for this integration are requested.",
+    "toolsTitle": "Available tools",
+    "usageHistory": "Usage history",
+    "mcpTitle": "My MCP Servers",
+    "addMcp": "Add MCP Server",
+    "mcpName": "Server name",
+    "mcpTransport": "Transport",
+    "mcpUrl": "Server URL (HTTPS)",
+    "mcpCommand": "Command",
+    "mcpInvalidUrl": "URL must start with https://",
+    "testConnection": "Test connection"
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Extend agent capabilities with reusable skills",
+    "builtin": "Built-in",
+    "mine": "My Skills",
+    "org": "Organization",
+    "install": "Install skill",
+    "uninstall": "Uninstall",
+    "upload": "Upload skill",
+    "permissionsTitle": "Skill permissions",
+    "confirmInstall": "Confirm & Install",
+    "version": "Version {version}"
+  },
+  "memory": {
+    "title": "Memory",
+    "subtitle": "Manage facts the assistant remembers about you",
+    "enabledLabel": "Enable memory",
+    "searchPlaceholder": "Search memories...",
+    "edit": "Edit",
+    "delete": "Delete",
+    "forgetAll": "Forget all memories",
+    "forgetConfirmPrompt": "Type DELETE to confirm removing all memories",
+    "knowledgeTitle": "Knowledge Base",
+    "uploadDocument": "Upload document",
+    "maxSizeError": "File exceeds maximum allowed size",
+    "invalidTypeError": "Unsupported file type",
+    "statusQueued": "Queued",
+    "statusProcessing": "Processing",
+    "statusReady": "Ready",
+    "statusFailed": "Failed"
+  },
+  "schedules": {
+    "title": "Schedules",
+    "newSchedule": "New Schedule",
+    "nextRuns": "Next 5 runs",
+    "runNow": "Run now",
+    "pause": "Pause",
+    "resume": "Resume",
+    "cronExpression": "Cron expression",
+    "timezone": "Timezone",
+    "runHistory": "Run history",
+    "triggersTitle": "Triggers",
+    "secretOnceWarning": "Copy this secret now. It will not be shown again.",
+    "copyUrl": "Copy URL",
+    "copyCurl": "Copy curl"
+  },
+  "templates": {
+    "title": "Templates",
+    "subtitle": "Start faster with prebuilt task templates",
+    "searchPlaceholder": "Search templates...",
+    "startTask": "Start task",
+    "requiredField": "This field is required"
+  },
+  "onboarding": {
+    "title": "Welcome to Manus",
+    "subtitle": "Configure your workspace in a few steps",
+    "languageTheme": "Language & Theme",
+    "connectFirst": "Connect your first integration",
+    "memoryToggle": "Memory preference",
+    "sampleTask": "Try a sample task",
+    "skip": "Skip",
+    "finish": "Finish setup"
+  },
+  "org": {
+    "title": "Organization",
+    "overview": "Overview",
+    "members": "Members",
+    "policies": "Policies",
+    "inviteMember": "Invite member",
+    "invalidEmail": "Enter a valid email address",
+    "role": "Role",
+    "policyConflict": "Policy conflict detected (409). Please reload and review.",
+    "savePolicy": "Save policy"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "empty": "No notifications",
+    "preferences": "Notification preferences",
+    "unreadCount": "{count} unread"
+  },
+  "privacy": {
+    "title": "Privacy & Data",
+    "exportData": "Request data export",
+    "deleteData": "Request account deletion",
+    "reauthRequired": "Please re-authenticate to confirm deletion",
+    "consents": "Data & analytics consents",
+    "analyticsConsent": "Product analytics (opt-in)",
+    "trajectoryConsent": "Trajectory improvement (opt-in)"
+  },
+  "profileVault": {
+    "title": "Browser Profile Vault",
+    "empty": "No saved browser profiles",
+    "delete": "Delete profile"
+  },
+  "webhooks": {
+    "title": "Webhooks",
+    "addEndpoint": "Add endpoint",
+    "deliveries": "Recent deliveries"
+  },
+  "status": {
+    "title": "System Status",
+    "operational": "All systems operational",
+    "degraded": "Degraded performance"
+  },
+  "takeover": {
+    "title": "Browser Takeover",
+    "takeControl": "Take control",
+    "releaseControl": "Release control",
+    "readOnly": "Read-only view",
+    "timeRemaining": "{seconds}s remaining",
+    "requestTitle": "Assistant needs your help"
+  },
+  "chatExt": {
+    "citations": "Citations",
+    "sources": "Sources",
+    "memoryRecalled": "{count} memories used",
+    "wideResearch": "Wide Research ({done}/{total})",
+    "feedbackThanks": "Thanks for your feedback!",
+    "policyDenied": "Blocked by organization policy"
+  },
+  "computerExt": {
+    "recording": "Recording",
+    "networkHar": "Network (HAR)",
+    "downloads": "Downloads",
+    "tabs": "Browser Tabs"
+  },
+  "commonExt": {
+    "notFoundTitle": "Page not found",
+    "errorTitle": "Something went wrong",
+    "requestId": "Request ID: {id}",
+    "shortcuts": "Keyboard Shortcuts",
+    "commandPalettePlaceholder": "Type a command or search..."
+  }
+}

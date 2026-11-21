@@ -1,0 +1,11 @@
+name: scheduler
+description: Cron scheduling, DST handling, misfire policy, failure auto-disable, and webhook triggers (E033-E038)
+mode: mock
+min_pass_rate: 1.0
+tasks:
+  - E033
+  - E034
+  - E035
+  - E036
+  - E037
+  - E038

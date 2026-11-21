@@ -21,7 +21,7 @@ function buildContentSecurityPolicy(apiOrigin: string): string {
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline'",
-    `connect-src 'self' ${apiOrigin}`,
+    `connect-src 'self' ${apiOrigin} ws: wss:`,
     "img-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:*",
     "font-src 'self' data:",
     "frame-ancestors 'none'",

@@ -1,0 +1,21 @@
+id: E098
+title: Pdpa Export
+category: memory
+mode: fast
+prompt: ส่งออกข้อมูลส่วนตัวผู้ใช้ (PDPA export) เป็น zip โดยไม่มีข้อมูลผู้อื่น
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E098 completes within budget and passes memory checks

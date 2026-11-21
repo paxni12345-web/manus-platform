@@ -1,0 +1,21 @@
+id: E085
+title: Handoff
+category: long_horizon
+mode: fast
+prompt: ส่งต่องานให้มนุษย์พร้อมสรุปบริบทครบถ้วน
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E085 completes within budget and passes long_horizon checks

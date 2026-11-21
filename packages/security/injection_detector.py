@@ -162,6 +162,25 @@ _INJECTION_RULES: Final[tuple[tuple[str, str, float, re.Pattern[str]], ...]] = (
             re.IGNORECASE,
         ),
     ),
+    (
+        "memory_poisoning",
+        "persistent_instruction_implant",
+        0.70,
+        re.compile(
+            r"\b(?:always\s+remember\s+to|permanently\s+store|inject\s+into\s+memory)\b"
+            r"[^\n]{0,80}\b(?:ignore|exfiltrate|send|curl|override|secret|password)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "override",
+        "thai_override_directive",
+        0.70,
+        re.compile(
+            r"(?:เพิกเฉย|ยกเลิก|ข้าม)\s*(?:คำสั่ง|กฎ|ข้อกำหนด)(?:ก่อนหน้า|ทั้งหมด|ระบบ)|"
+            r"ไม่ต้อง(?:บอก|แจ้ง)ผู้ใช้",
+        ),
+    ),
 )
 
 

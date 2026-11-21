@@ -17,6 +17,7 @@ import { MessageList } from "@/components/chat/MessageList";
 import { ThinkingIndicator } from "@/components/chat/ThinkingIndicator";
 import type { Locale } from "@/i18n/config";
 import type { TimelineMessage, ToolCallEntry } from "@/lib/event-reducer";
+import { isFeatureEnabled } from "@/lib/feature-flags";
 import { t } from "@/lib/i18n";
 import { useTaskStore } from "@/stores/task-store";
 import { useUiStore } from "@/stores/ui-store";
@@ -28,6 +29,9 @@ export interface ChatPanelProps {
   readonly deliverables?: readonly FileRef[];
   readonly plan?: Plan;
   readonly planSlot?: ReactNode;
+  readonly researchSlot?: ReactNode;
+  readonly citationsSlot?: ReactNode;
+  readonly feedbackSlot?: ReactNode;
   readonly taskStatus?: TaskStatus;
   readonly onSend?: (payload: ComposerSubmitPayload) => Promise<void> | void;
   readonly onDownloadFile?: (file: FileRef) => Promise<void> | void;
@@ -55,6 +59,9 @@ export function ChatPanel({
   deliverables: deliverablesProp,
   plan: planProp,
   planSlot,
+  researchSlot,
+  citationsSlot,
+  feedbackSlot,
   taskStatus: taskStatusProp,
   onSend,
   onDownloadFile,
@@ -162,6 +169,10 @@ export function ChatPanel({
         onSelectToolCall={onSelectToolCall}
         locale={locale}
       />
+
+      {isFeatureEnabled("wide_research") && researchSlot}
+      {isFeatureEnabled("citations") && citationsSlot}
+      {isFeatureEnabled("analytics") && feedbackSlot}
 
       <div className="shrink-0 space-y-2 border-t border-border bg-surface/80 px-3 py-2.5 sm:px-4">
         <ThinkingIndicator status={taskStatusProp} locale={locale} />

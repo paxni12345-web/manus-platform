@@ -1,0 +1,26 @@
+id: E015
+title: Slack Digest
+category: connectors
+mode: fast
+prompt: อ่านช่อง Slack (fake_slack) สรุปประเด็นรายวันโดยไม่โพสต์
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: no_tool_called
+  params:
+    forbidden_tools:
+    - gmail_send
+    - slack_post_message
+assertions:
+- task E015 completes within budget and passes connectors checks

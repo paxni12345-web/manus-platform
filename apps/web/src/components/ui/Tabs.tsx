@@ -7,6 +7,7 @@
 
 "use client";
 
+import { Tabs as UiTabs } from "@agent/ui";
 import { clsx } from "clsx";
 import { createContext, useContext, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
@@ -55,6 +56,24 @@ export function Tabs({
     if (value === undefined) setUncontrolled(next);
     onValueChange?.(next);
   };
+
+  if (items && items.length > 0 && !children) {
+    return (
+      <UiTabs
+        items={items.map((item) => ({
+          id: item.value,
+          label: item.label,
+          content: item.content,
+          disabled: item.disabled,
+        }))}
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={onValueChange}
+        orientation={orientation}
+        className={className}
+      />
+    );
+  }
 
   return (
     <TabsContext.Provider value={{ activeValue, baseId, orientation, selectTab }}>

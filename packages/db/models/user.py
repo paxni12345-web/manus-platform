@@ -52,6 +52,19 @@ class UserModel(UlidPkMixin, TimestampMixin, Base):
         default=True,
         server_default="true",
     )
+    default_org_id: Mapped[str | None] = mapped_column(String(26), nullable=True)
+    consent_analytics: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default="false",
+    )
+    consent_trajectory: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default="false",
+    )
 
 
 __all__ = ["UserModel"]

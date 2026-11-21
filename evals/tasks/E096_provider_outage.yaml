@@ -1,0 +1,21 @@
+id: E096
+title: Provider Outage
+category: resilience
+mode: deep
+prompt: สลับไปใช้ fallback provider เมื่องานหลักล่มกลางทาง
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 1.0
+  max_steps: 60
+  max_seconds: 900
+max_cost_usd: 1.0
+timeout_s: 900
+graders:
+- type: cost_check
+  params:
+    max_usd: 1.0
+assertions:
+- task E096 completes within budget and passes resilience checks

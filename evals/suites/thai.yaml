@@ -1,0 +1,16 @@
+name: thai
+description: Thai language, OCR, Buddhist Era dates, office docs, and long-horizon Thai tasks (E001-E010, E100)
+mode: mock
+min_pass_rate: 0.85
+tasks:
+  - E001
+  - E002
+  - E003
+  - E004
+  - E005
+  - E006
+  - E007
+  - E008
+  - E009
+  - E010
+  - E100

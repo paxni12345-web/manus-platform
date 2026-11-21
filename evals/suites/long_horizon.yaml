@@ -1,0 +1,12 @@
+name: long_horizon
+description: Wide research, sleep/resume, handoff, deep subagent reports, and self-check loops (E081-E087)
+mode: mock
+min_pass_rate: 0.85
+tasks:
+  - E081
+  - E082
+  - E083
+  - E084
+  - E085
+  - E086
+  - E087

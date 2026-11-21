@@ -104,6 +104,8 @@ class CreateTaskRequest(BaseModel):
     attachments: list[FileId] = Field(default_factory=list)
     mode: TaskMode = TaskMode.fast
     budget: TaskBudget | None = None
+    org_id: str | None = None
+    template_id: str | None = None
 
     @field_validator("prompt")
     @classmethod
@@ -125,6 +127,11 @@ class Task(BaseModel):
     budget: TaskBudget = Field(default_factory=TaskBudget)
     spent_usd: Money = Decimal(0)
     sandbox_id: SandboxId | None = None
+    org_id: str | None = None
+    template_id: str | None = None
+    schedule_id: str | None = None
+    trigger_id: str | None = None
+    parent_task_id: TaskId | None = None
     created_at: UtcDateTime
     finished_at: UtcDateTime | None = None
 

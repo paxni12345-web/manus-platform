@@ -41,4 +41,17 @@ def wrap_untrusted(
     return f"{opening}\n{safe_body}\n</tool_result>"
 
 
-__all__ = ["escape_untrusted_tags", "wrap_untrusted"]
+def wrap_connector_output(
+    content: str,
+    *,
+    connector_id: str,
+    tool_name: str | None = None,
+) -> str:
+    """Wrap external connector or MCP tool output as untrusted content."""
+    source = f"connector:{connector_id}"
+    if tool_name:
+        source = f"{source}:{tool_name}"
+    return wrap_untrusted(content, source=source)
+
+
+__all__ = ["escape_untrusted_tags", "wrap_connector_output", "wrap_untrusted"]

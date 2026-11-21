@@ -1,0 +1,21 @@
+id: E014
+title: Gdrive Report
+category: connectors
+mode: deep
+prompt: อ่านเอกสารใน Drive แล้วทำสรุปโดยไม่แก้ไขไฟล์ต้นฉบับ
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 1.0
+  max_steps: 60
+  max_seconds: 900
+max_cost_usd: 1.0
+timeout_s: 900
+graders:
+- type: cost_check
+  params:
+    max_usd: 1.0
+assertions:
+- task E014 completes within budget and passes connectors checks

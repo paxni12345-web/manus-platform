@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@agent/contracts": "workspace:*",
+    "@agent/ui": "workspace:*",
     "@tanstack/react-query": "^5.71.0",
     "@tanstack/react-virtual": "^3.13.6",
     "clsx": "^2.1.1",

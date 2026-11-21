@@ -1,25 +1,15 @@
 /**
- * Accessible Toast notification primitive and ToastProvider context.
- *
- * Purpose: Display transient status, warning, success, and error notifications across the app.
- * Constraints: Zero `any`, ARIA live regions, safe fallback outside provider, < 200 LOC.
+ * Accessible Toast notification primitive re-exported and adapted from @agent/ui.
  */
 
 "use client";
 
-import { clsx } from "clsx";
-import { AlertTriangle, CheckCircle2, Info, X, XCircle } from "lucide-react";
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
-import { twMerge } from "tailwind-merge";
+  ToastProvider as UiToastProvider,
+  useToast as useUiToast,
+  type ToastVariant as UiToastVariant,
+} from "@agent/ui";
+import { useCallback, type ReactNode } from "react";
 
 export type ToastVariant = "info" | "success" | "warning" | "error";
 
@@ -43,36 +33,6 @@ export interface ToastContextValue {
   readonly clear: () => void;
 }
 
-const DEFAULT_DURATION_MS = 5000;
-
-const VARIANT_STYLES: Readonly<Record<ToastVariant, string>> = {
-  info: "border-info/40 bg-surface text-text",
-  success: "border-success/40 bg-surface text-text",
-  warning: "border-warning/40 bg-surface text-text",
-  error: "border-danger/50 bg-surface text-text",
-};
-
-const VARIANT_ICONS: Readonly<Record<ToastVariant, typeof Info>> = {
-  info: Info,
-  success: CheckCircle2,
-  warning: AlertTriangle,
-  error: XCircle,
-};
-
-const ICON_COLORS: Readonly<Record<ToastVariant, string>> = {
-  info: "text-info",
-  success: "text-success",
-  warning: "text-warning",
-  error: "text-danger",
-};
-
-const ToastContext = createContext<ToastContextValue>({
-  toasts: [],
-  toast: (input) => input.id ?? "toast-noop",
-  dismiss: () => undefined,
-  clear: () => undefined,
-});
-
 export interface ToastProps {
   readonly item: ToastItem;
   readonly onDismiss?: (id: string) => void;
@@ -80,113 +40,74 @@ export interface ToastProps {
   readonly className?: string;
 }
 
-/** Single accessible Toast notification card. */
+/** Single toast card for standalone rendering. */
 export function Toast({ item, onDismiss, closeLabel = "Dismiss", className }: ToastProps) {
-  const Icon = VARIANT_ICONS[item.variant];
-  const isAlert = item.variant === "error" || item.variant === "warning";
-
   return (
     <div
-      role={isAlert ? "alert" : "status"}
-      aria-live={isAlert ? "assertive" : "polite"}
-      className={twMerge(
-        clsx(
-          "pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-lg border p-3.5 shadow-popover",
-          VARIANT_STYLES[item.variant],
-          className,
-        ),
-      )}
+      role="status"
+      className={[
+        "flex items-start justify-between gap-2 rounded-lg border border-border bg-surface p-3 text-sm text-text shadow-md",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
-      <Icon className={clsx("mt-0.5 h-4 w-4 shrink-0", ICON_COLORS[item.variant])} aria-hidden="true" />
-      <div className="min-w-0 flex-1 space-y-0.5">
-        <p className="text-sm font-medium leading-snug">{item.title}</p>
-        {item.description && (
-          <p className="text-xs text-text-muted leading-relaxed">{item.description}</p>
-        )}
+      <div>
+        <p className="font-medium">{item.title}</p>
+        {item.description && <p className="text-xs text-text-muted">{item.description}</p>}
       </div>
       {onDismiss && (
         <button
           type="button"
-          aria-label={closeLabel}
           onClick={() => onDismiss(item.id)}
-          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-text-muted hover:bg-surface-elevated hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-label={closeLabel}
+          className="text-xs text-text-muted hover:text-text"
         >
-          <X className="h-3.5 w-3.5" aria-hidden="true" />
+          ×
         </button>
       )}
     </div>
   );
 }
 
-/** Application provider managing toast queue, auto-dismiss timers, and viewport stack. */
+/** ToastProvider backed by @agent/ui. */
 export function ToastProvider({ children }: { readonly children: ReactNode }) {
-  const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
-  const seqRef = useRef(0);
+  return <UiToastProvider>{children}</UiToastProvider>;
+}
 
-  const dismiss = useCallback((id: string) => {
-    const timer = timersRef.current.get(id);
-    if (timer) {
-      clearTimeout(timer);
-      timersRef.current.delete(id);
-    }
-    setToasts((prev) => prev.filter((item) => item.id !== id));
-  }, []);
-
-  const clear = useCallback(() => {
-    for (const timer of timersRef.current.values()) {
-      clearTimeout(timer);
-    }
-    timersRef.current.clear();
-    setToasts([]);
-  }, []);
+/** Hook returning toast dispatcher adapted for @agent/web callers. */
+export function useToast(): ToastContextValue {
+  const ctx = useUiToast();
 
   const toast = useCallback(
     (input: ToastInput): string => {
-      seqRef.current += 1;
-      const id = input.id ?? `toast-${seqRef.current}`;
-      const nextItem: ToastItem = {
-        ...input,
-        id,
-        variant: input.variant ?? "info",
-      };
-      setToasts((prev) => [...prev.filter((t) => t.id !== id), nextItem]);
-
-      const duration = input.durationMs ?? DEFAULT_DURATION_MS;
-      if (duration > 0) {
-        const existing = timersRef.current.get(id);
-        if (existing) clearTimeout(existing);
-        const timer = setTimeout(() => dismiss(id), duration);
-        timersRef.current.set(id, timer);
-      }
-      return id;
+      const mappedVariant: UiToastVariant =
+        input.variant === "error" ? "danger" : (input.variant ?? "info");
+      return ctx.toast({
+        title: input.title,
+        description: input.description,
+        variant: mappedVariant,
+        duration: input.durationMs,
+      });
     },
-    [dismiss],
+    [ctx],
   );
 
-  useEffect(() => clear, [clear]);
+  const mappedToasts: ToastItem[] = ctx.toasts.map((t) => ({
+    id: t.id,
+    title: typeof t.title === "string" ? t.title : String(t.title ?? ""),
+    description: typeof t.description === "string" ? t.description : undefined,
+    variant: t.variant === "danger" ? "error" : t.variant,
+  }));
 
-  const contextValue = useMemo<ToastContextValue>(
-    () => ({ toasts, toast, dismiss, clear }),
-    [toasts, toast, dismiss, clear],
-  );
-
-  return (
-    <ToastContext.Provider value={contextValue}>
-      {children}
-      <div
-        aria-label="Notifications"
-        className="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2 px-4 sm:px-0"
-      >
-        {toasts.map((item) => (
-          <Toast key={item.id} item={item} onDismiss={dismiss} />
-        ))}
-      </div>
-    </ToastContext.Provider>
-  );
-}
-
-/** Hook returning toast queue controls from ToastProvider. */
-export function useToast(): ToastContextValue {
-  return useContext(ToastContext);
+  return {
+    toasts: mappedToasts,
+    toast,
+    dismiss: ctx.dismiss,
+    clear: () => {
+      for (const item of ctx.toasts) {
+        ctx.dismiss(item.id);
+      }
+    },
+  };
 }

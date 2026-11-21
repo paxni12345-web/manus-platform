@@ -1,0 +1,21 @@
+id: E037
+title: Trigger Webhook
+category: scheduler
+mode: fast
+prompt: ตรวจสอบลายเซ็น webhook และ idempotency ก่อนสร้างงาน
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+assertions:
+- task E037 completes within budget and passes scheduler checks

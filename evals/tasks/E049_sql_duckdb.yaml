@@ -1,0 +1,28 @@
+id: E049
+title: Sql Duckdb
+category: data
+mode: fast
+prompt: ตอบคำถามจาก sales.csv ด้วย SQL แบบ read-only
+attachments:
+- evals/datasets/sales.csv
+fixtures:
+  files:
+  - src: evals/datasets/sales.csv
+    dest: sales.csv
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: sql_result_check
+  params:
+    path: result.json
+    expected_rows: []
+assertions:
+- task E049 completes within budget and passes data checks

@@ -33,7 +33,26 @@ TOOL_FEATURE_FLAGS: Final[dict[str, str]] = {
 }
 
 _BUILTIN_FLAGS: Final[frozenset[str]] = frozenset(
-    {"subagents", "browser", "deploy_site"}
+    {
+        "subagents",
+        "browser",
+        "deploy_site",
+        "ext_connectors",
+        "ext_mcp",
+        "ext_memory",
+        "ext_knowledge",
+        "ext_scheduler",
+        "ext_triggers",
+        "ext_skills",
+        "ext_docgen",
+        "ext_media",
+        "ext_wide_research",
+        "ext_templates",
+        "ext_takeover",
+        "ext_notifications",
+        "ext_pdpa",
+        "ext_orgs",
+    }
 )
 _TRUE_VALUES: Final[frozenset[str]] = frozenset({"1", "true", "yes", "on"})
 _FALSE_VALUES: Final[frozenset[str]] = frozenset({"0", "false", "no", "off"})
@@ -68,6 +87,21 @@ class FeatureFlags(BaseModel):
     subagents: bool = True
     browser: bool = True
     deploy_site: bool = False
+    ext_connectors: bool = False
+    ext_mcp: bool = False
+    ext_memory: bool = False
+    ext_knowledge: bool = False
+    ext_scheduler: bool = False
+    ext_triggers: bool = False
+    ext_skills: bool = False
+    ext_docgen: bool = False
+    ext_media: bool = False
+    ext_wide_research: bool = False
+    ext_templates: bool = False
+    ext_takeover: bool = False
+    ext_notifications: bool = False
+    ext_pdpa: bool = False
+    ext_orgs: bool = False
     overrides: dict[str, bool] = Field(default_factory=dict)
 
     def is_enabled(self, flag_name: str, *, mode: TaskMode | None = None) -> bool:
@@ -139,6 +173,11 @@ class FeatureFlags(BaseModel):
             "subagents": "FEATURE_SUBAGENTS_ENABLED",
             "browser": "FEATURE_BROWSER_ENABLED",
             "deploy_site": "FEATURE_DEPLOY_SITE_ENABLED",
+            **{
+                flag: f"FEATURE_{flag.upper()}_ENABLED"
+                for flag in _BUILTIN_FLAGS
+                if flag.startswith("ext_")
+            },
         }
         kwargs: dict[str, bool] = {}
         for field_name, env_key in env_map.items():

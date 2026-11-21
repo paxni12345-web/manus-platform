@@ -45,6 +45,17 @@ class EventType(StrEnum):
     approval_requested = "approval_requested"
     approval_resolved = "approval_resolved"
 
+    # Phase 2 Extension Events (9; CreditLow deferred to E9)
+    connector_auth_required = "connector_auth_required"
+    skill_loaded = "skill_loaded"
+    memory_recalled = "memory_recalled"
+    schedule_fired = "schedule_fired"
+    takeover_requested = "takeover_requested"
+    takeover_active = "takeover_active"
+    takeover_released = "takeover_released"
+    wide_research_progress = "wide_research_progress"
+    policy_denied = "policy_denied"
+
 
 class UnknownEventError(ValueError):
     """Raised when an event payload or wire dict specifies an unrecognized EventType."""

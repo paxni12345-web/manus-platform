@@ -34,6 +34,7 @@ def evaluate_approval_policy(
     mode: TaskMode = TaskMode.fast,
     user_settings: ApprovalSettings | None = None,
     force_approval: bool = False,
+    is_connector_write: bool = False,
 ) -> ApprovalPolicyDecision:
     """Determine whether execution must pause for explicit user approval."""
     prefs = user_settings or ApprovalSettings()
@@ -45,7 +46,7 @@ def evaluate_approval_policy(
             reason="High-risk actions always require explicit user approval.",
         )
 
-    if force_approval:
+    if force_approval or (is_connector_write and prefs.auto_approve_medium is False):
         return ApprovalPolicyDecision(
             requires_approval=True,
             risk=risk,

@@ -24,8 +24,8 @@ class _DummyPayload(BaseModel):
 
 
 def test_event_type_has_all_19_variants() -> None:
-    """EventType enum defines all 19 canonical event types."""
-    assert len(EventType) == 19
+    """EventType enum defines all 19 base + 9 Phase 2 extension event types."""
+    assert len(EventType) == 28
     expected = {
         "task_started",
         "task_done",
@@ -46,6 +46,15 @@ def test_event_type_has_all_19_variants() -> None:
         "user_message",
         "approval_requested",
         "approval_resolved",
+        "connector_auth_required",
+        "skill_loaded",
+        "memory_recalled",
+        "schedule_fired",
+        "takeover_requested",
+        "takeover_active",
+        "takeover_released",
+        "wide_research_progress",
+        "policy_denied",
     }
     assert {e.value for e in EventType} == expected
 

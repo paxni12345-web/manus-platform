@@ -223,6 +223,45 @@ class BrowserController:
         val = await self.active_page(tab_id).evaluate(script)
         return await self._done("evaluate", val)
 
+    async def select_option(
+        self,
+        selector: str,
+        *,
+        value: str | None = None,
+        label: str | None = None,
+        tab_id: int | None = None,
+    ) -> ActionResult:
+        """Select an `<option>` by value or label in a `<select>` element."""
+        kw = {"value": value} if value is not None else {"label": label}
+        chosen = (
+            await self.active_page(tab_id).locator(selector).first.select_option(**kw)
+        )
+        return await self._done("select_option", chosen)
+
+    async def hover(self, selector: str, tab_id: int | None = None) -> ActionResult:
+        """Hover the mouse cursor over an element."""
+        await self.active_page(tab_id).locator(selector).first.hover()
+        return await self._done("hover")
+
+    async def drag(
+        self, from_selector: str, to_selector: str, tab_id: int | None = None
+    ) -> ActionResult:
+        """Drag from `from_selector` and drop onto `to_selector`."""
+        page = self.active_page(tab_id)
+        await page.locator(from_selector).first.drag_to(page.locator(to_selector).first)
+        return await self._done("drag")
+
+    async def screenshot_full(
+        self, save_path: str, selector: str | None = None, tab_id: int | None = None
+    ) -> ActionResult:
+        """Capture a full-page or element screenshot to `save_path`."""
+        page = self.active_page(tab_id)
+        if selector:
+            await page.locator(selector).first.screenshot(path=save_path)
+        else:
+            await page.screenshot(path=save_path, full_page=True)
+        return await self._done("screenshot_full", save_path)
+
     async def close(self) -> None:
         """Close all browser resources cleanly."""
         self._tabs.clear()

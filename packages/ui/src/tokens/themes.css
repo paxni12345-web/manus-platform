@@ -1,0 +1,81 @@
+:root,
+[data-theme="light"] {
+  --color-bg: 255 255 255;
+  --color-surface: 248 250 252;
+  --color-surface-elevated: 255 255 255;
+  --color-border: 203 213 225;
+  --color-text: 15 23 42;
+  --color-text-muted: 71 85 105;
+  --color-primary: 29 78 216;
+  --color-primary-foreground: 255 255 255;
+  --color-accent: 109 40 217;
+  --color-accent-foreground: 255 255 255;
+  --color-success: 21 128 61;
+  --color-success-foreground: 255 255 255;
+  --color-warning: 161 98 7;
+  --color-warning-foreground: 255 255 255;
+  --color-danger: 185 28 28;
+  --color-danger-foreground: 255 255 255;
+  --color-info: 3 105 161;
+  --color-info-foreground: 255 255 255;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --motion-slow: 320ms;
+}
+
+.dark,
+[data-theme="dark"] {
+  --color-bg: 9 13 22;
+  --color-surface: 15 23 42;
+  --color-surface-elevated: 30 41 59;
+  --color-border: 51 65 85;
+  --color-text: 248 250 252;
+  --color-text-muted: 148 163 184;
+  --color-primary: 96 165 250;
+  --color-primary-foreground: 9 13 22;
+  --color-accent: 192 132 252;
+  --color-accent-foreground: 9 13 22;
+  --color-success: 74 222 128;
+  --color-success-foreground: 9 13 22;
+  --color-warning: 250 204 21;
+  --color-warning-foreground: 9 13 22;
+  --color-danger: 248 113 113;
+  --color-danger-foreground: 9 13 22;
+  --color-info: 56 189 248;
+  --color-info-foreground: 9 13 22;
+}
+
+[data-theme="high-contrast"] {
+  --color-bg: 0 0 0;
+  --color-surface: 10 10 10;
+  --color-surface-elevated: 20 20 20;
+  --color-border: 255 255 255;
+  --color-text: 255 255 255;
+  --color-text-muted: 229 229 229;
+  --color-primary: 147 197 253;
+  --color-primary-foreground: 0 0 0;
+  --color-accent: 233 213 255;
+  --color-accent-foreground: 0 0 0;
+  --color-success: 134 239 172;
+  --color-success-foreground: 0 0 0;
+  --color-warning: 254 240 138;
+  --color-warning-foreground: 0 0 0;
+  --color-danger: 254 202 202;
+  --color-danger-foreground: 0 0 0;
+  --color-info: 186 230 253;
+  --color-info-foreground: 0 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-normal: 0ms;
+    --motion-slow: 0ms;
+  }
+}

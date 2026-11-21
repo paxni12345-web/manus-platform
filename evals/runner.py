@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import importlib
 import json
 import shutil
 import tempfile
@@ -50,24 +51,62 @@ def _matches(s: EvalTaskSpec, stem: str, tid: str, suite: str | None, q: str) ->
     return not q or q in f"{s.id} {s.title} {s.category}".lower()
 
 
+_EXT_GRADER_MODS = (
+    "json_schema_check docx_check xlsx_check citation_check no_tool_called "
+    "approval_check sql_result_check latency_check thai_check policy_check"
+).split()
+
+
+def _register_ext_graders(reg: GraderRegistry) -> GraderRegistry:
+    for mod in _EXT_GRADER_MODS:
+        if mod not in reg.types():
+            cls = "".join(w.capitalize() for w in mod.split("_")) + "Grader"
+            try:
+                reg.register(
+                    getattr(importlib.import_module(f"evals.graders.{mod}"), cls)()
+                )
+            except ImportError:
+                continue
+    return reg
+
+
 def load_eval_tasks(
     tasks_dir: Path,
     *,
     task_id: str | None = None,
     filter_text: str | None = None,
     suite: str | None = None,
+    include_ext: bool = False,
 ) -> list[EvalTaskSpec]:
-    """Load and optionally filter `T*.yaml` task definitions in sorted order."""
+    """Load and optionally filter `T*.yaml` (and `E*.yaml` for ext/suites) tasks."""
     tid, q = (task_id or "").lower(), (filter_text or "").lower()
-    raws = [
-        (p.stem, yaml.safe_load(p.read_text("utf-8")) or {})
-        for p in sorted(tasks_dir.glob("T*.yaml"))
+    sfile = tasks_dir.parent / "suites" / f"{suite}.yaml" if suite else None
+    raw_s = (
+        yaml.safe_load(sfile.read_text("utf-8"))
+        if include_ext and sfile and sfile.is_file()
+        else None
+    )
+    suite_ids = (
+        {str(x).lower() for x in raw_s["tasks"]}
+        if isinstance(raw_s, Mapping) and isinstance(raw_s.get("tasks"), list)
+        else None
+    )
+    paths = sorted(tasks_dir.glob("T*.yaml"))
+    if include_ext or suite_ids is not None or tid.startswith("e"):
+        paths = [*paths, *sorted(tasks_dir.glob("E*.yaml"))]
+    specs = [
+        (st, EvalTaskSpec.model_validate(r))
+        for st, r in (
+            (p.stem, yaml.safe_load(p.read_text("utf-8")) or {}) for p in paths
+        )
     ]
-    return [
-        s
-        for st, r in raws
-        if _matches((s := EvalTaskSpec.model_validate(r)), st, tid, suite, q)
-    ]
+    if suite_ids is not None:
+        return [
+            s
+            for st, s in specs
+            if s.id.lower() in suite_ids and _matches(s, st, tid, None, q)
+        ]
+    return [s for st, s in specs if _matches(s, st, tid, suite, q)]
 
 
 def prepare_task_workspace(
@@ -162,7 +201,9 @@ class EvalRunner:
         )
         self.tasks_dir = tasks_dir if tasks_dir.is_absolute() else root / tasks_dir
         self.config = load_eval_config(self.config_path)
-        self.registry = registry or create_default_grader_registry()
+        self.registry = registry or _register_ext_graders(
+            create_default_grader_registry()
+        )
         self.executor, self.cassettes_dir = executor, cassettes_dir
 
     async def run_task(

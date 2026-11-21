@@ -109,6 +109,17 @@ def normalize_mode(mode: TaskMode | str | None) -> TaskMode:
     return mode if isinstance(mode, TaskMode) else TaskMode(mode.strip().lower())
 
 
+_CONNECTOR_PREFIXES: Final[tuple[str, ...]] = (
+    "gmail_",
+    "gcal_",
+    "gdrive_",
+    "slack_",
+    "gh_",
+    "notion_",
+    "line_",
+)
+
+
 def is_tool_allowed(
     tool_name: str,
     *,
@@ -123,9 +134,19 @@ def is_tool_allowed(
     resolved_role = normalize_role(role)
     resolved_flags = flags if flags is not None else FeatureFlags()
 
-    if tool_name not in ROLE_TOOL_MATRIX[resolved_role]:
-        return False
     if explicit_allowlist is not None and tool_name not in set(explicit_allowlist):
+        return False
+
+    if tool_name.startswith("mcp_"):
+        return resolved_role in MAIN_ROLES and bool(
+            getattr(resolved_flags, "ext_mcp", False)
+        )
+    if tool_name.startswith(_CONNECTOR_PREFIXES):
+        return resolved_role in MAIN_ROLES and bool(
+            getattr(resolved_flags, "ext_connectors", False)
+        )
+
+    if tool_name not in ROLE_TOOL_MATRIX[resolved_role]:
         return False
     if tool_name == "spawn_subagent" and (
         resolved_mode == TaskMode.fast

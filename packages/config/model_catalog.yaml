@@ -114,3 +114,17 @@ models:
     role_tags:
       - executor
       - summarizer
+
+  - id: gemini-2.5-flash-lite
+    provider: gemini
+    context_window: 1048576
+    max_output_tokens: 65536
+    price_in_per_mtok: "0.075"
+    price_out_per_mtok: "0.30"
+    price_cache_read_per_mtok: "0.01875"
+    price_cache_write_per_mtok: "0.00"
+    supports_tools: true
+    supports_vision: true
+    role_tags:
+      - summarizer
+      - executor

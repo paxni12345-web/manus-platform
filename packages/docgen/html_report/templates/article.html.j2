@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>{{ title }}</title>
+  <style>
+    body { margin: 0; padding: 32px; background: {{ theme.colors.background }}; color: {{ theme.colors.text }}; font-family: {{ theme.fonts.body }}, sans-serif; line-height: 1.75; }
+    article { max-width: 720px; margin: auto; }
+    h1 { color: {{ theme.colors.primary }}; font-family: {{ theme.fonts.heading }}, sans-serif; }
+    .meta { color: {{ theme.colors.muted }}; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <article>
+    <h1>{{ title }}</h1>
+    {% if subtitle %}<div class="meta">{{ subtitle }}</div>{% endif %}
+    {% for sec in sections %}
+    <h2>{{ sec.heading }}</h2>
+    <p>{{ sec.body }}</p>
+    {% endfor %}
+  </article>
+</body>
+</html>

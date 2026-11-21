@@ -1,8 +1,4 @@
-"""Grouped Pydantic BaseSettings with env mapping and fail-fast startup checks.
-
-Callers: config.__init__, db, observability, security, llm, apps.
-Constraints: Rejects missing DATABASE_URL, missing prod secrets, and prod bypass.
-"""
+"""Grouped Pydantic BaseSettings with env mapping and fail-fast startup checks."""
 
 from __future__ import annotations
 
@@ -24,22 +20,25 @@ SandboxProviderName: TypeAlias = Literal["docker", "e2b", "fly"]
 LLMProviderName: TypeAlias = Literal["anthropic", "gemini", "openai-compat"]
 LogLevel: TypeAlias = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 LogFormat: TypeAlias = Literal["json", "console"]
-
-
-def _csv(v: Any) -> Any:
-    if isinstance(v, str) and (s := v.strip())[:1] != "[":
-        return [p.strip() for p in s.split(",") if p.strip()]
-    return [] if v == "" else v
-
-
 _BV = pd.BeforeValidator
+_F = pd.Field
 _none = _BV(lambda v: None if isinstance(v, str) and not v.strip() else v)
 _OptUrl: TypeAlias = Annotated[pd.AnyHttpUrl | None, _none]
 _OptStr: TypeAlias = Annotated[str | None, _none]
-_StrList: TypeAlias = Annotated[list[str], pds.NoDecode, _BV(_csv)]
 _Src: TypeAlias = pds.PydanticBaseSettingsSource
 _dash = _BV(lambda v: v.replace("_", "-") if isinstance(v, str) else v)
 _upper = _BV(lambda v: v.strip().upper() if isinstance(v, str) else v)
+
+
+def _csv(v: Any) -> Any:
+    return (
+        [p.strip() for p in v.split(",") if p.strip()]
+        if isinstance(v, str) and not v.strip().startswith("[")
+        else ([] if v == "" else v)
+    )
+
+
+_StrList: TypeAlias = Annotated[list[str], pds.NoDecode, _BV(_csv)]
 
 
 class _GroupBase(pd.BaseModel):
@@ -67,12 +66,12 @@ class DatabaseSettings(_DsnGroup):
     """PostgreSQL connection URL and SQLAlchemy async pool configuration."""
 
     _url_env: ClassVar[str] = "DATABASE_URL"
-    port: int = pd.Field(default=5432, ge=1, le=65535)
+    port: int = _F(default=5432, ge=1, le=65535)
     name: str = "manus_platform"
     user: str = "manus"
-    pool_size: int = pd.Field(default=10, ge=1, le=200)
-    max_overflow: int = pd.Field(default=20, ge=0, le=200)
-    pool_timeout_seconds: float = pd.Field(default=30.0, gt=0)
+    pool_size: int = _F(default=10, ge=1, le=200)
+    max_overflow: int = _F(default=20, ge=0, le=200)
+    pool_timeout_seconds: float = _F(default=30.0, gt=0)
     echo: bool = False
 
 
@@ -81,8 +80,8 @@ class RedisSettings(_DsnGroup):
 
     _url_env: ClassVar[str] = "REDIS_URL"
     url: str = "redis://localhost:6379/0"
-    port: int = pd.Field(default=6379, ge=1, le=65535)
-    max_connections: int = pd.Field(default=50, ge=1)
+    port: int = _F(default=6379, ge=1, le=65535)
+    max_connections: int = _F(default=50, ge=1)
 
 
 class S3Settings(_GroupBase):
@@ -94,7 +93,7 @@ class S3Settings(_GroupBase):
     access_key_id: sec.OptionalSecret = None
     secret_access_key: sec.OptionalSecret = None
     use_path_style: bool = True
-    presign_ttl_seconds: int = pd.Field(default=900, gt=0)
+    presign_ttl_seconds: int = _F(default=900, gt=0)
 
 
 class LLMSettings(_GroupBase):
@@ -136,9 +135,9 @@ class SandboxSettings(_GroupBase):
     provider: SandboxProviderName = "docker"
     docker_image: str = "manus-sandbox:latest"
     docker_network: str = "manus_sandbox_net"
-    idle_ttl_seconds: int = pd.Field(default=lim.SANDBOX_IDLE_TTL_SECONDS, gt=0)
-    hard_ttl_seconds: int = pd.Field(default=lim.SANDBOX_HARD_TTL_SECONDS, gt=0)
-    warm_pool_size: int = pd.Field(default=2, ge=0, le=20)
+    idle_ttl_seconds: int = _F(default=lim.SANDBOX_IDLE_TTL_SECONDS, gt=0)
+    hard_ttl_seconds: int = _F(default=lim.SANDBOX_HARD_TTL_SECONDS, gt=0)
+    warm_pool_size: int = _F(default=2, ge=0, le=20)
     token_secret: sec.OptionalSecret = None
     e2b_api_key: sec.OptionalSecret = None
     fly_api_token: sec.OptionalSecret = None
@@ -155,8 +154,8 @@ class AuthSettings(_GroupBase):
     """JWT, OAuth PKCE, billing webhook, and dev-only bypass configuration."""
 
     jwt_secret: sec.OptionalSecret = None
-    jwt_access_ttl_seconds: int = pd.Field(default=900, gt=0)
-    jwt_refresh_ttl_seconds: int = pd.Field(default=2_592_000, gt=0)
+    jwt_access_ttl_seconds: int = _F(default=900, gt=0)
+    jwt_refresh_ttl_seconds: int = _F(default=2_592_000, gt=0)
     oauth_google_client_id: _OptStr = None
     oauth_google_client_secret: sec.OptionalSecret = None
     oauth_github_client_id: _OptStr = None
@@ -190,18 +189,19 @@ class _FlatSrc(_Src):
             "database_url": [("db", "url")],
             "postgres_db": [("db", "name")],
             "search_timeout_seconds": [("search", "timeout_s")],
+            **{
+                f"postgres_{k}": [("db", k)]
+                for k in ("host", "port", "user", "password")
+            },
         }
-        for k in ("host", "port", "user", "password"):
-            out[f"postgres_{k}"] = [("db", k)]
         for g, fi in cls.model_fields.items():
             if isinstance(ann := fi.annotation, type) and issubclass(ann, pd.BaseModel):
                 for f in ann.model_fields:
-                    if g == "features" and f == "overrides":
-                        continue
-                    k = f"feature_{f}_enabled" if g == "features" else f"{g}_{f}"
-                    out.setdefault(k, []).append((g, f))
-                    if g not in ("db", "redis", "s3", "features") and f not in skip:
-                        out.setdefault(f, []).append((g, f))
+                    if not (g == "features" and f == "overrides"):
+                        k = f"feature_{f}_enabled" if g == "features" else f"{g}_{f}"
+                        out.setdefault(k, []).append((g, f))
+                        if g not in ("db", "redis", "s3", "features") and f not in skip:
+                            out.setdefault(f, []).append((g, f))
         return out
 
     def __call__(self) -> dict[str, Any]:
@@ -211,9 +211,10 @@ class _FlatSrc(_Src):
             for grp, sub in self._map(self.settings_cls).get(k.lower(), ()):
                 merged.setdefault(grp, {})[sub] = v
         for k, v in self._inner().items():
-            if isinstance(cur := merged.get(k), dict) and isinstance(v, dict):
-                v = {**cur, **v}
-            merged[k] = v
+            cur = merged.get(k)
+            merged[k] = (
+                {**cur, **v} if isinstance(cur, dict) and isinstance(v, dict) else v
+            )
         return merged
 
 
@@ -233,14 +234,14 @@ class Settings(pds.BaseSettings):
     default_locale: Locale = "th"
     db: DatabaseSettings = pd.Field(default_factory=DatabaseSettings)
     redis: RedisSettings = pd.Field(default_factory=RedisSettings)
-    s3: S3Settings = pd.Field(default_factory=S3Settings)
-    llm: LLMSettings = pd.Field(default_factory=LLMSettings)
-    search: SearchSettings = pd.Field(default_factory=SearchSettings)
-    sandbox: SandboxSettings = pd.Field(default_factory=SandboxSettings)
-    auth: AuthSettings = pd.Field(default_factory=AuthSettings)
-    limits: lim.LimitsConfig = pd.Field(default_factory=lim.LimitsConfig)
+    s3: S3Settings = S3Settings()
+    llm: LLMSettings = LLMSettings()
+    search: SearchSettings = SearchSettings()
+    sandbox: SandboxSettings = SandboxSettings()
+    auth: AuthSettings = AuthSettings()
+    limits: lim.LimitsConfig = lim.LimitsConfig()
     observability: ObservabilitySettings = ObservabilitySettings()
-    features: FeatureFlags = pd.Field(default_factory=FeatureFlags)
+    features: FeatureFlags = FeatureFlags()
 
     @classmethod
     def settings_customise_sources(
@@ -256,9 +257,11 @@ class Settings(pds.BaseSettings):
 
     @pd.model_validator(mode="after")
     def _validate_environment_invariants(self) -> Settings:
-        if self.app_env in ("production", "staging"):
-            if self.auth.dev_single_user_bypass:
-                raise ValueError("DEV_SINGLE_USER_BYPASS is forbidden in prod/staging")
+        if (
+            self.app_env in ("production", "staging")
+            and self.auth.dev_single_user_bypass
+        ):
+            raise ValueError("DEV_SINGLE_USER_BYPASS is forbidden in prod/staging")
         if self.app_env != "production":
             return self
         p = self.llm.primary_provider
@@ -270,28 +273,26 @@ class Settings(pds.BaseSettings):
             "S3_ACCESS_KEY_ID": self.s3.access_key_id,
             "S3_SECRET_ACCESS_KEY": self.s3.secret_access_key,
             lk: getattr(self.llm, lk.lower()),
+            **{
+                k: getattr(self.sandbox, k.lower())
+                for k in sbx.get(self.sandbox.provider, ())
+            },
         }
-        for k in sbx.get(self.sandbox.provider, ()):
-            req[k] = getattr(self.sandbox, k.lower())
         if miss := sec.find_missing_values(req):
             raise ValueError(f"Missing required prod secrets: {', '.join(miss)}")
         return self
 
     def model_catalog(self) -> mc.ModelCatalog:
-        """Return the loaded LLM model catalog."""
         return mc.load_model_catalog()
 
     def secrets_bundle(self) -> sec.SecretsConfig:
-        """Collect all configured SecretStr values into a redaction-safe bundle."""
         return sec.SecretsConfig.from_settings(self)
 
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
-    """Return the process-wide cached Settings instance."""
     return Settings()
 
 
 def clear_settings_cache() -> None:
-    """Clear the cached Settings instance (primarily for test isolation)."""
     get_settings.cache_clear()

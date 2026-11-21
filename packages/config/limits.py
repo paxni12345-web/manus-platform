@@ -68,6 +68,14 @@ MAX_PROMPT_CHARS: Final[int] = 50_000
 MAX_ATTACHMENTS_PER_TASK: Final[int] = 10
 MAX_UPLOAD_FILE_BYTES: Final[int] = 50 * 1024 * 1024
 
+MAX_MEMORY_ITEMS_PER_USER: Final[int] = 10_000
+MAX_KNOWLEDGE_DOCS_PER_OWNER: Final[int] = 500
+MAX_SCHEDULES_PER_OWNER: Final[int] = 50
+MAX_WEBHOOK_ENDPOINTS_PER_OWNER: Final[int] = 20
+MAX_MCP_SERVERS_PER_OWNER: Final[int] = 20
+TAKEOVER_DEFAULT_TTL_SECONDS: Final[int] = 300
+WIDE_RESEARCH_MAX_WORKERS: Final[int] = 10
+
 
 def _reject_float_and_bool(value: Any) -> Any:
     """Reject float and bool inputs before Decimal validation."""
@@ -114,6 +122,21 @@ class LimitsConfig(BaseModel):
     max_prompt_chars: int = Field(default=MAX_PROMPT_CHARS, gt=0)
     max_attachments_per_task: int = Field(default=MAX_ATTACHMENTS_PER_TASK, ge=1)
     max_upload_file_bytes: int = Field(default=MAX_UPLOAD_FILE_BYTES, gt=0)
+    max_memory_items_per_user: int = Field(default=MAX_MEMORY_ITEMS_PER_USER, ge=1)
+    max_knowledge_docs_per_owner: int = Field(
+        default=MAX_KNOWLEDGE_DOCS_PER_OWNER, ge=1
+    )
+    max_schedules_per_owner: int = Field(default=MAX_SCHEDULES_PER_OWNER, ge=1)
+    max_webhook_endpoints_per_owner: int = Field(
+        default=MAX_WEBHOOK_ENDPOINTS_PER_OWNER, ge=1
+    )
+    max_mcp_servers_per_owner: int = Field(default=MAX_MCP_SERVERS_PER_OWNER, ge=1)
+    takeover_default_ttl_seconds: int = Field(
+        default=TAKEOVER_DEFAULT_TTL_SECONDS, gt=0
+    )
+    wide_research_max_workers: int = Field(
+        default=WIDE_RESEARCH_MAX_WORKERS, ge=1, le=50
+    )
 
     @model_validator(mode="after")
     def _validate_ttl_bounds(self) -> LimitsConfig:
@@ -133,12 +156,17 @@ __all__ = [
     "DEFAULT_TASK_MAX_STEPS",
     "DEFAULT_TOOL_TIMEOUT_SECONDS",
     "MAX_ATTACHMENTS_PER_TASK",
+    "MAX_KNOWLEDGE_DOCS_PER_OWNER",
+    "MAX_MCP_SERVERS_PER_OWNER",
+    "MAX_MEMORY_ITEMS_PER_USER",
     "MAX_PROMPT_CHARS",
     "MAX_READ_ONLY_PARALLEL_TOOLS",
+    "MAX_SCHEDULES_PER_OWNER",
     "MAX_SUBAGENT_DEPTH",
     "MAX_SUBAGENT_PARALLEL",
     "MAX_TOOL_OUTPUT_BYTES",
     "MAX_UPLOAD_FILE_BYTES",
+    "MAX_WEBHOOK_ENDPOINTS_PER_OWNER",
     "PYTHON_TOOL_TIMEOUT_SECONDS",
     "SANDBOX_HARD_TTL_SECONDS",
     "SANDBOX_IDLE_TTL_SECONDS",
@@ -146,8 +174,10 @@ __all__ = [
     "SANDBOX_WARM_POOL_MIN",
     "SEARCH_TOOL_TIMEOUT_SECONDS",
     "SHELL_TOOL_TIMEOUT_SECONDS",
+    "TAKEOVER_DEFAULT_TTL_SECONDS",
     "TOOL_OUTPUT_PREVIEW_CHARS",
     "TOOL_TIMEOUT_SECONDS",
+    "WIDE_RESEARCH_MAX_WORKERS",
     "LimitsConfig",
     "get_tool_timeout_seconds",
 ]

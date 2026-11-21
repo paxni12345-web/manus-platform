@@ -1,0 +1,161 @@
+{
+  "connectors": {
+    "title": "ตัวเชื่อมต่อ",
+    "subtitle": "เชื่อมต่อบัญชีภายนอกและเซิร์ฟเวอร์ MCP",
+    "connect": "เชื่อมต่อ",
+    "disconnect": "ยกเลิกการเชื่อมต่อ",
+    "reauth": "เชื่อมต่อใหม่",
+    "connected": "เชื่อมต่อแล้ว",
+    "expired": "หมดอายุ",
+    "error": "เกิดข้อผิดพลาด",
+    "disconnected": "ยังไม่เชื่อมต่อ",
+    "searchPlaceholder": "ค้นหาตัวเชื่อมต่อ...",
+    "allCategories": "ทั้งหมด",
+    "scopesTitle": "สิทธิ์ที่ขอ",
+    "leastPrivilegeNote": "ขอเฉพาะสิทธิ์ขั้นต่ำที่จำเป็นสำหรับการเชื่อมต่อนี้เท่านั้น",
+    "toolsTitle": "เครื่องมือที่ใช้ได้",
+    "usageHistory": "ประวัติการใช้งาน",
+    "mcpTitle": "เซิร์ฟเวอร์ MCP ของฉัน",
+    "addMcp": "เพิ่มเซิร์ฟเวอร์ MCP",
+    "mcpName": "ชื่อเซิร์ฟเวอร์",
+    "mcpTransport": "โปรโตคอล",
+    "mcpUrl": "URL เซิร์ฟเวอร์ (HTTPS)",
+    "mcpCommand": "คำสั่ง",
+    "mcpInvalidUrl": "URL ต้องขึ้นต้นด้วย https://",
+    "testConnection": "ทดสอบการเชื่อมต่อ"
+  },
+  "skills": {
+    "title": "ทักษะ (Skills)",
+    "subtitle": "เพิ่มความสามารถให้ผู้ช่วยด้วยทักษะที่ใช้ซ้ำได้",
+    "builtin": "ในระบบ",
+    "mine": "ทักษะของฉัน",
+    "org": "องค์กร",
+    "install": "ติดตั้งทักษะ",
+    "uninstall": "ถอนการติดตั้ง",
+    "upload": "อัปโหลดทักษะ",
+    "permissionsTitle": "สิทธิ์ของทักษะ",
+    "confirmInstall": "ยืนยันและติดตั้ง",
+    "version": "เวอร์ชัน {version}"
+  },
+  "memory": {
+    "title": "ความจำ",
+    "subtitle": "จัดการข้อมูลที่ผู้ช่วยจดจำเกี่ยวกับคุณ",
+    "enabledLabel": "เปิดใช้งานความจำ",
+    "searchPlaceholder": "ค้นหาความจำ...",
+    "edit": "แก้ไข",
+    "delete": "ลบ",
+    "forgetAll": "ล้างความจำทั้งหมด",
+    "forgetConfirmPrompt": "พิมพ์ DELETE เพื่อยืนยันการลบความจำทั้งหมด",
+    "knowledgeTitle": "คลังเอกสารความรู้",
+    "uploadDocument": "อัปโหลดเอกสาร",
+    "maxSizeError": "ขนาดไฟล์เกินกำหนด",
+    "invalidTypeError": "ไม่รองรับชนิดไฟล์นี้",
+    "statusQueued": "รอประมวลผล",
+    "statusProcessing": "กำลังประมวลผล",
+    "statusReady": "พร้อมใช้งาน",
+    "statusFailed": "ล้มเหลว"
+  },
+  "schedules": {
+    "title": "งานตั้งเวลา",
+    "newSchedule": "สร้างงานตั้งเวลา",
+    "nextRuns": "5 รอบถัดไป",
+    "runNow": "รันทันที",
+    "pause": "หยุดชั่วคราว",
+    "resume": "ทำงานต่อ",
+    "cronExpression": "นิพจน์ Cron",
+    "timezone": "เขตเวลา",
+    "runHistory": "ประวัติการรัน",
+    "triggersTitle": "ทริกเกอร์",
+    "secretOnceWarning": "คัดลอกรหัสลับนี้ไว้ทันที ระบบจะไม่แสดงซ้ำอีก",
+    "copyUrl": "คัดลอก URL",
+    "copyCurl": "คัดลอก curl"
+  },
+  "templates": {
+    "title": "เทมเพลตงาน",
+    "subtitle": "เริ่มงานได้เร็วขึ้นด้วยเทมเพลตสำเร็จรูป",
+    "searchPlaceholder": "ค้นหาเทมเพลต...",
+    "startTask": "เริ่มงาน",
+    "requiredField": "จำเป็นต้องกรอกข้อมูลนี้"
+  },
+  "onboarding": {
+    "title": "ยินดีต้อนรับสู่ Manus",
+    "subtitle": "ตั้งค่าพื้นที่ทำงานของคุณในไม่กี่ขั้นตอน",
+    "languageTheme": "ภาษาและธีม",
+    "connectFirst": "เชื่อมต่อบัญชีแรกของคุณ",
+    "memoryToggle": "การตั้งค่าความจำ",
+    "sampleTask": "ลองงานตัวอย่าง",
+    "skip": "ข้าม",
+    "finish": "เสร็จสิ้นการตั้งค่า"
+  },
+  "org": {
+    "title": "องค์กร",
+    "overview": "ภาพรวม",
+    "members": "สมาชิก",
+    "policies": "นโยบาย",
+    "inviteMember": "เชิญสมาชิก",
+    "invalidEmail": "กรุณากรอกอีเมลให้ถูกต้อง",
+    "role": "บทบาท",
+    "policyConflict": "พบข้อขัดแย้งของนโยบาย (409) กรุณาโหลดใหม่และตรวจสอบ",
+    "savePolicy": "บันทึกนโยบาย"
+  },
+  "notifications": {
+    "title": "การแจ้งเตือน",
+    "markAllRead": "อ่านทั้งหมดแล้ว",
+    "empty": "ไม่มีการแจ้งเตือน",
+    "preferences": "ตั้งค่าการแจ้งเตือน",
+    "unreadCount": "ยังไม่อ่าน {count} รายการ"
+  },
+  "privacy": {
+    "title": "ความเป็นส่วนตัวและข้อมูล",
+    "exportData": "ขอส่งออกข้อมูล",
+    "deleteData": "ขอลบบัญชีและข้อมูล",
+    "reauthRequired": "กรุณายืนยันตัวตนอีกครั้งเพื่อลบข้อมูล",
+    "consents": "ความยินยอมการใช้ข้อมูล",
+    "analyticsConsent": "วิเคราะห์การใช้งานผลิตภัณฑ์ (เลือกเปิด)",
+    "trajectoryConsent": "ปรับปรุงคุณภาพการทำงาน (เลือกเปิด)"
+  },
+  "profileVault": {
+    "title": "คลังโปรไฟล์เบราว์เซอร์",
+    "empty": "ยังไม่มีโปรไฟล์เบราว์เซอร์ที่บันทึกไว้",
+    "delete": "ลบโปรไฟล์"
+  },
+  "webhooks": {
+    "title": "เว็บฮุก (Webhooks)",
+    "addEndpoint": "เพิ่มปลายทาง",
+    "deliveries": "ประวัติการส่งล่าสุด"
+  },
+  "status": {
+    "title": "สถานะระบบ",
+    "operational": "ระบบทั้งหมดทำงานปกติ",
+    "degraded": "ประสิทธิภาพลดลงบางส่วน"
+  },
+  "takeover": {
+    "title": "ควบคุมเบราว์เซอร์แทนผู้ช่วย",
+    "takeControl": "รับการควบคุม",
+    "releaseControl": "คืนการควบคุม",
+    "readOnly": "โหมดดูอย่างเดียว",
+    "timeRemaining": "เหลือเวลา {seconds} วินาที",
+    "requestTitle": "ผู้ช่วยต้องการความช่วยเหลือจากคุณ"
+  },
+  "chatExt": {
+    "citations": "อ้างอิง",
+    "sources": "แหล่งข้อมูล",
+    "memoryRecalled": "ใช้ความจำ {count} รายการ",
+    "wideResearch": "งานค้นคว้าขนาน ({done}/{total})",
+    "feedbackThanks": "ขอบคุณสำหรับความคิดเห็น!",
+    "policyDenied": "ถูกบล็อกโดยนโยบายองค์กร"
+  },
+  "computerExt": {
+    "recording": "บันทึกวิดีโอ",
+    "networkHar": "เครือข่าย (HAR)",
+    "downloads": "ไฟล์ดาวน์โหลด",
+    "tabs": "แท็บเบราว์เซอร์"
+  },
+  "commonExt": {
+    "notFoundTitle": "ไม่พบหน้านี้",
+    "errorTitle": "เกิดข้อผิดพลาด",
+    "requestId": "รหัสอ้างอิง: {id}",
+    "shortcuts": "ปุ่มลัด",
+    "commandPalettePlaceholder": "พิมพ์คำสั่งหรือค้นหา..."
+  }
+}

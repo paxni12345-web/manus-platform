@@ -1,0 +1,288 @@
+{
+  "common": {
+    "appName": "Manus Platform",
+    "loading": "Đang tải...",
+    "retry": "Retry",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "save": "Lưu",
+    "close": "Đóng",
+    "copy": "Copy",
+    "copied": "Copied",
+    "delete": "Xóa",
+    "download": "Download",
+    "search": "Tìm kiếm",
+    "filter": "Filter",
+    "all": "All",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "open": "Open",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "unknownError": "An unknown error occurred",
+    "offline": "Network connection lost",
+    "locale": {
+      "th": "ไทย",
+      "en": "English"
+    },
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "tasks": "Tác vụ",
+    "newTask": "New task",
+    "settings": "Cài đặt",
+    "apiKeys": "API keys",
+    "usage": "Usage & quota",
+    "logout": "Log out",
+    "login": "Sign in",
+    "toggleSidebar": "Toggle sidebar",
+    "skipToContent": "Skip to main content"
+  },
+  "auth": {
+    "title": "Sign in to Manus Platform",
+    "subtitle": "Autonomous AI agent with an isolated personal sandbox",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithGithub": "Continue with GitHub",
+    "signingIn": "Signing in...",
+    "sessionExpired": "Your session expired. Please sign in again.",
+    "unauthorized": "Please sign in to access this page.",
+    "devBypassNotice": "Single-user local development bypass is active",
+    "errors": {
+      "oauth_failed": "OAuth authentication failed",
+      "state_mismatch": "Security state verification failed. Please retry.",
+      "access_denied": "Access permission was denied",
+      "unknown": "Unable to sign in right now"
+    }
+  },
+  "home": {
+    "heroTitle": "Delegate tasks to your autonomous agent",
+    "heroSubtitle": "Research the web, analyze files, write code, and build deliverables in an isolated sandbox",
+    "promptPlaceholder": "Describe the task to run, e.g. analyze a CSV file and build a summary chart...",
+    "startTask": "Start task",
+    "examplesTitle": "Starter examples",
+    "recentTasksTitle": "Recent tasks",
+    "examples": {
+      "research": "Summarize the top 5 AI news stories today with reference links in Markdown",
+      "dataAnalysis": "Analyze monthly revenue from a CSV file and generate a bar chart",
+      "webpage": "Build a mobile-responsive landing page and preview it live",
+      "document": "Write a structured research report as a PDF with citations"
+    }
+  },
+  "task": {
+    "status": {
+      "queued": "Queued",
+      "running": "Running",
+      "waiting_user": "Waiting for you",
+      "done": "Done",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "mode": {
+      "fast": "Fast",
+      "fastDesc": "Best for everyday tasks, quick turnaround, lower cost",
+      "deep": "Deep",
+      "deepDesc": "Multi-step planning, thorough research, and subagents"
+    },
+    "actions": {
+      "stop": "Stop task",
+      "stopping": "Stopping...",
+      "share": "Share",
+      "copyShareLink": "Copy share link",
+      "shareRevoked": "Share link revoked",
+      "replay": "Replay",
+      "backToLive": "Back to live",
+      "newTask": "New task"
+    },
+    "budget": {
+      "title": "Cost Guard",
+      "spent": "Spent {spent} / {limit}",
+      "steps": "{count} / {max} steps",
+      "time": "{seconds}s remaining",
+      "warning80": "Budget reached {pct}% of limit ({spent} / {limit})",
+      "warning95": "Budget nearly exhausted ({pct}%): {spent} / {limit}",
+      "exceeded": "Cost Guard limit reached",
+      "costGuardNote": "Default per-task guard: $1.00 USD · 80 steps · 30 min"
+    },
+    "list": {
+      "title": "Task history",
+      "empty": "No tasks yet",
+      "emptyHint": "Start your first task from Home or pick an example below",
+      "searchPlaceholder": "Search task title or prompt...",
+      "filterStatus": "Filter by status",
+      "loadMore": "Load more"
+    },
+    "errors": {
+      "notFound": "Task not found",
+      "loadFailed": "Failed to load task details",
+      "cancelFailed": "Failed to cancel task"
+    }
+  },
+  "chat": {
+    "title": "Conversation & Plan",
+    "thinking": "Thinking...",
+    "runningTool": "Running {tool}...",
+    "waitingUser": "Waiting for your response",
+    "emptyConversation": "No messages in this task yet",
+    "jumpToLatest": "Jump to latest",
+    "composer": {
+      "placeholder": "Describe what you want the agent to accomplish...",
+      "placeholderRunning": "Send a follow-up instruction while the agent runs...",
+      "attach": "Attach files",
+      "send": "Send",
+      "sending": "Sending...",
+      "shiftEnterHint": "Press Enter to send · Shift+Enter for a newline",
+      "fileTooLarge": "File {name} exceeds the maximum size limit",
+      "unsupportedFile": "Unsupported file type for {name}"
+    },
+    "askUser": {
+      "title": "Agent needs your input",
+      "placeholder": "Type your answer...",
+      "submit": "Submit answer",
+      "submitted": "Answer submitted"
+    },
+    "approval": {
+      "title": "Approval required",
+      "riskLabel": "Risk level",
+      "risk": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "approve": "Approve",
+      "deny": "Deny",
+      "approved": "Approved",
+      "denied": "Denied",
+      "expired": "Approval request expired",
+      "expiresIn": "Expires in {seconds}s"
+    },
+    "deliverables": {
+      "title": "Deliverables",
+      "download": "Download file",
+      "downloading": "Preparing download...",
+      "expiredRefresh": "Link expired, refreshing URL..."
+    }
+  },
+  "plan": {
+    "title": "Execution Plan",
+    "progress": "{done} / {total} items",
+    "empty": "No plan items yet",
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "done": "Done",
+      "blocked": "Blocked"
+    }
+  },
+  "computer": {
+    "tabs": {
+      "terminal": "Terminal",
+      "browser": "Browser",
+      "files": "Files",
+      "preview": "Preview"
+    },
+    "autoSwitchPaused": "Auto-switch paused (manual tab selected)",
+    "resumeAutoSwitch": "Resume auto-switch",
+    "terminal": {
+      "empty": "No terminal output yet",
+      "copyOutput": "Copy output",
+      "clear": "Clear view"
+    },
+    "browser": {
+      "empty": "No browser frames captured yet",
+      "readOnlyUrl": "URL (read-only)"
+    },
+    "files": {
+      "empty": "No files in workspace yet",
+      "treeTitle": "Workspace files",
+      "previewEmpty": "Select a file to preview",
+      "unsupportedBinary": "Binary file preview is not supported"
+    },
+    "preview": {
+      "empty": "No exposed web preview available yet",
+      "sandboxNotice": "Rendered inside a restricted sandbox iframe for security",
+      "openExternal": "Open in new tab"
+    },
+    "timeline": {
+      "replayMode": "Replay mode",
+      "live": "Live",
+      "stepOf": "Event {current} / {total}",
+      "play": "Play",
+      "pause": "Pause",
+      "speed": "Speed {rate}x"
+    },
+    "takeover": {
+      "title": "Human assistance needed",
+      "description": "The agent encountered a gate requiring manual input such as login or CAPTCHA",
+      "resolve": "Continue"
+    }
+  },
+  "settings": {
+    "title": "Account & Security Settings",
+    "profile": "Profile",
+    "nameLabel": "Display name",
+    "emailLabel": "Email",
+    "languageLabel": "Interface language",
+    "themeLabel": "Appearance theme",
+    "saveSuccess": "Settings saved",
+    "apiKeys": {
+      "title": "API Key Management",
+      "create": "Create new key",
+      "nameLabel": "Key name",
+      "namePlaceholder": "e.g. CLI Local or CI Runner",
+      "scopesLabel": "Scopes",
+      "revoke": "Revoke",
+      "revokeConfirm": "Revoke API key {name}? This action cannot be undone.",
+      "oneTimeWarning": "Copy this secret now — it will only be displayed once.",
+      "empty": "No API keys yet",
+      "prefix": "Prefix",
+      "createdAt": "Created",
+      "lastUsed": "Last used",
+      "revoked": "Revoked"
+    },
+    "usage": {
+      "title": "Quota & Cost Summary",
+      "plan": "Current plan",
+      "monthlyQuota": "Monthly budget",
+      "concurrentTasks": "Concurrent tasks",
+      "costBreakdown": "Cost breakdown",
+      "byModel": "By model",
+      "byTool": "By tool",
+      "noData": "No usage data yet",
+      "tableFallbackCaption": "Daily cost breakdown table for accessibility"
+    }
+  },
+  "errors": {
+    "AUTH_UNAUTHORIZED": "Unauthorized. Please sign in.",
+    "AUTH_TOKEN_EXPIRED": "Token expired. Please sign in again.",
+    "AUTH_FORBIDDEN": "You do not have permission to perform this action.",
+    "QUOTA_EXCEEDED": "Monthly quota limit exceeded.",
+    "QUOTA_CONCURRENT_LIMIT": "Maximum concurrent tasks limit reached.",
+    "RATE_LIMITED": "Too many requests. Please wait a moment.",
+    "VALIDATION_ERROR": "Invalid input parameters.",
+    "INVALID_TRANSITION": "Task cannot transition to this state right now.",
+    "PATH_TRAVERSAL": "File path is outside the allowed workspace.",
+    "NOT_FOUND_TASK": "Task not found.",
+    "NOT_FOUND_FILE": "File not found.",
+    "SANDBOX_UNAVAILABLE": "Sandbox is temporarily unavailable.",
+    "SANDBOX_TIMEOUT": "Sandbox command execution timed out.",
+    "LLM_RATE_LIMITED": "Model provider is rate-limiting requests.",
+    "LLM_OVERLOADED": "Model provider is temporarily overloaded.",
+    "LLM_CONTEXT_TOO_LONG": "Context exceeded the model window limit.",
+    "TOOL_POLICY_DENIED": "Security policy denied this tool operation.",
+    "TOOL_NEEDS_APPROVAL": "This operation requires user approval.",
+    "TOOL_TIMEOUT": "Tool execution timed out.",
+    "INTERNAL_ERROR": "An internal system error occurred."
+  },
+  "plurals": {
+    "stepsCount": "{count, plural, =0 {No steps} one {1 step} other {{count} steps}}",
+    "filesCount": "{count, plural, =0 {No files} one {1 file} other {{count} files}}",
+    "minutesLeft": "{count, plural, =0 {Less than 1 min} one {1 min left} other {{count} min left}}",
+    "secondsLeft": "{count, plural, =0 {0s} one {1s left} other {{count}s left}}"
+  }
+}
