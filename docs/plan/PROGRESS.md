@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์) ครบและ commit บน `master` (`94e4bc4`) · **Phase 2 Stage 1 (EXT PLAN)** เสร็จสมบูรณ์ — รอผู้ใช้ยืนยันก่อนเริ่มเขียนโค้ด `B51` (`E0`)
 - **Next Batch**: `B51` (`E0` Extension Contracts Pt1, DB Models Pt1 & Migrations `0009`–`0013`) — เริ่มหลังผู้ใช้ยืนยัน
-- **Total Tracked Files**: 2410 (`written`: 968, `planned`: 1442, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 2410 (`written`: 2102, `planned`: 308, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยันขอบเขต `"เอาค่าแนะนำทั้งหมด"` แล้ว (`12` packs / `55` active batches / `1,449` new files -> `2,410` combined) · Base Gate Waiver (`00-ext-vision.md` §4): Live Docker sandbox E2E, live LLM 25-task eval และ pilot feedback ของ Phase 1 ยังต้องผ่านก่อนเปิด feature flags จริงใน production (`Default = False`)
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -67,37 +67,37 @@
 
 | Batch | Scope | Total | Planned | Written | Tested | Reviewed | Status |
 |---|---|---:|---:|---:|---:|---:|---|
-| `B51` | E0 Stage 1 Docs, Contracts Pt1 & Migrations 0009-0013 | 33 | 26 | 7 | 0 | 0 | in_progress |
-| `B52` | E0 Contracts Pt2, DB Models, Migrations 0015-0020 & Seeds | 47 | 47 | 0 | 0 | 0 | planned |
-| `B53` | E0 DB Repositories (21 repos + unit tests) | 23 | 23 | 0 | 0 | 0 | planned |
-| `B54` | E1 Connectors Core, OAuth Flow & Encrypted Vault | 34 | 34 | 0 | 0 | 0 | planned |
-| `B55` | E1 MCP Client, Sandboxed Stdio/HTTP/SSE & Rug-Pull Health | 21 | 21 | 0 | 0 | 0 | planned |
-| `B58` | E1 Connectors Pt1 (Gmail, Google Calendar, Google Drive, Slack) | 32 | 32 | 0 | 0 | 0 | planned |
-| `B59` | E1 Connectors Pt2 (GitHub, Notion, LINE) | 24 | 24 | 0 | 0 | 0 | planned |
-| `B61` | E3 Memory Store (pgvector/Fake), Scopes & Embedding Providers | 27 | 27 | 0 | 0 | 0 | planned |
-| `B62` | E3 Thai-Aware Chunking & Resumable Ingestion Pipeline | 21 | 21 | 0 | 0 | 0 | planned |
-| `B63` | E3 Hybrid Retrieval (BM25 + RRF + MMR) & User Memory Policy | 25 | 25 | 0 | 0 | 0 | planned |
-| `B64` | E3 MemoryService Facade & 4 Memory/Knowledge Tools | 19 | 19 | 0 | 0 | 0 | planned |
+| `B51` | E0 Stage 1 Docs, Contracts Pt1 & Migrations 0009-0013 | 33 | 0 | 33 | 0 | 0 | complete |
+| `B52` | E0 Contracts Pt2, DB Models, Migrations 0015-0020 & Seeds | 47 | 0 | 47 | 0 | 0 | complete |
+| `B53` | E0 DB Repositories (21 repos + unit tests) | 23 | 0 | 23 | 0 | 0 | complete |
+| `B54` | E1 Connectors Core, OAuth Flow & Encrypted Vault | 34 | 0 | 34 | 0 | 0 | complete |
+| `B55` | E1 MCP Client, Sandboxed Stdio/HTTP/SSE & Rug-Pull Health | 21 | 0 | 21 | 0 | 0 | complete |
+| `B58` | E1 Connectors Pt1 (Gmail, Google Calendar, Google Drive, Slack) | 32 | 0 | 32 | 0 | 0 | complete |
+| `B59` | E1 Connectors Pt2 (GitHub, Notion, LINE) | 24 | 0 | 24 | 0 | 0 | complete |
+| `B61` | E3 Memory Store (pgvector/Fake), Scopes & Embedding Providers | 27 | 0 | 27 | 0 | 0 | complete |
+| `B62` | E3 Thai-Aware Chunking & Resumable Ingestion Pipeline | 21 | 0 | 21 | 0 | 0 | complete |
+| `B63` | E3 Hybrid Retrieval (BM25 + RRF + MMR) & User Memory Policy | 25 | 0 | 25 | 0 | 0 | complete |
+| `B64` | E3 MemoryService Facade & 4 Memory/Knowledge Tools | 19 | 0 | 19 | 0 | 0 | complete |
 | `B65` | E6 Scheduler Core (TZ/DST Cron, SKIP LOCKED Runner, Misfire) | 19 | 19 | 0 | 0 | 0 | planned |
 | `B66` | E6 Trigger Registry, Safe Event DSL, Webhook/Email/Connector Triggers | 15 | 15 | 0 | 0 | 0 | planned |
 | `B67` | E6 Schedule Tools (create/list/cancel) & Scheduler/Trigger Workers | 16 | 16 | 0 | 0 | 0 | planned |
-| `B68` | E2 Skills Manifest, Security Validator & ed25519 Signing | 14 | 14 | 0 | 0 | 0 | planned |
-| `B69` | E2 Skills Loader, Matcher, Installer, Sandbox Sync & 2 Tools | 18 | 18 | 0 | 0 | 0 | planned |
-| `B70` | E2 10 Builtin Skills & Inspector/Preview/Thai Helper Scripts | 20 | 20 | 0 | 0 | 0 | planned |
-| `B71` | E4 Docgen Common (Themes/Thai Fonts/Layout) & PPTX Builder/Validator | 28 | 28 | 0 | 0 | 0 | planned |
-| `B72` | E4 Docgen DOCX (TOC/Citations) & XLSX (Formulas/Calc Validator) | 26 | 26 | 0 | 0 | 0 | planned |
-| `B73` | E4 Docgen PDF (Thai Shaping/HTML Print) & Matplotlib/Plotly Charts | 21 | 21 | 0 | 0 | 0 | planned |
-| `B74` | E4 Docgen Single-File HTML Reports, Thumbnails & Converter | 10 | 10 | 0 | 0 | 0 | planned |
-| `B75` | E4 Docgen & Image Tools Pt1 + Image Providers & Moderation | 42 | 42 | 0 | 0 | 0 | planned |
-| `B76` | E4 Media/Audio/Video/Data Tools Pt2 + STT/TTS Providers & Email Send | 42 | 42 | 0 | 0 | 0 | planned |
+| `B68` | E2 Skills Manifest, Security Validator & ed25519 Signing | 14 | 0 | 14 | 0 | 0 | complete |
+| `B69` | E2 Skills Loader, Matcher, Installer, Sandbox Sync & 2 Tools | 18 | 0 | 18 | 0 | 0 | complete |
+| `B70` | E2 10 Builtin Skills & Inspector/Preview/Thai Helper Scripts | 20 | 0 | 20 | 0 | 0 | complete |
+| `B71` | E4 Docgen Common (Themes/Thai Fonts/Layout) & PPTX Builder/Validator | 28 | 0 | 28 | 0 | 0 | complete |
+| `B72` | E4 Docgen DOCX (TOC/Citations) & XLSX (Formulas/Calc Validator) | 26 | 0 | 26 | 0 | 0 | complete |
+| `B73` | E4 Docgen PDF (Thai Shaping/HTML Print) & Matplotlib/Plotly Charts | 21 | 0 | 21 | 0 | 0 | complete |
+| `B74` | E4 Docgen Single-File HTML Reports, Thumbnails & Converter | 10 | 0 | 10 | 0 | 0 | complete |
+| `B75` | E4 Docgen & Image Tools Pt1 + Image Providers & Moderation | 42 | 0 | 42 | 0 | 0 | complete |
+| `B76` | E4 Media/Audio/Video/Data Tools Pt2 + STT/TTS Providers & Email Send | 42 | 0 | 42 | 0 | 0 | complete |
 | `B77` | E7 Agent DAG Orchestration & Wide Research Map-Reduce | 16 | 16 | 0 | 0 | 0 | planned |
 | `B78` | E7 Agent Quality Self-Check, Citation/Fact Guard & Thai-EN Check | 14 | 14 | 0 | 0 | 0 | planned |
 | `B79` | E7 Agent Safety Moderation, PolicyEngine, PII Guard & Egress Audit | 9 | 9 | 0 | 0 | 0 | planned |
 | `B80` | E7 Learning Loop (Feedback/A-B/Regression) & Long-Horizon Wake/Sleep | 20 | 20 | 0 | 0 | 0 | planned |
 | `B81` | E7 12 Builtin Task Templates, Modes Ext, Prompts & Pack Flows | 29 | 29 | 0 | 0 | 0 | planned |
-| `B82` | E5 8 Browser Extension Tools (Tabs/Upload/Download/RequestTakeover) | 31 | 31 | 0 | 0 | 0 | planned |
-| `B83` | E5 Toolserver Live Display, X11VNC/noVNC, Input Injector & CAPTCHA | 18 | 18 | 0 | 0 | 0 | planned |
-| `B84` | E5 Toolserver Recordings, Profile Vault, Takeover Gateway & Sync Worker | 16 | 16 | 0 | 0 | 0 | planned |
+| `B82` | E5 8 Browser Extension Tools (Tabs/Upload/Download/RequestTakeover) | 31 | 0 | 31 | 0 | 0 | complete |
+| `B83` | E5 Toolserver Live Display, X11VNC/noVNC, Input Injector & CAPTCHA | 18 | 0 | 18 | 0 | 0 | complete |
+| `B84` | E5 Toolserver Recordings, Profile Vault, Takeover Gateway & Sync Worker | 16 | 0 | 16 | 0 | 0 | complete |
 | `B85` | API & Worker E1/E2/E3 (Connectors/MCP/Skills/Memory/Knowledge) | 14 | 14 | 0 | 0 | 0 | planned |
 | `B86` | API & Worker E5/E6/E7 (Schedules/Triggers/Templates/Feedback/Takeover) | 16 | 16 | 0 | 0 | 0 | planned |
 | `B87` | API Middleware & Auth Ext (PlanLimits/Idempotency/Maintenance/CSRF/Device) | 8 | 8 | 0 | 0 | 0 | planned |
@@ -105,23 +105,23 @@
 | `B89` | E10 Notifications Engine, 6 Channels, th/en Templates & Worker | 35 | 35 | 0 | 0 | 0 | planned |
 | `B90` | E10 Platform Flags, Outbound Webhooks, Kill Switch, Status & Workers | 40 | 40 | 0 | 0 | 0 | planned |
 | `B91` | E10 Retention/PDPA Hard-Delete, Export Builder, Privacy Router & Worker | 17 | 17 | 0 | 0 | 0 | planned |
-| `B92` | E8-basic Orgs, RBAC Matrix, PolicyEvaluator, Workspaces & BYOK | 23 | 23 | 0 | 0 | 0 | planned |
+| `B92` | E8-basic Orgs, RBAC Matrix, PolicyEvaluator, Workspaces & BYOK | 23 | 0 | 23 | 0 | 0 | complete |
 | `B93` | E8-basic Org Context Middleware & Org/Member/Invite/Policy/Workspace API | 12 | 12 | 0 | 0 | 0 | planned |
-| `B98` | E12-web-ui @agent/ui Core/Tokens/Storybook & Components Batch 1 | 49 | 49 | 0 | 0 | 0 | planned |
-| `B99` | E12-web-ui @agent/ui Components Batch 2 (Accordion..Chip) | 36 | 36 | 0 | 0 | 0 | planned |
-| `B100` | E12-web-ui @agent/ui Components Batch 3 (Combobox..Kbd) | 34 | 34 | 0 | 0 | 0 | planned |
-| `B101` | E12-web-ui @agent/ui Components Batch 4 (Menu..Slider) | 31 | 31 | 0 | 0 | 0 | planned |
-| `B102` | E12-web-ui @agent/ui Components Batch 5 (Spinner..VirtualList) | 32 | 32 | 0 | 0 | 0 | planned |
-| `B104` | E12-web-ui Web Stores, 7-Locale i18n, Libs & 13 Custom Hooks | 46 | 46 | 0 | 0 | 0 | planned |
-| `B105` | E12-web-ui Web Connectors/MCP & Skills Pages + Components | 26 | 26 | 0 | 0 | 0 | planned |
-| `B106` | E12-web-ui Web Memory/Knowledge, Schedules & Templates Pages + Components | 33 | 33 | 0 | 0 | 0 | planned |
-| `B107` | E12-web-ui Web Onboarding, Org, Notifications, Privacy & Status Pages | 31 | 31 | 0 | 0 | 0 | planned |
-| `B108` | E12-web-ui Web Takeover Page + Chat & Computer Extensions | 26 | 26 | 0 | 0 | 0 | planned |
-| `B126` | E16 Eval Graders (10), Suites (8), Rubrics (7), Datasets & 9 Fake Servers | 61 | 61 | 0 | 0 | 0 | planned |
-| `B127` | E16 Eval YAML Tasks Pt1 (E001-E050) | 50 | 50 | 0 | 0 | 0 | planned |
-| `B128` | E16 Eval YAML Tasks Pt2 (E051-E088, E091-E100) | 48 | 48 | 0 | 0 | 0 | planned |
-| `B129` | E16 Integration (15), Security (9), Chaos (2), Load (1) & Playwright E2E (8) | 35 | 35 | 0 | 0 | 0 | planned |
-| `B130` | E16 Extension Developer Guides, Ops Runbooks & Security Docs (14 files) | 14 | 14 | 0 | 0 | 0 | planned |
+| `B98` | E12-web-ui @agent/ui Core/Tokens/Storybook & Components Batch 1 | 49 | 0 | 49 | 0 | 0 | complete |
+| `B99` | E12-web-ui @agent/ui Components Batch 2 (Accordion..Chip) | 36 | 0 | 36 | 0 | 0 | complete |
+| `B100` | E12-web-ui @agent/ui Components Batch 3 (Combobox..Kbd) | 34 | 0 | 34 | 0 | 0 | complete |
+| `B101` | E12-web-ui @agent/ui Components Batch 4 (Menu..Slider) | 31 | 0 | 31 | 0 | 0 | complete |
+| `B102` | E12-web-ui @agent/ui Components Batch 5 (Spinner..VirtualList) | 32 | 0 | 32 | 0 | 0 | complete |
+| `B104` | E12-web-ui Web Stores, 7-Locale i18n, Libs & 13 Custom Hooks | 46 | 0 | 46 | 0 | 0 | complete |
+| `B105` | E12-web-ui Web Connectors/MCP & Skills Pages + Components | 26 | 0 | 26 | 0 | 0 | complete |
+| `B106` | E12-web-ui Web Memory/Knowledge, Schedules & Templates Pages + Components | 33 | 0 | 33 | 0 | 0 | complete |
+| `B107` | E12-web-ui Web Onboarding, Org, Notifications, Privacy & Status Pages | 31 | 0 | 31 | 0 | 0 | complete |
+| `B108` | E12-web-ui Web Takeover Page + Chat & Computer Extensions | 26 | 0 | 26 | 0 | 0 | complete |
+| `B126` | E16 Eval Graders (10), Suites (8), Rubrics (7), Datasets & 9 Fake Servers | 61 | 0 | 61 | 0 | 0 | complete |
+| `B127` | E16 Eval YAML Tasks Pt1 (E001-E050) | 50 | 0 | 50 | 0 | 0 | complete |
+| `B128` | E16 Eval YAML Tasks Pt2 (E051-E088, E091-E100) | 48 | 0 | 48 | 0 | 0 | complete |
+| `B129` | E16 Integration (15), Security (9), Chaos (2), Load (1) & Playwright E2E (8) | 35 | 26 | 9 | 0 | 0 | in_progress |
+| `B130` | E16 Extension Developer Guides, Ops Runbooks & Security Docs (14 files) | 14 | 0 | 14 | 0 | 0 | complete |
 
 ## Deferred / Skipped Batch Slots (`25` Slots)
 
