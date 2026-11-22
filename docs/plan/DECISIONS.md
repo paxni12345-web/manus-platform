@@ -89,11 +89,12 @@
   - ขยาย `scripts/check_manifest.py` ให้โหลดทั้งสองไฟล์รวมเป็นกราฟเดียว ตรวจ duplicate/broken dep/cycles/layer hierarchy (รวมชั้น `ui`, `docgen`, `orgs`, `connectors`, `memory`, `notifications`, `platform`, `scheduler`, `skills` และกฎ `tools` / `ui`) และรองรับ batch IDs 3 หลัก (`B\d{2,3}` สำหรับ `B100`–`B130`) ใน `docs/plan/PROGRESS.md` รวมทั้งหมด `2,410` tracked files
 
 ### ADR-015: Confirmed Ext2 Scope (12 Packs), Default-OFF Feature Flags & Live Gate Waiver (Confirmed)
-- **สถานะ**: ยืนยันแล้วใน Stage 1 (รอผู้ใช้ยืนยันรายชื่อ 30 connectors และความชัดเจน 4 channels ก่อนเริ่มเขียนโค้ด `B467`)
+- **สถานะ**: ยืนยันแล้ว (Confirmed ทั้ง `(ก)` 30 connectors + `stripe` RO + approval ทุก action เขียน/ส่ง/จ่าย, `(ข)` 4 channels ใช้ `discord` แทน `slack`, `(ค)` `E27` 113 ไฟล์ + เริ่ม `B467`)
 - **การตัดสินใจ**:
-  - **เป้าหมายผู้ใช้ไทยทั่วไป (ไม่ขายองค์กร)**: เลือก **12 Packs** (`44` active batches: `B466` Stage 1 + `43` implementation/test batches, **`1,816` ไฟล์ใหม่**, `~138,374` est. LOC) ตามลำดับสร้าง Layer A (`E30`, `E37`, `E31`, `E39`) → Layer B (`E32`, `E34`) → Layer C (`E17` 30 ตัว, `E28` `groq`/`fireworks`/`freemodel_gateway`/`openrouter`, `E25` `web_widget`/`line_oa`/`telegram`/`slack`, `E38`, `E27` th/en + 36 docs + 40 templates + 12 examples, `E29` QA/evals/tests/CI)
+  - **เป้าหมายผู้ใช้ไทยทั่วไป (ไม่ขายองค์กร)**: เลือก **12 Packs** (`44` active batches: `B466` Stage 1 + `43` implementation/test batches, **`1,816` ไฟล์ใหม่**, `~138,374` est. LOC) ตามลำดับสร้าง Layer A (`E30`, `E37`, `E31`, `E39`) → Layer B (`E32`, `E34`) → Layer C (`E17` 30 ตัว โดย `stripe` เป็น `mode=ro` และทำกลุ่มไม่ได้ใช้ท้ายสุด `B143`, `E28` `groq`/`fireworks`/`freemodel_gateway`/`openrouter`, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E38`, `E27` th/en + 36 docs + 40 templates + 12 examples, `E29` QA/evals/tests/CI)
+  - **Contract-First Batch Placement**: ย้าย contract หลักของ `E30`/`E37`/`E39`/`E25` (`packages/contracts/{verify,security_ext2,costplan,channels}.py` + unit tests) มาอยู่ batch แรกของแต่ละ pack (`B467`, `B611`, `B673`, `B239`) เพื่อให้ทุก batch build/test ได้ในตัวเอง
   - **Deferred Scope (11 Packs + Scoped Exclusions)**: เลื่อน `E18`, `E19`, `E20`, `E21`, `E22`, `E23`, `E24`, `E26`, `E33`, `E35`, `E36` รวมทั้ง Terraform/Helm และ **6 ไฟล์ `apps/admin/*`** (`E25`/`E30`/`E37`); แยก `E39 costplan` ให้เกาะ Phase 1 `usage_ledger` และ `cost_estimates` โดยไม่พึ่ง `E9` (`credit_ledger`) ที่ยังเลื่อนอยู่
-  - **Live Gate Waiver & Default-OFF Flags**: ยอมรับ Waiver สำหรับ live Docker/LLM/pilot gates ที่ค้างจาก Base/Ext1 เพื่อให้สร้าง Ext2 ต่อได้ แต่ **feature flag ใหม่ทุกตัวต้องเริ่มต้นเป็น `False` เสมอ** จนกว่าจะผ่าน Live Gate และ Per-Pack Acceptance Checklist ครบ
+  - **Live Gate Waiver & Default-OFF Flags**: ยอมรับ Waiver สำหรับ live Docker/LLM/pilot gates ที่ค้างจาก Base/Ext1 เพื่อให้สร้าง Ext2 ต่อได้ แต่ **feature flag ใหม่ทุกตัว (`ext2_*`) ต้องเริ่มต้นเป็น `False` เสมอ** จนกว่าจะผ่าน Live Gate และ Per-Pack Acceptance Checklist ครบ
 
 ### ADR-016: Nested Manifest Path Normalization & Package Markers (Confirmed)
 - **สถานะ**: ยืนยันแล้ว (Confirmed ตามคำสั่งผู้ใช้)

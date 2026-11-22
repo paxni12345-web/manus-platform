@@ -14,8 +14,8 @@
 | หมวด | รายการที่ใช้งานจริงใน Ext2 | ข้อบังคับก่อนเขียนโค้ด & เปิดใช้งาน |
 |---|---|---|
 | **LLM Providers (`E28`)** | `groq`, `fireworks`, `freemodel_gateway`, `openrouter` (+ base `anthropic`, `gemini`) | ตรวจเอกสาร API, Rate Limit, Zero-Retention policy, Data Usage ToS และราคาจากแหล่งทางการล่าสุดตอนเขียน `B263`; ห้ามฝัง API key ในโค้ด/เทสต์; รองรับ free-tier circuit breaker |
-| **Chat Channels (`E25`)** | `web_widget`, `line_oa`, `telegram`, `slack` (+ `E38 line_ext`) | ตรวจ webhook signature header/algorithm, payload size limits, rate limit, LIFF ID token verification และ group policy ตามเอกสารทางการล่าสุดตอนเขียน `B248`/`B649` |
-| **Spec Connectors (`E17`)** | 30 connectors (`shopee`, `lazada`, `flowaccount`, `peak_accounting`, `omise`, `two_c_two_p` ฯลฯ) | ขอ OAuth scopes ระดับ read-only ขั้นต่ำก่อนเสมอ; fixture `recorded.json` ต้อง sanitize 100% ปราศจากข้อมูลลูกค้า/token จริง |
+| **Chat Channels (`E25`)** | `web_widget`, `line_oa`, `telegram`, `discord` (+ `E38 line_ext`) | ตรวจ webhook signature header/algorithm (HMAC/Ed25519), payload size limits, rate limit, LIFF ID token verification และ group policy ตามเอกสารทางการล่าสุดตอนเขียน `B248`/`B649` |
+| **Spec Connectors (`E17`)** | 30 connectors (`stripe` read-only `mode=ro`; `shopee`, `lazada`, `flowaccount`, `peak_accounting`, `omise`, `two_c_two_p` ฯลฯ) | ขอ OAuth scopes ระดับ read-only ขั้นต่ำก่อนเสมอ; ทุก tool เขียน/ส่ง/จ่ายเงินต้องผ่าน approval; fixture `recorded.json` ต้อง sanitize 100% ปราศจากข้อมูลลูกค้า/token จริง |
 
 ## 3. ข้อห้ามเชิงวิชาชีพและกฎหมาย (Rule #24)
 - **Thai Forms (`packages/thai/forms/*`)**: ทุกแม่แบบ 30 แบบและ `thai_form_render` **ต้องแสดงข้อความจำกัดความรับผิด** (`disclaimer.py`: *"เป็นเครื่องมือช่วยเตรียมเอกสาร ไม่ใช่คำปรึกษากฎหมายหรือภาษี"*) เสมอ ห้ามลงนามอิเล็กทรอนิกส์ ยื่นแบบกรมสรรพากร หรือส่งข้อมูลแทนผู้ใช้

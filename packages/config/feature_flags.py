@@ -52,6 +52,18 @@ _BUILTIN_FLAGS: Final[frozenset[str]] = frozenset(
         "ext_notifications",
         "ext_pdpa",
         "ext_orgs",
+        "ext2_verify",
+        "ext2_security_taint",
+        "ext2_policy_lang",
+        "ext2_costplan",
+        "ext2_context",
+        "ext2_browser",
+        "ext2_spec_connectors",
+        "ext2_llm_cascade",
+        "ext2_channels",
+        "ext2_thai",
+        "ext2_line_ext",
+        "ext2_templates",
     }
 )
 _TRUE_VALUES: Final[frozenset[str]] = frozenset({"1", "true", "yes", "on"})
@@ -102,6 +114,18 @@ class FeatureFlags(BaseModel):
     ext_notifications: bool = False
     ext_pdpa: bool = False
     ext_orgs: bool = False
+    ext2_verify: bool = False
+    ext2_security_taint: bool = False
+    ext2_policy_lang: bool = False
+    ext2_costplan: bool = False
+    ext2_context: bool = False
+    ext2_browser: bool = False
+    ext2_spec_connectors: bool = False
+    ext2_llm_cascade: bool = False
+    ext2_channels: bool = False
+    ext2_thai: bool = False
+    ext2_line_ext: bool = False
+    ext2_templates: bool = False
     overrides: dict[str, bool] = Field(default_factory=dict)
 
     def is_enabled(self, flag_name: str, *, mode: TaskMode | None = None) -> bool:
@@ -176,7 +200,7 @@ class FeatureFlags(BaseModel):
             **{
                 flag: f"FEATURE_{flag.upper()}_ENABLED"
                 for flag in _BUILTIN_FLAGS
-                if flag.startswith("ext_")
+                if flag.startswith(("ext_", "ext2_"))
             },
         }
         kwargs: dict[str, bool] = {}

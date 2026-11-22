@@ -73,3 +73,34 @@ def test_feature_flags_from_env_db_overrides_and_task_mode() -> None:
 
     with pytest.raises(ValueError, match="FEATURE_BROWSER_ENABLED"):
         FeatureFlags.from_env(environ={"FEATURE_BROWSER_ENABLED": "maybe"})
+
+
+def test_ext2_feature_flags_default_off_and_env_override() -> None:
+    """All 12 Ext2 feature flags default to False and toggle via env/DB overrides."""
+    flags = FeatureFlags()
+    ext2_names = (
+        "ext2_verify",
+        "ext2_security_taint",
+        "ext2_policy_lang",
+        "ext2_costplan",
+        "ext2_context",
+        "ext2_browser",
+        "ext2_spec_connectors",
+        "ext2_llm_cascade",
+        "ext2_channels",
+        "ext2_thai",
+        "ext2_line_ext",
+        "ext2_templates",
+    )
+    for name in ext2_names:
+        assert getattr(flags, name) is False
+        assert flags.is_enabled(name) is False
+
+    enabled = FeatureFlags.from_env(
+        environ={"FEATURE_EXT2_VERIFY_ENABLED": "true"},
+        db_overrides={"ext2_channels": True},
+    )
+    assert enabled.ext2_verify is True
+    assert enabled.is_enabled("ext2_verify") is True
+    assert enabled.ext2_channels is True
+    assert enabled.ext2_thai is False

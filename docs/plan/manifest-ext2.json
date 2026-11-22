@@ -86,8 +86,8 @@
     "B133": 40,
     "B138": 40,
     "B143": 40,
-    "B239": 38,
-    "B244": 22,
+    "B239": 40,
+    "B244": 20,
     "B248": 29,
     "B259": 52,
     "B263": 17,
@@ -97,10 +97,10 @@
     "B459": 49,
     "B463": 19,
     "B466": 13,
-    "B467": 43,
+    "B467": 45,
     "B479": 30,
     "B482": 30,
-    "B485": 14,
+    "B485": 12,
     "B489": 10,
     "B490": 38,
     "B492": 50,
@@ -112,9 +112,9 @@
     "B539": 37,
     "B551": 80,
     "B557": 80,
-    "B611": 33,
+    "B611": 35,
     "B618": 49,
-    "B624": 13,
+    "B624": 11,
     "B629": 60,
     "B632": 60,
     "B635": 81,
@@ -123,8 +123,8 @@
     "B660": 60,
     "B665": 60,
     "B669": 60,
-    "B673": 27,
-    "B679": 17,
+    "B673": 29,
+    "B679": 15,
     "B683": 10
   },
   "files": [
@@ -1139,7 +1139,7 @@
       "module": "ext2-connectors_ext",
       "kind": "config_doc_asset",
       "pack": "E17",
-      "purpose": "Stripe spec definition",
+      "purpose": "Stripe (read-only mode=ro) spec definition",
       "depends_on": [],
       "public_interface": "-",
       "test_file": null,
@@ -1154,7 +1154,7 @@
       "module": "ext2-connectors_ext",
       "kind": "source",
       "pack": "E17",
-      "purpose": "Stripe response/pagination/hook tools",
+      "purpose": "Stripe (read-only mode=ro) response/pagination/hook tools",
       "depends_on": [
         "packages/connectors/spec_engine/connector.py",
         "packages/connectors/spec_engine/schema.py",
@@ -1173,7 +1173,7 @@
       "module": "ext2-connectors_ext",
       "kind": "config_doc_asset",
       "pack": "E17",
-      "purpose": "Stripe sanitized HTTP fixtures",
+      "purpose": "Stripe (read-only mode=ro) sanitized HTTP fixtures",
       "depends_on": [],
       "public_interface": "-",
       "test_file": null,
@@ -1188,7 +1188,7 @@
       "module": "ext2-tests",
       "kind": "test",
       "pack": "E17",
-      "purpose": "Unit tests for Stripe spec connector",
+      "purpose": "Unit tests for Stripe (read-only mode=ro) spec connector",
       "depends_on": [
         "packages/connectors_ext/stripe/tools.py"
       ],
@@ -3083,69 +3083,69 @@
       "status": "planned"
     },
     {
-      "path": "packages/channels/adapters/slack/adapter.py",
+      "path": "packages/channels/adapters/discord/adapter.py",
       "layer": "channels",
       "module": "ext2-channels",
       "kind": "source",
       "pack": "E25",
-      "purpose": "Slack Events channel adapter",
+      "purpose": "Discord Interactions channel adapter",
       "depends_on": [
         "packages/channels/base.py",
         "packages/contracts/channels.py",
         "packages/thai/nlp/line_breaks.py"
       ],
       "public_interface": "-",
-      "test_file": "tests/unit/channels/adapters/slack/test_adapter.py",
+      "test_file": "tests/unit/channels/adapters/discord/test_adapter.py",
       "no_test_reason": null,
       "batch": "B248",
       "est_loc": 120,
       "status": "planned"
     },
     {
-      "path": "packages/channels/adapters/slack/formatter.py",
+      "path": "packages/channels/adapters/discord/formatter.py",
       "layer": "channels",
       "module": "ext2-channels",
       "kind": "source",
       "pack": "E25",
-      "purpose": "Slack Events message formatter",
+      "purpose": "Discord Interactions message formatter",
       "depends_on": [
         "packages/channels/base.py",
         "packages/contracts/channels.py",
         "packages/thai/nlp/line_breaks.py"
       ],
       "public_interface": "-",
-      "test_file": "tests/unit/channels/adapters/slack/test_formatter.py",
+      "test_file": "tests/unit/channels/adapters/discord/test_formatter.py",
       "no_test_reason": null,
       "batch": "B248",
       "est_loc": 120,
       "status": "planned"
     },
     {
-      "path": "packages/channels/adapters/slack/signature.py",
+      "path": "packages/channels/adapters/discord/signature.py",
       "layer": "channels",
       "module": "ext2-channels",
       "kind": "source",
       "pack": "E25",
-      "purpose": "Slack Events webhook signature verifier",
+      "purpose": "Discord Interactions webhook signature verifier",
       "depends_on": [
         "packages/channels/base.py",
         "packages/contracts/channels.py",
         "packages/thai/nlp/line_breaks.py"
       ],
       "public_interface": "-",
-      "test_file": "tests/unit/channels/adapters/slack/test_signature.py",
+      "test_file": "tests/unit/channels/adapters/discord/test_signature.py",
       "no_test_reason": null,
       "batch": "B248",
       "est_loc": 120,
       "status": "planned"
     },
     {
-      "path": "packages/channels/adapters/slack/fixtures/payloads.json",
+      "path": "packages/channels/adapters/discord/fixtures/payloads.json",
       "layer": "channels",
       "module": "ext2-channels",
       "kind": "config_doc_asset",
       "pack": "E25",
-      "purpose": "Slack Events sanitized webhook payloads",
+      "purpose": "Discord Interactions sanitized webhook payloads",
       "depends_on": [],
       "public_interface": "-",
       "test_file": null,
@@ -3155,14 +3155,14 @@
       "status": "planned"
     },
     {
-      "path": "tests/unit/channels/adapters/slack/test_adapter.py",
+      "path": "tests/unit/channels/adapters/discord/test_adapter.py",
       "layer": "tests",
       "module": "ext2-tests",
       "kind": "test",
       "pack": "E25",
-      "purpose": "Adapter unit tests for Slack Events",
+      "purpose": "Adapter unit tests for Discord Interactions",
       "depends_on": [
-        "packages/channels/adapters/slack/adapter.py"
+        "packages/channels/adapters/discord/adapter.py"
       ],
       "public_interface": "-",
       "test_file": null,
@@ -3172,14 +3172,14 @@
       "status": "planned"
     },
     {
-      "path": "tests/unit/channels/adapters/slack/test_formatter.py",
+      "path": "tests/unit/channels/adapters/discord/test_formatter.py",
       "layer": "tests",
       "module": "ext2-tests",
       "kind": "test",
       "pack": "E25",
-      "purpose": "Formatter unit tests for Slack Events",
+      "purpose": "Formatter unit tests for Discord Interactions",
       "depends_on": [
-        "packages/channels/adapters/slack/formatter.py"
+        "packages/channels/adapters/discord/formatter.py"
       ],
       "public_interface": "-",
       "test_file": null,
@@ -3189,14 +3189,14 @@
       "status": "planned"
     },
     {
-      "path": "tests/unit/channels/adapters/slack/test_signature.py",
+      "path": "tests/unit/channels/adapters/discord/test_signature.py",
       "layer": "tests",
       "module": "ext2-tests",
       "kind": "test",
       "pack": "E25",
-      "purpose": "Signature unit tests for Slack Events",
+      "purpose": "Signature unit tests for Discord Interactions",
       "depends_on": [
-        "packages/channels/adapters/slack/signature.py"
+        "packages/channels/adapters/discord/signature.py"
       ],
       "public_interface": "-",
       "test_file": null,
@@ -3983,7 +3983,7 @@
       "public_interface": "-",
       "test_file": "tests/unit/contracts/test_channels.py",
       "no_test_reason": null,
-      "batch": "B244",
+      "batch": "B239",
       "est_loc": 120,
       "status": "planned"
     },
@@ -4000,7 +4000,7 @@
       "public_interface": "-",
       "test_file": null,
       "no_test_reason": "Test file",
-      "batch": "B244",
+      "batch": "B239",
       "est_loc": 90,
       "status": "planned"
     },
@@ -10124,7 +10124,7 @@
       "public_interface": "-",
       "test_file": "tests/unit/contracts/test_verify.py",
       "no_test_reason": null,
-      "batch": "B485",
+      "batch": "B467",
       "est_loc": 120,
       "status": "planned"
     },
@@ -10141,7 +10141,7 @@
       "public_interface": "-",
       "test_file": null,
       "no_test_reason": "Test file",
-      "batch": "B485",
+      "batch": "B467",
       "est_loc": 90,
       "status": "planned"
     },
@@ -20859,7 +20859,7 @@
       "public_interface": "-",
       "test_file": "tests/unit/contracts/test_security_ext2.py",
       "no_test_reason": null,
-      "batch": "B624",
+      "batch": "B611",
       "est_loc": 120,
       "status": "planned"
     },
@@ -20876,7 +20876,7 @@
       "public_interface": "-",
       "test_file": null,
       "no_test_reason": "Test file",
-      "batch": "B624",
+      "batch": "B611",
       "est_loc": 90,
       "status": "planned"
     },
@@ -28795,7 +28795,7 @@
       "public_interface": "-",
       "test_file": "tests/unit/contracts/test_costplan.py",
       "no_test_reason": null,
-      "batch": "B679",
+      "batch": "B673",
       "est_loc": 120,
       "status": "planned"
     },
@@ -28812,7 +28812,7 @@
       "public_interface": "-",
       "test_file": null,
       "no_test_reason": "Test file",
-      "batch": "B679",
+      "batch": "B673",
       "est_loc": 90,
       "status": "planned"
     },

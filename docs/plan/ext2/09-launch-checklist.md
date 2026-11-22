@@ -47,7 +47,7 @@
    - [ ] Circuit breaker ของ free gateway ทำงานเมื่อ provider ล่ม; `key_pool` ไม่รั่ว key ลง log; `semantic_cache` ไม่รั่วข้ามผู้ใช้
 9. **`E25` Chat Channels (`ext2_channels_enabled`)**:
    - [ ] Migration `0023_channels` ผ่าน + PDPA delete/export ลบข้อมูลช่องทางครบ
-   - [ ] Webhook signature matrix (`web_widget`, `line_oa`, `telegram`, `slack`) ปฏิเสธลายเซ็นผิดด้วย 401 ก่อนอ่าน body ใหญ่ + กัน replay ซ้ำ 3 ครั้งได้งานเดียว + group policy ไม่ตอบเมื่อไม่ถูกเรียก
+   - [ ] Webhook signature matrix (`web_widget`, `line_oa`, `telegram`, `discord`) ปฏิเสธลายเซ็นผิดด้วย 401 ก่อนอ่าน body ใหญ่ + กัน replay ซ้ำ 3 ครั้งได้งานเดียว + group policy ไม่ตอบเมื่อไม่ถูกเรียก
 10. **`E38` Thai-First (`ext2_thai_enabled`, `ext2_line_ext_enabled`)**:
     - [ ] โจทย์ภาษาไทย 120 งาน (`evals/thai`) ผ่านเกณฑ์; แม่แบบ 30 แบบฟอนต์ไทยไม่เพี้ยนและมี `disclaimer.py` เสมอ
     - [ ] PromptPay QR (`promptpay_qr.py`) คำนวณ EMVCo CRC16 ตรงสเปกอ้างอิงและแสดงยืนยันยอดก่อนเสมอ; ตรวจบัตร 13 หลักไม่บันทึกค่าจริง

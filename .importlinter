@@ -78,3 +78,16 @@ source_modules =
 forbidden_modules =
     packages.agent_core
     apps
+
+[importlinter:contract:verify-blind-isolation]
+name = Blind verifier must never import agent execution loop, planner, reflector, runtime, or apps
+type = forbidden
+source_modules =
+    packages.agent_core.verify
+forbidden_modules =
+    packages.agent_core.loop
+    packages.agent_core.step_runner
+    packages.agent_core.planner
+    packages.agent_core.reflector
+    packages.agent_core.runtime
+    apps
