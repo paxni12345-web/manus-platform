@@ -1,0 +1,12 @@
+checker: pdf_text_extractable
+risk: low
+description: Verify PDF opens cleanly, page count matches, and text is extractable.
+default_criteria:
+  - id: pdf_text_extractable_default
+    text: PDF file is readable, meets page count bounds, and has selectable text.
+    checker: pdf_text_extractable
+    required: true
+    weight: 1.0
+    params:
+      min_pages: 1
+      min_chars: 1

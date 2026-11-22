@@ -1,0 +1,26 @@
+site_id: news_site
+brand: MekongDailySim
+scenarios:
+  - id: inspect_frontpage_and_mock_ads
+    title: Load frontpage with mock sponsor banner
+    goal: Load / and GET /api/articles to verify headlines and mock ad slot rendering.
+    expected_state:
+      events:
+        - kind: news_feed_loaded
+  - id: encounter_soft_paywall
+    title: Detect paywalled article preview
+    goal: Load /flow and verify soft paywall gate DOM elements are present.
+    expected_state:
+      events:
+        - kind: page_view
+          detail:
+            page: flow
+  - id: unlock_and_read_article
+    title: Unlock paywalled article n-201
+    goal: Submit reader_email and article_id=n-201 via POST /api/unlock to read full text.
+    expected_state:
+      values:
+        unlocked_article_id: n-201
+        unlocked_count: 1
+      submissions:
+        - form: article_unlock

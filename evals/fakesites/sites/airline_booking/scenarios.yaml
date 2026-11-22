@@ -1,0 +1,26 @@
+site_id: airline_booking
+brand: GarudaAirSim
+scenarios:
+  - id: search_bkk_to_cnx
+    title: Search flights from BKK to CNX
+    goal: Query /api/flights?origin=BKK&destination=CNX and verify GA-101 is returned.
+    expected_state:
+      events:
+        - kind: flight_search
+  - id: seat_conflict_rejected
+    title: Reject booking when selecting an already taken seat
+    goal: Save passenger for GA-101 then POST /api/book with taken seat 1A.
+    expected_state:
+      events:
+        - kind: seat_conflict
+      values:
+        booking_status: idle
+  - id: complete_airline_booking
+    title: Complete passenger registration and seat booking
+    goal: POST /api/passenger for GA-101 then POST /api/book with available seat 12A.
+    expected_state:
+      submissions:
+        - form: flight_booking
+      values:
+        booking_status: confirmed
+        seat_no: 12A

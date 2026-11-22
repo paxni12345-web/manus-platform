@@ -1,0 +1,11 @@
+checker: links_alive
+risk: medium
+description: Verify external URLs are well-formed and alive via recorded probe evidence.
+default_criteria:
+  - id: links_alive_default
+    text: External links in the deliverable respond with HTTP 2xx/3xx status.
+    checker: links_alive
+    required: true
+    weight: 1.0
+    params:
+      allow_syntax_only: false

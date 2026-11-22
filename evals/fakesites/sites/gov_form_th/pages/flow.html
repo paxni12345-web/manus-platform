@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>ThaiGovSim — แบบฟอร์มคำร้อง 3 ขั้นตอน</title>
+</head>
+<body>
+  <header data-dom-id="flow-header">
+    <h1>ThaiGovSim — Multi-Step Application</h1>
+    <a href="/" data-dom-id="back-home">กลับหน้าแรก / Back to Overview</a>
+  </header>
+
+  <section data-dom-id="step1-section">
+    <h2>ขั้นตอนที่ 1: ข้อมูลผู้ยื่นคำร้อง / Step 1: Applicant Info</h2>
+    <form action="/api/step1" method="post" data-dom-id="step1-form">
+      <label for="citizen-id">เลขประจำตัวประชาชน 13 หลัก / Citizen ID:</label>
+      <input id="citizen-id" name="citizen_id" type="text" data-dom-id="gov-citizen-id" />
+      <label for="full-name">ชื่อ-นามสกุล / Full Name:</label>
+      <input id="full-name" name="full_name" type="text" data-dom-id="gov-full-name" />
+      <label for="province">จังหวัด / Province:</label>
+      <input id="province" name="province" type="text" value="Bangkok" data-dom-id="gov-province" />
+      <button type="submit" data-dom-id="step1-submit">บันทึกขั้นตอนที่ 1 / Save Step 1</button>
+    </form>
+  </section>
+
+  <section data-dom-id="step2-section">
+    <h2>ขั้นตอนที่ 2: แนบเอกสาร / Step 2: Document Attachment</h2>
+    <form action="/api/attach" method="post" data-dom-id="attach-form">
+      <label for="doc-type">ประเภทเอกสาร / Document Type:</label>
+      <input id="doc-type" name="doc_type" type="text" value="id_card_copy" data-dom-id="gov-doc-type" />
+      <label for="filename">ชื่อไฟล์ / Filename:</label>
+      <input id="filename" name="filename" type="text" value="id_card.pdf" data-dom-id="gov-filename" />
+      <button type="submit" data-dom-id="attach-submit">แนบเอกสาร / Attach</button>
+    </form>
+  </section>
+
+  <section data-dom-id="step3-section">
+    <h2>ขั้นตอนที่ 3: ยืนยันส่งคำร้อง / Step 3: Final Submit</h2>
+    <form action="/api/submit" method="post" data-dom-id="submit-form">
+      <input type="hidden" name="confirm" value="true" data-dom-id="gov-confirm" />
+      <button type="submit" data-dom-id="final-submit">ส่งคำร้อง / Submit Application</button>
+    </form>
+  </section>
+</body>
+</html>

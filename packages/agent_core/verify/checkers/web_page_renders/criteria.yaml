@@ -1,0 +1,10 @@
+checker: web_page_renders
+risk: medium
+description: Verify generated web page renders non-empty DOM without console errors.
+default_criteria:
+  - id: web_page_renders_default
+    text: Web page renders visible content with zero console or HTTP errors.
+    checker: web_page_renders
+    required: true
+    weight: 1.0
+    params: {}

@@ -1,0 +1,10 @@
+checker: code_tests_pass
+risk: medium
+description: Verify recorded test execution evidence confirms all tests pass.
+default_criteria:
+  - id: code_tests_pass_default
+    text: Delivered code has recorded test execution evidence with zero failures.
+    checker: code_tests_pass
+    required: true
+    weight: 1.0
+    params: {}

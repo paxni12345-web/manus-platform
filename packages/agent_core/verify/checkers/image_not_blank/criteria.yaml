@@ -1,0 +1,12 @@
+checker: image_not_blank
+risk: low
+description: Verify image file is valid, meets minimum dimensions, and is not blank.
+default_criteria:
+  - id: image_not_blank_default
+    text: Generated image is valid, non-blank, and meets minimum resolution.
+    checker: image_not_blank
+    required: true
+    weight: 1.0
+    params:
+      min_width: 16
+      min_height: 16

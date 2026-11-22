@@ -1,0 +1,11 @@
+checker: html_links_valid
+risk: low
+description: Verify internal HTML links, fragments, and local asset references resolve.
+default_criteria:
+  - id: html_links_valid_default
+    text: All internal links, anchor fragments, and local assets in HTML resolve cleanly.
+    checker: html_links_valid
+    required: true
+    weight: 1.0
+    params:
+      disallow_empty_hash: true

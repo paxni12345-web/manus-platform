@@ -11,7 +11,7 @@ layers =
     apps.api | apps.worker | apps.cli
     packages.agent_core
     packages.skills
-    packages.tools | packages.context
+    packages.tools | packages.context | packages.billing
     packages.docgen | packages.connectors | packages.memory | packages.sandbox | packages.llm
     packages.notifications
     packages.orgs | packages.platform | packages.scheduler

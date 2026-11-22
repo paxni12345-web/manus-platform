@@ -1,0 +1,11 @@
+checker: csv_schema_match
+risk: low
+description: Verify CSV matches required columns, types, and has no broken rows.
+default_criteria:
+  - id: csv_schema_match_default
+    text: CSV file matches expected schema, column types, and has consistent row widths.
+    checker: csv_schema_match
+    required: true
+    weight: 1.0
+    params:
+      min_rows: 1

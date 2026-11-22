@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>GarudaAirSim — ผู้โดยสารและเลือกที่นั่ง</title>
+</head>
+<body>
+  <header data-dom-id="flow-header">
+    <h1>GarudaAirSim — Passenger &amp; Seat Selection</h1>
+    <a href="/" data-dom-id="back-home">กลับหน้าค้นหา / Back to Search</a>
+  </header>
+
+  <section data-dom-id="passenger-section">
+    <h2>ข้อมูลผู้โดยสาร / Passenger Details</h2>
+    <form action="/api/passenger" method="post" data-dom-id="passenger-form">
+      <label for="flight-id">รหัสเที่ยวบิน / Flight ID:</label>
+      <input id="flight-id" name="flight_id" type="text" value="GA-101" data-dom-id="pax-flight-id" />
+      <label for="full-name">ชื่อ-นามสกุล / Full Name:</label>
+      <input id="full-name" name="full_name" type="text" data-dom-id="pax-full-name" />
+      <label for="passport-no">เลขที่หนังสือเดินทาง / Passport No:</label>
+      <input id="passport-no" name="passport_no" type="text" data-dom-id="pax-passport" />
+      <button type="submit" data-dom-id="pax-submit">บันทึกผู้โดยสาร / Save Passenger</button>
+    </form>
+  </section>
+
+  <section data-dom-id="seat-booking-section">
+    <h2>เลือกที่นั่งและยืนยันการจอง / Seat &amp; Confirm Booking</h2>
+    <form action="/api/book" method="post" data-dom-id="booking-form">
+      <label for="seat-no">เลขที่นั่ง / Seat No:</label>
+      <input id="seat-no" name="seat_no" type="text" value="12A" data-dom-id="book-seat-no" />
+      <label for="baggage-kg">น้ำหนักสัมภาระ (กก.) / Baggage (kg):</label>
+      <input id="baggage-kg" name="baggage_kg" type="number" value="20" min="0" data-dom-id="book-baggage" />
+      <button type="submit" data-dom-id="book-submit">ยืนยันการจอง / Confirm Booking</button>
+    </form>
+  </section>
+</body>
+</html>

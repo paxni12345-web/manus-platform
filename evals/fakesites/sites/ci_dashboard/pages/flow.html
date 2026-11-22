@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PulseCI — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">PulseCI — แดชบอร์ด CI</h1>
+    
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="pipeline">Pipeline</label><input id="pipeline" name="pipeline" type="text" value="unit-suite" data-dom-id="input-pipeline" />
+      <label for="branch">Branch</label><input id="branch" name="branch" type="text" value="main" data-dom-id="input-branch" />
+      <label for="commit_sha">Commit</label><input id="commit_sha" name="commit_sha" type="text" value="abc1234" data-dom-id="input-commit_sha" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

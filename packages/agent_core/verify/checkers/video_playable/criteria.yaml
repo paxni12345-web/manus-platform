@@ -1,0 +1,12 @@
+checker: video_playable
+risk: medium
+description: Verify video container is valid and meets duration and resolution constraints.
+default_criteria:
+  - id: video_playable_default
+    text: Video output has valid container headers and meets resolution/duration limits.
+    checker: video_playable
+    required: true
+    weight: 1.0
+    params:
+      min_width: 0
+      min_height: 0

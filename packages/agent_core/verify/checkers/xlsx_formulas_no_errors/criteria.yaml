@@ -1,0 +1,11 @@
+checker: xlsx_formulas_no_errors
+risk: low
+description: Verify XLSX workbook has no formula errors (#REF!, #DIV/0!, etc.).
+default_criteria:
+  - id: xlsx_formulas_no_errors_default
+    text: XLSX workbook contains no Excel formula errors or division-by-zero formulas.
+    checker: xlsx_formulas_no_errors
+    required: true
+    weight: 1.0
+    params:
+      require_formulas: false

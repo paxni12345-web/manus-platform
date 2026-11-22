@@ -1,0 +1,54 @@
+site_id: video_site
+brand: StreamLoom
+scenarios:
+  - name: normal_flow
+    description: Complete primary queue_video submission on StreamLoom.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      video_id: "vid-204"
+      quality: "1080p"
+      playlist: "Tutorials"
+    expected:
+      status: 200
+      submission_form: queue_video
+      event_kind: video_queued
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      video_id: "vid-101"
+      quality: "720p"
+      playlist: "Watch Later"
+    expected:
+      status: 200
+      submission_form: queue_video
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

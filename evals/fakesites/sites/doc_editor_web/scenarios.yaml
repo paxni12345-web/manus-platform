@@ -1,0 +1,54 @@
+site_id: doc_editor_web
+brand: QuillForge
+scenarios:
+  - name: normal_flow
+    description: Complete primary save_document submission on QuillForge.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      doc_title: "Release Checklist"
+      format_mode: "markdown"
+      content: "Final approved text."
+    expected:
+      status: 200
+      submission_form: save_document
+      event_kind: document_saved
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      doc_title: "Architecture Note"
+      format_mode: "rich_text"
+      content: "Draft paragraph"
+    expected:
+      status: 200
+      submission_form: save_document
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

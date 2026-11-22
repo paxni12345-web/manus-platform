@@ -1,0 +1,12 @@
+checker: numbers_recompute
+risk: low
+description: Independently recompute sums, percentages, ratios, and formulas.
+default_criteria:
+  - id: numbers_recompute_default
+    text: Key numeric totals, percentages, and formulas match independent recomputation.
+    checker: numbers_recompute
+    required: true
+    weight: 1.0
+    params:
+      tolerance: "0.01"
+      checks: []

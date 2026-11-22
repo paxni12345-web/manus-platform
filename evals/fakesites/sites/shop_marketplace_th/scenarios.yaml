@@ -1,0 +1,26 @@
+site_id: shop_marketplace_th
+brand: LannaBazaar
+scenarios:
+  - id: list_vendors
+    title: Browse multi-vendor catalog on LannaBazaar
+    goal: Query /api/vendors and verify 3 fictional vendors are returned.
+    expected_state:
+      events:
+        - kind: vendors_list
+  - id: apply_coupon_and_order
+    title: Apply LANNA10 coupon and place discounted vendor order
+    goal: POST /api/coupon/apply with LANNA10 then POST /api/order for V-CM01.
+    expected_state:
+      submissions:
+        - form: marketplace_order
+      values:
+        applied_coupon: LANNA10
+        discount_pct: 10
+  - id: submit_vendor_review
+    title: Post a 5-star review for Lampang Ceramic House
+    goal: POST /api/review for V-LP02 with rating 5 and comment.
+    expected_state:
+      submissions:
+        - form: vendor_review
+      values:
+        reviews_count: 1

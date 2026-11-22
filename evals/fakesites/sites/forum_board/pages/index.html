@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SalaForum — Community Discussion Board</title>
+</head>
+<body>
+  <header data-dom-id="forum-header">
+    <h1>SalaForum</h1>
+    <p>Fictional regional discussion board for builders and travelers.</p>
+    <a href="/flow" data-dom-id="forum-nav-flow">Open Thread &amp; Reply</a>
+  </header>
+
+  <main data-dom-id="forum-thread-list">
+    <h2>Active Threads</h2>
+    <ul>
+      <li data-dom-id="forum-thread-t1">t-101: Best night train routes to Chiang Mai</li>
+      <li data-dom-id="forum-thread-t2">t-102: Offline-first SQLite sync patterns</li>
+      <li data-dom-id="forum-thread-t3">t-103: Homemade mango sticky rice ratios</li>
+    </ul>
+  </main>
+
+  <nav data-dom-id="forum-pagination">
+    <a href="/api/threads?page=1&amp;page_size=2" data-dom-id="forum-page-1">Page 1</a>
+    <a href="/api/threads?page=2&amp;page_size=2" data-dom-id="forum-next-page">Page 2</a>
+  </nav>
+</body>
+</html>

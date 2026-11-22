@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ForgeHub — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">ForgeHub — เว็บฝากโค้ดจำลอง</h1>
+    
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="repo">Repository</label><input id="repo" name="repo" type="text" value="core/engine" data-dom-id="input-repo" />
+      <label for="pr_number">PR #</label><input id="pr_number" name="pr_number" type="number" value="42" data-dom-id="input-pr_number" />
+      <label for="verdict">Review Verdict</label><input id="verdict" name="verdict" type="text" value="approve" data-dom-id="input-verdict" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

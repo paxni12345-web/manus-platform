@@ -1,0 +1,54 @@
+site_id: ci_dashboard
+brand: PulseCI
+scenarios:
+  - name: normal_flow
+    description: Complete primary trigger_build submission on PulseCI.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      pipeline: "release-check"
+      branch: "feat/e31"
+      commit_sha: "def5678"
+    expected:
+      status: 200
+      submission_form: trigger_build
+      event_kind: build_triggered
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      pipeline: "unit-suite"
+      branch: "main"
+      commit_sha: "abc1234"
+    expected:
+      status: 200
+      submission_form: trigger_build
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

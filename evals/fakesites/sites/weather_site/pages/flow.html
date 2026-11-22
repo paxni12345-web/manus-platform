@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SkyPulse — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">SkyPulse — เว็บพยากรณ์อากาศ</h1>
+    
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="city">City</label><input id="city" name="city" type="text" value="Bangkok" data-dom-id="input-city" />
+      <label for="unit">Unit</label><input id="unit" name="unit" type="text" value="celsius" data-dom-id="input-unit" />
+      <label for="days">Horizon Days</label><input id="days" name="days" type="number" value="3" data-dom-id="input-days" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

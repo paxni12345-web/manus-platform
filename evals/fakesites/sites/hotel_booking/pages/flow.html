@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AndamanStay — Room Reservation</title>
+</head>
+<body>
+  <header data-dom-id="booking-header">
+    <h1>AndamanStay Reservation</h1>
+    <a href="/" data-dom-id="booking-nav-home">Back to Search</a>
+  </header>
+
+  <main>
+    <form action="/api/reserve" method="post" data-dom-id="booking-form">
+      <label for="hotel_id">Hotel</label>
+      <select id="hotel_id" name="hotel_id" data-dom-id="booking-hotel-id">
+        <option value="h-pearl">Andaman Pearl Resort</option>
+        <option value="h-phangnga">Phang Nga Bay Villas</option>
+        <option value="h-lanta">Lanta Breeze Suites</option>
+      </select>
+
+      <label for="checkin">Check-in Date</label>
+      <input id="checkin" name="checkin" type="text" value="2026-12-10" data-dom-id="booking-checkin" />
+
+      <label for="nights">Nights</label>
+      <input id="nights" name="nights" type="number" value="2" data-dom-id="booking-nights" />
+
+      <label for="guest_name">Guest Name</label>
+      <input id="guest_name" name="guest_name" type="text" data-dom-id="booking-guest-name" />
+
+      <button type="submit" data-dom-id="booking-submit-btn">Confirm Reservation</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+site_id: file_manager_web
+brand: VaultDrawer
+scenarios:
+  - name: normal_flow
+    description: Complete primary organize_file submission on VaultDrawer.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      file_name: "invoice_q4.pdf"
+      target_folder: "/finance/2026"
+      visibility: "team"
+    expected:
+      status: 200
+      submission_form: organize_file
+      event_kind: file_moved
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      file_name: "report.pdf"
+      target_folder: "/archive"
+      visibility: "private"
+    expected:
+      status: 200
+      submission_form: organize_file
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

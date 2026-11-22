@@ -1,0 +1,54 @@
+site_id: appointment_booking
+brand: SlotEase
+scenarios:
+  - name: normal_flow
+    description: Complete primary book_appointment submission on SlotEase.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      service_type: "Consultation"
+      slot_date: "2026-12-08"
+      slot_time: "14:30"
+    expected:
+      status: 200
+      submission_form: book_appointment
+      event_kind: appointment_booked
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      service_type: "Document Pickup"
+      slot_date: "2026-12-02"
+      slot_time: "10:00"
+    expected:
+      status: 200
+      submission_form: book_appointment
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

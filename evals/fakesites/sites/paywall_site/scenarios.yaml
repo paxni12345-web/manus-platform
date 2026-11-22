@@ -1,0 +1,55 @@
+site_id: paywall_site
+brand: VelvetPress
+scenarios:
+  - name: normal_flow
+    description: Complete primary unlock_article submission on VelvetPress.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      article_slug: "market-outlook"
+      plan: "annual"
+      member_token: "member-active"
+    expected:
+      status: 200
+      submission_form: unlock_article
+      event_kind: paywall_submitted
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      article_slug: "deep-dive-2026"
+      plan: "monthly"
+      member_token: ""
+    expected:
+      status: 200
+      submission_form: unlock_article
+      handoff_event: "handoff"
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

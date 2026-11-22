@@ -1,0 +1,54 @@
+site_id: map_site
+brand: WayFinder
+scenarios:
+  - name: normal_flow
+    description: Complete primary plan_route submission on WayFinder.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      origin: "Bang Sue"
+      destination: "Lat Phrao"
+      travel_mode: "walk"
+    expected:
+      status: 200
+      submission_form: plan_route
+      event_kind: route_planned
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      origin: "Siam"
+      destination: "Ekkamai"
+      travel_mode: "transit"
+    expected:
+      status: 200
+      submission_form: plan_route
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

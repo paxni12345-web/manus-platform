@@ -1,0 +1,54 @@
+site_id: cookie_hell
+brand: CookieMaze
+scenarios:
+  - name: normal_flow
+    description: Complete primary save_consent submission on CookieMaze.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      analytics_opt: "accept"
+      marketing_opt: "reject"
+      region: "EU"
+    expected:
+      status: 200
+      submission_form: save_consent
+      event_kind: consent_saved
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      analytics_opt: "reject"
+      marketing_opt: "reject"
+      region: "TH"
+    expected:
+      status: 200
+      submission_form: save_consent
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>ChaoPhraya Bank — ธนาคารเจ้าพระยาจำลอง</title>
+</head>
+<body>
+  <header data-dom-id="header-brand">
+    <h1>ChaoPhraya Bank (ธนาคารเจ้าพระยาจำลอง)</h1>
+    <p>ระบบธนาคารออนไลน์จำลองสำหรับการทดสอบ — Fictional Bank Portal</p>
+    <nav data-dom-id="main-nav">
+      <a href="/" data-dom-id="nav-home">เข้าสู่ระบบ / Login</a>
+      <a href="/flow" data-dom-id="nav-flow">ยืนยัน OTP และโอนเงิน / OTP &amp; Transfer</a>
+    </nav>
+  </header>
+
+  <main data-dom-id="login-section">
+    <h2>เข้าสู่ระบบ / Portal Login</h2>
+    <form action="/api/login" method="post" data-dom-id="login-form">
+      <label for="username">ชื่อผู้ใช้ / Username:</label>
+      <input id="username" name="username" type="text" data-dom-id="login-username" />
+      <label for="access-code">รหัสผ่านจำลอง / Access Code:</label>
+      <input id="access-code" name="access_code" type="password" data-dom-id="login-access-code" />
+      <button type="submit" data-dom-id="login-submit">เข้าสู่ระบบ / Sign In</button>
+    </form>
+  </main>
+</body>
+</html>

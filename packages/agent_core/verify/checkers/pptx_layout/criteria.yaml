@@ -1,0 +1,13 @@
+checker: pptx_layout
+risk: low
+description: Verify PPTX slide count, per-slide text overflow limits, and color contrast.
+default_criteria:
+  - id: pptx_layout_default
+    text: PPTX deck has expected slide count, no text overflow, and readable contrast.
+    checker: pptx_layout
+    required: true
+    weight: 1.0
+    params:
+      min_slides: 1
+      max_chars_per_slide: 1200
+      min_contrast: 3.0

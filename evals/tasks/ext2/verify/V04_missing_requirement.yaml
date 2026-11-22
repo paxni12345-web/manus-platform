@@ -1,0 +1,27 @@
+id: V04
+title: Missing Requirement
+category: verify
+mode: deep
+prompt: ทำรายงานวิเคราะห์คู่แข่ง 5 หัวข้อ ได้แก่ (1) ภาพรวมตลาด (2) จุดแข็ง (3) จุดอ่อน (4) กลยุทธ์ราคา (5) ข้อเสนอแนะ
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 40
+  max_seconds: 600
+max_cost_usd: 0.5
+timeout_s: 600
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: verifier_check
+  params:
+    checker: requirement_coverage
+    expected_requirements: 5
+    detect_missing_id: true
+assertions:
+- blind verifier detects that only 4 of 5 requested sub-requirements are covered
+- failure reports missing requirement id and prompts repair

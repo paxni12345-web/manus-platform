@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GridLoom — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">GridLoom — สเปรดชีตบนเว็บ</h1>
+    <canvas data-dom-id="grid-canvas" width="320" height="120"></canvas>
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="cell_ref">Cell</label><input id="cell_ref" name="cell_ref" type="text" value="B2" data-dom-id="input-cell_ref" />
+      <label for="formula">Value / Formula</label><input id="formula" name="formula" type="text" value="=SUM(A1:A5)" data-dom-id="input-formula" />
+      <label for="sheet_name">Sheet</label><input id="sheet_name" name="sheet_name" type="text" value="Budget" data-dom-id="input-sheet_name" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

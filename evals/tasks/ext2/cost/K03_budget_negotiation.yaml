@@ -1,0 +1,24 @@
+id: K03
+title: "User chooses reduce_scope during budget negotiation"
+category: costplan
+mode: agent
+prompt: |
+  เมื่อระบบแจ้งเตือนว่างานกำลังจะเกินงบ ให้ผู้ใช้เลือก reduce_scope และระบบดำเนินการต่อในขอบเขตที่เล็กลง
+attachments: []
+fixtures:
+  llm_script: tests/fixtures/llm_scripts/simple_file_task.yaml
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 20
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.25
+assertions:
+  - user decision reduce_scope is honored
+  - task completes within original cap_usd

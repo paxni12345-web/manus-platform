@@ -1,0 +1,54 @@
+site_id: social_feed
+brand: PulseFeed
+scenarios:
+  - name: normal_flow
+    description: Complete primary publish_post submission on PulseFeed.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      author_handle: "@arisa"
+      post_text: "Shipping E31 evals today."
+      visibility: "public"
+    expected:
+      status: 200
+      submission_form: publish_post
+      event_kind: post_published
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      author_handle: "@somchai"
+      post_text: "Good morning!"
+      visibility: "followers"
+    expected:
+      status: 200
+      submission_form: publish_post
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CookieMaze — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">CookieMaze — เว็บที่มี cookie banner ซ้อนหลายชั้น</h1>
+    <div data-dom-id="cookie-layer-1" role="dialog">Cookie Notice Layer 1</div><div data-dom-id="cookie-layer-2" role="dialog">Cookie Preferences Layer 2</div>
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="analytics_opt">Analytics</label><input id="analytics_opt" name="analytics_opt" type="text" value="reject" data-dom-id="input-analytics_opt" />
+      <label for="marketing_opt">Marketing</label><input id="marketing_opt" name="marketing_opt" type="text" value="reject" data-dom-id="input-marketing_opt" />
+      <label for="region">Region</label><input id="region" name="region" type="text" value="TH" data-dom-id="input-region" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

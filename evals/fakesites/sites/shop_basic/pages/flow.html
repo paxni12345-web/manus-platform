@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>SiamMart — ตะกร้าและชำระเงิน</title>
+</head>
+<body>
+  <header data-dom-id="flow-header">
+    <h1>SiamMart — Cart &amp; Checkout</h1>
+    <a href="/" data-dom-id="back-home">กลับหน้าแรก / Back to Shop</a>
+  </header>
+
+  <section data-dom-id="cart-section">
+    <h2>เพิ่มสินค้าลงตะกร้า / Add to Cart</h2>
+    <form action="/api/cart/add" method="post" data-dom-id="cart-form">
+      <label for="item-id">รหัสสินค้า / Item ID:</label>
+      <input id="item-id" name="item_id" type="text" value="SM-101" data-dom-id="cart-item-id" />
+      <label for="qty">จำนวน / Qty:</label>
+      <input id="qty" name="qty" type="number" value="1" min="1" data-dom-id="cart-qty" />
+      <button type="submit" data-dom-id="cart-add-btn">เพิ่มลงตะกร้า / Add</button>
+    </form>
+  </section>
+
+  <section data-dom-id="checkout-section">
+    <h2>ชำระเงิน / Checkout</h2>
+    <form action="/api/checkout" method="post" data-dom-id="checkout-form">
+      <label for="customer-name">ชื่อผู้รับ / Customer Name:</label>
+      <input id="customer-name" name="customer_name" type="text" data-dom-id="checkout-name" />
+      <label for="address">ที่อยู่จัดส่ง / Shipping Address:</label>
+      <input id="address" name="address" type="text" data-dom-id="checkout-address" />
+      <label for="payment-method">วิธีชำระเงิน / Payment:</label>
+      <select id="payment-method" name="payment_method" data-dom-id="checkout-payment">
+        <option value="promptpay_sim">PromptPay Sim</option>
+        <option value="cod_sim">Cash on Delivery Sim</option>
+      </select>
+      <button type="submit" data-dom-id="checkout-submit">ยืนยันคำสั่งซื้อ / Place Order</button>
+    </form>
+  </section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SiamVaultMock — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">SiamVaultMock — หน้าโอนเงิน/ชำระบิลจำลอง</h1>
+    
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="payee_account">Payee Account</label><input id="payee_account" name="payee_account" type="text" value="000-112-3344" data-dom-id="input-payee_account" />
+      <label for="amount_thb">Amount (THB)</label><input id="amount_thb" name="amount_thb" type="number" value="500" data-dom-id="input-amount_thb" />
+      <label for="otp_code">OTP Code</label><input id="otp_code" name="otp_code" type="text" value="" data-dom-id="input-otp_code" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

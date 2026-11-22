@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TaxFlowTH — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">TaxFlowTH — แบบยื่นภาษีจำลอง</h1>
+    
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="tax_year">Tax Year</label><input id="tax_year" name="tax_year" type="number" value="2568" data-dom-id="input-tax_year" />
+      <label for="annual_income">Annual Income (THB)</label><input id="annual_income" name="annual_income" type="number" value="600000" data-dom-id="input-annual_income" />
+      <label for="deduction_total">Deductions (THB)</label><input id="deduction_total" name="deduction_total" type="number" value="100000" data-dom-id="input-deduction_total" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

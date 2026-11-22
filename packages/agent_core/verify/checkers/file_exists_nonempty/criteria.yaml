@@ -1,0 +1,11 @@
+checker: file_exists_nonempty
+risk: low
+description: Verify that promised output files exist and are non-empty.
+default_criteria:
+  - id: file_exists_nonempty_default
+    text: Promised deliverable file(s) exist and are non-empty.
+    checker: file_exists_nonempty
+    required: true
+    weight: 1.0
+    params:
+      min_bytes: 1

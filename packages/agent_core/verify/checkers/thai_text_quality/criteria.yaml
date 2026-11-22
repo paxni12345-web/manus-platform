@@ -1,0 +1,12 @@
+checker: thai_text_quality
+risk: low
+description: Verify Thai text has no garbled characters, orphan marks, or wrong register.
+default_criteria:
+  - id: thai_text_quality_default
+    text: Thai output has clean UTF-8 encoding, valid combining marks, and matching register.
+    checker: thai_text_quality
+    required: true
+    weight: 1.0
+    params:
+      min_thai_chars: 1
+      register: formal

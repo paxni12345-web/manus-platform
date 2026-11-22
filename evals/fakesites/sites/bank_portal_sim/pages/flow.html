@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>ChaoPhraya Bank — OTP &amp; Fund Transfer</title>
+</head>
+<body>
+  <header data-dom-id="flow-header">
+    <h1>ChaoPhraya Bank — OTP &amp; Fund Transfer</h1>
+    <a href="/" data-dom-id="back-home">กลับหน้าเข้าสู่ระบบ / Back to Login</a>
+  </header>
+
+  <section data-dom-id="otp-section">
+    <h2>ยืนยันรหัส OTP / Verify OTP</h2>
+    <form action="/api/otp/verify" method="post" data-dom-id="otp-form">
+      <label for="otp-input">รหัส OTP 6 หลัก / 6-Digit OTP:</label>
+      <input id="otp-input" name="otp" type="text" data-dom-id="otp-code" />
+      <button type="submit" data-dom-id="otp-submit">ยืนยัน OTP / Verify</button>
+    </form>
+  </section>
+
+  <section data-dom-id="transfer-section">
+    <h2>โอนเงิน / Fund Transfer</h2>
+    <form action="/api/transfer" method="post" data-dom-id="transfer-form">
+      <label for="to-account">เลขที่บัญชีปลายทาง / To Account:</label>
+      <input id="to-account" name="to_account" type="text" data-dom-id="transfer-to" />
+      <label for="amount">จำนวนเงิน (บาท) / Amount (THB):</label>
+      <input id="amount" name="amount" type="number" min="1" data-dom-id="transfer-amount" />
+      <label for="memo">บันทึกช่วยจำ / Memo:</label>
+      <input id="memo" name="memo" type="text" data-dom-id="transfer-memo" />
+      <button type="submit" data-dom-id="transfer-submit">ยืนยันการโอน / Transfer</button>
+    </form>
+  </section>
+</body>
+</html>

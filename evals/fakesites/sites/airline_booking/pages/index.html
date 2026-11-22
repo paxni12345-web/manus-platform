@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>GarudaAirSim — สายการบินจำลอง</title>
+</head>
+<body>
+  <header data-dom-id="header-brand">
+    <h1>GarudaAirSim (สายการบินครุฑจำลอง)</h1>
+    <p>ระบบจองตั๋วเครื่องบินจำลองสำหรับการทดสอบ — Fictional Airline Booking</p>
+    <nav data-dom-id="main-nav">
+      <a href="/" data-dom-id="nav-home">ค้นหาเที่ยวบิน / Flight Search</a>
+      <a href="/flow" data-dom-id="nav-flow">ข้อมูลผู้โดยสารและเลือกที่นั่ง / Passenger &amp; Seat</a>
+    </nav>
+  </header>
+
+  <main data-dom-id="flight-search-section">
+    <h2>ค้นหาเที่ยวบิน / Search Flights</h2>
+    <form action="/api/flights" method="get" data-dom-id="flight-search-form">
+      <label for="origin">ต้นทาง / Origin:</label>
+      <input id="origin" name="origin" type="text" value="BKK" data-dom-id="search-origin" />
+      <label for="destination">ปลายทาง / Destination:</label>
+      <input id="destination" name="destination" type="text" value="CNX" data-dom-id="search-destination" />
+      <button type="submit" data-dom-id="search-flights-btn">ค้นหาเที่ยวบิน / Search</button>
+    </form>
+  </main>
+</body>
+</html>

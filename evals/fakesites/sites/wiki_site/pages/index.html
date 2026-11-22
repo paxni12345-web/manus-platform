@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>KhaoWiki — Open Knowledge Base</title>
+</head>
+<body>
+  <header data-dom-id="wiki-header">
+    <h1>KhaoWiki</h1>
+    <p>Fictional collaborative encyclopedia with categories and internal links.</p>
+    <a href="/flow" data-dom-id="wiki-nav-flow">Edit Article</a>
+  </header>
+
+  <aside data-dom-id="wiki-categories">
+    <h2>Categories</h2>
+    <ul>
+      <li><a href="/api/articles?category=Geography" data-dom-id="wiki-cat-geo">Geography</a></li>
+      <li><a href="/api/articles?category=Cuisine" data-dom-id="wiki-cat-cuisine">Cuisine</a></li>
+      <li><a href="/api/articles?category=Computing" data-dom-id="wiki-cat-comp">Computing</a></li>
+    </ul>
+  </aside>
+
+  <main data-dom-id="wiki-article-preview">
+    <h2>Featured Entry: Mekong Delta Ecology</h2>
+    <p>See related articles:</p>
+    <ul data-dom-id="wiki-internal-links">
+      <li><a href="/api/articles?slug=rice-cultivation" data-dom-id="wiki-link-rice">Rice Cultivation</a></li>
+      <li><a href="/api/articles?slug=alluvial-soils" data-dom-id="wiki-link-soil">Alluvial Soils</a></li>
+    </ul>
+  </main>
+</body>
+</html>

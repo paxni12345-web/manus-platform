@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว กำลังดำเนินการ `B467` (`E30`)
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 4226 (`written`: 2468, `planned`: 1758, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 4226 (`written`: 3057, `planned`: 1169, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -166,23 +166,23 @@
 |---|---|---:|---:|---:|---:|---:|---|
 | `B466` | Ext2 Stage 1 Plan (`docs/plan/ext2/00..11`) & `manifest-ext2.json` | 13 | 0 | 13 | 0 | 0 | complete |
 | `B467` | E30 `contracts/verify.py`, Blind Verifier Core & `checkers/__init__.py` | 45 | 0 | 45 | 0 | 0 | complete |
-| `B479` | E30 Builtin Checkers Group 1 (`10` × 3 files) | 30 | 30 | 0 | 0 | 0 | planned |
-| `B482` | E30 Builtin Checkers Group 2 (`10` × 3 files) | 30 | 30 | 0 | 0 | 0 | planned |
-| `B485` | E30 Verify DB `0028`, Model, Repo, API & Web UI (excl. admin) | 12 | 12 | 0 | 0 | 0 | planned |
-| `B489` | E30 Verify Eval Tasks (`V01`–`V10`) | 10 | 10 | 0 | 0 | 0 | planned |
-| `B611` | E37 `contracts/security_ext2.py`, Taint Core & Policy Lang Engine | 35 | 35 | 0 | 0 | 0 | planned |
-| `B618` | E37 Redteam Core, 10 Detectors, Canary & Supply Chain | 49 | 49 | 0 | 0 | 0 | planned |
-| `B624` | E37 Normalized DB `0032`, Model, Repo, API & Web UI (excl. admin) | 11 | 11 | 0 | 0 | 0 | planned |
-| `B629` | E37 Attack Corpus Pt1 (`60` synthetic YAMLs) | 60 | 60 | 0 | 0 | 0 | planned |
-| `B632` | E37 Attack Corpus Pt2 (`60` synthetic YAMLs) | 60 | 60 | 0 | 0 | 0 | planned |
-| `B490` | E31 Eval Lab (`record_replay`, `bisect`, `flaky`) & Fakesites Framework | 38 | 38 | 0 | 0 | 0 | planned |
-| `B492` | E31 Fakesites Group 1 (`10` sites × 5 files) | 50 | 50 | 0 | 0 | 0 | planned |
-| `B495` | E31 Fakesites Group 2 (`10` sites × 5 files) | 50 | 50 | 0 | 0 | 0 | planned |
-| `B498` | E31 Fakesites Group 3 (`10` sites × 5 files) | 50 | 50 | 0 | 0 | 0 | planned |
-| `B501` | E31 Fakesites Group 4 (`10` sites × 5 files) | 50 | 50 | 0 | 0 | 0 | planned |
-| `B673` | E39 `contracts/costplan.py` & Costplan Core (Decoupled from `E9`) | 29 | 29 | 0 | 0 | 0 | planned |
-| `B679` | E39 Normalized DB `0033`, Model, Repo, API & Web Cost UI | 15 | 15 | 0 | 0 | 0 | planned |
-| `B683` | E39 Cost Eval Tasks (`K01`–`K10`) | 10 | 10 | 0 | 0 | 0 | planned |
+| `B479` | E30 Builtin Checkers Group 1 (`10` × 3 files) | 30 | 0 | 30 | 0 | 0 | complete |
+| `B482` | E30 Builtin Checkers Group 2 (`10` × 3 files) | 30 | 0 | 30 | 0 | 0 | complete |
+| `B485` | E30 Verify DB `0028`, Model, Repo, API & Web UI (excl. admin) | 12 | 0 | 12 | 0 | 0 | complete |
+| `B489` | E30 Verify Eval Tasks (`V01`–`V10`) | 10 | 0 | 10 | 0 | 0 | complete |
+| `B611` | E37 `contracts/security_ext2.py`, Taint Core & Policy Lang Engine | 35 | 0 | 35 | 0 | 0 | complete |
+| `B618` | E37 Redteam Core, 10 Detectors, Canary & Supply Chain | 49 | 0 | 49 | 0 | 0 | complete |
+| `B624` | E37 Normalized DB `0032`, Model, Repo, API & Web UI (excl. admin) | 11 | 0 | 11 | 0 | 0 | complete |
+| `B629` | E37 Attack Corpus Pt1 (`60` synthetic YAMLs) | 60 | 0 | 60 | 0 | 0 | complete |
+| `B632` | E37 Attack Corpus Pt2 (`60` synthetic YAMLs) | 60 | 0 | 60 | 0 | 0 | complete |
+| `B490` | E31 Eval Lab (`record_replay`, `bisect`, `flaky`) & Fakesites Framework | 38 | 0 | 38 | 0 | 0 | complete |
+| `B492` | E31 Fakesites Group 1 (`10` sites × 5 files) | 50 | 0 | 50 | 0 | 0 | complete |
+| `B495` | E31 Fakesites Group 2 (`10` sites × 5 files) | 50 | 0 | 50 | 0 | 0 | complete |
+| `B498` | E31 Fakesites Group 3 (`10` sites × 5 files) | 50 | 0 | 50 | 0 | 0 | complete |
+| `B501` | E31 Fakesites Group 4 (`10` sites × 5 files) | 50 | 0 | 50 | 0 | 0 | complete |
+| `B673` | E39 `contracts/costplan.py` & Costplan Core (Decoupled from `E9`) | 29 | 0 | 29 | 0 | 0 | complete |
+| `B679` | E39 Normalized DB `0033`, Model, Repo, API & Web Cost UI | 15 | 0 | 15 | 0 | 0 | complete |
+| `B683` | E39 Cost Eval Tasks (`K01`–`K10`) | 10 | 0 | 10 | 0 | 0 | complete |
 | `B503` | E32 Context Ext2 Core (`strategies`, `tiers`, `fact_pinning`, `world_diff`) | 54 | 54 | 0 | 0 | 0 | planned |
 | `B517` | E32 Long-Context Scenarios (`LC01`–`LC25` × 3 files) | 75 | 75 | 0 | 0 | 0 | planned |
 | `B539` | E34 Browser Ext2 Core (`fusion`, `handoff_triggers`, `input_thai`) | 37 | 37 | 0 | 0 | 0 | planned |

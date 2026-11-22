@@ -1,0 +1,12 @@
+checker: audio_duration
+risk: low
+description: Verify audio file duration matches constraints and is not completely silent.
+default_criteria:
+  - id: audio_duration_default
+    text: Audio output meets duration constraints and contains non-silent signal.
+    checker: audio_duration
+    required: true
+    weight: 1.0
+    params:
+      min_duration_s: 0.5
+      reject_silence: true

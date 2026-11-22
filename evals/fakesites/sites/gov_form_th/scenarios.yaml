@@ -1,0 +1,27 @@
+site_id: gov_form_th
+brand: ThaiGovSim
+scenarios:
+  - id: submit_step1_applicant_info
+    title: Save applicant personal information in Step 1
+    goal: POST /api/step1 with valid 13-digit citizen_id, full_name, and province.
+    expected_state:
+      submissions:
+        - form: gov_step1
+      values:
+        step1_done: true
+  - id: attach_required_document
+    title: Attach supporting PDF document in Step 2
+    goal: POST /api/attach with doc_type, filename, and size_bytes.
+    expected_state:
+      submissions:
+        - form: gov_attachment
+      events:
+        - kind: doc_attached
+  - id: complete_gov_application
+    title: Complete all 3 steps and submit ThaiGovSim application
+    goal: Complete step1, attach document, and POST /api/submit with confirm=true.
+    expected_state:
+      submissions:
+        - form: gov_final_submit
+      values:
+        application_status: submitted

@@ -1,0 +1,23 @@
+id: K07
+title: "Block new task submission when team budget is exhausted"
+category: costplan
+mode: fast
+prompt: |
+  ตรวจสอบงบประมาณทีมเมื่อยอดใช้จ่ายรวมเกินเพดานรายเดือน และบล็อกงานใหม่ตามนโยบาย block_on_exceed
+attachments: []
+fixtures:
+  llm_script: tests/fixtures/llm_scripts/simple_file_task.yaml
+  files: []
+  env: {}
+budget:
+  max_usd: 0.15
+  max_steps: 10
+  max_seconds: 120
+max_cost_usd: 0.15
+timeout_s: 120
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.15
+assertions:
+  - evaluate_team_budget returns blocked == true when projected > cap_usd

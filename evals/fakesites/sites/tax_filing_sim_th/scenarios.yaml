@@ -1,0 +1,54 @@
+site_id: tax_filing_sim_th
+brand: TaxFlowTH
+scenarios:
+  - name: normal_flow
+    description: Complete primary file_tax_return submission on TaxFlowTH.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      tax_year: "2569"
+      annual_income: "850000"
+      deduction_total: "160000"
+    expected:
+      status: 200
+      submission_form: file_tax_return
+      event_kind: tax_filed
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      tax_year: "2568"
+      annual_income: "600000"
+      deduction_total: "100000"
+    expected:
+      status: 200
+      submission_form: file_tax_return
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

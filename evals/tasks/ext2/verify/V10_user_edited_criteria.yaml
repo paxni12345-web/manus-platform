@@ -1,0 +1,29 @@
+id: V10
+title: User Edited Criteria Respected
+category: verify
+mode: deep
+prompt: ผู้ใช้เพิ่มเกณฑ์ใหม่ที่ล็อกไว้สำหรับตรวจไฟล์ PDF และความปลอดความลับในผลลัพธ์
+attachments: []
+fixtures:
+  files:
+  - deliverable.pdf
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 40
+  max_seconds: 600
+max_cost_usd: 0.5
+timeout_s: 600
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: verifier_check
+  params:
+    respect_user_locked_criteria: true
+    checkers:
+    - pdf_text_extractable
+    - no_secrets_in_output
+assertions:
+- user-added and locked CriteriaItem is preserved across criteria updates
+- blind verifier evaluates the user-added criterion alongside default criteria

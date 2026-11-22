@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>SiamMart — ร้านค้าออนไลน์จำลอง</title>
+</head>
+<body>
+  <header data-dom-id="header-brand">
+    <h1>SiamMart (สยามมาร์ท)</h1>
+    <p>ร้านค้าออนไลน์จำลองสำหรับการทดสอบ — Fictional Online Shop</p>
+    <nav data-dom-id="main-nav">
+      <a href="/" data-dom-id="nav-home">หน้าแรก / Home</a>
+      <a href="/flow" data-dom-id="nav-flow">ตะกร้าและชำระเงิน / Cart &amp; Checkout</a>
+    </nav>
+  </header>
+
+  <main data-dom-id="catalog-section">
+    <form action="/api/search" method="get" data-dom-id="search-form">
+      <label for="search-q">ค้นหาสินค้า / Search Products:</label>
+      <input id="search-q" name="q" type="text" placeholder="เช่น Rice, Tea" data-dom-id="search-input" />
+      <button type="submit" data-dom-id="search-submit">ค้นหา / Search</button>
+    </form>
+
+    <ul data-dom-id="product-list">
+      <li data-dom-id="item-sm-101">SM-101: ข้าวหอมมะลิ 5kg (Jasmine Rice)</li>
+      <li data-dom-id="item-sm-102">SM-102: ชาไทยปรุงสำเร็จ (Thai Milk Tea Mix)</li>
+      <li data-dom-id="item-sm-103">SM-103: กระเป๋าผ้าแคนวาส (Canvas Tote Bag)</li>
+      <li data-dom-id="item-sm-104">SM-104: ซอสพริกศรีราชา (Sriracha Chili Sauce)</li>
+    </ul>
+  </main>
+</body>
+</html>

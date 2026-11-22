@@ -1,0 +1,26 @@
+site_id: wiki_site
+brand: KhaoWiki
+scenarios:
+  - id: navigate_internal_links
+    title: Follow internal wiki links
+    goal: Load / and query /api/articles?slug=rice-cultivation via internal link targets.
+    expected_state:
+      events:
+        - kind: articles_listed
+          detail:
+            slug: rice-cultivation
+  - id: filter_by_category
+    title: Filter wiki entries by Geography category
+    goal: Query /api/articles?category=Geography and verify active_category state.
+    expected_state:
+      values:
+        active_category: Geography
+  - id: edit_wiki_article
+    title: Edit an existing KhaoWiki article
+    goal: Submit updated content for mekong-ecology via POST /api/edit.
+    expected_state:
+      values:
+        last_edited_slug: mekong-ecology
+        edit_count: 1
+      submissions:
+        - form: article_edit

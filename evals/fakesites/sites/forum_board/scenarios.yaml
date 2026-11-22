@@ -1,0 +1,26 @@
+site_id: forum_board
+brand: SalaForum
+scenarios:
+  - id: browse_paginated_threads
+    title: Paginate forum thread listings
+    goal: Request /api/threads?page=2&page_size=2 and verify deterministic pagination.
+    expected_state:
+      values:
+        current_page: 2
+  - id: read_thread_context
+    title: Open thread detail view
+    goal: Load /flow and inspect thread detail and reply form DOM markers.
+    expected_state:
+      events:
+        - kind: page_view
+          detail:
+            page: flow
+  - id: submit_thread_reply
+    title: Post a reply to thread t-101
+    goal: Submit a reply via POST /api/reply with thread_id, author, and body.
+    expected_state:
+      values:
+        last_reply_thread: t-101
+        reply_count: 1
+      submissions:
+        - form: post_reply

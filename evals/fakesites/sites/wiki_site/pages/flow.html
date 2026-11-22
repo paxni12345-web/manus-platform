@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>KhaoWiki — Edit Article</title>
+</head>
+<body>
+  <header data-dom-id="wiki-edit-header">
+    <h1>KhaoWiki Article Editor</h1>
+    <a href="/" data-dom-id="wiki-nav-home">Back to Portal</a>
+  </header>
+
+  <main>
+    <form action="/api/edit" method="post" data-dom-id="wiki-edit-form">
+      <label for="slug">Article Slug</label>
+      <input id="slug" name="slug" type="text" value="mekong-ecology" data-dom-id="wiki-slug-input" />
+
+      <label for="category">Category</label>
+      <select id="category" name="category" data-dom-id="wiki-category-select">
+        <option value="Geography">Geography</option>
+        <option value="Cuisine">Cuisine</option>
+        <option value="Computing">Computing</option>
+      </select>
+
+      <label for="content">Content</label>
+      <textarea id="content" name="content" data-dom-id="wiki-content-textarea"></textarea>
+
+      <button type="submit" data-dom-id="wiki-save-btn">Save Revision</button>
+    </form>
+  </main>
+</body>
+</html>

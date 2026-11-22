@@ -1,0 +1,28 @@
+site_id: hotel_booking
+brand: AndamanStay
+scenarios:
+  - id: filter_by_location_and_price
+    title: Filter hotels by Krabi location and budget cap
+    goal: Query /api/hotels with location=Krabi and max_price=3600 to locate matching stays.
+    expected_state:
+      values:
+        last_filter:
+          location: Krabi
+          max_price: "3600"
+  - id: inspect_map_coordinates
+    title: Inspect map pin coordinates on landing page
+    goal: Load / and verify hotel map pins and data-dom-id attributes are rendered.
+    expected_state:
+      events:
+        - kind: page_view
+          detail:
+            page: index
+  - id: complete_room_reservation
+    title: Reserve a room at Andaman Pearl Resort
+    goal: Navigate to /flow and submit a valid reservation via POST /api/reserve.
+    expected_state:
+      values:
+        reserved_hotel: h-pearl
+        reservation_count: 1
+      submissions:
+        - form: room_reservation

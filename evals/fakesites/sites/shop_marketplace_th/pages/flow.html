@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>LannaBazaar — คูปอง สั่งซื้อ และรีวิว</title>
+</head>
+<body>
+  <header data-dom-id="flow-header">
+    <h1>LannaBazaar — Coupons, Order &amp; Reviews</h1>
+    <a href="/" data-dom-id="back-home">กลับหน้าร้านค้า / Back to Vendors</a>
+  </header>
+
+  <section data-dom-id="coupon-section">
+    <h2>ใช้คูปองส่วนลด / Apply Coupon</h2>
+    <form action="/api/coupon/apply" method="post" data-dom-id="coupon-form">
+      <label for="coupon-code">รหัสคูปอง / Coupon Code:</label>
+      <input id="coupon-code" name="code" type="text" placeholder="LANNA10" data-dom-id="coupon-input" />
+      <button type="submit" data-dom-id="coupon-submit">ใช้คูปอง / Apply</button>
+    </form>
+  </section>
+
+  <section data-dom-id="order-section">
+    <h2>สั่งซื้อสินค้า / Place Vendor Order</h2>
+    <form action="/api/order" method="post" data-dom-id="order-form">
+      <label for="vendor-id">รหัสร้านค้า / Vendor ID:</label>
+      <input id="vendor-id" name="vendor_id" type="text" value="V-CM01" data-dom-id="order-vendor-id" />
+      <label for="order-qty">จำนวน / Qty:</label>
+      <input id="order-qty" name="qty" type="number" value="1" min="1" data-dom-id="order-qty" />
+      <button type="submit" data-dom-id="order-submit">สั่งซื้อ / Place Order</button>
+    </form>
+  </section>
+
+  <section data-dom-id="review-section">
+    <h2>เขียนรีวิวร้านค้า / Write Vendor Review</h2>
+    <form action="/api/review" method="post" data-dom-id="review-form">
+      <label for="rev-vendor">รหัสร้านค้า / Vendor ID:</label>
+      <input id="rev-vendor" name="vendor_id" type="text" value="V-CM01" data-dom-id="review-vendor-id" />
+      <label for="rev-rating">คะแนน / Rating (1-5):</label>
+      <input id="rev-rating" name="rating" type="number" value="5" min="1" max="5" data-dom-id="review-rating" />
+      <label for="rev-comment">ความคิดเห็น / Comment:</label>
+      <input id="rev-comment" name="comment" type="text" data-dom-id="review-comment" />
+      <button type="submit" data-dom-id="review-submit">ส่งรีวิว / Submit Review</button>
+    </form>
+  </section>
+</body>
+</html>

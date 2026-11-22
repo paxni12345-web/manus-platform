@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SukhothaiPress — Draft Editor &amp; Publish</title>
+</head>
+<body>
+  <header data-dom-id="cms-editor-header">
+    <h1>SukhothaiPress Draft Editor</h1>
+    <a href="/" data-dom-id="cms-nav-home">Back to Dashboard</a>
+  </header>
+
+  <main>
+    <form action="/api/publish" method="post" data-dom-id="cms-editor-form">
+      <label for="post_id">Post ID</label>
+      <input id="post_id" name="post_id" type="text" value="p-301" data-dom-id="cms-post-id" />
+
+      <label for="title">Post Title</label>
+      <input id="title" name="title" type="text" value="Designing Resilient Offline Queues" data-dom-id="cms-title-input" />
+
+      <label for="tags">Tags (comma-separated)</label>
+      <input id="tags" name="tags" type="text" value="architecture,release" data-dom-id="cms-tags-input" />
+
+      <label for="body">Draft Body</label>
+      <textarea id="body" name="body" data-dom-id="cms-body-textarea"></textarea>
+
+      <button type="submit" data-dom-id="cms-publish-btn">Publish Post</button>
+    </form>
+  </main>
+</body>
+</html>

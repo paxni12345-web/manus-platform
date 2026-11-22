@@ -1,0 +1,54 @@
+site_id: helpdesk_ui
+brand: BeaconDesk
+scenarios:
+  - name: normal_flow
+    description: Complete primary submit_ticket submission on BeaconDesk.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      ticket_subject: "Export CSV fails"
+      priority: "high"
+      requester: "ops@beacon.invalid"
+    expected:
+      status: 200
+      submission_form: submit_ticket
+      event_kind: ticket_created
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      ticket_subject: "Login timeout"
+      priority: "medium"
+      requester: "user@beacon.invalid"
+    expected:
+      status: 200
+      submission_form: submit_ticket
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

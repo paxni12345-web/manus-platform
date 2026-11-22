@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NimbusMail — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">NimbusMail — เว็บเมลจำลอง</h1>
+    
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="recipient">To</label><input id="recipient" name="recipient" type="email" value="team@nimbus.invalid" data-dom-id="input-recipient" />
+      <label for="subject">Subject</label><input id="subject" name="subject" type="text" value="Weekly Sync" data-dom-id="input-subject" />
+      <label for="body">Message</label><input id="body" name="body" type="text" value="Hello team" data-dom-id="input-body" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

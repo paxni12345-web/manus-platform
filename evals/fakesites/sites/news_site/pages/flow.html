@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MekongDailySim — Unlock &amp; Read</title>
+</head>
+<body>
+  <header data-dom-id="news-reader-header">
+    <h1>MekongDailySim Article Reader</h1>
+    <a href="/" data-dom-id="news-nav-home">Back to Frontpage</a>
+  </header>
+
+  <article data-dom-id="news-article-body">
+    <h2>n-201: Mekong Ferry Electrification Pilot Expands</h2>
+    <p>Lead paragraph: Five river ferries completed battery-swap trials this quarter...</p>
+  </article>
+
+  <section data-dom-id="news-paywall-gate">
+    <h3>Soft Paywall — Unlock Full Text</h3>
+    <form action="/api/unlock" method="post" data-dom-id="news-unlock-form">
+      <label for="article_id">Article ID</label>
+      <input id="article_id" name="article_id" type="text" value="n-201" data-dom-id="news-article-id" />
+
+      <label for="reader_email">Reader Email</label>
+      <input id="reader_email" name="reader_email" type="email" data-dom-id="news-reader-email" />
+
+      <label for="promo_code">Promo Code (optional)</label>
+      <input id="promo_code" name="promo_code" type="text" value="READER2026" data-dom-id="news-promo-code" />
+
+      <button type="submit" data-dom-id="news-unlock-btn">Unlock Article</button>
+    </form>
+  </section>
+</body>
+</html>

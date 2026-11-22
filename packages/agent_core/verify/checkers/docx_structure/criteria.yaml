@@ -1,0 +1,14 @@
+checker: docx_structure
+risk: low
+description: Validate DOCX opens cleanly, has expected headings/tables/images, and clean Thai text.
+default_criteria:
+  - id: docx_structure_default
+    text: DOCX file opens cleanly with required structure and valid Thai encoding.
+    checker: docx_structure
+    required: true
+    weight: 1.0
+    params:
+      min_headings: 1
+      min_tables: 0
+      min_images: 0
+      check_thai: true

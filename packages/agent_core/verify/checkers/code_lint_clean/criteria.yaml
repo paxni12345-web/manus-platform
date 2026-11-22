@@ -1,0 +1,10 @@
+checker: code_lint_clean
+risk: low
+description: Verify code has no syntax errors, bare excepts, or severe lint errors.
+default_criteria:
+  - id: code_lint_clean_default
+    text: Delivered Python code parses cleanly with zero severe lint errors.
+    checker: code_lint_clean
+    required: true
+    weight: 1.0
+    params: {}

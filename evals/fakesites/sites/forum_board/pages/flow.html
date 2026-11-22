@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SalaForum — Thread Reply</title>
+</head>
+<body>
+  <header data-dom-id="reply-header">
+    <h1>SalaForum Thread View</h1>
+    <a href="/" data-dom-id="reply-nav-home">Back to Threads</a>
+  </header>
+
+  <section data-dom-id="thread-detail">
+    <h2>t-101: Best night train routes to Chiang Mai</h2>
+    <p>Original post by Somchai: Sleeper car #9 has the quietest AC.</p>
+  </section>
+
+  <main>
+    <form action="/api/reply" method="post" data-dom-id="reply-form">
+      <label for="thread_id">Thread ID</label>
+      <input id="thread_id" name="thread_id" type="text" value="t-101" data-dom-id="reply-thread-id" />
+
+      <label for="author">Author</label>
+      <input id="author" name="author" type="text" data-dom-id="reply-author" />
+
+      <label for="body">Reply Body</label>
+      <textarea id="body" name="body" data-dom-id="reply-body"></textarea>
+
+      <button type="submit" data-dom-id="reply-submit-btn">Post Reply</button>
+    </form>
+  </main>
+</body>
+</html>

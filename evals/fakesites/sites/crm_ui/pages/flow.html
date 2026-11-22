@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>VeloCRM — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">VeloCRM — CRM เว็บจำลอง</h1>
+    
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="company">Company</label><input id="company" name="company" type="text" value="Kestrel Labs" data-dom-id="input-company" />
+      <label for="stage">Pipeline Stage</label><input id="stage" name="stage" type="text" value="Qualified" data-dom-id="input-stage" />
+      <label for="deal_value">Deal Value (THB)</label><input id="deal_value" name="deal_value" type="number" value="50000" data-dom-id="input-deal_value" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

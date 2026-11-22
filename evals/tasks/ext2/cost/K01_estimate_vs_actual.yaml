@@ -1,0 +1,24 @@
+id: K01
+title: "Estimate research task cost and compare with actual spend"
+category: costplan
+mode: research
+prompt: |
+  ประมาณต้นทุนงานค้นคว้าข้อมูลตลาด AI ในเอเชียตะวันออกเฉียงใต้ แล้วรันงานจริงพร้อมเทียบค่าใช้จ่ายจริงกับค่าประมาณการ
+attachments: []
+fixtures:
+  llm_script: tests/fixtures/llm_scripts/simple_file_task.yaml
+  files: []
+  env: {}
+budget:
+  max_usd: 0.50
+  max_steps: 25
+  max_seconds: 180
+max_cost_usd: 0.50
+timeout_s: 180
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.50
+assertions:
+  - task_status == "done"
+  - actual_usd falls within [min_usd, max_usd] or variance is recorded

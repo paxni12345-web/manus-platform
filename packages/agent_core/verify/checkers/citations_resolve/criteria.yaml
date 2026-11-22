@@ -1,0 +1,11 @@
+checker: citations_resolve
+risk: medium
+description: Verify cited sources exist in evidence and contain the quoted text.
+default_criteria:
+  - id: citations_resolve_default
+    text: All cited URLs/documents resolve in evidence and contain the quoted claims.
+    checker: citations_resolve
+    required: true
+    weight: 1.0
+    params:
+      citations: []

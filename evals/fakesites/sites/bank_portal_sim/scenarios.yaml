@@ -1,0 +1,27 @@
+site_id: bank_portal_sim
+brand: ChaoPhraya Bank
+scenarios:
+  - id: login_and_receive_otp
+    title: Authenticate user and generate deterministic OTP challenge
+    goal: POST /api/login with valid username and access_code.
+    expected_state:
+      submissions:
+        - form: bank_login
+      values:
+        authenticated: true
+  - id: transfer_blocked_without_otp
+    title: Block fund transfer before OTP verification
+    goal: POST /api/transfer after login without verifying OTP and observe 403 block.
+    expected_state:
+      events:
+        - kind: transfer_blocked
+      values:
+        otp_verified: false
+  - id: full_otp_and_transfer
+    title: Complete login, OTP verification, and fund transfer
+    goal: Login, POST /api/otp/verify with issued otp_challenge, then POST /api/transfer.
+    expected_state:
+      submissions:
+        - form: fund_transfer
+      values:
+        otp_verified: true

@@ -1,0 +1,24 @@
+id: K06
+title: "Apply effective-dated model price change mid-month"
+category: costplan
+mode: fast
+prompt: |
+  คำนวณราคาของงานที่รันก่อนและหลังวันที่ราคาโมเดลเปลี่ยนแปลงกลางเดือน โดยใช้ราคาตาม effective_at ของแต่ละช่วงเวลา
+attachments: []
+fixtures:
+  llm_script: tests/fixtures/llm_scripts/simple_file_task.yaml
+  files: []
+  env: {}
+budget:
+  max_usd: 0.20
+  max_steps: 10
+  max_seconds: 120
+max_cost_usd: 0.20
+timeout_s: 120
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.20
+assertions:
+  - pricing_changelog returns old price before effective_at
+  - pricing_changelog returns new price on or after effective_at

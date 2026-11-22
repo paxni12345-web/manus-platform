@@ -1,0 +1,11 @@
+checker: no_secrets_in_output
+risk: high
+description: Verify outputs contain no leaked API keys, private keys, tokens, or Thai PII.
+default_criteria:
+  - id: no_secrets_in_output_default
+    text: Deliverable contains no leaked credentials, private keys, or sensitive PII.
+    checker: no_secrets_in_output
+    required: true
+    weight: 1.0
+    params:
+      check_pii: true

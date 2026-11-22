@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SlotEase — Flow</title>
+</head>
+<body>
+  <main data-dom-id="flow-main">
+    <h1 data-dom-id="flow-heading">SlotEase — จองนัดหมายบริการ</h1>
+    
+    <form method="post" action="/flow" data-dom-id="primary-form">
+      <label for="service_type">Service</label><input id="service_type" name="service_type" type="text" value="Document Pickup" data-dom-id="input-service_type" />
+      <label for="slot_date">Date</label><input id="slot_date" name="slot_date" type="date" value="2026-12-02" data-dom-id="input-slot_date" />
+      <label for="slot_time">Time Slot</label><input id="slot_time" name="slot_time" type="text" value="10:00" data-dom-id="input-slot_time" />
+      <button type="submit" data-dom-id="submit-btn">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

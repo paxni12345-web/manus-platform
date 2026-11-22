@@ -1,0 +1,12 @@
+checker: json_schema_match
+risk: low
+description: Validate JSON file or payload against a JSON schema.
+default_criteria:
+  - id: json_schema_match_default
+    text: JSON output parses cleanly and conforms to the expected schema.
+    checker: json_schema_match
+    required: true
+    weight: 1.0
+    params:
+      schema:
+        type: object

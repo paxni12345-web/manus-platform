@@ -1,0 +1,24 @@
+id: K09
+title: "Pre-run estimate endpoint creates no task"
+category: costplan
+mode: fast
+prompt: |
+  เรียก POST /v1/tasks/estimate เพื่อประเมินค่าใช้จ่ายก่อนส่งงาน และยืนยันว่าไม่มีการสร้าง task ใหม่ในระบบ
+attachments: []
+fixtures:
+  llm_script: tests/fixtures/llm_scripts/simple_file_task.yaml
+  files: []
+  env: {}
+budget:
+  max_usd: 0.10
+  max_steps: 10
+  max_seconds: 120
+max_cost_usd: 0.10
+timeout_s: 120
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.10
+assertions:
+  - response.task_created == false
+  - tasks_store remains empty after estimate call

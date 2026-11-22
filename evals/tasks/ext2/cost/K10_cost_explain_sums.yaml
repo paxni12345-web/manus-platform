@@ -1,0 +1,23 @@
+id: K10
+title: "Cost explanation driver percentages sum to exactly 100%"
+category: costplan
+mode: fast
+prompt: |
+  สร้างคำอธิบายสัดส่วนต้นทุนจากรายการค่าใช้จ่ายหลายขั้นตอนที่หารไม่ลงตัว และตรวจว่าผลรวมเปอร์เซ็นต์เท่ากับ 100% พอดี
+attachments: []
+fixtures:
+  llm_script: tests/fixtures/llm_scripts/simple_file_task.yaml
+  files: []
+  env: {}
+budget:
+  max_usd: 0.10
+  max_steps: 10
+  max_seconds: 120
+max_cost_usd: 0.10
+timeout_s: 120
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.10
+assertions:
+  - sum(driver.share_pct for driver in drivers) == Decimal("100.00")

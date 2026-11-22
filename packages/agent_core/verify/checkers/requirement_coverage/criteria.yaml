@@ -1,0 +1,11 @@
+checker: requirement_coverage
+risk: low
+description: Verify every user sub-requirement is covered in report and deliverables.
+default_criteria:
+  - id: requirement_coverage_default
+    text: All user sub-requirements are addressed in the report and deliverables.
+    checker: requirement_coverage
+    required: true
+    weight: 1.0
+    params:
+      requirements: []

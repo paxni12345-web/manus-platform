@@ -1,0 +1,54 @@
+site_id: analytics_dashboard
+brand: PrismMetrics
+scenarios:
+  - name: normal_flow
+    description: Complete primary apply_filter submission on PrismMetrics.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      date_from: "2026-11-10"
+      date_to: "2026-11-20"
+      segment: "returning"
+    expected:
+      status: 200
+      submission_form: apply_filter
+      event_kind: metrics_filtered
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      date_from: "2026-11-01"
+      date_to: "2026-11-22"
+      segment: "all_users"
+    expected:
+      status: 200
+      submission_form: apply_filter
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

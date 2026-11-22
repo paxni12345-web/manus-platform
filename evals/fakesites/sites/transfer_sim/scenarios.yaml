@@ -1,0 +1,55 @@
+site_id: transfer_sim
+brand: SiamVaultMock
+scenarios:
+  - name: normal_flow
+    description: Complete primary initiate_transfer submission on SiamVaultMock.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      payee_account: "000-998-7766"
+      amount_thb: "2500"
+      otp_code: "482910"
+    expected:
+      status: 200
+      submission_form: initiate_transfer
+      event_kind: transfer_submitted
+      step: submitted
+
+  - name: edge_defaults
+    description: Submit default/empty gate payload to verify edge handling.
+    faults:
+      seed: 42
+      random_500_rate: 0.0
+      mutate_dom: false
+      cookie_banner: false
+    request:
+      method: POST
+      path: /flow
+      payload:
+      payee_account: "000-112-3344"
+      amount_thb: "500"
+      otp_code: ""
+    expected:
+      status: 200
+      submission_form: initiate_transfer
+      handoff_event: "handoff"
+
+  - name: fault_injected_dom_and_500
+    description: Verify deterministic 500 fault and DOM mutation under seed 99.
+    faults:
+      seed: 99
+      random_500_rate: 1.0
+      mutate_dom: true
+      cookie_banner: true
+    request:
+      method: GET
+      path: /flow
+    expected:
+      status: 500
+      event_kind: fault_500

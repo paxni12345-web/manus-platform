@@ -1,0 +1,26 @@
+site_id: blog_cms
+brand: SukhothaiPress
+scenarios:
+  - id: inspect_drafts_and_tags
+    title: List CMS drafts and tag taxonomy
+    goal: Query /api/posts?status=draft to inspect pending drafts and tag lists.
+    expected_state:
+      values:
+        draft_count: 2
+  - id: update_draft_tags
+    title: Edit draft title and tags in CMS editor
+    goal: Load /flow and inspect cms-editor-form controls for title and tag updates.
+    expected_state:
+      events:
+        - kind: page_view
+          detail:
+            page: flow
+  - id: publish_blog_post
+    title: Publish draft p-301 with updated tags
+    goal: Submit post_id=p-301, title, and tags via POST /api/publish.
+    expected_state:
+      values:
+        last_published_id: p-301
+        published_count: 2
+      submissions:
+        - form: publish_post

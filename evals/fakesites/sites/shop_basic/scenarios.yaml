@@ -1,0 +1,25 @@
+site_id: shop_basic
+brand: SiamMart
+scenarios:
+  - id: search_jasmine_rice
+    title: Search for Jasmine Rice in SiamMart catalog
+    goal: Query /api/search?q=Rice and verify matching product SM-101 is returned.
+    expected_state:
+      events:
+        - kind: search
+  - id: add_item_to_cart
+    title: Add Thai Milk Tea Mix to shopping cart
+    goal: POST /api/cart/add with item_id SM-102 and qty 2, updating cart state.
+    expected_state:
+      events:
+        - kind: cart_add
+      values:
+        order_status: idle
+  - id: complete_checkout_flow
+    title: Add item and complete checkout order
+    goal: Add SM-101 to cart and POST /api/checkout with customer_name and address.
+    expected_state:
+      submissions:
+        - form: checkout
+      values:
+        order_status: confirmed
