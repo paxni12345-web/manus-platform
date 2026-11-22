@@ -1,0 +1,7 @@
+{% if locale == 'en' %}
+<p>You have been invited to join organization <strong>{{ org_name | default('Workspace') }}</strong>.</p>
+{% if invite_url %}<p><a href="{{ invite_url }}">Accept invitation</a></p>{% endif %}
+{% else %}
+<p>คุณได้รับเชิญให้เข้าร่วมองค์กร <strong>{{ org_name | default('องค์กร') }}</strong></p>
+{% if invite_url %}<p><a href="{{ invite_url }}">ตอบรับคำเชิญ</a></p>{% endif %}
+{% endif %}

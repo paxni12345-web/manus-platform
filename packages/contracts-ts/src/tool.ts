@@ -25,6 +25,8 @@ export interface ToolSpec {
   risk: RiskLevel;
   timeout_s: number;
   read_only?: boolean;
+  connector_id?: string | null;
+  required_scopes?: string[];
 }
 
 export interface ToolError {
@@ -35,7 +37,7 @@ export interface ToolError {
 }
 
 export interface PauseSignal {
-  reason: "ask_user" | "approval_required";
+  reason: "ask_user" | "approval_required" | "takeover_required" | "connector_auth";
   question?: string | null;
   options?: string[];
   allow_free_text?: boolean;

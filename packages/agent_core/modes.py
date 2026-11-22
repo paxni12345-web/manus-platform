@@ -6,7 +6,7 @@ Constraints: Pure policy lookup backed by config limits, model_catalog, and flag
 
 from __future__ import annotations
 
-from typing import Final
+from typing import Any, Final
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -169,11 +169,19 @@ def resolve_task_budget(
     return get_mode_policy(mode).to_budget(override)
 
 
+def resolve_extended_mode(mode: str) -> Any:
+    """Resolve ExtendedModeSpec from agent_core.modes_ext (research/code/data/etc.)."""
+    from packages.agent_core.modes_ext import get_extended_mode_spec
+
+    return get_extended_mode_spec(mode)
+
+
 __all__ = [
     "DEEP_MODE_POLICY",
     "FAST_MODE_POLICY",
     "MODE_POLICIES",
     "ModePolicy",
     "get_mode_policy",
+    "resolve_extended_mode",
     "resolve_task_budget",
 ]

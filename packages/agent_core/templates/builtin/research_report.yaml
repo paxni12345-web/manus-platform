@@ -1,0 +1,37 @@
+id: research_report
+title: "Research Report / รายงานรีเสิร์ชเชิงลึก"
+description: "Deep multi-source research report with citations and structured sections."
+category: research
+mode: deep
+recommended_tools:
+  - web_search
+  - web_fetch
+  - pdf_create
+  - docx_create
+variables:
+  - key: topic
+    label: "Topic / หัวข้อ"
+    type: string
+    required: true
+  - key: depth
+    label: "Depth / ความลึก"
+    type: select
+    required: true
+    default: comprehensive
+    options: ["brief", "standard", "comprehensive"]
+  - key: language
+    label: "Language / ภาษา"
+    type: select
+    required: true
+    default: en
+    options: ["en", "th"]
+  - key: output
+    label: "Output Format / รูปแบบไฟล์"
+    type: select
+    required: true
+    default: pdf
+    options: ["pdf", "docx", "md"]
+prompt: |
+  Conduct a {{depth}} research report on "{{topic}}" in {{language}}.
+  Cross-check key facts across multiple credible sources, include full citations,
+  and deliver the final report as a {{output}} file.

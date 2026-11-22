@@ -103,6 +103,21 @@ def _all_sample_events() -> list[dict[str, Any]]:
             EventType.approval_resolved,
             {"approval_id": aid, "approved": True, "resolved_by": uid},
         ),
+        (
+            EventType.connector_auth_required,
+            {"connector_id": "gmail", "url": "https://accounts.google.com/auth"},
+        ),
+        (EventType.skill_loaded, {"name": "thai-pdf", "version": "1.0.0"}),
+        (EventType.memory_recalled, {"count": 2, "citations": []}),
+        (EventType.schedule_fired, {"schedule_id": "s1", "job_run_id": "r1"}),
+        (
+            EventType.takeover_requested,
+            {"reason": "captcha", "url": "https://example.com", "expires_at": now},
+        ),
+        (EventType.takeover_active, {"by_user": uid}),
+        (EventType.takeover_released, {"by_user": uid, "reason": "user_released"}),
+        (EventType.wide_research_progress, {"done": 3, "total": 5, "failed": 0}),
+        (EventType.policy_denied, {"tool": "shell_exec", "reason": "OrgPolicy"}),
     ]
     return [
         {

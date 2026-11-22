@@ -1,0 +1,22 @@
+id: meeting_notes
+title: "Meeting Notes / สรุปบันทึกการประชุม"
+description: "Transcribe or summarize meeting audio/notes into action items."
+category: productivity
+mode: fast
+recommended_tools:
+  - audio_transcribe
+  - file_read
+  - docx_create
+variables:
+  - key: audio_or_text
+    label: "Audio or Notes Path / ไฟล์เสียงหรือบันทึก"
+    type: string
+    required: true
+  - key: attendees
+    label: "Attendees / ผู้เข้าร่วม"
+    type: string
+    required: false
+    default: Team
+prompt: |
+  Summarize the meeting from {{audio_or_text}} (attendees: {{attendees}}) into
+  key decisions, open questions, and dated action items with owners.

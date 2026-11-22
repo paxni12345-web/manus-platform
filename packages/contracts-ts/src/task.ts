@@ -72,6 +72,29 @@ export type ErrorCode =
   | "TOOL_POLICY_DENIED"
   | "TOOL_NEEDS_APPROVAL"
   | "TOOL_TIMEOUT"
+  | "CONNECTOR_AUTH_REQUIRED"
+  | "CONNECTOR_TOKEN_EXPIRED"
+  | "CONNECTOR_SCOPE_INSUFFICIENT"
+  | "CONNECTOR_RATE_LIMITED"
+  | "CONNECTOR_PROVIDER_DOWN"
+  | "MCP_INVALID_CONFIG"
+  | "MCP_SERVER_UNREACHABLE"
+  | "MCP_TOOL_RUG_PULL"
+  | "SKILL_INVALID_MANIFEST"
+  | "SKILL_SIGNATURE_INVALID"
+  | "SKILL_POLICY_REJECTED"
+  | "MEMORY_POLICY_FORBIDDEN"
+  | "MEMORY_NOT_FOUND"
+  | "MEMORY_LIMIT_EXCEEDED"
+  | "SCHEDULE_INVALID_EXPR"
+  | "SCHEDULE_QUOTA_EXCEEDED"
+  | "TRIGGER_SIGNATURE_INVALID"
+  | "ORG_PERMISSION_DENIED"
+  | "ORG_POLICY_CONFLICT"
+  | "ORG_INVITATION_INVALID"
+  | "TAKEOVER_CONFLICT"
+  | "TAKEOVER_EXPIRED"
+  | "TAKEOVER_RATE_LIMITED"
   | "INTERNAL_ERROR";
 
 export const ERROR_HTTP_STATUS: Readonly<Record<ErrorCode, number>> = {
@@ -94,6 +117,29 @@ export const ERROR_HTTP_STATUS: Readonly<Record<ErrorCode, number>> = {
   TOOL_POLICY_DENIED: 403,
   TOOL_NEEDS_APPROVAL: 409,
   TOOL_TIMEOUT: 504,
+  CONNECTOR_AUTH_REQUIRED: 401,
+  CONNECTOR_TOKEN_EXPIRED: 401,
+  CONNECTOR_SCOPE_INSUFFICIENT: 403,
+  CONNECTOR_RATE_LIMITED: 429,
+  CONNECTOR_PROVIDER_DOWN: 503,
+  MCP_INVALID_CONFIG: 400,
+  MCP_SERVER_UNREACHABLE: 502,
+  MCP_TOOL_RUG_PULL: 409,
+  SKILL_INVALID_MANIFEST: 400,
+  SKILL_SIGNATURE_INVALID: 403,
+  SKILL_POLICY_REJECTED: 403,
+  MEMORY_POLICY_FORBIDDEN: 400,
+  MEMORY_NOT_FOUND: 404,
+  MEMORY_LIMIT_EXCEEDED: 413,
+  SCHEDULE_INVALID_EXPR: 400,
+  SCHEDULE_QUOTA_EXCEEDED: 429,
+  TRIGGER_SIGNATURE_INVALID: 401,
+  ORG_PERMISSION_DENIED: 403,
+  ORG_POLICY_CONFLICT: 409,
+  ORG_INVITATION_INVALID: 400,
+  TAKEOVER_CONFLICT: 409,
+  TAKEOVER_EXPIRED: 410,
+  TAKEOVER_RATE_LIMITED: 429,
   INTERNAL_ERROR: 500,
 };
 
@@ -152,6 +198,8 @@ export interface CreateTaskRequest {
   attachments?: FileId[];
   mode?: TaskMode;
   budget?: TaskBudget | null;
+  org_id?: string | null;
+  template_id?: string | null;
 }
 
 export interface Task {
@@ -164,6 +212,11 @@ export interface Task {
   budget: TaskBudget;
   spent_usd: Money;
   sandbox_id: SandboxId | null;
+  org_id?: string | null;
+  template_id?: string | null;
+  schedule_id?: string | null;
+  trigger_id?: string | null;
+  parent_task_id?: TaskId | null;
   created_at: UtcDateTime;
   finished_at: UtcDateTime | null;
 }
@@ -174,6 +227,7 @@ export interface TaskSummary {
   mode: TaskMode;
   status: TaskStatus;
   spent_usd: Money;
+  org_id?: string | null;
   created_at: UtcDateTime;
   finished_at: UtcDateTime | null;
 }

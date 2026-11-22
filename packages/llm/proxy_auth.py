@@ -55,6 +55,8 @@ class ProxyTokenClaims(BaseModel):
     task_id: str = Field(min_length=1)
     sandbox_id: str | None = None
     user_id: str | None = None
+    org_id: str | None = None
+    byok: bool = False
     allowed_models: tuple[str, ...] = ()
     iat: int
     exp: int

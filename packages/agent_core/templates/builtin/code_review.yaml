@@ -1,0 +1,22 @@
+id: code_review
+title: "Code Review / รีวิวโค้ดและเสนอการแก้"
+description: "Audit code for correctness, security, typing, and test coverage."
+category: engineering
+mode: deep
+recommended_tools:
+  - file_read
+  - file_search
+  - shell_exec
+variables:
+  - key: repo_or_files
+    label: "Repository or Files / ไฟล์หรือโฟลเดอร์"
+    type: string
+    required: true
+  - key: focus
+    label: "Focus Area / จุดเน้น"
+    type: string
+    required: true
+    default: correctness and security
+prompt: |
+  Review {{repo_or_files}} with a focus on {{focus}}.
+  Report concrete findings by severity with file/line references and patch suggestions.

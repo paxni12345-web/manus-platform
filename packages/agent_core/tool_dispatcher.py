@@ -124,10 +124,12 @@ class ToolDispatcher:
         approval_settings: _ap.ApprovalSettings | None = None,
         emitter: EventEmitterPort | None = None,
         approval_ttl_seconds: int = 900,
+        policy_engine: Any = None,
     ) -> None:
         self._registry, self._executor = registry, executor or ToolExecutor(registry)
         self._approval_settings, self._emitter = approval_settings, emitter
         self._approval_ttl_s = max(60, approval_ttl_seconds)
+        self._policy_engine = policy_engine
 
     @property
     def registry(self) -> ToolRegistry:
@@ -161,6 +163,12 @@ class ToolDispatcher:
             st = DispatchStatus.unknown_tool
             return _out(call, st, f"{err} Pick a valid tool.", True)
 
+        if (pe := self._policy_engine or ctx.extra.get("policy_engine")) is not None:
+            dec = await pe.authorize_tool(call.name, risk_level=tool.risk)
+            if not dec.allowed:
+                return _out(
+                    call, DispatchStatus.denied, f"PolicyDenied: {dec.reason}", True
+                )
         needs_approval, risk, reason = self._check_needs_approval(tool, call, ctx)
         if needs_approval and call.id not in approved_ids:
             return await self._halt_for_approval(call, ctx, risk, reason, state=state)

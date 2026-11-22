@@ -1,0 +1,21 @@
+id: competitor_matrix
+title: "Competitor Matrix / ตารางเปรียบเทียบคู่แข่ง"
+description: "Structured feature, pricing, and positioning matrix across competitors."
+category: business
+mode: deep
+recommended_tools:
+  - web_search
+  - web_fetch
+  - xlsx_create
+variables:
+  - key: items
+    label: "Products or Vendors / รายชื่อคู่แข่ง"
+    type: string
+    required: true
+  - key: criteria
+    label: "Criteria / เกณฑ์เปรียบเทียบ"
+    type: string
+    required: true
+prompt: |
+  Compare {{items}} across these criteria: {{criteria}}.
+  Deliver a deduplicated comparison matrix with verifiable source URLs per row.

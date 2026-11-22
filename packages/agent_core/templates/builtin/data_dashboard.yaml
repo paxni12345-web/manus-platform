@@ -1,0 +1,22 @@
+id: data_dashboard
+title: "Data Dashboard / วิเคราะห์ข้อมูลและทำแดชบอร์ด"
+description: "Profile a dataset, run SQL aggregations, and build charts/dashboard."
+category: data
+mode: deep
+recommended_tools:
+  - data_profile
+  - sql_query
+  - chart_create
+  - xlsx_create
+variables:
+  - key: data_file
+    label: "Data File / ไฟล์ข้อมูล"
+    type: string
+    required: true
+  - key: questions
+    label: "Key Questions / คำถามหลัก"
+    type: string
+    required: true
+prompt: |
+  Profile the dataset at {{data_file}}, answer the following questions using
+  read-only SQL queries: {{questions}}, and produce themed charts and summary KPIs.

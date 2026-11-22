@@ -1,0 +1,28 @@
+id: landing_page
+title: "Landing Page / สร้างเว็บหน้าเดียว"
+description: "Design and build a responsive single-page website ready to deploy."
+category: web
+mode: fast
+recommended_tools:
+  - file_write
+  - browser_navigate
+  - deploy_site
+variables:
+  - key: business
+    label: "Business / ธุรกิจ"
+    type: string
+    required: true
+  - key: style
+    label: "Visual Style / สไตล์"
+    type: string
+    required: true
+    default: modern minimal
+  - key: language
+    label: "Language / ภาษา"
+    type: select
+    required: true
+    default: en
+    options: ["en", "th"]
+prompt: |
+  Build a responsive single-page landing page for "{{business}}" in a {{style}}
+  style, written in {{language}}, with accessible contrast and mobile support.

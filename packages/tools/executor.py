@@ -32,7 +32,7 @@ from packages.contracts.tool import (
 from packages.security.audit import record_audit_event, should_audit_risk
 from packages.security.secret_scrubber import SecretScrubber
 from packages.tools.base import Tool, ToolContext
-from packages.tools.errors import ToolExecutionError, ToolTimeout
+from packages.tools.errors import PolicyDenied, ToolExecutionError, ToolTimeout
 from packages.tools.output_truncation import truncate_tool_output
 from packages.tools.registry import ToolNotFoundError, ToolRegistry
 from packages.tools.result_store import ToolResultStore
@@ -127,7 +127,9 @@ class ToolExecutor:
     ) -> None:
         risk = tool.spec().risk
         sink = ctx.audit_sink or self._audit_sink
-        if sink is None or not should_audit_risk(risk):
+        if sink is None or (
+            not should_audit_risk(risk) and not tool.spec().connector_id
+        ):
             return
         meta: JsonDict = {
             "tool": tool.name,
@@ -220,6 +222,13 @@ class ToolExecutor:
                     eff_timeout = float(fallback_t if timeout_s is None else timeout_s)
                     span.set_attribute("tool.risk", RiskLevel(spec.risk).value)
                     try:
+                        pol = ctx.extra.get("org_policy")
+                        if isinstance(pol, Mapping) and tool_name in (
+                            pol.get("denied_tools") or ()
+                        ):
+                            raise PolicyDenied(
+                                f"Tool {tool_name!r} denied by OrgPolicy"
+                            )
                         validated = tool.validate_args(raw_args)
                         await self._audit_if_needed(tool, ctx, args_preview)
                         raw_result = await asyncio.wait_for(

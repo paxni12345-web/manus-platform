@@ -1,0 +1,32 @@
+id: presentation
+title: "Presentation Deck / สร้างสไลด์นำเสนอ"
+description: "Create a themed PowerPoint presentation with speaker notes."
+category: productivity
+mode: fast
+recommended_tools:
+  - pptx_create
+  - chart_create
+  - image_generate
+variables:
+  - key: topic
+    label: "Topic / หัวข้อ"
+    type: string
+    required: true
+  - key: audience
+    label: "Audience / กลุ่มผู้ฟัง"
+    type: string
+    required: true
+    default: Executive team
+  - key: slides
+    label: "Slide Count / จำนวนสไลด์"
+    type: number
+    required: true
+    default: "10"
+  - key: tone
+    label: "Tone / โทน"
+    type: string
+    required: true
+    default: professional
+prompt: |
+  Create a {{slides}}-slide presentation on "{{topic}}" tailored for {{audience}}
+  in a {{tone}} tone. Include concise bullets, visuals, and speaker notes.

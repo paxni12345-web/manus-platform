@@ -219,6 +219,11 @@ class PromptBuilder:
         """Load the finish report formatting prompt."""
         return self.load("finish_report")
 
+    def build_extension_prompts(self, names: Sequence[str] = ()) -> str:
+        """Load and join optional E7 guidance prompts (e.g. wide_research, takeover)."""
+        parts = [self.load(n) for n in names if n]
+        return "\n\n".join(parts)
+
 
 __all__ = [
     "DEFAULT_AGENT_NAME",

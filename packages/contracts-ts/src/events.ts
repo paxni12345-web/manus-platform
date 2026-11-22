@@ -41,6 +41,15 @@ export const EVENT_TYPES = [
   "user_message",
   "approval_requested",
   "approval_resolved",
+  "connector_auth_required",
+  "skill_loaded",
+  "memory_recalled",
+  "schedule_fired",
+  "takeover_requested",
+  "takeover_active",
+  "takeover_released",
+  "wide_research_progress",
+  "policy_denied",
 ] as const;
 
 export type EventType = (typeof EVENT_TYPES)[number];

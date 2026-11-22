@@ -1,0 +1,7 @@
+{% if locale == 'en' %}
+<p>Agent needs your input for <strong>{{ task_title | default('Task') }}</strong>:</p>
+<p>{{ question | default('') }}</p>
+{% else %}
+<p>Agent ต้องการคำตอบจากคุณสำหรับงาน <strong>{{ task_title | default('งาน') }}</strong>:</p>
+<p>{{ question | default('') }}</p>
+{% endif %}

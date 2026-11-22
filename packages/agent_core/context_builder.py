@@ -143,6 +143,8 @@ class ContextBuilder:
         max_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS,
         temperature: float = 0.0,
         force_compact: bool = False,
+        skills_context: str = "",
+        memory_context: str = "",
     ) -> BuiltAgentContext:
         """Assemble ordered LLMRequest and trigger compaction when >70% full."""
         sorted_tools = tuple(sorted(tools, key=lambda t: t.name))
@@ -168,6 +170,10 @@ class ContextBuilder:
             history.append(obs_msg)
 
         notes = [state.notes_summary.strip()] if state.notes_summary.strip() else []
+        if skills_context.strip():
+            notes.append(skills_context.strip())
+        if memory_context.strip():
+            notes.append(memory_context.strip())
         notes.extend(n for n in extra_notes if n and n.strip())
         errors = (
             [f"{state.last_error.code}: {state.last_error.message}"]

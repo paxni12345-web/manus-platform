@@ -111,6 +111,10 @@ class AgentRuntime:
         ck_r = _ck.InMemoryCheckpointRepo()
         self.checkpointer = g("checkpointer") or _ck.Checkpointer(repo=ck_r)
         self.idempotency = g("idempotency") or _id.StepIdempotencyStore()
+        _ports = ("memory_port", "schedule_port", "email_sender", "policy_engine")
+        self._extra_ports: dict[str, Any] = {
+            k: val for k in _ports if (val := g(k)) is not None
+        }
 
     @classmethod
     def from_settings(cls, settings: Settings | None = None, **kw: Any) -> AgentRuntime:
@@ -151,6 +155,7 @@ class AgentRuntime:
         uid = _cc.UserId(str(user_id)) if user_id else None
         kw: dict[str, Any] = {"user_id": uid, "workspace_dir": wdir, "sandbox": binding}
         kw["event_emitter"] = self.emitter
+        kw["extra"] = dict(self._extra_ports)
         return _tl.ToolContext(task_id=tid, step_id=sid, **kw)
 
     def build_step_runner(

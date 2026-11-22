@@ -1,0 +1,7 @@
+{% if locale == 'en' %}
+<p>Task <strong>{{ task_title | default('Your task') }}</strong> has completed.</p>
+{% if result_url %}<p><a href="{{ result_url }}">View result</a></p>{% endif %}
+{% else %}
+<p>งาน <strong>{{ task_title | default('งานของคุณ') }}</strong> เสร็จสมบูรณ์แล้ว</p>
+{% if result_url %}<p><a href="{{ result_url }}">ดูผลลัพธ์</a></p>{% endif %}
+{% endif %}

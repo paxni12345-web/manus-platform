@@ -113,8 +113,33 @@ def _format_body(et: EventType, d: dict[str, Any]) -> str:
     if et == EventType.approval_requested:
         aid, act = g("approval_id", "?"), g("action", "")
         return f"Approval [{g('risk', '?')}] id={aid}: {act}"
-    aid, ok, by = g("approval_id", "?"), g("approved", False), g("resolved_by", "?")
-    return f"Approval resolved id={aid} approved={ok} by={by}"
+    if et == EventType.approval_resolved:
+        aid, ok, by = g("approval_id", "?"), g("approved", False), g("resolved_by", "?")
+        return f"Approval resolved id={aid} approved={ok} by={by}"
+    return _format_ext_body(et, d)
+
+
+def _format_ext_body(et: EventType, d: dict[str, Any]) -> str:
+    g = d.get
+    if et == EventType.connector_auth_required:
+        return f"Connector auth required [{g('connector_id', '?')}]: {g('url', '')}"
+    if et == EventType.skill_loaded:
+        return f"Skill loaded: {g('name', '?')} ({g('version', '-')})"
+    if et == EventType.memory_recalled:
+        return f"Memory recalled: {g('count', 0)} item(s)"
+    if et == EventType.schedule_fired:
+        return f"Schedule fired: {g('schedule_id', '?')} run={g('job_run_id', '-')}"
+    if et == EventType.takeover_requested:
+        return f"Takeover requested ({g('reason', '?')}): {g('url', '')}"
+    if et == EventType.takeover_active:
+        return f"Takeover active by={g('by_user', '-')}"
+    if et == EventType.takeover_released:
+        return f"Takeover released ({g('reason', '')})"
+    if et == EventType.wide_research_progress:
+        return (
+            f"Wide research: {g('done', 0)}/{g('total', 0)} (failed={g('failed', 0)})"
+        )
+    return f"Policy denied [{g('tool', '?')}]: {g('reason', '')}"
 
 
 def format_event_text(event: AnyEvent | Mapping[str, Any]) -> str:

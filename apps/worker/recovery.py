@@ -166,6 +166,26 @@ class StaleTaskRecovery:
             )
         return report
 
+    def check_resume_gate(
+        self,
+        *,
+        sandbox_available: bool = True,
+        snapshot_available: bool = True,
+        connector_statuses: dict[str, bool] | None = None,
+        required_connectors: list[str] | None = None,
+    ) -> Any:
+        """Evaluate E7 long-horizon resume policy before re-enqueuing a task."""
+        from packages.agent_core.long_horizon.resume_policy import (
+            evaluate_resume_policy,
+        )
+
+        return evaluate_resume_policy(
+            sandbox_available=sandbox_available,
+            snapshot_available=snapshot_available,
+            connector_statuses=connector_statuses,
+            required_connectors=required_connectors or (),
+        )
+
 
 __all__ = [
     "DEFAULT_RECOVERY_DEDUP_PREFIX",

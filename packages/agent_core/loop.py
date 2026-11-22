@@ -180,8 +180,18 @@ class AgentLoop:
         cancel_token: CancelToken | None = None,
         state_machine: TaskStateMachine | None = None,
         skip_planning: bool = False,
+        moderate: bool = False,
     ) -> LoopResult:
         """Run iterative ReAct loop until completion, pause, cancel, or fail."""
+        if moderate:
+            from packages.agent_core.safety.moderation import (
+                ModerationDecision,
+                moderate_task_request,
+            )
+
+            mod = moderate_task_request(resolve_user_goal(state))
+            if mod.decision == ModerationDecision.deny:
+                raise PermissionError(mod.message)
         bgt = (
             budget
             or self.budget

@@ -1,0 +1,26 @@
+id: travel_plan
+title: "Travel Plan / แผนท่องเที่ยวและงบประมาณ"
+description: "Day-by-day travel itinerary with transit and budget breakdown."
+category: lifestyle
+mode: fast
+recommended_tools:
+  - web_search
+  - xlsx_create
+  - pdf_create
+variables:
+  - key: destination
+    label: "Destination / จุดหมาย"
+    type: string
+    required: true
+  - key: days
+    label: "Days / จำนวนวัน"
+    type: number
+    required: true
+    default: "3"
+  - key: budget
+    label: "Budget / งบประมาณ"
+    type: string
+    required: true
+prompt: |
+  Plan a {{days}}-day itinerary for {{destination}} within a budget of {{budget}},
+  including daily schedule, transit options, and an itemized cost breakdown.

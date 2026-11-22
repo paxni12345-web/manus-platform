@@ -1,0 +1,21 @@
+id: resume_review
+title: "Resume Review / รีวิวและปรับเรซูเม่"
+description: "Review and tailor a resume against a target job description."
+category: career
+mode: fast
+recommended_tools:
+  - file_read
+  - pdf_create
+  - docx_create
+variables:
+  - key: resume_file
+    label: "Resume File / ไฟล์เรซูเม่"
+    type: string
+    required: true
+  - key: job_description
+    label: "Job Description / รายละเอียดงาน"
+    type: string
+    required: true
+prompt: |
+  Review the resume at {{resume_file}} against this job description:
+  {{job_description}}. Provide actionable edits and an updated resume draft.

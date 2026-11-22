@@ -221,6 +221,15 @@ class RuntimeFactory:
             uow_factory=self._uow_factory, default_keep_last=5
         )
         sbx_mgr = _sbx.SandboxManager(provider=sbx, settings=cfg, wait_ready=False)
+        if "org_policy" in extra_deps and "policy_engine" not in extra_deps:
+            from packages.agent_core.safety.policy_engine import PolicyEngine
+            from packages.contracts.common import TaskId
+
+            extra_deps["policy_engine"] = PolicyEngine(
+                extra_deps.pop("org_policy"),
+                task_id=TaskId(task_id) if task_id else None,
+                emitter=em,
+            )
         rt = _ac.AgentRuntime(
             settings=cfg,
             mode=prof.mode,

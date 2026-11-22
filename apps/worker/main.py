@@ -10,7 +10,7 @@ import asyncio
 import contextlib
 import uuid
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from redis.asyncio import Redis
@@ -58,6 +58,7 @@ class WorkerApp:
     shutdown: ShutdownCoordinator
     recovery_interval_seconds: float = 15.0
     _close_redis: bool = True
+    enabled_loops: tuple[str, ...] = field(default_factory=tuple)
 
     async def _recovery_loop(self) -> None:
         while not self.shutdown.is_shutting_down:
@@ -100,6 +101,23 @@ class WorkerApp:
                     await close_fn()
         with contextlib.suppress(Exception):
             await close_engine()
+
+
+def enabled_worker_loops(settings: Settings) -> tuple[str, ...]:
+    """Return enabled Phase 2 worker loop names based on feature flags."""
+    ext = getattr(settings, "ext", None)
+    if ext is None:
+        return ()
+    mapping = (
+        ("enable_scheduler", "scheduler_loop"),
+        ("enable_memory_v2", "ingestion_worker"),
+        ("enable_long_horizon", "wake_worker"),
+        ("enable_notifications", "notification_worker"),
+        ("enable_webhooks_out", "webhook_dispatch_worker"),
+        ("enable_pdpa", "retention_worker"),
+        ("enable_browser_takeover", "profile_sync_worker"),
+    )
+    return tuple(loop for flag, loop in mapping if getattr(ext, flag, False))
 
 
 def create_worker_app(
@@ -197,6 +215,7 @@ def create_worker_app(
         shutdown=shutdown,
         recovery_interval_seconds=recovery_interval_seconds,
         _close_redis=owned_redis,
+        enabled_loops=enabled_worker_loops(cfg),
     )
 
 

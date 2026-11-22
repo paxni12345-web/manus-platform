@@ -10,8 +10,11 @@ type = layers
 layers =
     apps.api | apps.worker | apps.cli
     packages.agent_core
+    packages.skills
     packages.tools | packages.context
-    packages.sandbox | packages.llm
+    packages.docgen | packages.connectors | packages.memory | packages.sandbox | packages.llm
+    packages.notifications
+    packages.orgs | packages.platform | packages.scheduler
     packages.security | packages.db | packages.observability
     packages.config
     packages.contracts
@@ -29,13 +32,25 @@ forbidden_modules =
     packages.sandbox
 
 [importlinter:contract:tools-no-agent-core-or-apps]
-name = Tools must communicate via contracts Protocol ports and never import agent_core or apps
+name = Tools must communicate via contracts Protocol ports and never import agent_core, apps, or domain packages
 type = forbidden
 source_modules =
     packages.tools
 forbidden_modules =
     packages.agent_core
+    packages.connectors
+    packages.memory
+    packages.scheduler
     apps
+
+[importlinter:contract:connectors-no-agent-core-or-tools]
+name = Connectors must never import agent_core or tools
+type = forbidden
+source_modules =
+    packages.connectors
+forbidden_modules =
+    packages.agent_core
+    packages.tools
 
 [importlinter:contract:security-and-llm-no-db]
 name = Security and LLM packages must use AuditSink/UsageSink ports instead of importing packages.db

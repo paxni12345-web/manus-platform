@@ -1,0 +1,21 @@
+id: bug_fix
+title: "Bug Fix / แก้บั๊กจนเทสต์ผ่าน"
+description: "Reproduce a failing test, isolate root cause, patch, and verify."
+category: engineering
+mode: deep
+recommended_tools:
+  - file_read
+  - file_edit
+  - shell_exec
+variables:
+  - key: repo_or_files
+    label: "Repository or Files / ไฟล์ที่เกี่ยวข้อง"
+    type: string
+    required: true
+  - key: failing_test
+    label: "Failing Test / เทสต์ที่พัง"
+    type: string
+    required: true
+prompt: |
+  Investigate the failing test "{{failing_test}}" in {{repo_or_files}},
+  identify the root cause, apply a minimal fix, and verify all tests pass.

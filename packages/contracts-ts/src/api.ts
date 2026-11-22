@@ -76,12 +76,14 @@ export interface UserProfileResponse {
   name: string;
   locale: Locale;
   plan: string;
+  default_org_id?: string | null;
   created_at: UtcDateTime;
 }
 
 export interface UpdateMeRequest {
   name?: string | null;
   locale?: Locale | null;
+  default_org_id?: string | null;
 }
 
 export type TaskResponse = Task;

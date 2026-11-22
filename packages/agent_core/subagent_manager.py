@@ -239,6 +239,13 @@ class SubagentManager(_c.SubagentPort):
         res |= dict(summaries=[r.model_dump(include=keys) for r in recs])
         return res | {"total_steps": sum(r.steps_used for r in recs)}
 
+    def split_child_budgets(self, num_children: int) -> Any:
+        """Split remaining parent budget across num_children via orchestration."""
+        from packages.agent_core.orchestration.budget_split import split_budget
+
+        rem = self._pbudget.remaining_usd if self._pbudget else Decimal("1.00")
+        return split_budget(max(rem, Decimal("0.01")), num_children)
+
 
 __all__ = (
     "DEFAULT_SUBAGENT_MAX_CONCURRENT SubagentExecutionRecord "

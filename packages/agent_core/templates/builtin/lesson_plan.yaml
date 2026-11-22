@@ -1,0 +1,25 @@
+id: lesson_plan
+title: "Lesson Plan / แผนการสอนและใบงาน"
+description: "Structured lesson plan with learning objectives, activities, and worksheet."
+category: education
+mode: fast
+recommended_tools:
+  - docx_create
+  - pdf_create
+variables:
+  - key: subject
+    label: "Subject / วิชา"
+    type: string
+    required: true
+  - key: level
+    label: "Level / ระดับชั้น"
+    type: string
+    required: true
+  - key: duration
+    label: "Duration / ระยะเวลา"
+    type: string
+    required: true
+    default: 60 minutes
+prompt: |
+  Design a {{duration}} lesson plan for "{{subject}}" at the {{level}} level,
+  including learning objectives, teaching steps, and a printable student worksheet.

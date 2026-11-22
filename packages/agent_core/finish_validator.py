@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from packages.agent_core.deliverables import DeliverablesCollector, FileRepoPort
 from packages.agent_core.state import AgentRuntimeState
@@ -159,6 +160,23 @@ class FinishValidator(FinishPort):
         """Implement FinishPort.validate_and_finalize for FinishTool integration."""
         outcome = await self.validate(task_id, summary, deliverables, assumptions)
         return outcome.validation
+
+    async def run_self_check(
+        self,
+        summary: str,
+        *,
+        mode_or_kind: str = "fast",
+        judge: Any = None,
+        revise: Any = None,
+    ) -> Any:
+        """Run optional pre-finish SelfChecker rubric loop (up to 2 revisions)."""
+        from packages.agent_core.quality.self_check import SelfChecker
+
+        if judge is None or revise is None:
+            return None
+        return await SelfChecker().run(
+            summary, mode_or_kind=mode_or_kind, judge=judge, revise=revise
+        )
 
 
 __all__ = ["FinishCheckResult", "FinishValidator"]

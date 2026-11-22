@@ -1,0 +1,27 @@
+id: market_analysis
+title: "Market Analysis / วิเคราะห์ตลาดและคู่แข่ง"
+description: "Market sizing, trends, and competitor comparison table."
+category: business
+mode: deep
+recommended_tools:
+  - web_search
+  - web_fetch
+  - xlsx_create
+  - chart_create
+variables:
+  - key: market
+    label: "Market / ตลาด"
+    type: string
+    required: true
+  - key: region
+    label: "Region / ภูมิภาค"
+    type: string
+    required: true
+    default: Southeast Asia
+  - key: competitors
+    label: "Competitors / คู่แข่ง"
+    type: string
+    required: true
+prompt: |
+  Analyze the {{market}} market in {{region}}, focusing on {{competitors}}.
+  Produce a structured comparison table, market trends, and cite all sources.
