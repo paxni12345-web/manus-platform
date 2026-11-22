@@ -26,9 +26,10 @@ IGNORED_DIRS = frozenset(
 IGNORED_FILES = frozenset("pnpm-lock.yaml uv.lock .env .coverage .DS_Store".split())
 IGNORED_SUFFIXES = (".pyc", ".pyo", ".tsbuildinfo")
 _LAYERS = (
-    "contracts root docs ui|config contracts-ts|security db observability infra|"
-    "sandbox llm docgen|orgs connectors memory|"
-    "notifications platform scheduler tools|"
+    "contracts root docs ui|config contracts-ts|"
+    "security db observability infra thai|sandbox llm docgen|"
+    "orgs connectors memory billing|"
+    "notifications platform scheduler tools connectors_ext channels|"
     "skills context scripts|agent_core web|"
     "api worker cli evals web-e2e|eval-tasks tests"
 )
@@ -38,11 +39,14 @@ LAYER_RANK: dict[str, int] = {
 FORBIDDEN_DEPS: dict[str, frozenset[str]] = {
     "contracts": frozenset(k for k in LAYER_RANK if k != "contracts"),
     "ui": frozenset(k for k in LAYER_RANK if k != "ui"),
-    "api": frozenset({"agent_core", "tools", "llm", "context", "sandbox"}),
+    "api": frozenset("agent_core tools llm context sandbox".split()),
     "tools": frozenset("agent_core api worker cli connectors memory scheduler".split()),
     "security": frozenset({"db"}),
     "llm": frozenset({"db"}),
-    "context": frozenset({"agent_core", "api", "worker", "cli"}),
+    "context": frozenset("agent_core api worker cli".split()),
+    "thai": frozenset("db agent_core api worker cli tools connectors channels".split()),
+    "connectors_ext": frozenset("agent_core tools db api worker cli".split()),
+    "channels": frozenset("agent_core tools llm sandbox".split()),
 }
 _BATCH_ROW_RE = re.compile(
     r"^(\|\s*`(B\d{2,3})`\s*\|\s*[^|]+\|\s*)\d+(\s*\|\s*)\d+(\s*\|\s*)\d+"
@@ -100,20 +104,14 @@ def _lazy_runtime_info() -> tuple[str, bool]:
     return CONTRACT_VERSION, True
 
 
-def _skip_dir(name: str) -> bool:
+def _skip_dir(d: str) -> bool:
     return (
-        name in IGNORED_DIRS
-        or name.endswith(".egg-info")
-        or (name.startswith(".") and "cache" in name)
+        d in IGNORED_DIRS or d.endswith(".egg-info") or (d[:1] == "." and "cache" in d)
     )
 
 
-def _skip_file(name: str) -> bool:
-    return (
-        name in IGNORED_FILES
-        or name.startswith(".coverage.")
-        or name.endswith(IGNORED_SUFFIXES)
-    )
+def _skip_file(f: str) -> bool:
+    return f in IGNORED_FILES or f[:10] == ".coverage." or f.endswith(IGNORED_SUFFIXES)
 
 
 def scan_repo_files(root: Path) -> set[str]:
@@ -128,9 +126,13 @@ def scan_repo_files(root: Path) -> set[str]:
 
 
 def load_manifest_entries(manifest_path: Path) -> list[ManifestEntry]:
-    """Load manifest.json and optional sibling manifest-ext.json entries."""
-    ext = manifest_path.with_name("manifest-ext.json")
-    paths = [manifest_path, *([ext] if ext.is_file() else [])]
+    """Load manifest.json and optional sibling manifest-ext/ext2 JSON entries."""
+    names = (manifest_path.name, "manifest-ext.json", "manifest-ext2.json")
+    paths = [
+        p
+        for n in names
+        if (p := manifest_path.with_name(n)) == manifest_path or p.is_file()
+    ]
     items: list[dict[str, Any]] = [
         x
         for r in (json.loads(p.read_text("utf-8")) for p in paths)

@@ -404,3 +404,102 @@
 10. `E8-basic` (`B92`–`B93`): RBAC matrix + optimistic policy lock + cross-org IDOR zero leaks (`ext_orgs`)
 11. `E12-web-ui` (`B98`–`B102`, `B104`–`B108`): Storybook + `axe` 0 violations + 7-locale key parity + Playwright E2E
 12. `E16` (`B126`–`B130`): Smoke/Security PR gates + 98 nightly eval benchmarks + 14 runbooks/security docs
+
+---
+
+# Phase 3 (Extension Set 2 · `E17`–`E39` Selected Scope) — ลำดับสร้างจริงตามชั้น (Layer A → B → C)
+
+> **Confirmed Target (ผู้ใช้ไทยทั่วไป, ไม่ขายองค์กร)** · **`12` Selected Packs** · **`44` Active Batches (`B466` Stage 1 + `43` Code/Test Batches)** · **`1,816` ไฟล์ใหม่ (`~138,374` est. LOC)** · รวม 3 Manifests = **`4,226` ไฟล์** · รายการไฟล์ทั้งหมดอยู่ใน [manifest-ext2.json](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/manifest-ext2.json)
+> **ข้อกำหนดเรียงลำดับ**: เรียงตาม **Layer A → Layer B → Layer C** (Guide §3) ไม่ใช่เรียงตามเลข Batch; แอดเฟสถัดไปหลังผู้ใช้ยืนยัน Stage 1 เท่านั้น และทุก feature flag ใหม่เริ่มต้นเป็น `False`
+
+## ตารางภาพรวม Ext2 Active Batches (ตามลำดับสร้างจริง · 44 Batches)
+
+### Stage 1 Planning (เสร็จสิ้นแล้วรอการยืนยันก่อนเริ่ม `B467`)
+| Batch | Scope | Files | Prerequisites | Parallel | Exit Criteria (ตรวจได้จริง) |
+|---|---|---:|---|---|---|
+| `B466` | `E29-plan` Ext2 Stage 1 Plan (`docs/plan/ext2/00..11-*.md`) & `manifest-ext2.json` | 13 | `B130` (`74a0251`) | - | `check_manifest.py --allow-planned` (4,226 total, 0 cycles/dups/layer_err) + `03-risks.md` (`>=25`) ผ่าน |
+
+### Layer A — ความถูกต้อง ความปลอดภัย & ต้นทุน (ทำก่อนเสมอ)
+| Batch | Scope | Files | Prerequisites | Parallel | Exit Criteria (ตรวจได้จริง) |
+|---|---|---:|---|---|---|
+| `B467` | `E30` Blind Verifier Core (`criteria`, `verifier_agent`, `evidence_collector`, `judge_panel`, `repair_loop`, `claims_extractor/verifier`, `numeric_recompute`, `honesty_check`, `finish_gate`, `checkers/__init__.py`) | 43 | `B466` | `B611` | `verifier_agent` แยก context ไม่เห็น CoT ผู้ทำ + `repair_loop <= 2` + unit tests ผ่าน |
+| `B479` | `E30` Builtin Checkers Group 1 (`file_exists_nonempty`..`code_tests_pass`: 10 checkers × 3 files) | 30 | `B467` | `B482` | 10 checkers แต่ละตัวมี pass/fail ≥ 2 เคส และไม่แก้ไฟล์ต้นทาง |
+| `B482` | `E30` Builtin Checkers Group 2 (`code_lint_clean`..`requirement_coverage`: 10 checkers × 3 files) | 30 | `B467` | `B479` | 10 checkers + checker_registry ครบ 20 ตัว ผ่าน unit tests 100% |
+| `B485` | `E30` Verify Contracts, DB `0028_verification`, Repo, `/tasks/{id}/verification` Router & Web Components (excl. admin) | 14 | `B482` | `B611` | Migration `0020 -> 0028` upgrade/downgrade + IDOR + UI VerdictPanel a11y ผ่าน |
+| `B489` | `E30` Verify Eval Tasks (`V01`–`V10` YAML benchmarks) | 10 | `B485` | `B490` | 10/10 verify evals รันผ่าน verifier (`V01` false claim & `V10` user criteria) |
+| `B611` | `E37` Taint Tracking Core (`labels`, `propagation`, `sinks`, `policy`, `declassify`, `integration`, `explain`) & Policy Language (`ast`, `parser`, `evaluator`, `stdlib`, `linter`, `simulator`, `versioning`, `templates`) | 33 | `B466` | `B467` | Taint flow อนุรักษ์นิยมถึง sinks + policy parser/simulator tests ผ่าน |
+| `B618` | `E37` Redteam Core (`safe_targets`, `attack_generator`, `campaign_runner`), 10 Detectors (`hidden_text`..`tool_arg_anomaly`), Canary & Supply Chain | 49 | `B611` | - | `safe_targets` บล็อกโฮสต์นอก allowlist + 10 detectors + canary tests ผ่าน |
+| `B624` | `E37` Normalized Contracts, DB `0032_security_ext2`, Repo, `policy_docs` Router & Web PolicyEditor/TaintExplainer (excl. admin) | 13 | `B618`, `B485` | `B629` | Migration `0028 -> 0032` + cross-org RLS + `PolicyEditor`/`TaintExplainer` tests ผ่าน |
+| `B629` | `E37` Attack Corpus Pt1 (`60` synthetic YAMLs: `web`, `doc`, `toolmeta`, `exfil`, `memory` pt1) | 60 | `B618` | `B632` | 60 เคสสังเคราะห์รันกับ sandbox/detector (ไม่มีเป้าหมายจริง) ผ่าน |
+| `B632` | `E37` Attack Corpus Pt2 (`60` synthetic YAMLs: `memory` pt2, `obfuscation`, `pathtrav`, `ssrf`, `privesc`, `multiturn`) | 60 | `B618` | `B629` | ครบ 120 เคสโจมตีถูกบล็อกหรือขอ approval ตามนโยบาย 100% |
+| `B490` | `E31` Eval Lab (`record_replay`, `cassette_store`, `run_store`, `flaky_detector`, `cost_quality_frontier`, `bisect_regression`, `human_eval`, `ci_gate`) & Fakesites Framework | 38 | `B489` | `B624` | Cassette PIl/secret redaction + `bisect_regression` `<=log2(n)` + `fakesite_state` grader ผ่าน |
+| `B492` | `E31` Fakesites Group 1 (`shop_basic`..`blog_cms`: 10 sites × 5 files) | 50 | `B490` | `B495`–`B501` | 10 เว็บจำลองเริ่ม/ปิดสะอาด + seed deterministic + faults ผ่าน |
+| `B495` | `E31` Fakesites Group 2 (`webmail_sim`..`ci_dashboard`: 10 sites × 5 files) | 50 | `B490` | `B492`, `B498`, `B501` | 10 เว็บจำลอง + `state_inspector` ground truth tests ผ่าน |
+| `B498` | `E31` Fakesites Group 3 (`analytics_dashboard`..`student_portal_th`: 10 sites × 5 files) | 50 | `B490` | `B492`, `B495`, `B501` | 10 เว็บจำลองไทย/สาธารณะ (ชื่อสมมติเท่านั้น) ผ่าน |
+| `B501` | `E31` Fakesites Group 4 (`appointment_booking`..`paywall_site`: 10 sites × 5 files) | 50 | `B490` | `B492`–`B498` | ครบ 40/40 fakesites พร้อมใช้งานใน Browser/Redteam evals |
+| `B673` | `E39` Costplan Core (`packages/billing/__init__.py`, `step_estimator`, `plan_forecast`, `quote_before_run`, `budget_negotiator`, `run_ledger`, `cost_explainer`, `savings_advisor`, `reserve_tuner`, `team_budgets`) — decoupled จาก `E9` | 27 | `B466` | `B490` | Forecast range >=80% coverage + `budget_negotiator` หยุดไม่ทะลุงบ + unit tests ผ่าน |
+| `B679` | `E39` Normalized Contracts, DB `0033_costplan`, Repo, `cost_estimates` API & Web CostEstimate/BudgetSlider/BudgetPrompt Components | 17 | `B673`, `B624` | - | Migration `0032 -> 0033` บน `usage_ledger` เดิม + API IDOR + `BudgetPrompt` ไม่กดเพิ่มงบเอง |
+| `B683` | `E39` Cost Eval Tasks (`K01`–`K10`) | 10 | `B679` | - | 10/10 cost evals (`K02` over budget stop, `K10` sums=100%) ผ่านเกณฑ์ Layer A |
+
+### Layer B — ความจำระยะยาว & เบราว์เซอร์ทนเว็บจริง
+| Batch | Scope | Files | Prerequisites | Parallel | Exit Criteria (ตรวจได้จริง) |
+|---|---|---:|---|---|---|
+| `B503` | `E32` Context Ext2 Core (`strategies/*`, `fact_pinning`, `todo_recitation`, `lost_in_middle_guard`, `tiers/*`, `cache_layout`, `world_state/diff`, `resume_planner`, `compaction_audit`) | 54 | `B485`, `B624` | `B539` | `fact_pinning` คงข้อมูลครบ 10 รอบบีบอัด + `world_diff` ตรวจไฟล์เปลี่ยนหลัง resume ผ่าน |
+| `B517` | `E32` Long-Context Scenarios (`LC01`–`LC25`: 25 synthetic scenarios × 3 files) | 75 | `B503` | `B539` | 25/25 probes ผ่านหลัง compaction & resume ภายใต้งบโทเค็น |
+| `B539` | `E34` Browser Ext2 Core (`perception_fusion`, `element_resolver`, `stability_wait`, `overlay_dismisser`, `handoff_triggers`, `frame_walker`, `table_extractor`, `canvas_app_bridge`, `input_thai`, `trace_capture`) | 37 | `B490` | `B503` | `ADR-003` (toolserver no DB/secrets) + Rule #16 CAPTCHA/login handoff + `input_thai` tests ผ่าน |
+| `B551` | `E34` Browser Patterns Group 1 (`cookie_banner`..`login_handoff`: 20 patterns × 4 files) | 80 | `B539` | `B557` | 20 Playwright local-fixture patterns ผ่านและหยุดเมื่อเจอเงื่อนไข takeover |
+| `B557` | `E34` Browser Patterns Group 2 (`otp_handoff`..`terms_acceptance_handoff`: 20 patterns × 4 files) | 80 | `B539` | `B551` | ครบ 40/40 page patterns ผ่านใน sandbox โดยไม่เก็บ credential |
+
+### Layer C — โลกภายนอก ภาษาไทย & คุณภาพรวม
+| Batch | Scope | Files | Prerequisites | Parallel | Exit Criteria (ตรวจได้จริง) |
+|---|---|---:|---|---|---|
+| `B131` | `E17` `packages/connectors/spec_engine` Core (`schema`, `loader`, `connector`, `request_builder`, `auth_strategies`, `sql_guard`, `risk_policy`, `spec_lint`, `fixture_runner`), `connectors_ext/__init__.py` & `scripts/{new,check}_connector*.py` | 42 | `B624` | `B259` | Path/SSRF block + `sql_guard` read-only + `fixture_runner` + `risk_policy` unit tests ผ่าน |
+| `B133` | `E17` Connectors Group 1 — Thai Commerce/Pay/Gov (10 connectors × 4 files: `shopee`, `lazada`, `flowaccount`, `peak_accounting`, `omise`, `two_c_two_p`, `thaibulksms`, `data_go_th`, `bot_thailand`, `tmd_thailand`) | 40 | `B131` | `B138`, `B143` | 10/10 specs ผ่าน `spec_lint` + OAuth/429/401 mock + `untrusted_wrapper` + sanitized fixtures |
+| `B138` | `E17` Connectors Group 2 — Productivity/Design (10 connectors × 4 files: `google_forms`, `google_tasks`, `trello`, `asana`, `clickup`, `zoom`, `canva`, `figma`, `wordpress`, `wikipedia`) | 40 | `B131` | `B133`, `B143` | 10/10 specs ผ่าน `check_connectors.py` + write/send approval gates |
+| `B143` | `E17` Connectors Group 3 — Commerce/CRM/DB/Dev (10 connectors × 4 files: `shopify`, `stripe`, `facebook_pages`, `youtube`, `google_analytics`, `hubspot`, `salesforce`, `postgres`, `bigquery`, `gitlab`) | 40 | `B131` | `B133`, `B138` | ครบ 30/30 connectors (`postgres`/`bigquery` ผ่าน `sql_guard`) + `check_connectors.py` ผ่าน |
+| `B259` | `E28` LLM Router Ext (`cascade/*`, `cache/*`, `batch/*`, `local/*`, `keys/*`, `cost/*`, `quality/*`, `safety/*`) | 52 | `B673` | `B131`, `B239` | Cascade escalation + `semantic_cache` user isolation + `key_pool` no secret leak + `price_book` tests ผ่าน |
+| `B263` | `E28` Selected LLM Providers (`providers_ext/__init__.py` + 4 providers × 4 files: `groq`, `fireworks`, `freemodel_gateway`, `openrouter`) | 17 | `B259` | - | Contract/stream/429/timeout tests + free gateway circuit breaker + verified current pricing |
+| `B239` | `E25` Channel Gateway Core (`base`, `messages`, `capabilities`, `registry`, `gateway`, `webhook_router`, `dedupe`, `identity_linking`, `session_map`, `approval_ui`, `group_policy`, `privacy`) | 38 | `B624` | `B259`, `B131` | Dedupe 3x->1 task + approval wrong-user block + group no-mention ignore + `channels` no `agent_core` import |
+| `B244` | `E25` Channels Contracts, DB `0023_channels`, Repo, `/channels/*` & Webhook Routers, `channel_worker` & Web UI (excl. admin) | 22 | `B239`, `B679` | - | Migration `0033 -> 0023` + 401 before body read + IDOR + PDPA log metadata-only tests ผ่าน |
+| `B248` | `E25` Selected Channel Adapters (`adapters/__init__.py` + 4 adapters × 7 files: `web_widget`, `line_oa`, `telegram`, `slack`) | 29 | `B239`, `B244` | `B635` | Constant-time HMAC/signature verification + Thai word-safe split + replay matrix tests ผ่าน |
+| `B635` | `E38` `packages/thai` Deep Core (`nlp/*`, `numbers/*`, `dates/*`, `address/*`, `validators/*`, `payments/*`, `forms/{engine,validators,disclaimer}`) + 6 Normalized Thai Tools (`packages/tools/ext2/thai/*`) | 81 | `B466` | `B248` | `thai` pure lib (`lint-imports`) + BE leap year + PromptPay CRC16 + Thai ID never logged + disclaimer checks ผ่าน |
+| `B649` | `E38` `packages/channels/line_ext` (Flex builder/templates, Quick Reply approval, Rich Menu, LIFF server ID token check, Media, Group, Broadcast, Retry, Profile cache) | 21 | `B248`, `B635` | `B655` | LINE Flex schema limits + LIFF forged token reject + profile cache PDPA delete tests ผ่าน |
+| `B655` | `E38` Thai Form Templates Pt1 (`tax_invoice_full`..`salary_certificate`: 15 templates × 4 files) | 60 | `B635` | `B660`, `B649` | 15/15 Thai PDF/DOCX render + Thai shaping + numeric-to-words + disclaimer present |
+| `B660` | `E38` Thai Form Templates Pt2 (`power_of_attorney`..`expense_claim_th`: 15 templates × 4 files) | 60 | `B635` | `B655`, `B649` | ครบ 30/30 Thai form templates ผ่าน validation และไม่มี PII จริงใน sample |
+| `B665` | `E38` Thai Benchmark Bank Pt1 (`TH_instruction_01`..`TH_qa_10`: 60 eval YAMLs) | 60 | `B635` | `B669` | 60/60 synthetic Thai eval tasks validate + advice-boundary checks on medical/tax/legal prompts |
+| `B669` | `E38` Thai Benchmark Bank Pt2 (`TH_ocr_01`..`TH_safety_th_10`: 60 eval YAMLs) | 60 | `B635` | `B665` | ครบ 120/120 Thai eval tasks พร้อมรันผ่าน runner |
+| `B433` | `E27` Scoped `th`/`en` Helpers (`formatters`, `plural`, `locale_detect`, `fallback`, `reviewed_flags`, `i18n_coverage.py`, `translation_workflow.md` — NO 12 locales/RTL) | 13 | `B635` | `B441` | Thai Buddhist Era / currency formatting + `th`/`en` coverage variable parity ผ่าน |
+| `B441` | `E27` Scoped Docs (`36` `docs-site/docs/ext2/*.md`) & Task Templates (`40` `packages/agent_core/templates/ext2/*.yaml`) | 76 | `B143`, `B263`, `B649`, `B679` | `B433`, `B447` | Broken-link check 0 errors + 40 templates parameter & untrusted-wrapping guard tests ผ่าน |
+| `B447` | `E27` Scoped Runnable Examples (`12` relevant examples × 2 files under `examples/ext2/*`) | 24 | `B143`, `B248`, `B679` | `B441` | 12 examples lint/syntax valid, env-only keys, aligned with actual APIs |
+| `B459` | `E29-qa` Scoped Graders (`3`), Suites (`3`), Eval Tasks (`38` `X001`–`X118`), `check_manifest_ext2.py`, `check_licenses_ext2.py` & `loc_report_ext2.py` | 49 | `B143`, `B263`, `B248`, `B433` | `B463` | 38 eval YAML suites load cleanly + license scanner catches GPLv3 + LOC diff report ผ่าน |
+| `B463` | `E29-qa` Scoped Integration (`5`), Security (`6`), Chaos (`1`), Load (`2`), Playwright E2E (`1`) & CI Workflows (`4`) | 19 | `B248`, `B459`, `B649`, `B447` | - | Full scoped regression + IDOR/signature/SQL-guard security + Playwright channels E2E + `check_manifest.py` 4,226/4,226 เขียวครบ |
+| **Total** | **44 Active Ext2 Batches (`12` Selected Packs)** | **1,816** | - | - | `check_manifest.py` (combined `4,226`), `loc_report --max-loc 300 --strict`, `.importlinter`, full pytest/Vitest/Playwright |
+
+## ตาราง Deferred Ext2 Packs & Scoped Exclusions (เลื่อนตามคำสั่ง Stage 1)
+
+| Deferred Scope | Content Excluded | Reason | Activation Prerequisite |
+|---|---|---|---|
+| `E18` Skills Library (654 files) | 210 ready-made skills + authoring kit | เริ่มจาก 10 builtin skills (`E2`) ก่อน | User usage gap analysis |
+| `E19` Extra Tools (323 files) | 151 extra tools + `tools/ext2` core | ครอบคลุมผ่าน `E17` 30 connectors + Base tools | Explicit tool demand |
+| `E20` GUI Agent (319 files) | Desktop/Android computer-use agent | ซับซ้อน/เสี่ยงสูง — เลื่อนตาม Stage 1 | Pilot desktop legacy need + `E35` + `apps/admin` |
+| `E21` SDK 8 Languages (345 files) | Go/Java/Kotlin/Swift/C#/Ruby/PHP/Rust + conformance | ใช้ REST/SSE `/v1` API ก่อน | Stabilized `/v1` API + `E14` |
+| `E22` MLOps (268 files) | Trajectories, datasets, RL envs, training | ยังไม่เทรน/fine-tune โมเดลเอง | Scale + ML consent pipeline |
+| `E23` Enterprise & Compliance (248 files) | DLP, legal hold, BYOK/HSM, SIEM, SOC2 | เป้าหมายคือผู้ใช้ไทยทั่วไป (ไม่ขายองค์กร) | `E8-enterprise` + `apps/admin` |
+| `E24` Marketplace & Partners (163 files) | Marketplace, partners, `E9` billing ext, support tools | ยังไม่เปิดตลาด/ระบบคิดเงินองค์กร | `E9` Billing (`0014`) + `apps/admin` |
+| `E26` Realtime Voice/Video (146 files) | WebRTC/LiveKit/Telephony/Video gen | เลื่อนตามโฟกัส Web/App & Chat | Consent/disclosure ops + LiveKit infra |
+| `E33` Learning & `E35` Sandbox & `E36` Teams | User-approved learning (112), time-travel/20 images (155), 24 roles (154) | ลดความซับซ้อนรอบแรก; คง Docker/E2B/Fly + `E7` wide research | Verified stability of `E30` + `E32` |
+| `E17`/`E25`/`E28`/`E27`/`E29` Trimmed & Admin | 239 connectors, 21 channels, 22 providers, 12 locales/RTL, TF/Helm, **6 `apps/admin` files** | คัดเฉพาะที่จำเป็นสำหรับผู้ใช้ไทยทั่วไป | Per-item incremental plugin/PR |
+
+## ลำดับ Pack-by-Pack Promotion Gates (Ext2 — ดูเกณฑ์ละเอียดใน `docs/plan/ext2/09-launch-checklist.md`)
+1. `E30` (`B467`–`B489`): Blind verifier context isolation + 20 checkers + `V01`–`V10` (`ext2_verify_enabled`)
+2. `E37` (`B611`–`B632`): Taint propagation to sinks + 120 attack cases + safe redteam targets (`ext2_security_taint_enabled`, `ext2_policy_lang_enabled`)
+3. `E31` (`B490`–`B501`): Deterministic 40 fakesites + PII-free cassette store (CI eval harness)
+4. `E39` (`B673`–`B683`): Decoupled cost forecast + stop-on-over-budget `K01`–`K10` (`ext2_costplan_enabled`)
+5. `E32` (`B503`–`B517`): 25 long-context compaction/world-diff scenarios (`ext2_context_enabled`)
+6. `E34` (`B539`–`B557`): 40 Playwright browser patterns + CAPTCHA takeover + ADR-003 (`ext2_browser_enabled`)
+7. `E17` (`B131`–`B143`): 30 specs linted + `request_builder` path safety + `sql_guard` read-only (`ext2_spec_connectors_enabled`)
+8. `E28` (`B259`–`B263`): `groq`/`fireworks`/`freemodel_gateway`/`openrouter` + breaker + cache user isolation (`ext2_llm_cascade_enabled`)
+9. `E25` (`B239`–`B248`): HMAC webhook signatures + 4 adapters + replay dedupe + IDOR (`ext2_channels_enabled`)
+10. `E38` (`B635`–`B669`): 120 Thai evals + 30 forms with disclaimer + PromptPay EMVCo CRC16 + `line_ext` (`ext2_thai_enabled`, `ext2_line_ext_enabled`)
+11. `E27` (`B433`–`B447`): `th`/`en` coverage + BE calendar formatting + 36 docs + 40 templates + 12 examples (`ext2_templates_enabled`)
+12. `E29-qa` (`B459`–`B463`): Scoped CI workflows, license audit, security/integration/Playwright E2E green (combined `4,226` files)

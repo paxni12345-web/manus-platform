@@ -3,10 +3,10 @@
 > **เอกสารแผน Stage 1 (`PROGRESS.md`)** · อัปเดตอัตโนมัติใน Stage 2+ ด้วย `scripts/check_manifest.py`
 
 ## สถานะปัจจุบัน (Current Pointer)
-- **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์) ครบและ commit บน `master` (`94e4bc4`) · **Phase 2 Stage 1 (EXT PLAN)** เสร็จสมบูรณ์ — รอผู้ใช้ยืนยันก่อนเริ่มเขียนโค้ด `B51` (`E0`)
-- **Next Batch**: `B51` (`E0` Extension Contracts Pt1, DB Models Pt1 & Migrations `0009`–`0013`) — เริ่มหลังผู้ใช้ยืนยัน
-- **Total Tracked Files**: 2410 (`written`: 2410, `planned`: 0, `tested`: 0, `reviewed`: 0)
-- **Blockers / Open Questions**: ยืนยันขอบเขต `"เอาค่าแนะนำทั้งหมด"` แล้ว (`12` packs / `55` active batches / `1,449` new files -> `2,410` combined) · Base Gate Waiver (`00-ext-vision.md` §4): Live Docker sandbox E2E, live LLM 25-task eval และ pilot feedback ของ Phase 1 ยังต้องผ่านก่อนเปิด feature flags จริงใน production (`Default = False`)
+- **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`) และ Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) ครบและเขียว 100% · **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์)** เสร็จสมบูรณ์ — รอผู้ใช้ยืนยัน 30 connectors + 4 channels ก่อนเริ่มเขียนโค้ด `B467` (`E30`)
+- **Next Batch**: `B467` (`E30` Blind Verifier Core, `43` files) — เริ่มหลังผู้ใช้ยืนยัน Stage 1
+- **Total Tracked Files**: 4226 (`written`: 2423, `planned`: 1803, `tested`: 0, `reviewed`: 0)
+- **Blockers / Open Questions**: รอยืนยันรายชื่อ **30 E17 connectors**, ความชัดเจน **4 channels `E25`** (`web_widget`, `line_oa`, `telegram`, `slack` vs `web_widget`-only) และ `E27` (`113` files) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
 
@@ -160,7 +160,70 @@
 - [x] `docs/plan/ext/04-ext-acceptance.md` (`B51`) — `written` (Stage 1 Ext Plan)
 - [x] `docs/plan/ext/05-migration-plan.md` (`B51`) — `written` (Stage 1 Ext Plan)
 
+## ความคืบหน้าตาม Batch (Phase 3 Ext2 · `44` Active Batches เรียงตาม Layer A → B → C)
+
+| Batch | Scope | Total | Planned | Written | Tested | Reviewed | Status |
+|---|---|---:|---:|---:|---:|---:|---|
+| `B466` | Ext2 Stage 1 Plan (`docs/plan/ext2/00..11`) & `manifest-ext2.json` | 13 | 0 | 13 | 0 | 0 | complete |
+| `B467` | E30 Blind Verifier Core & `checkers/__init__.py` | 43 | 43 | 0 | 0 | 0 | planned |
+| `B479` | E30 Builtin Checkers Group 1 (`10` × 3 files) | 30 | 30 | 0 | 0 | 0 | planned |
+| `B482` | E30 Builtin Checkers Group 2 (`10` × 3 files) | 30 | 30 | 0 | 0 | 0 | planned |
+| `B485` | E30 Verify Contracts, DB `0028`, Repo, API & Web UI (excl. admin) | 14 | 14 | 0 | 0 | 0 | planned |
+| `B489` | E30 Verify Eval Tasks (`V01`–`V10`) | 10 | 10 | 0 | 0 | 0 | planned |
+| `B611` | E37 Taint Tracking Core & Policy Language Engine | 33 | 33 | 0 | 0 | 0 | planned |
+| `B618` | E37 Redteam Core, 10 Detectors, Canary & Supply Chain | 49 | 49 | 0 | 0 | 0 | planned |
+| `B624` | E37 Normalized Contracts, DB `0032`, Repo, API & Web UI (excl. admin) | 13 | 13 | 0 | 0 | 0 | planned |
+| `B629` | E37 Attack Corpus Pt1 (`60` synthetic YAMLs) | 60 | 60 | 0 | 0 | 0 | planned |
+| `B632` | E37 Attack Corpus Pt2 (`60` synthetic YAMLs) | 60 | 60 | 0 | 0 | 0 | planned |
+| `B490` | E31 Eval Lab (`record_replay`, `bisect`, `flaky`) & Fakesites Framework | 38 | 38 | 0 | 0 | 0 | planned |
+| `B492` | E31 Fakesites Group 1 (`10` sites × 5 files) | 50 | 50 | 0 | 0 | 0 | planned |
+| `B495` | E31 Fakesites Group 2 (`10` sites × 5 files) | 50 | 50 | 0 | 0 | 0 | planned |
+| `B498` | E31 Fakesites Group 3 (`10` sites × 5 files) | 50 | 50 | 0 | 0 | 0 | planned |
+| `B501` | E31 Fakesites Group 4 (`10` sites × 5 files) | 50 | 50 | 0 | 0 | 0 | planned |
+| `B673` | E39 Costplan Core (Decoupled from `E9`) | 27 | 27 | 0 | 0 | 0 | planned |
+| `B679` | E39 Normalized Contracts, DB `0033`, Repo, API & Web Cost UI | 17 | 17 | 0 | 0 | 0 | planned |
+| `B683` | E39 Cost Eval Tasks (`K01`–`K10`) | 10 | 10 | 0 | 0 | 0 | planned |
+| `B503` | E32 Context Ext2 Core (`strategies`, `tiers`, `fact_pinning`, `world_diff`) | 54 | 54 | 0 | 0 | 0 | planned |
+| `B517` | E32 Long-Context Scenarios (`LC01`–`LC25` × 3 files) | 75 | 75 | 0 | 0 | 0 | planned |
+| `B539` | E34 Browser Ext2 Core (`fusion`, `handoff_triggers`, `input_thai`) | 37 | 37 | 0 | 0 | 0 | planned |
+| `B551` | E34 Browser Patterns Group 1 (`20` patterns × 4 files) | 80 | 80 | 0 | 0 | 0 | planned |
+| `B557` | E34 Browser Patterns Group 2 (`20` patterns × 4 files) | 80 | 80 | 0 | 0 | 0 | planned |
+| `B131` | E17 Connectors `spec_engine`, `sql_guard`, `spec_lint` & Scripts | 42 | 42 | 0 | 0 | 0 | planned |
+| `B133` | E17 Connectors Group 1 — Thai Commerce/Pay/Gov (`10` × 4 files) | 40 | 40 | 0 | 0 | 0 | planned |
+| `B138` | E17 Connectors Group 2 — Productivity/Design (`10` × 4 files) | 40 | 40 | 0 | 0 | 0 | planned |
+| `B143` | E17 Connectors Group 3 — Commerce/CRM/DB/Dev (`10` × 4 files) | 40 | 40 | 0 | 0 | 0 | planned |
+| `B259` | E28 LLM Router Ext (`cascade`, `cache`, `key_pool`, `price_book`) | 52 | 52 | 0 | 0 | 0 | planned |
+| `B263` | E28 Selected Providers (`groq`, `fireworks`, `freemodel_gateway`, `openrouter`) | 17 | 17 | 0 | 0 | 0 | planned |
+| `B239` | E25 Channel Gateway Core (`gateway`, `dedupe`, `approval_ui`, `privacy`) | 38 | 38 | 0 | 0 | 0 | planned |
+| `B244` | E25 Channels Contracts, DB `0023`, Repo, API, Worker & Web UI (excl. admin) | 22 | 22 | 0 | 0 | 0 | planned |
+| `B248` | E25 Selected Adapters (`web_widget`, `line_oa`, `telegram`, `slack`) | 29 | 29 | 0 | 0 | 0 | planned |
+| `B635` | E38 `packages/thai` Deep Core, PromptPay QR & 6 Normalized Thai Tools | 81 | 81 | 0 | 0 | 0 | planned |
+| `B649` | E38 `packages/channels/line_ext` (Flex, Quick Reply, Rich Menu, LIFF) | 21 | 21 | 0 | 0 | 0 | planned |
+| `B655` | E38 Thai Form Templates Pt1 (`15` templates × 4 files) | 60 | 60 | 0 | 0 | 0 | planned |
+| `B660` | E38 Thai Form Templates Pt2 (`15` templates × 4 files) | 60 | 60 | 0 | 0 | 0 | planned |
+| `B665` | E38 Thai Eval Bank Pt1 (`60` tasks) | 60 | 60 | 0 | 0 | 0 | planned |
+| `B669` | E38 Thai Eval Bank Pt2 (`60` tasks) | 60 | 60 | 0 | 0 | 0 | planned |
+| `B433` | E27 Scoped `th`/`en` Formatters, Plural, Coverage & Translation Workflow | 13 | 13 | 0 | 0 | 0 | planned |
+| `B441` | E27 Scoped Docs (`36` pages) & Task Templates (`40` YAMLs) | 76 | 76 | 0 | 0 | 0 | planned |
+| `B447` | E27 Scoped Runnable Examples (`12` examples × 2 files) | 24 | 24 | 0 | 0 | 0 | planned |
+| `B459` | E29 Scoped Graders, Suites, `38` Eval YAMLs, License & LOC Scripts | 49 | 49 | 0 | 0 | 0 | planned |
+| `B463` | E29 Scoped Integration, Security, Chaos, Load, E2E & 4 CI Workflows | 19 | 19 | 0 | 0 | 0 | planned |
+
+### Phase 3 Ext2 Stage 1 Files (`B466`, `13` files)
+- [x] `docs/plan/manifest-ext2.json` (`B466`) — `written` (Stage 1 Ext2 Plan, `1,816` new files)
+- [x] `docs/plan/ext2/00-vision-scope.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/01-pack-dependencies.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/02-decisions-needed.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/03-risks.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/04-cost-and-effort.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/05-migration-plan.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/06-licensing-and-terms.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/07-privacy-by-design.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/08-support-and-operations.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/09-launch-checklist.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/10-pack-selection-guide.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+- [x] `docs/plan/ext2/11-glossary.md` (`B466`) — `written` (Stage 1 Ext2 Plan)
+
 ## Session Handoff Notes
-- ห้ามเขียนโค้ด Phase 2 (`packages/*`, `apps/*`, `.importlinter` ของส่วนขยาย) จนกว่าผู้ใช้จะยืนยัน Stage 1 Plan
-- เมื่อเริ่ม `B51` (`E0`): สร้าง `packages/contracts/{connector,mcp,skill,memory,schedule,org}.py` + tests, อัปเดต `packages/contracts/{task,tool,errors,api,events/base,events/union}.py` + `.importlinter` + `pyproject.toml`, และสร้าง migrations `0009`–`0013` (ข้าม `0014_billing.py` ไว้ตาม `05-migration-plan.md`)
-- ทุก Phase 2 feature flag ต้องเริ่มต้นที่ `False` และห้ามเปิดใช้งานใน production จนกว่า Base Live Gates และ Per-Pack Acceptance Gates (`04-ext-acceptance.md`) จะผ่านครบ
+- ห้ามเขียนโค้ดส่วนขยายชุดที่ 2 (`packages/*`, `apps/*`, `evals/*`, `tests/*` นอก Stage 1) จนกว่าผู้ใช้จะยืนยัน 30 connectors + 4 channels + จบ Stage 1
+- เมื่อเริ่ม `B467` (`E30`): เพิ่ม contract ใหม่ลง `.importlinter` พร้อมสร้างแพ็กเกจนั้น (ADR-017) และคง feature flags ทุกตัวเป็น `False` จนกว่า Base/Ext1 Live Gates + `docs/plan/ext2/09-launch-checklist.md` จะผ่านครบ

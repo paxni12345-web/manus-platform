@@ -87,3 +87,28 @@
 - **การตัดสินใจ**:
   - คง `docs/plan/manifest.json` (`961` ไฟล์ Phase 1) ไว้ไม่ปะปน และเก็บแผนส่วนขยายทั้งหมด (`1,449` ไฟล์) ใน `docs/plan/manifest-ext.json`
   - ขยาย `scripts/check_manifest.py` ให้โหลดทั้งสองไฟล์รวมเป็นกราฟเดียว ตรวจ duplicate/broken dep/cycles/layer hierarchy (รวมชั้น `ui`, `docgen`, `orgs`, `connectors`, `memory`, `notifications`, `platform`, `scheduler`, `skills` และกฎ `tools` / `ui`) และรองรับ batch IDs 3 หลัก (`B\d{2,3}` สำหรับ `B100`–`B130`) ใน `docs/plan/PROGRESS.md` รวมทั้งหมด `2,410` tracked files
+
+### ADR-015: Confirmed Ext2 Scope (12 Packs), Default-OFF Feature Flags & Live Gate Waiver (Confirmed)
+- **สถานะ**: ยืนยันแล้วใน Stage 1 (รอผู้ใช้ยืนยันรายชื่อ 30 connectors และความชัดเจน 4 channels ก่อนเริ่มเขียนโค้ด `B467`)
+- **การตัดสินใจ**:
+  - **เป้าหมายผู้ใช้ไทยทั่วไป (ไม่ขายองค์กร)**: เลือก **12 Packs** (`44` active batches: `B466` Stage 1 + `43` implementation/test batches, **`1,816` ไฟล์ใหม่**, `~138,374` est. LOC) ตามลำดับสร้าง Layer A (`E30`, `E37`, `E31`, `E39`) → Layer B (`E32`, `E34`) → Layer C (`E17` 30 ตัว, `E28` `groq`/`fireworks`/`freemodel_gateway`/`openrouter`, `E25` `web_widget`/`line_oa`/`telegram`/`slack`, `E38`, `E27` th/en + 36 docs + 40 templates + 12 examples, `E29` QA/evals/tests/CI)
+  - **Deferred Scope (11 Packs + Scoped Exclusions)**: เลื่อน `E18`, `E19`, `E20`, `E21`, `E22`, `E23`, `E24`, `E26`, `E33`, `E35`, `E36` รวมทั้ง Terraform/Helm และ **6 ไฟล์ `apps/admin/*`** (`E25`/`E30`/`E37`); แยก `E39 costplan` ให้เกาะ Phase 1 `usage_ledger` และ `cost_estimates` โดยไม่พึ่ง `E9` (`credit_ledger`) ที่ยังเลื่อนอยู่
+  - **Live Gate Waiver & Default-OFF Flags**: ยอมรับ Waiver สำหรับ live Docker/LLM/pilot gates ที่ค้างจาก Base/Ext1 เพื่อให้สร้าง Ext2 ต่อได้ แต่ **feature flag ใหม่ทุกตัวต้องเริ่มต้นเป็น `False` เสมอ** จนกว่าจะผ่าน Live Gate และ Per-Pack Acceptance Checklist ครบ
+
+### ADR-016: Nested Manifest Path Normalization & Package Markers (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed ตามคำสั่งผู้ใช้)
+- **การตัดสินใจ**:
+  - Manifest ต้นฉบับตอนที่ 7–8 (`E37`, `E38`, `E39`) มี path ซ้อนรูป `packages/<mod>/.../(packages|apps)/...` และ `tests/unit/<mod>/.../(packages|apps)/...` จำนวน **42 รายการใน scope ที่เลือก** → ทำการ normalize โดยตัดส่วนหน้าออกให้เริ่มที่ `(packages|apps)/...` ตัวใน (และ `tests/unit/<หลัง packages|apps>`) เพื่อให้สอดคล้องกับโครงสร้าง monorepo จริง
+  - เพิ่ม package `__init__.py` markers (`11` ไฟล์ เช่น `packages/billing/__init__.py`, `packages/tools/ext2/__init__.py`, `packages/tools/ext2/thai/__init__.py`, `packages/connectors_ext/__init__.py`, `packages/channels/adapters/__init__.py`, `packages/llm/providers_ext/__init__.py`) เข้า `manifest-ext2.json` เพื่อป้องกัน `EXTRA` files และให้ import/mypy ทำงานได้สะอาด
+
+### ADR-017: Ext2 Layer Isolation & Deferred `.importlinter` Activation (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed)
+- **การตัดสินใจ**:
+  - เพิ่มชั้นและกฎห้ามใน `scripts/check_manifest.py`: `thai` (Rank 2, ไลบรารีล้วน ห้าม import `db`, `tools`, `agent_core`, `connectors`, `channels`, `apps`), `billing` (Rank 4), `connectors_ext` และ `channels` (Rank 5; `connectors_ext` พึ่งได้เฉพาะ `connectors/spec_engine` + `security/untrusted_wrapper`; `channels` ห้าม import `agent_core`, `tools`, `llm`, `sandbox`)
+  - **ไม่แก้ `.importlinter` ใน Stage 1**: เนื่องจากแพ็กเกจใหม่ (`packages.thai`, `packages.billing`, `packages.connectors_ext`, `packages.channels`) ยังไม่มีบนดิสก์ การเพิ่มลง `.importlinter` ก่อนจะทำให้ `lint-imports` ล้มทันที — จึงกำหนดให้เพิ่ม contract เข้า `.importlinter` พร้อม Batch แรกที่สร้างแพ็กเกจนั้น
+
+### ADR-018: Tri-Manifest Validation & Build-Order Linear Alembic Chain (Confirmed)
+- **สถานะ**: ยืนยันแล้ว (Confirmed)
+- **การตัดสินใจ**:
+  - ใช้ `docs/plan/manifest-ext2.json` คู่กับ `manifest.json` (`961`) และ `manifest-ext.json` (`1,449`) รวมเป็น **4,226 tracked files** โดย `scripts/check_manifest.py` อ่านทั้ง 3 ไฟล์รวมเป็นกราฟเดียว
+  - เชื่อม Alembic migrations ของ 4 packs ที่เลือกเป็นเส้นตรงเส้นเดียวตามลำดับสร้าง Layer A → C (`0020_rls_ext` → `0028_verification` → `0032_security_ext2` → `0033_costplan` → `0023_channels`) พร้อมสงวนเลข `0021`–`0022`, `0024`–`0027`, `0029`–`0031` ไว้สำหรับ packs ที่เลื่อน

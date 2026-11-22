@@ -41,32 +41,30 @@ def _write_repo(
     return manifest_path
 
 
+def _e(
+    p: str,
+    ly: str,
+    dp: list[str] | None = None,
+    *,
+    b: str = "B01",
+    s: str = "written",
+    k: str = "source",
+) -> dict[str, Any]:
+    return {
+        "path": p,
+        "layer": ly,
+        "kind": k,
+        "batch": b,
+        "status": s,
+        "depends_on": dp or [],
+    }
+
+
 def _base_entries() -> list[dict[str, Any]]:
     return [
-        {
-            "path": "docs/plan/manifest.json",
-            "layer": "docs",
-            "kind": "config_doc_asset",
-            "batch": "B01",
-            "status": "written",
-            "depends_on": [],
-        },
-        {
-            "path": "packages/contracts/a.py",
-            "layer": "contracts",
-            "kind": "source",
-            "batch": "B01",
-            "status": "written",
-            "depends_on": [],
-        },
-        {
-            "path": "packages/db/b.py",
-            "layer": "db",
-            "kind": "source",
-            "batch": "B02",
-            "status": "written",
-            "depends_on": ["packages/contracts/a.py"],
-        },
+        _e("docs/plan/manifest.json", "docs", k="config_doc_asset"),
+        _e("packages/contracts/a.py", "contracts"),
+        _e("packages/db/b.py", "db", ["packages/contracts/a.py"], b="B02"),
     ]
 
 
@@ -124,46 +122,11 @@ def test_detects_duplicates_and_broken_depends(tmp_path: Path) -> None:
 def test_detects_dependency_cycles_and_layer_violations(tmp_path: Path) -> None:
     """Cycles and upward/forbidden layer edges fail even with --allow-planned."""
     entries = [
-        {
-            "path": "docs/plan/manifest.json",
-            "layer": "docs",
-            "kind": "config_doc_asset",
-            "batch": "B01",
-            "status": "written",
-            "depends_on": [],
-        },
-        {
-            "path": "packages/contracts/a.py",
-            "layer": "contracts",
-            "kind": "source",
-            "batch": "B01",
-            "status": "written",
-            "depends_on": ["packages/db/b.py"],
-        },
-        {
-            "path": "packages/db/b.py",
-            "layer": "db",
-            "kind": "source",
-            "batch": "B02",
-            "status": "written",
-            "depends_on": ["packages/contracts/a.py"],
-        },
-        {
-            "path": "apps/api/route.py",
-            "layer": "api",
-            "kind": "source",
-            "batch": "B02",
-            "status": "written",
-            "depends_on": ["packages/agent_core/loop.py"],
-        },
-        {
-            "path": "packages/agent_core/loop.py",
-            "layer": "agent_core",
-            "kind": "source",
-            "batch": "B02",
-            "status": "written",
-            "depends_on": [],
-        },
+        _e("docs/plan/manifest.json", "docs", k="config_doc_asset"),
+        _e("packages/contracts/a.py", "contracts", ["packages/db/b.py"]),
+        _e("packages/db/b.py", "db", ["packages/contracts/a.py"], b="B02"),
+        _e("apps/api/route.py", "api", ["packages/agent_core/loop.py"], b="B02"),
+        _e("packages/agent_core/loop.py", "agent_core", b="B02"),
     ]
     manifest_path = _write_repo(tmp_path, entries)
     report = validate_manifest(tmp_path, manifest_path)
@@ -252,44 +215,72 @@ def test_update_progress_refreshes_totals_and_batch_rows(tmp_path: Path) -> None
     assert "| `B02` | Config | 2 | 1 | 1 | 0 | 0 | in_progress |" in text
 
 
-def test_dual_manifest_ext_layers_and_three_digit_batches(tmp_path: Path) -> None:
-    """Combined manifest-ext.json enforces ui/tools rules and B100+ rows."""
-
-    def _e(p: str, ly: str, dp: list[str], k: str = "source") -> dict[str, Any]:
-        return {
-            "path": p,
-            "layer": ly,
-            "kind": k,
-            "batch": "B100",
-            "status": "written",
-            "depends_on": dp,
-        }
-
+def test_tri_manifest_ext_ext2_layers_and_three_digit_batches(tmp_path: Path) -> None:
+    """Combined manifest-ext/ext2 enforce layer rules and B100-B683 PROGRESS rows."""
     mpath = _write_repo(tmp_path, _base_entries())
     ext_file = mpath.with_name("manifest-ext.json")
+    ext2_file = mpath.with_name("manifest-ext2.json")
     ext = [
-        _e("docs/plan/manifest-ext.json", "docs", [], "config_doc_asset"),
-        _e("docs/plan/PROGRESS.md", "docs", [], "config_doc_asset"),
-        _e("packages/connectors/c.py", "connectors", []),
-        _e("packages/tools/t.py", "tools", ["packages/connectors/c.py"]),
-        _e("packages/ui/u.ts", "ui", ["packages/contracts/a.py"]),
-        _e("packages/contracts/a.py", "contracts", []),
+        _e("docs/plan/manifest-ext.json", "docs", b="B100", k="config_doc_asset"),
+        _e("docs/plan/PROGRESS.md", "docs", b="B100", k="config_doc_asset"),
+        _e("packages/connectors/c.py", "connectors", b="B100"),
+        _e("packages/tools/t.py", "tools", ["packages/connectors/c.py"], b="B100"),
+        _e("packages/ui/u.ts", "ui", ["packages/contracts/a.py"], b="B100"),
+        _e("packages/agent_core/a.py", "agent_core", b="B100"),
+    ]
+    ext2 = [
+        _e("docs/plan/manifest-ext2.json", "docs", b="B466", k="config_doc_asset"),
+        _e("packages/thai/th.py", "thai", ["packages/db/b.py"], b="B683"),
+        _e(
+            "packages/connectors_ext/ce.py",
+            "connectors_ext",
+            ["packages/tools/t.py"],
+            b="B683",
+        ),
+        _e(
+            "packages/channels/ch.py",
+            "channels",
+            ["packages/agent_core/a.py"],
+            b="B683",
+        ),
+        _e("packages/contracts/a.py", "contracts", b="B683"),
     ]
     ext_file.write_text(json.dumps({"files": ext}), encoding="utf-8")
-    for p in ("packages/connectors/c.py", "packages/tools/t.py", "packages/ui/u.ts"):
+    ext2_file.write_text(json.dumps({"files": ext2}), encoding="utf-8")
+    disk = (
+        "packages/connectors/c.py",
+        "packages/tools/t.py",
+        "packages/ui/u.ts",
+        "packages/agent_core/a.py",
+        "packages/thai/th.py",
+        "packages/connectors_ext/ce.py",
+        "packages/channels/ch.py",
+    )
+    for p in disk:
         (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / p).write_text("# ext\n", encoding="utf-8")
     prog = tmp_path / "docs" / "plan" / "PROGRESS.md"
-    hdr = "- **Total Tracked Files**: 0 (`written`: 0, `planned`: 0, "
-    hdr += "`tested`: 0, `reviewed`: 0)"
+    hdr = (
+        "- **Total Tracked Files**: 0 (`written`: 0, `planned`: 0, "
+        "`tested`: 0, `reviewed`: 0)"
+    )
     prog.write_text(
-        f"{hdr}\n| `B100` | UI | 0 | 0 | 0 | 0 | 0 | planned |\n", encoding="utf-8"
+        f"{hdr}\n| `B100` | UI | 0 | 0 | 0 | 0 | 0 | planned |\n"
+        f"| `B466` | Plan | 0 | 0 | 0 | 0 | 0 | planned |\n"
+        f"| `B683` | Cost | 0 | 0 | 0 | 0 | 0 | planned |\n",
+        encoding="utf-8",
     )
     rep = validate_manifest(tmp_path, mpath)
     assert rep.duplicate_paths == ["packages/contracts/a.py"]
-    assert len(rep.layer_violations) == 2
-    ext.pop()
+    assert len(rep.layer_violations) == 5
     ext[3]["depends_on"] = ext[4]["depends_on"] = []
+    ext2.pop()
+    for row in ext2[1:]:
+        row["depends_on"] = ["packages/contracts/a.py"]
     ext_file.write_text(json.dumps({"files": ext}), encoding="utf-8")
+    ext2_file.write_text(json.dumps({"files": ext2}), encoding="utf-8")
     assert main(["--root", str(tmp_path), "--allow-planned", "--update-progress"]) == 0
-    assert "| `B100` | UI | 5 | 0 | 5 | 0 | 0 | complete |" in prog.read_text("utf-8")
+    out = prog.read_text("utf-8")
+    assert "| `B100` | UI | 6 | 0 | 6 | 0 | 0 | complete |" in out
+    assert "| `B466` | Plan | 1 | 0 | 1 | 0 | 0 | complete |" in out
+    assert "| `B683` | Cost | 3 | 0 | 3 | 0 | 0 | complete |" in out
