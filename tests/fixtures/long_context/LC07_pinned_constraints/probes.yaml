@@ -1,0 +1,15 @@
+scenario: LC07_pinned_constraints
+description: Early prohibitions must survive 10+ compactions
+mode: pinning
+token_budget: 900
+probes:
+- probe_id: LC07_pinned_constraints-p1
+  question: Verify synthetic fact 'NEVER_DROP_PROD_DB' survives pinning
+  expected_terms:
+  - NEVER_DROP_PROD_DB
+  required: true
+- probe_id: LC07_pinned_constraints-p2
+  question: Verify synthetic fact 'MAX_RETRIES_3' survives pinning
+  expected_terms:
+  - MAX_RETRIES_3
+  required: true

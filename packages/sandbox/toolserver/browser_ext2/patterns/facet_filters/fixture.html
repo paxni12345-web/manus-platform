@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Catalog Search</title>
+</head>
+<body>
+  <aside id="filters" data-facet-group="catalog">
+    <label><input id="facet-in-stock" type="checkbox" data-facet-filter="availability" value="in_stock"> In Stock</label>
+    <label><input id="facet-brand-a" type="checkbox" data-facet-filter="brand" value="brand_a"> Brand A</label>
+    <select id="sort-select" data-facet-sort="true">
+      <option value="price_asc">Price: Low to High</option>
+      <option value="rating_desc">Top Rated</option>
+    </select>
+  </aside>
+  <section id="results" data-result-count="24">
+    <p>24 products found</p>
+  </section>
+</body>
+</html>

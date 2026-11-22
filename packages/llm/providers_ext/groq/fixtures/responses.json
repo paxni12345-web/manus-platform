@@ -1,0 +1,60 @@
+{
+  "chat_text": {
+    "id": "chatcmpl-groq-001",
+    "object": "chat.completion",
+    "model": "llama-3.3-70b-versatile",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Groq response ok."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12,
+      "completion_tokens": 4,
+      "total_tokens": 16
+    }
+  },
+  "chat_tool_call": {
+    "id": "chatcmpl-groq-002",
+    "object": "chat.completion",
+    "model": "llama-3.3-70b-versatile",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_groq_1",
+              "type": "function",
+              "function": {
+                "name": "lookup_weather",
+                "arguments": "{\"city\":\"Bangkok\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 20,
+      "completion_tokens": 10,
+      "total_tokens": 30
+    }
+  },
+  "stream_sse": "data: {\"id\":\"chatcmpl-groq-s1\",\"model\":\"llama-3.3-70b-versatile\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello \"}}]}\n\ndata: {\"id\":\"chatcmpl-groq-s1\",\"model\":\"llama-3.3-70b-versatile\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Groq\"}}]}\n\ndata: {\"id\":\"chatcmpl-groq-s1\",\"model\":\"llama-3.3-70b-versatile\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":10,\"completion_tokens\":2}}\n\ndata: [DONE]\n\n",
+  "error_rate_limit": {
+    "error": {
+      "message": "Rate limit reached for requests per minute",
+      "type": "requests",
+      "code": "rate_limit_exceeded"
+    }
+  }
+}

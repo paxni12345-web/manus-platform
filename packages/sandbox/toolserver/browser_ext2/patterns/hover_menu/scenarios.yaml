@@ -1,0 +1,19 @@
+pattern_id: hover_menu
+description: Detect hover-triggered menus and emit hover + submenu click actions.
+scenarios:
+  - name: hover_and_select_menuitem
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      first_action: hover
+  - name: ignore_static_nav
+    html: '<html><body><nav><a href="/about">About</a></nav></body></html>'
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_menu_expanded
+    before_file: fixture.html
+    after_html: '<html><body><nav data-hover-menu="true" data-hover-open="true"><button aria-expanded="true">Products</button></nav></body></html>'
+    expected:
+      verified: true

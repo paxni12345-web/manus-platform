@@ -1,0 +1,20 @@
+{
+  "id": "dc_inter_99001",
+  "type": 2,
+  "guild_id": "guild_sanitized_1",
+  "channel_id": "chan_sanitized_1",
+  "member": {
+    "user": {
+      "id": "dc_user_1"
+    }
+  },
+  "data": {
+    "name": "ask",
+    "options": [
+      {
+        "name": "prompt",
+        "value": "Draft release notes"
+      }
+    ]
+  }
+}

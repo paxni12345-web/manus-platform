@@ -1,0 +1,19 @@
+pattern_id: rate_limit_backoff
+description: Detect HTTP 429 / rate limit and emit bounded backoff wait action.
+scenarios:
+  - name: detect_rate_limit_with_retry_after
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      retry_after_seconds: 12
+  - name: ignore_normal_page
+    html: "<html><title>Catalog</title><body><p>10 items loaded</p></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_rate_limit_cleared
+    before_file: fixture.html
+    after_html: "<html><title>Catalog</title><body><p>Items loaded</p></body></html>"
+    expected:
+      verified: true

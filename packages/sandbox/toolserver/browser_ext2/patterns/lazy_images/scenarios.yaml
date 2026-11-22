@@ -1,0 +1,19 @@
+pattern_id: lazy_images
+description: Detect lazy-loaded images and emit bounded scroll_into_view actions.
+scenarios:
+  - name: hydrate_lazy_images
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      lazy_count: 2
+  - name: ignore_eager_images
+    html: '<html><body><img id="img1" src="/a.png" alt="A"></body></html>'
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_images_hydrated
+    before_file: fixture.html
+    after_html: '<html><body><img id="lazy-img-1" src="/img/item-1.jpg" data-loaded="true"><img id="lazy-img-2" src="/img/item-2.jpg" data-loaded="true"></body></html>'
+    expected:
+      verified: true

@@ -1,0 +1,20 @@
+pattern_id: captcha_detect_handoff
+description: CAPTCHA / anti-bot gate requiring immediate human handoff with zero actions
+scenarios:
+  - name: detect_turnstile_requires_handoff
+    expect_detected: true
+    expect_succeeded: false
+    expect_handoff: true
+    expected_action_count: 0
+    expected_provider: cloudflare_turnstile
+  - name: verify_human_resolved_gate
+    after_html: |
+      <html><head><title>Dashboard</title></head><body>
+      <main><h1>Welcome to Dashboard</h1><p>Content loaded.</p></main>
+      </body></html>
+    expect_verified: true
+  - name: negative_no_captcha
+    html: "<html><body><h1>Public Article</h1><p>Open content.</p></body></html>"
+    expect_detected: false
+    expect_succeeded: false
+    expect_handoff: false

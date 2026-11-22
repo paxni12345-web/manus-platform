@@ -1,0 +1,20 @@
+pattern_id: new_tab_flow
+description: Detect target=_blank links and navigate safely in controlled context.
+scenarios:
+  - name: detect_blank_target_link
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      target_href: "/invoices/2026-001"
+  - name: ignore_same_tab_links
+    html: '<html><body><a href="/home">Home</a></body></html>'
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_navigated_to_target
+    before_file: fixture.html
+    after_url: "http://127.0.0.1/invoices/2026-001"
+    after_html: "<html><title>Invoice</title><body><p>Paid</p></body></html>"
+    expected:
+      verified: true

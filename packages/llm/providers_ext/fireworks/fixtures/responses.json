@@ -1,0 +1,60 @@
+{
+  "chat_text": {
+    "id": "chatcmpl-fw-001",
+    "object": "chat.completion",
+    "model": "accounts/fireworks/models/llama-v3p3-70b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Fireworks response ok."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 15,
+      "completion_tokens": 5,
+      "total_tokens": 20
+    }
+  },
+  "chat_tool_call": {
+    "id": "chatcmpl-fw-002",
+    "object": "chat.completion",
+    "model": "accounts/fireworks/models/llama-v3p3-70b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_fw_1",
+              "type": "function",
+              "function": {
+                "name": "run_calc",
+                "arguments": "{\"expr\":\"2+2\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 18,
+      "completion_tokens": 8,
+      "total_tokens": 26
+    }
+  },
+  "stream_sse": "data: {\"id\":\"chatcmpl-fw-s1\",\"model\":\"accounts/fireworks/models/llama-v3p3-70b-instruct\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Fire\"}}]}\n\ndata: {\"id\":\"chatcmpl-fw-s1\",\"model\":\"accounts/fireworks/models/llama-v3p3-70b-instruct\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"works\"}}]}\n\ndata: {\"id\":\"chatcmpl-fw-s1\",\"model\":\"accounts/fireworks/models/llama-v3p3-70b-instruct\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":8,\"completion_tokens\":2}}\n\ndata: [DONE]\n\n",
+  "error_overloaded": {
+    "error": {
+      "message": "Service temporarily unavailable",
+      "type": "server_error",
+      "code": "overloaded"
+    }
+  }
+}

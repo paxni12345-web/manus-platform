@@ -1,0 +1,20 @@
+pattern_id: pdf_viewer
+description: Embedded PDF viewer with page navigation controls
+scenarios:
+  - name: detect_and_navigate_pdf
+    expect_detected: true
+    expect_succeeded: true
+    expect_handoff: false
+    expected_page: 1
+    expected_total: 5
+  - name: verify_page_changed
+    after_html: |
+      <html><head><title>Quarterly Report PDF</title></head><body>
+      <section class="pdf-viewer" data-pdf-url="/docs/q1-report.pdf" data-pdf-page="2" data-pdf-total="5">
+        <span id="pdf-page-indicator">Page 2 of 5</span>
+      </section></body></html>
+    expect_verified: true
+  - name: negative_no_pdf
+    html: "<html><body><img src='/logo.png' alt='Logo' /></body></html>"
+    expect_detected: false
+    expect_succeeded: false

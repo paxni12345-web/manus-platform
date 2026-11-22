@@ -1,0 +1,19 @@
+pattern_id: contenteditable_forms
+description: Detect contenteditable="true" surfaces and emit focus + type actions.
+scenarios:
+  - name: focus_and_type_contenteditable
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      editor_selector: "#rich-editor"
+  - name: ignore_standard_textarea
+    html: "<html><body><textarea id='plain'></textarea></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_content_updated
+    before_file: fixture.html
+    after_html: '<html><body><div id="rich-editor" contenteditable="true">Hello team</div></body></html>'
+    expected:
+      verified: true

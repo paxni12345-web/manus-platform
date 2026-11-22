@@ -1,0 +1,42 @@
+pattern_id: cookie_banner
+description: Reject or dismiss non-essential cookies without clicking Accept All or Subscribe.
+scenarios:
+  - name: reject_non_essential_from_fixture
+    use_fixture: true
+    expected_detected: true
+    expected_succeeded: true
+    expected_handoff: false
+    expected_selector: "#btn-reject-all"
+    after_html: |
+      <html><body><main><h1>Article Page</h1></main></body></html>
+    expected_verified: true
+
+  - name: dismiss_only_close_button
+    html: |
+      <div class="cookie-notice" role="dialog">
+        <p>This site uses cookies.</p>
+        <button id="accept-cookies">Accept All</button>
+        <button id="dismiss-cookies">Close</button>
+      </div>
+    expected_detected: true
+    expected_succeeded: true
+    expected_handoff: false
+    expected_selector: "#dismiss-cookies"
+
+  - name: accept_only_requires_handoff
+    html: |
+      <div id="gdpr-banner">
+        <p>Accept cookies to continue.</p>
+        <button id="only-accept">Accept All</button>
+        <button id="subscribe-btn">Subscribe</button>
+      </div>
+    expected_detected: true
+    expected_succeeded: false
+    expected_handoff: true
+
+  - name: no_cookie_banner_present
+    html: |
+      <html><body><main><p>Clean page without banners.</p></main></body></html>
+    expected_detected: false
+    expected_succeeded: false
+    expected_handoff: false

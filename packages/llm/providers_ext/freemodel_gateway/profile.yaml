@@ -1,0 +1,29 @@
+provider: freemodel_gateway
+display_name: FreeModel Gateway
+base_url: https://gateway.freemodel.local/v1
+backup_base_url: https://openrouter.ai/api/v1
+auth_type: bearer
+zero_retention: false
+region: global
+capabilities:
+  supports_tools: true
+  supports_vision: false
+  supports_streaming: true
+  supports_prompt_cache: false
+  max_context_tokens: 131072
+limits:
+  rpm: 15
+  tpm: 20000
+circuit_breaker:
+  failure_threshold: 2
+  recovery_timeout_seconds: 60.0
+cache_ttl_seconds: 300.0
+models:
+  - id: free/llama-3.3-70b
+    context_window: 131072
+    price_in_per_mtok: "0.00"
+    price_out_per_mtok: "0.00"
+  - id: meta-llama/llama-3.3-70b-instruct:free
+    context_window: 131072
+    price_in_per_mtok: "0.00"
+    price_out_per_mtok: "0.00"

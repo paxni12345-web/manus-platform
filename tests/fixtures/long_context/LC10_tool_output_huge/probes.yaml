@@ -1,0 +1,15 @@
+scenario: LC10_tool_output_huge
+description: Multiple huge tool outputs evicted to pointers
+mode: tool_evict
+token_budget: 1200
+probes:
+- probe_id: LC10_tool_output_huge-p1
+  question: Verify synthetic fact 'evict_ref_preserved' survives tool_evict
+  expected_terms:
+  - evict_ref_preserved
+  required: true
+- probe_id: LC10_tool_output_huge-p2
+  question: Verify synthetic fact 'exit_code_0' survives tool_evict
+  expected_terms:
+  - exit_code_0
+  required: true

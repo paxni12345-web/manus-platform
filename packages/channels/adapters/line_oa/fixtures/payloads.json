@@ -1,0 +1,29 @@
+{
+  "events": [
+    {
+      "type": "message",
+      "webhookEventId": "01LINE_EVT_001",
+      "source": {
+        "type": "user",
+        "userId": "U_sanitized_user_1"
+      },
+      "message": {
+        "type": "text",
+        "text": "Summarize today's report"
+      }
+    },
+    {
+      "type": "postback",
+      "webhookEventId": "01LINE_EVT_002",
+      "source": {
+        "type": "group",
+        "groupId": "C_sanitized_group_1",
+        "userId": "U_sanitized_user_2"
+      },
+      "postback": {
+        "data": "approve:tok_123"
+      },
+      "is_bot_mentioned": true
+    }
+  ]
+}

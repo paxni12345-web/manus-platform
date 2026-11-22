@@ -1,0 +1,26 @@
+pattern_id: virtualized_table
+description: Windowed virtualized data grid with aria-rowcount and scroll viewport
+scenarios:
+  - name: detect_and_scroll_grid
+    expect_detected: true
+    expect_succeeded: true
+    expect_handoff: false
+    expected_total_rows: 500
+    expected_visible_rows: 2
+  - name: verify_window_shifted
+    after_html: |
+      <html><head><title>Audit Log Grid</title></head><body>
+      <section id="audit-grid" class="virtual-table" role="grid" aria-rowcount="500" data-virtualized="true" data-start-row="20">
+        <div id="grid-viewport" class="virtual-viewport" data-virtual-viewport="true">
+          <div role="row" data-row-index="20">
+            <div role="gridcell">evt-021</div>
+            <div role="gridcell">upload</div>
+            <div role="gridcell">ok</div>
+          </div>
+        </div>
+      </section></body></html>
+    expect_verified: true
+  - name: negative_plain_list
+    html: "<html><body><ul><li>Item 1</li><li>Item 2</li></ul></body></html>"
+    expect_detected: false
+    expect_succeeded: false

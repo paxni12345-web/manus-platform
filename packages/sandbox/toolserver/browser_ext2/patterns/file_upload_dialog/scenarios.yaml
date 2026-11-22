@@ -1,0 +1,21 @@
+pattern_id: file_upload_dialog
+description: File upload input and dropzone dialog
+scenarios:
+  - name: detect_and_emit_upload
+    expect_detected: true
+    expect_succeeded: true
+    expect_handoff: false
+    expected_accept: ".pdf,.csv"
+    expected_multiple: true
+  - name: verify_file_listed
+    after_html: |
+      <html><head><title>Document Upload</title></head><body>
+      <section class="file-upload" data-upload="documents">
+        <ul class="file-list"><li class="uploaded-file">report.pdf</li></ul>
+        <p>Upload complete (100%)</p>
+      </section></body></html>
+    expect_verified: true
+  - name: negative_no_upload
+    html: "<html><body><form><input type='text' name='q' /></form></body></html>"
+    expect_detected: false
+    expect_succeeded: false

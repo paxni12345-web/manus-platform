@@ -1,0 +1,24 @@
+provider: groq
+display_name: Groq
+base_url: https://api.groq.com/openai/v1
+auth_type: bearer
+zero_retention: true
+region: us
+capabilities:
+  supports_tools: true
+  supports_vision: false
+  supports_streaming: true
+  supports_prompt_cache: false
+  max_context_tokens: 131072
+limits:
+  rpm: 30
+  tpm: 60000
+models:
+  - id: llama-3.3-70b-versatile
+    context_window: 131072
+    price_in_per_mtok: "0.59"
+    price_out_per_mtok: "0.79"
+  - id: llama-3.1-8b-instant
+    context_window: 131072
+    price_in_per_mtok: "0.05"
+    price_out_per_mtok: "0.08"

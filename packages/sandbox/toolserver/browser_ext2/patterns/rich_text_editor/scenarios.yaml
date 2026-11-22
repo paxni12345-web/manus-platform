@@ -1,0 +1,19 @@
+pattern_id: rich_text_editor
+description: Contenteditable WYSIWYG rich text editor with formatting toolbar
+scenarios:
+  - name: detect_and_edit_content
+    expect_detected: true
+    expect_succeeded: true
+    expect_handoff: false
+    expected_selector: "#composer-body"
+  - name: verify_content_updated
+    after_html: |
+      <html><head><title>Note Composer</title></head><body>
+      <div id="composer-body" class="ProseMirror" contenteditable="true" role="textbox" aria-multiline="true">
+        <p><strong>Updated rich text content.</strong></p>
+      </div></body></html>
+    expect_verified: true
+  - name: negative_plain_textarea
+    html: "<html><body><p>Read-only document</p></body></html>"
+    expect_detected: false
+    expect_succeeded: false

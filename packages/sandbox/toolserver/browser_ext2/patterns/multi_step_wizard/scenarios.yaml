@@ -1,0 +1,29 @@
+pattern_id: multi_step_wizard
+description: Multi-step form wizard with progress indicator and step navigation
+scenarios:
+  - name: detect_and_advance_step_1
+    expect_detected: true
+    expect_succeeded: true
+    expect_handoff: false
+    expected_actions:
+      - fill
+      - click
+    expected_step: 1
+    expected_total_steps: 3
+  - name: verify_step_progressed
+    after_html: |
+      <html><head><title>Account Setup Wizard</title></head><body>
+      <main class="wizard" data-wizard="account-setup">
+        <div role="progressbar" aria-valuenow="2" aria-valuemax="3">Step 2 of 3</div>
+        <ol class="steps">
+          <li class="step" data-step="1">Profile</li>
+          <li class="step active" data-step="2" aria-current="step">Preferences</li>
+          <li class="step" data-step="3">Confirm</li>
+        </ol>
+        <button id="btn-next" type="button">Next</button>
+      </main></body></html>
+    expect_verified: true
+  - name: negative_non_wizard_page
+    html: "<html><body><h1>Simple Page</h1><p>No wizard here.</p></body></html>"
+    expect_detected: false
+    expect_succeeded: false

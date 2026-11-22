@@ -1,0 +1,19 @@
+pattern_id: keyboard_shortcut_app
+description: Detect keyboard-shortcut-driven app controls and emit press_key actions.
+scenarios:
+  - name: invoke_command_palette_shortcut
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      shortcut: "Control+k"
+  - name: ignore_plain_buttons
+    html: "<html><body><button>Save</button></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_palette_opened
+    before_file: fixture.html
+    after_html: '<html><body><div data-palette-open="true"><input placeholder="Type a command"></div></body></html>'
+    expected:
+      verified: true

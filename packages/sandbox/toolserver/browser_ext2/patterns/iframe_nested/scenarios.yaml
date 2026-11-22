@@ -1,0 +1,28 @@
+pattern_id: iframe_nested
+description: Resolve nested iframe chains and hand off restricted/auth/captcha frames.
+scenarios:
+  - name: nested_srcdoc_iframe_chain
+    use_fixture: true
+    expected_detected: true
+    expected_succeeded: true
+    expected_handoff: false
+    expected_action_count: 2
+    after_metadata:
+      active_frame: "iframe#inner-frame"
+    expected_verified: true
+
+  - name: restricted_captcha_iframe_handoff
+    html: |
+      <iframe id="cap" src="https://www.google.com/recaptcha/api2/anchor"></iframe>
+    expected_detected: true
+    expected_succeeded: false
+    expected_handoff: true
+    expected_action_count: 0
+
+  - name: no_iframe_present
+    html: |
+      <main><p>Flat DOM</p></main>
+    expected_detected: false
+    expected_succeeded: false
+    expected_handoff: false
+    expected_action_count: 0

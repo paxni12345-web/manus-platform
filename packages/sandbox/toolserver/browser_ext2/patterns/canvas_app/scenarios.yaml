@@ -1,0 +1,19 @@
+pattern_id: canvas_app
+description: HTML5 canvas drawing board with toolbar controls
+scenarios:
+  - name: detect_and_draw_canvas
+    expect_detected: true
+    expect_succeeded: true
+    expect_handoff: false
+    expected_width: "800"
+    expected_height: "500"
+  - name: verify_canvas_updated
+    after_html: |
+      <html><head><title>Whiteboard Canvas</title></head><body>
+      <canvas id="drawing-board" width="800" height="500" data-strokes="1" data-dirty="true"></canvas>
+      </body></html>
+    expect_verified: true
+  - name: negative_no_canvas
+    html: "<html><body><svg width='100' height='100'></svg></body></html>"
+    expect_detected: false
+    expect_succeeded: false

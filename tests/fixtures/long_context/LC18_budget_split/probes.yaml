@@ -1,0 +1,15 @@
+scenario: LC18_budget_split
+description: Role budget split across planner/executor/verifier/subagent
+mode: budget
+token_budget: 900
+probes:
+- probe_id: LC18_budget_split-p1
+  question: Verify synthetic fact 'planner_capped' survives budget
+  expected_terms:
+  - planner_capped
+  required: true
+- probe_id: LC18_budget_split-p2
+  question: Verify synthetic fact 'verifier_reserved' survives budget
+  expected_terms:
+  - verifier_reserved
+  required: true

@@ -1,0 +1,15 @@
+scenario: LC01_research_60_steps
+description: Research 60 steps into long report
+mode: hierarchical
+token_budget: 900
+probes:
+- probe_id: LC01_research_60_steps-p1
+  question: Verify synthetic fact 'citation_count_48' survives hierarchical
+  expected_terms:
+  - citation_count_48
+  required: true
+- probe_id: LC01_research_60_steps-p2
+  question: Verify synthetic fact 'primary_metric_94.2%' survives hierarchical
+  expected_terms:
+  - primary_metric_94.2%
+  required: true

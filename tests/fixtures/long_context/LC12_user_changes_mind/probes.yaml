@@ -1,0 +1,10 @@
+scenario: LC12_user_changes_mind
+description: User changes goal mid-way; new goal anchored at tail
+mode: todo_recite
+token_budget: 900
+probes:
+- probe_id: LC12_user_changes_mind-p1
+  question: Verify synthetic fact 'NEW_GOAL_EXPORT_PARQUET' survives todo_recite
+  expected_terms:
+  - NEW_GOAL_EXPORT_PARQUET
+  required: true

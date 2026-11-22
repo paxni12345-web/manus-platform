@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว กำลังดำเนินการ `B467` (`E30`)
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 4226 (`written`: 3057, `planned`: 1169, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 4226 (`written`: 3583, `planned`: 643, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -183,20 +183,20 @@
 | `B673` | E39 `contracts/costplan.py` & Costplan Core (Decoupled from `E9`) | 29 | 0 | 29 | 0 | 0 | complete |
 | `B679` | E39 Normalized DB `0033`, Model, Repo, API & Web Cost UI | 15 | 0 | 15 | 0 | 0 | complete |
 | `B683` | E39 Cost Eval Tasks (`K01`–`K10`) | 10 | 0 | 10 | 0 | 0 | complete |
-| `B503` | E32 Context Ext2 Core (`strategies`, `tiers`, `fact_pinning`, `world_diff`) | 54 | 54 | 0 | 0 | 0 | planned |
-| `B517` | E32 Long-Context Scenarios (`LC01`–`LC25` × 3 files) | 75 | 75 | 0 | 0 | 0 | planned |
-| `B539` | E34 Browser Ext2 Core (`fusion`, `handoff_triggers`, `input_thai`) | 37 | 37 | 0 | 0 | 0 | planned |
-| `B551` | E34 Browser Patterns Group 1 (`20` patterns × 4 files) | 80 | 80 | 0 | 0 | 0 | planned |
-| `B557` | E34 Browser Patterns Group 2 (`20` patterns × 4 files) | 80 | 80 | 0 | 0 | 0 | planned |
-| `B131` | E17 Connectors `spec_engine`, `sql_guard`, `spec_lint` & Scripts | 42 | 42 | 0 | 0 | 0 | planned |
+| `B503` | E32 Context Ext2 Core (`strategies`, `tiers`, `fact_pinning`, `world_diff`) | 54 | 0 | 54 | 0 | 0 | complete |
+| `B517` | E32 Long-Context Scenarios (`LC01`–`LC25` × 3 files) | 75 | 0 | 75 | 0 | 0 | complete |
+| `B539` | E34 Browser Ext2 Core (`fusion`, `handoff_triggers`, `input_thai`) | 37 | 0 | 37 | 0 | 0 | complete |
+| `B551` | E34 Browser Patterns Group 1 (`20` patterns × 4 files) | 80 | 0 | 80 | 0 | 0 | complete |
+| `B557` | E34 Browser Patterns Group 2 (`20` patterns × 4 files) | 80 | 0 | 80 | 0 | 0 | complete |
+| `B131` | E17 Connectors `spec_engine`, `sql_guard`, `spec_lint` & Scripts | 42 | 0 | 42 | 0 | 0 | complete |
 | `B133` | E17 Connectors Group 1 — Thai Commerce/Pay/Gov (`10` × 4 files) | 40 | 40 | 0 | 0 | 0 | planned |
 | `B138` | E17 Connectors Group 2 — Productivity/Design (`10` × 4 files) | 40 | 40 | 0 | 0 | 0 | planned |
 | `B143` | E17 Connectors Group 3 — Commerce/CRM/DB/Dev (`10` × 4 files) | 40 | 40 | 0 | 0 | 0 | planned |
-| `B259` | E28 LLM Router Ext (`cascade`, `cache`, `key_pool`, `price_book`) | 52 | 52 | 0 | 0 | 0 | planned |
-| `B263` | E28 Selected Providers (`groq`, `fireworks`, `freemodel_gateway`, `openrouter`) | 17 | 17 | 0 | 0 | 0 | planned |
-| `B239` | E25 `contracts/channels.py` & Gateway Core (`gateway`, `dedupe`, `approval_ui`, `privacy`) | 40 | 40 | 0 | 0 | 0 | planned |
-| `B244` | E25 Channels DB `0023`, Models, Repo, API, Worker & Web UI (excl. admin) | 20 | 20 | 0 | 0 | 0 | planned |
-| `B248` | E25 Selected Adapters (`web_widget`, `line_oa`, `telegram`, `discord`) | 29 | 29 | 0 | 0 | 0 | planned |
+| `B259` | E28 LLM Router Ext (`cascade`, `cache`, `key_pool`, `price_book`) | 52 | 0 | 52 | 0 | 0 | complete |
+| `B263` | E28 Selected Providers (`groq`, `fireworks`, `freemodel_gateway`, `openrouter`) | 17 | 0 | 17 | 0 | 0 | complete |
+| `B239` | E25 `contracts/channels.py` & Gateway Core (`gateway`, `dedupe`, `approval_ui`, `privacy`) | 40 | 0 | 40 | 0 | 0 | complete |
+| `B244` | E25 Channels DB `0023`, Models, Repo, API, Worker & Web UI (excl. admin) | 20 | 0 | 20 | 0 | 0 | complete |
+| `B248` | E25 Selected Adapters (`web_widget`, `line_oa`, `telegram`, `discord`) | 29 | 0 | 29 | 0 | 0 | complete |
 | `B635` | E38 `packages/thai` Deep Core, PromptPay QR & 6 Normalized Thai Tools | 81 | 81 | 0 | 0 | 0 | planned |
 | `B649` | E38 `packages/channels/line_ext` (Flex, Quick Reply, Rich Menu, LIFF) | 21 | 21 | 0 | 0 | 0 | planned |
 | `B655` | E38 Thai Form Templates Pt1 (`15` templates × 4 files) | 60 | 60 | 0 | 0 | 0 | planned |

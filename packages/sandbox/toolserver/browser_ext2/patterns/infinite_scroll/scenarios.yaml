@@ -1,0 +1,33 @@
+pattern_id: infinite_scroll
+description: Detect infinite scroll feeds and emit bounded scroll actions.
+scenarios:
+  - name: scroll_when_has_more_true
+    use_fixture: true
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_count: 1
+    after_html: |
+      <section id="feed-list" data-infinite-scroll="true" data-has-more="true" data-next-cursor="cur_3">
+        <article class="feed-item" data-item-id="1">Item 1</article>
+        <article class="feed-item" data-item-id="2">Item 2</article>
+        <article class="feed-item" data-item-id="3">Item 3</article>
+        <article class="feed-item" data-item-id="4">Item 4</article>
+      </section>
+    expected_verified: true
+
+  - name: end_of_feed_no_scroll_needed
+    html: |
+      <div class="infinite-scroll" data-has-more="false">
+        <div class="feed-item">Item 1</div>
+        <p>No more items</p>
+      </div>
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_count: 0
+
+  - name: static_page_not_detected
+    html: |
+      <main><p>Static article page</p></main>
+    expected_detected: false
+    expected_succeeded: false
+    expected_action_count: 0

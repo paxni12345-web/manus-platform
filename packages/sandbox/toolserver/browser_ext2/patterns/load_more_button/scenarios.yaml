@@ -1,0 +1,32 @@
+pattern_id: load_more_button
+description: Detect and click Load More / Show More buttons.
+scenarios:
+  - name: click_load_more_from_fixture
+    use_fixture: true
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_count: 1
+    expected_selector: "#load-more-btn"
+    after_html: |
+      <div id="results">
+        <div class="result-item" data-item-id="1">Item 1</div>
+        <div class="result-item" data-item-id="2">Item 2</div>
+        <div class="result-item" data-item-id="3">Item 3</div>
+      </div>
+      <button id="load-more-btn" type="button">Load more</button>
+    expected_verified: true
+
+  - name: disabled_load_more_exhausted
+    html: |
+      <div id="results"><div class="result-item">Item 1</div></div>
+      <button id="load-more-btn" disabled>Show more</button>
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_count: 0
+
+  - name: no_load_more_button
+    html: |
+      <main><button id="submit">Submit</button></main>
+    expected_detected: false
+    expected_succeeded: false
+    expected_action_count: 0

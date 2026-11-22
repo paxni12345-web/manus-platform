@@ -1,0 +1,31 @@
+pattern_id: pagination_next
+description: Detect and click Next page pagination controls.
+scenarios:
+  - name: click_next_page_from_fixture
+    use_fixture: true
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_count: 1
+    expected_selector: "#next-page"
+    after_url: "http://127.0.0.1/search?page=3"
+    after_html: |
+      <nav aria-label="Pagination">
+        <a id="next-page" rel="next" href="/search?page=4">Next</a>
+      </nav>
+    expected_verified: true
+
+  - name: disabled_next_on_last_page
+    html: |
+      <nav aria-label="Pagination">
+        <button id="next-btn" disabled>Next</button>
+      </nav>
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_count: 0
+
+  - name: no_pagination_present
+    html: |
+      <main><p>Single page content</p></main>
+    expected_detected: false
+    expected_succeeded: false
+    expected_action_count: 0

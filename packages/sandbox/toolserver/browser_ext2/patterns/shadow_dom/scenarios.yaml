@@ -1,0 +1,31 @@
+pattern_id: shadow_dom
+description: Detect Shadow DOM hosts, pierce open roots, and hand off closed roots.
+scenarios:
+  - name: pierce_open_shadow_root
+    use_fixture: true
+    expected_detected: true
+    expected_succeeded: true
+    expected_handoff: false
+    expected_selector: "#profile-widget"
+    expected_value: "#shadow-action-btn"
+    after_metadata:
+      shadow_pierced: true
+    expected_verified: true
+
+  - name: closed_shadow_root_requires_handoff
+    html: |
+      <secure-widget id="vault">
+        <template shadowrootmode="closed">
+          <button id="secret-btn">Unlock</button>
+        </template>
+      </secure-widget>
+    expected_detected: true
+    expected_succeeded: false
+    expected_handoff: true
+
+  - name: no_shadow_dom_present
+    html: |
+      <main><button id="normal-btn">Click</button></main>
+    expected_detected: false
+    expected_succeeded: false
+    expected_handoff: false

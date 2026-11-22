@@ -1,0 +1,60 @@
+{
+  "chat_text": {
+    "id": "gen-or-001",
+    "object": "chat.completion",
+    "model": "anthropic/claude-3.5-sonnet",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "OpenRouter response ok."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14,
+      "completion_tokens": 6,
+      "total_tokens": 20
+    }
+  },
+  "chat_tool_call": {
+    "id": "gen-or-002",
+    "object": "chat.completion",
+    "model": "anthropic/claude-3.5-sonnet",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_or_1",
+              "type": "function",
+              "function": {
+                "name": "search_docs",
+                "arguments": "{\"query\":\"routing\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 22,
+      "completion_tokens": 9,
+      "total_tokens": 31
+    }
+  },
+  "stream_sse": "data: {\"id\":\"gen-or-s1\",\"model\":\"anthropic/claude-3.5-sonnet\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Open\"}}]}\n\ndata: {\"id\":\"gen-or-s1\",\"model\":\"anthropic/claude-3.5-sonnet\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Router\"}}]}\n\ndata: {\"id\":\"gen-or-s1\",\"model\":\"anthropic/claude-3.5-sonnet\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":9,\"completion_tokens\":2}}\n\ndata: [DONE]\n\n",
+  "error_auth": {
+    "error": {
+      "message": "Invalid credentials",
+      "type": "auth_error",
+      "code": "unauthorized"
+    }
+  }
+}

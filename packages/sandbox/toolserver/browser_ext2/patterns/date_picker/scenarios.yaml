@@ -1,0 +1,34 @@
+pattern_id: date_picker
+description: Support Thai Buddhist Era (พ.ศ. / BE) and Common Era (ค.ศ. / CE) calendars.
+scenarios:
+  - name: thai_be_calendar_from_ce_target_date
+    use_fixture: true
+    metadata:
+      target_date: "2026-11-22"
+    expected_detected: true
+    expected_succeeded: true
+    expected_era: "BE"
+    expected_display_year: 2569
+    expected_selector: "#day-22"
+    after_html: |
+      <div id="thai-calendar" class="datepicker" data-calendar-era="BE" role="datepicker">
+        <button id="day-22" type="button" data-day="22" aria-selected="true">22</button>
+      </div>
+    expected_verified: true
+
+  - name: ce_native_date_input
+    html: |
+      <form><input id="ce-date" type="date" value="" /></form>
+    metadata:
+      target_date: "22/11/2569"
+    expected_detected: true
+    expected_succeeded: true
+    expected_era: "CE"
+    expected_display_year: 2026
+    expected_selector: "#ce-date"
+
+  - name: no_date_picker_present
+    html: |
+      <main><p>No calendar here</p></main>
+    expected_detected: false
+    expected_succeeded: false

@@ -1,0 +1,15 @@
+scenario: LC02_coding_80_steps
+description: Multi-file coding refactor across 80 steps
+mode: hierarchical
+token_budget: 900
+probes:
+- probe_id: LC02_coding_80_steps-p1
+  question: Verify synthetic fact 'src/auth/jwt_guard.py' survives hierarchical
+  expected_terms:
+  - src/auth/jwt_guard.py
+  required: true
+- probe_id: LC02_coding_80_steps-p2
+  question: Verify synthetic fact 'all_42_tests_green' survives hierarchical
+  expected_terms:
+  - all_42_tests_green
+  required: true

@@ -1,0 +1,10 @@
+scenario: LC24_repo_exploration
+description: Large repository exploration across 55 steps
+mode: hierarchical
+token_budget: 900
+probes:
+- probe_id: LC24_repo_exploration-p1
+  question: Verify synthetic fact 'packages/context/ext2/selector.py' survives hierarchical
+  expected_terms:
+  - packages/context/ext2/selector.py
+  required: true

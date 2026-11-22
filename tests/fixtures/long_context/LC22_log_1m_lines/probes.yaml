@@ -1,0 +1,10 @@
+scenario: LC22_log_1m_lines
+description: Analyzing 1M-line synthetic log via tool output eviction
+mode: tool_evict
+token_budget: 1200
+probes:
+- probe_id: LC22_log_1m_lines-p1
+  question: Verify synthetic fact 'OOM_AT_LINE_842190' survives tool_evict
+  expected_terms:
+  - OOM_AT_LINE_842190
+  required: true

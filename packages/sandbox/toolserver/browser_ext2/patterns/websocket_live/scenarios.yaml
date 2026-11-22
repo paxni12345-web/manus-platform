@@ -1,0 +1,19 @@
+pattern_id: websocket_live
+description: Detect WebSocket live-updating content and observe or reconnect safely.
+scenarios:
+  - name: observe_connected_stream
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      ws_status: connected
+  - name: ignore_static_list
+    html: "<html><body><ul><li>Static item</li></ul></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_new_stream_item_arrived
+    before_file: fixture.html
+    after_html: '<html><body><section data-ws-feed="orders" data-ws-status="connected"><ul><li data-ws-item="1">Order #101</li><li data-ws-item="2">Order #102</li></ul></section></body></html>'
+    expected:
+      verified: true

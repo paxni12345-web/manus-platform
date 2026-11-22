@@ -1,0 +1,19 @@
+pattern_id: facet_filters
+description: Detect multi-layer facet filters and sort controls and apply selections.
+scenarios:
+  - name: apply_facets_and_sort
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      planned_actions: 3
+  - name: ignore_plain_page
+    html: "<html><body><p>No filters here</p></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_facet_applied
+    before_file: fixture.html
+    after_html: '<html><body><div data-facet-group="catalog"><span data-active-facet="in_stock">In Stock</span></div></body></html>'
+    expected:
+      verified: true

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Order Ticker</title>
+</head>
+<body>
+  <section id="live-ticker" data-ws-feed="orders" data-ws-status="connected">
+    <span id="ws-badge">Live</span>
+    <ul id="ticker-list" aria-live="polite">
+      <li data-ws-item="1">Order #101 filled</li>
+    </ul>
+    <button id="ws-reconnect-btn" type="button" data-ws-reconnect="true" hidden>Reconnect</button>
+  </section>
+</body>
+</html>

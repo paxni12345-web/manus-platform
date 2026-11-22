@@ -1,0 +1,21 @@
+pattern_id: payment_form_handoff
+description: Detect payment checkout form and require human handoff without auto-submit.
+scenarios:
+  - name: detect_and_handoff_payment_form
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: false
+      requires_handoff: true
+      actions_count: 0
+  - name: ignore_product_listing
+    html: "<html><body><h1>Catalog</h1><p>Select an item</p></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+      requires_handoff: false
+  - name: verify_after_human_completes_payment
+    before_file: fixture.html
+    after_html: "<html><title>Receipt</title><body><p>Order confirmed. Receipt #9001</p></body></html>"
+    expected:
+      verified: true

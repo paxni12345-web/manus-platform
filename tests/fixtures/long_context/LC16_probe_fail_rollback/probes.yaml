@@ -1,0 +1,10 @@
+scenario: LC16_probe_fail_rollback
+description: Failed required probe triggers compaction rollback
+mode: rollback
+token_budget: 900
+probes:
+- probe_id: LC16_probe_fail_rollback-p1
+  question: Verify synthetic fact 'CRITICAL_TOKEN_ALPHA_77' survives rollback
+  expected_terms:
+  - CRITICAL_TOKEN_ALPHA_77
+  required: true

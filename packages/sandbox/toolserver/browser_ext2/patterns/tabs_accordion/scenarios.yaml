@@ -1,0 +1,19 @@
+pattern_id: tabs_accordion
+description: Detect inactive tabs and collapsed accordions and click to reveal content.
+scenarios:
+  - name: expand_inactive_tab_and_accordion
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      collapsed_count: 2
+  - name: ignore_plain_document
+    html: "<html><body><article><p>Static text</p></article></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_tab_activated
+    before_file: fixture.html
+    after_html: '<html><body><button id="tab-specs" role="tab" aria-selected="true">Specifications</button></body></html>'
+    expected:
+      verified: true

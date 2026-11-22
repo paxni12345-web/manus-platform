@@ -1,0 +1,19 @@
+pattern_id: file_download_flow
+description: File download links and export trigger buttons
+scenarios:
+  - name: detect_and_trigger_download
+    expect_detected: true
+    expect_succeeded: true
+    expect_handoff: false
+    expected_filename: "metrics-2026.csv"
+  - name: verify_download_complete
+    after_html: |
+      <html><head><title>Export Reports</title></head><body>
+      <main class="downloads">
+        <div id="dl-status" data-download-status="complete">Download complete</div>
+      </main></body></html>
+    expect_verified: true
+  - name: negative_no_downloads
+    html: "<html><body><a href='/about'>About Us</a></body></html>"
+    expect_detected: false
+    expect_succeeded: false

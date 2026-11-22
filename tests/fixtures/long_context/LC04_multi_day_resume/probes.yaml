@@ -1,0 +1,15 @@
+scenario: LC04_multi_day_resume
+description: Multi-day pause and resume workflow
+mode: resume
+token_budget: 900
+probes:
+- probe_id: LC04_multi_day_resume-p1
+  question: Verify synthetic fact 'checkpoint_day2_done' survives resume
+  expected_terms:
+  - checkpoint_day2_done
+  required: true
+- probe_id: LC04_multi_day_resume-p2
+  question: Verify synthetic fact 'pending_step_deploy_canary' survives resume
+  expected_terms:
+  - pending_step_deploy_canary
+  required: true

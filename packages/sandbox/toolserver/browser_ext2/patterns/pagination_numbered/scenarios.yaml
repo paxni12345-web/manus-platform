@@ -1,0 +1,36 @@
+pattern_id: pagination_numbered
+description: Navigate numbered pagination bars (1, 2, 3, ...).
+scenarios:
+  - name: advance_to_next_numbered_page
+    use_fixture: true
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_count: 1
+    expected_selector: "#page-3"
+    after_html: |
+      <nav aria-label="Pagination">
+        <ul class="pagination">
+          <li><a id="page-1" href="?page=1">1</a></li>
+          <li><a id="page-2" href="?page=2">2</a></li>
+          <li class="active"><a id="page-3" aria-current="page" href="?page=3">3</a></li>
+          <li><a id="page-4" href="?page=4">4</a></li>
+        </ul>
+      </nav>
+    expected_verified: true
+
+  - name: already_at_last_page
+    html: |
+      <ul class="pagination">
+        <li><a href="?page=1">1</a></li>
+        <li class="active"><a aria-current="page" href="?page=2">2</a></li>
+      </ul>
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_count: 0
+
+  - name: no_numbered_pagination
+    html: |
+      <main><p>No pages</p></main>
+    expected_detected: false
+    expected_succeeded: false
+    expected_action_count: 0

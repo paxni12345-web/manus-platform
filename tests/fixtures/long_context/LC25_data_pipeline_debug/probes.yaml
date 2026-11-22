@@ -1,0 +1,15 @@
+scenario: LC25_data_pipeline_debug
+description: Multi-stage data pipeline debugging
+mode: extractive
+token_budget: 900
+probes:
+- probe_id: LC25_data_pipeline_debug-p1
+  question: Verify synthetic fact 'stage3_null_rate_14.8%' survives extractive
+  expected_terms:
+  - stage3_null_rate_14.8%
+  required: true
+- probe_id: LC25_data_pipeline_debug-p2
+  question: Verify synthetic fact 'fix_coalesce_applied' survives extractive
+  expected_terms:
+  - fix_coalesce_applied
+  required: true

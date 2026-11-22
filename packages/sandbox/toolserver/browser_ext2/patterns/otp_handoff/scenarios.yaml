@@ -1,0 +1,21 @@
+pattern_id: otp_handoff
+description: Detect OTP/2FA verification gate and require human handoff without bypassing.
+scenarios:
+  - name: detect_and_handoff_otp_gate
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: false
+      requires_handoff: true
+      actions_count: 0
+  - name: ignore_non_otp_page
+    html: "<html><title>Home</title><body><p>Welcome back</p></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+      requires_handoff: false
+  - name: verify_after_human_completes_otp
+    before_file: fixture.html
+    after_html: "<html><title>Dashboard</title><body><p>Authenticated successfully</p></body></html>"
+    expected:
+      verified: true

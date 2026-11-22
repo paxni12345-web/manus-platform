@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Document Upload</title>
+</head>
+<body>
+  <section class="file-upload" data-upload="documents">
+    <h2>Upload Supporting Documents</h2>
+    <div class="dropzone" role="region" aria-label="File Dropzone">
+      <label for="doc-file">Choose PDF or CSV</label>
+      <input id="doc-file" name="document" type="file" accept=".pdf,.csv" multiple />
+    </div>
+    <ul class="file-list"></ul>
+    <button id="btn-upload" type="submit">Upload File</button>
+  </section>
+</body>
+</html>

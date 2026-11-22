@@ -1,0 +1,19 @@
+pattern_id: print_to_pdf
+description: Detect printable document/PDF trigger and emit print_to_pdf action.
+scenarios:
+  - name: export_statement_pdf
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      filename: "statement-2026.pdf"
+  - name: ignore_non_printable_page
+    html: "<html><body><p>Welcome</p></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_pdf_generated
+    before_file: fixture.html
+    after_html: '<html><body><div data-pdf-generated="true">Saved</div></body></html>'
+    expected:
+      verified: true

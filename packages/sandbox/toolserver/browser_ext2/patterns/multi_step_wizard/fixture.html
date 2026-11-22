@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Account Setup Wizard</title>
+</head>
+<body>
+  <main class="wizard" data-wizard="account-setup">
+    <h1>Account Setup</h1>
+    <div role="progressbar" aria-valuenow="1" aria-valuemax="3">Step 1 of 3</div>
+    <ol class="steps">
+      <li class="step active" data-step="1" aria-current="step">Profile</li>
+      <li class="step" data-step="2">Preferences</li>
+      <li class="step" data-step="3">Confirm</li>
+    </ol>
+    <section class="step-panel active" data-step-panel="1">
+      <label for="full-name">Full Name</label>
+      <input id="full-name" name="full_name" type="text" placeholder="Jane Doe" required />
+      <label for="org-name">Organization</label>
+      <input id="org-name" name="org_name" type="text" placeholder="Acme Corp" />
+    </section>
+    <div class="wizard-actions">
+      <button id="btn-back" type="button" disabled>Back</button>
+      <button id="btn-next" type="button">Next</button>
+    </div>
+  </main>
+</body>
+</html>

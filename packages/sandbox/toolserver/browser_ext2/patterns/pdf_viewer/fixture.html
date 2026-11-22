@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quarterly Report PDF</title>
+</head>
+<body>
+  <section class="pdf-viewer" data-pdf-url="/docs/q1-report.pdf" data-pdf-page="1" data-pdf-total="5">
+    <div class="pdf-toolbar">
+      <button id="pdf-prev" type="button" disabled>Previous</button>
+      <span id="pdf-page-indicator">Page 1 of 5</span>
+      <button id="pdf-next" type="button" data-pdf-next="true">Next Page</button>
+    </div>
+    <embed id="pdf-embed" type="application/pdf" src="/docs/q1-report.pdf" width="800" height="600" />
+  </section>
+</body>
+</html>

@@ -1,0 +1,25 @@
+pattern_id: drag_drop
+description: Draggable cards and drop target columns
+scenarios:
+  - name: detect_and_drag_card
+    expect_detected: true
+    expect_succeeded: true
+    expect_handoff: false
+    expected_source: "#card-1"
+    expected_target: "#col-done"
+  - name: verify_card_dropped
+    after_html: |
+      <html><head><title>Kanban Board</title></head><body>
+      <main class="kanban">
+        <section id="col-todo" class="column">
+          <div id="card-2" class="card" draggable="true" data-item-id="card-2">Run tests</div>
+        </section>
+        <section id="col-done" class="column drop-target" data-drop-target="done" aria-dropeffect="move">
+          <div id="card-1" class="card" draggable="true" data-item-id="card-1">Write docs</div>
+        </section>
+      </main></body></html>
+    expect_verified: true
+  - name: negative_no_drag_drop
+    html: "<html><body><div class='card'>Static card</div></body></html>"
+    expect_detected: false
+    expect_succeeded: false

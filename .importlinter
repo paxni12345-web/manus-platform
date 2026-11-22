@@ -11,8 +11,8 @@ layers =
     apps.api | apps.worker | apps.cli
     packages.agent_core
     packages.skills
-    packages.tools | packages.context | packages.billing
-    packages.docgen | packages.connectors | packages.memory | packages.sandbox | packages.llm
+    packages.tools | packages.context | packages.billing | packages.connectors_ext
+    packages.docgen | packages.connectors | packages.memory | packages.sandbox | packages.llm | packages.channels
     packages.notifications
     packages.orgs | packages.platform | packages.scheduler
     packages.security | packages.db | packages.observability
@@ -90,4 +90,28 @@ forbidden_modules =
     packages.agent_core.planner
     packages.agent_core.reflector
     packages.agent_core.runtime
+    apps
+
+[importlinter:contract:connectors-ext-isolated]
+name = Spec-driven external connectors stay isolated from agent_core, tools, db, and apps
+type = forbidden
+source_modules =
+    packages.connectors_ext
+forbidden_modules =
+    packages.agent_core
+    packages.tools
+    packages.db
+    apps
+
+[importlinter:contract:channels-no-agent-core]
+name = Channel gateway and adapters never import agent_core, tools, llm, context, sandbox, or apps
+type = forbidden
+source_modules =
+    packages.channels
+forbidden_modules =
+    packages.agent_core
+    packages.tools
+    packages.llm
+    packages.context
+    packages.sandbox
     apps

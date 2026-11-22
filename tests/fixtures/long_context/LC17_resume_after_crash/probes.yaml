@@ -1,0 +1,15 @@
+scenario: LC17_resume_after_crash
+description: Crash recovery resumes without repeating completed steps
+mode: resume
+token_budget: 900
+probes:
+- probe_id: LC17_resume_after_crash-p1
+  question: Verify synthetic fact 'step_10_completed' survives resume
+  expected_terms:
+  - step_10_completed
+  required: true
+- probe_id: LC17_resume_after_crash-p2
+  question: Verify synthetic fact 'step_11_next' survives resume
+  expected_terms:
+  - step_11_next
+  required: true

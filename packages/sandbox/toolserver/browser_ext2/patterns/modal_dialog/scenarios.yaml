@@ -1,0 +1,30 @@
+pattern_id: modal_dialog
+description: Dismiss non-binding modal dialogs safely; never click Agree & Buy or Subscribe.
+scenarios:
+  - name: dismiss_promo_modal_safely
+    use_fixture: true
+    expected_detected: true
+    expected_succeeded: true
+    expected_handoff: false
+    expected_selector: "#modal-dismiss"
+    after_html: |
+      <main><h1>Product Page</h1></main>
+    expected_verified: true
+
+  - name: binding_agree_and_buy_requires_handoff
+    html: |
+      <dialog open id="checkout-modal">
+        <p>Complete your purchase now.</p>
+        <button id="agree-buy">Agree &amp; Buy</button>
+        <button id="sub-now">Subscribe</button>
+      </dialog>
+    expected_detected: true
+    expected_succeeded: false
+    expected_handoff: true
+
+  - name: hidden_modal_not_detected
+    html: |
+      <div role="dialog" aria-hidden="true"><button>Close</button></div>
+    expected_detected: false
+    expected_succeeded: false
+    expected_handoff: false

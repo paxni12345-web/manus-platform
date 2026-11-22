@@ -1,0 +1,19 @@
+pattern_id: popup_window
+description: Detect open popup window/dialog and emit safe close action.
+scenarios:
+  - name: close_open_popup
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      action_kind: click
+  - name: ignore_page_without_popup
+    html: "<html><body><main><h1>Clean Page</h1></main></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_popup_closed
+    before_file: fixture.html
+    after_html: "<html><body><main><h1>Main Workspace</h1></main></body></html>"
+    expected:
+      verified: true

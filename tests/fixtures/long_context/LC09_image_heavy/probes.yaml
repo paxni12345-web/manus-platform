@@ -1,0 +1,10 @@
+scenario: LC09_image_heavy
+description: Image-heavy context downscales old images, keeps latest
+mode: image
+token_budget: 1200
+probes:
+- probe_id: LC09_image_heavy-p1
+  question: Verify synthetic fact 'img_latest_error_modal' survives image
+  expected_terms:
+  - img_latest_error_modal
+  required: true

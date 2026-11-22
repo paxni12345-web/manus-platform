@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Audit Log Grid</title>
+</head>
+<body>
+  <section id="audit-grid" class="virtual-table" role="grid" aria-rowcount="500" data-virtualized="true" data-start-row="0">
+    <div role="row">
+      <div role="columnheader">ID</div>
+      <div role="columnheader">Event</div>
+      <div role="columnheader">Status</div>
+    </div>
+    <div id="grid-viewport" class="virtual-viewport" data-virtual-viewport="true">
+      <div role="row" data-row-index="0">
+        <div role="gridcell">evt-001</div>
+        <div role="gridcell">login</div>
+        <div role="gridcell">ok</div>
+      </div>
+      <div role="row" data-row-index="1">
+        <div role="gridcell">evt-002</div>
+        <div role="gridcell">export</div>
+        <div role="gridcell">ok</div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,15 @@
+scenario: LC13_conflicting_sources
+description: 'Conflicting sources: both sides preserved'
+mode: pinning
+token_budget: 900
+probes:
+- probe_id: LC13_conflicting_sources-p1
+  question: Verify synthetic fact 'SOURCE_A_42MS' survives pinning
+  expected_terms:
+  - SOURCE_A_42MS
+  required: true
+- probe_id: LC13_conflicting_sources-p2
+  question: Verify synthetic fact 'SOURCE_B_88MS' survives pinning
+  expected_terms:
+  - SOURCE_B_88MS
+  required: true

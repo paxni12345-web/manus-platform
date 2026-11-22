@@ -1,0 +1,10 @@
+scenario: LC23_email_thread_200
+description: 200-message synthetic email thread compaction
+mode: hierarchical
+token_budget: 900
+probes:
+- probe_id: LC23_email_thread_200-p1
+  question: Verify synthetic fact 'decision_ship_friday_1400UTC' survives hierarchical
+  expected_terms:
+  - decision_ship_friday_1400UTC
+  required: true

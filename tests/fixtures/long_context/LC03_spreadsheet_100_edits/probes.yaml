@@ -1,0 +1,15 @@
+scenario: LC03_spreadsheet_100_edits
+description: Spreadsheet 100 sequential cell edits
+mode: extractive
+token_budget: 900
+probes:
+- probe_id: LC03_spreadsheet_100_edits-p1
+  question: Verify synthetic fact 'Sheet2!D45=18420.50' survives extractive
+  expected_terms:
+  - Sheet2!D45=18420.50
+  required: true
+- probe_id: LC03_spreadsheet_100_edits-p2
+  question: Verify synthetic fact 'Formula_SUM_B2:B101' survives extractive
+  expected_terms:
+  - Formula_SUM_B2:B101
+  required: true

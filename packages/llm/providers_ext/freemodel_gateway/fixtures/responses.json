@@ -1,0 +1,50 @@
+{
+  "chat_text": {
+    "id": "fm-gw-001",
+    "object": "chat.completion",
+    "model": "free/llama-3.3-70b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "FreeModel gateway ok."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 10,
+      "completion_tokens": 4,
+      "total_tokens": 14
+    }
+  },
+  "backup_chat_text": {
+    "id": "or-backup-001",
+    "object": "chat.completion",
+    "model": "meta-llama/llama-3.3-70b-instruct:free",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "OpenRouter backup ok."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 10,
+      "completion_tokens": 4,
+      "total_tokens": 14
+    }
+  },
+  "stream_sse": "data: {\"id\":\"fm-s1\",\"model\":\"free/llama-3.3-70b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Free\"}}]}\n\ndata: {\"id\":\"fm-s1\",\"model\":\"free/llama-3.3-70b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Model\"}}]}\n\ndata: {\"id\":\"fm-s1\",\"model\":\"free/llama-3.3-70b\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":6,\"completion_tokens\":2}}\n\ndata: [DONE]\n\n",
+  "error_quota": {
+    "error": {
+      "message": "Free tier quota exceeded",
+      "type": "rate_limit_error",
+      "code": "RESOURCE_EXHAUSTED"
+    }
+  }
+}

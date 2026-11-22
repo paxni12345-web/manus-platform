@@ -1,0 +1,19 @@
+pattern_id: sticky_overlay
+description: Detect sticky/fixed overlay obscuring content and dismiss or scroll offset.
+scenarios:
+  - name: dismiss_sticky_overlay
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      strategy: click
+  - name: ignore_static_header
+    html: "<html><body><header><h1>Title</h1></header><main><p>Body</p></main></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_overlay_cleared
+    before_file: fixture.html
+    after_html: "<html><body><main><h1>Quarterly Report</h1></main></body></html>"
+    expected:
+      verified: true

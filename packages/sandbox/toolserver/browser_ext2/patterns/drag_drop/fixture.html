@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kanban Board</title>
+</head>
+<body>
+  <main class="kanban">
+    <section id="col-todo" class="column">
+      <h2>To Do</h2>
+      <div id="card-1" class="card" draggable="true" data-item-id="card-1">Write docs</div>
+      <div id="card-2" class="card" draggable="true" data-item-id="card-2">Run tests</div>
+    </section>
+    <section id="col-done" class="column drop-target" data-drop-target="done" aria-dropeffect="move">
+      <h2>Done</h2>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+pattern_id: login_handoff
+description: Login / MFA / SSO gate requiring human handoff with zero credential actions
+scenarios:
+  - name: detect_login_requires_handoff
+    expect_detected: true
+    expect_succeeded: false
+    expect_handoff: true
+    expected_action_count: 0
+    expected_auth_kind: password_login
+  - name: verify_authenticated_after_handoff
+    after_html: |
+      <html><head><title>Workspace</title></head><body>
+      <main><h1>Project Workspace</h1><p>Signed in as user@example.com</p></main>
+      </body></html>
+    expect_verified: true
+  - name: negative_public_page
+    html: "<html><body><h1>Documentation</h1><p>Getting started guide.</p></body></html>"
+    expect_detected: false
+    expect_succeeded: false
+    expect_handoff: false

@@ -1,0 +1,19 @@
+pattern_id: thai_input_ime
+description: Detect Thai IME input fields and emit composition-aware text entry.
+scenarios:
+  - name: compose_thai_input
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      contains_thai: true
+  - name: ignore_english_only_page
+    html: '<html lang="en"><body><p>Hello world</p></body></html>'
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_thai_text_committed
+    before_file: fixture.html
+    after_html: '<html lang="th"><body><input id="thai-query" lang="th" data-ime-value="กรุงเทพมหานคร"></body></html>'
+    expected:
+      verified: true

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shadow DOM Fixture</title></head>
+<body>
+  <user-card id="profile-widget">
+    <template shadowrootmode="open">
+      <style>.btn { color: blue; }</style>
+      <div class="shadow-body">
+        <button id="shadow-action-btn" type="button">Expand Details</button>
+      </div>
+    </template>
+  </user-card>
+</body>
+</html>

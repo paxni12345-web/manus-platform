@@ -1,0 +1,15 @@
+scenario: LC06_web_changed
+description: Web page DOM structure changed mid-task
+mode: world_diff
+token_budget: 900
+probes:
+- probe_id: LC06_web_changed-p1
+  question: Verify synthetic fact 'https://portal.example.test/rates' survives world_diff
+  expected_terms:
+  - https://portal.example.test/rates
+  required: true
+- probe_id: LC06_web_changed-p2
+  question: Verify synthetic fact 'dom_v2_updated' survives world_diff
+  expected_terms:
+  - dom_v2_updated
+  required: true

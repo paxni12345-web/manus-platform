@@ -1,0 +1,19 @@
+pattern_id: notification_prompt
+description: Detect web notification permission prompt and dismiss safely.
+scenarios:
+  - name: dismiss_notification_prompt
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      decision: deny
+  - name: ignore_clean_news_page
+    html: "<html><body><article><h1>Daily Digest</h1></article></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_prompt_cleared
+    before_file: fixture.html
+    after_html: "<html><body><article><h1>Daily Digest</h1></article></body></html>"
+    expected:
+      verified: true

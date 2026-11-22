@@ -1,0 +1,15 @@
+scenario: LC20_cross_session_handoff
+description: Cross-session handoff via scratch files and packet
+mode: handoff
+token_budget: 900
+probes:
+- probe_id: LC20_cross_session_handoff-p1
+  question: Verify synthetic fact 'session2_ready' survives handoff
+  expected_terms:
+  - session2_ready
+  required: true
+- probe_id: LC20_cross_session_handoff-p2
+  question: Verify synthetic fact 'findings.md' survives handoff
+  expected_terms:
+  - findings.md
+  required: true

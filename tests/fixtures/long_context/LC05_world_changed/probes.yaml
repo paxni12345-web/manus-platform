@@ -1,0 +1,15 @@
+scenario: LC05_world_changed
+description: File modified externally while agent slept
+mode: world_diff
+token_budget: 900
+probes:
+- probe_id: LC05_world_changed-p1
+  question: Verify synthetic fact 'config/limits.yaml' survives world_diff
+  expected_terms:
+  - config/limits.yaml
+  required: true
+- probe_id: LC05_world_changed-p2
+  question: Verify synthetic fact 'external_edit_detected' survives world_diff
+  expected_terms:
+  - external_edit_detected
+  required: true

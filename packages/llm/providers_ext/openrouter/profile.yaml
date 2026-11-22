@@ -1,0 +1,24 @@
+provider: openrouter
+display_name: OpenRouter
+base_url: https://openrouter.ai/api/v1
+auth_type: bearer
+zero_retention: false
+region: global
+capabilities:
+  supports_tools: true
+  supports_vision: true
+  supports_streaming: true
+  supports_prompt_cache: true
+  max_context_tokens: 200000
+limits:
+  rpm: 200
+  tpm: 200000
+models:
+  - id: anthropic/claude-3.5-sonnet
+    context_window: 200000
+    price_in_per_mtok: "3.00"
+    price_out_per_mtok: "15.00"
+  - id: meta-llama/llama-3.3-70b-instruct:free
+    context_window: 131072
+    price_in_per_mtok: "0.00"
+    price_out_per_mtok: "0.00"

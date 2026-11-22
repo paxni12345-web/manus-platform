@@ -1,0 +1,32 @@
+pattern_id: autocomplete
+description: Detect autocomplete/combobox inputs, type queries, and select suggestions.
+scenarios:
+  - name: select_matching_option_from_fixture
+    use_fixture: true
+    metadata:
+      query: "Bangkok"
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_kind: "click"
+    expected_selector: "#opt-2"
+    after_html: |
+      <div class="autocomplete">
+        <input id="city-input" type="text" role="combobox" aria-expanded="false" value="Bangkok" />
+      </div>
+    expected_verified: true
+
+  - name: type_query_when_no_options_rendered_yet
+    html: |
+      <input id="search-box" role="combobox" aria-autocomplete="list" value="" />
+    metadata:
+      query: "Tokyo"
+    expected_detected: true
+    expected_succeeded: true
+    expected_action_kind: "type"
+    expected_selector: "#search-box"
+
+  - name: no_autocomplete_present
+    html: |
+      <main><input id="plain" type="text" /></main>
+    expected_detected: false
+    expected_succeeded: false

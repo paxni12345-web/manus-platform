@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Nested Iframe Fixture</title></head>
+<body>
+  <main><h1>Host Document</h1></main>
+  <iframe
+    id="outer-frame"
+    name="outer"
+    title="Outer Container"
+    srcdoc='<div class="inner"><iframe id="inner-frame" name="inner" src="/embedded-form"></iframe></div>'>
+  </iframe>
+</body>
+</html>

@@ -1,0 +1,15 @@
+scenario: LC11_subagent_handoff
+description: Subagent handoff and result merge
+mode: handoff
+token_budget: 900
+probes:
+- probe_id: LC11_subagent_handoff-p1
+  question: Verify synthetic fact 'subagent_verifier_ok' survives handoff
+  expected_terms:
+  - subagent_verifier_ok
+  required: true
+- probe_id: LC11_subagent_handoff-p2
+  question: Verify synthetic fact 'artifact_report.md' survives handoff
+  expected_terms:
+  - artifact_report.md
+  required: true

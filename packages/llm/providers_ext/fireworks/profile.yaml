@@ -1,0 +1,24 @@
+provider: fireworks
+display_name: Fireworks AI
+base_url: https://api.fireworks.ai/inference/v1
+auth_type: bearer
+zero_retention: true
+region: us
+capabilities:
+  supports_tools: true
+  supports_vision: true
+  supports_streaming: true
+  supports_prompt_cache: true
+  max_context_tokens: 131072
+limits:
+  rpm: 600
+  tpm: 500000
+models:
+  - id: accounts/fireworks/models/llama-v3p3-70b-instruct
+    context_window: 131072
+    price_in_per_mtok: "0.90"
+    price_out_per_mtok: "0.90"
+  - id: accounts/fireworks/models/qwen2p5-72b-instruct
+    context_window: 32768
+    price_in_per_mtok: "0.90"
+    price_out_per_mtok: "0.90"

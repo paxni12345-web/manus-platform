@@ -1,0 +1,19 @@
+pattern_id: custom_select
+description: Detect custom ARIA combobox/listbox dropdown and select option.
+scenarios:
+  - name: open_and_pick_option
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      selected_value: "TH"
+  - name: ignore_native_select
+    html: '<html><body><select><option value="1">One</option></select></body></html>'
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_selection_updated
+    before_file: fixture.html
+    after_html: '<html><body><div data-custom-select="country"><button id="country-combobox" role="combobox" aria-expanded="false">Thailand</button></div></body></html>'
+    expected:
+      verified: true

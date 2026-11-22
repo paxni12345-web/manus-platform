@@ -1,0 +1,10 @@
+scenario: LC19_memory_forbidden
+description: Forbidden memory categories are never retrieved
+mode: semantic
+token_budget: 900
+probes:
+- probe_id: LC19_memory_forbidden-p1
+  question: Verify synthetic fact 'allowed_pref_dark_mode' survives semantic
+  expected_terms:
+  - allowed_pref_dark_mode
+  required: true

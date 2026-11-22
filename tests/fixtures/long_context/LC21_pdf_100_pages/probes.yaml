@@ -1,0 +1,10 @@
+scenario: LC21_pdf_100_pages
+description: Reading 100-page synthetic PDF in chunks
+mode: hierarchical
+token_budget: 900
+probes:
+- probe_id: LC21_pdf_100_pages-p1
+  question: Verify synthetic fact 'page_87_clause_12.4' survives hierarchical
+  expected_terms:
+  - page_87_clause_12.4
+  required: true

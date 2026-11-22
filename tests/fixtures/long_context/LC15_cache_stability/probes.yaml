@@ -1,0 +1,10 @@
+scenario: LC15_cache_stability
+description: Prompt cache prefix remains stable across turns
+mode: cache
+token_budget: 900
+probes:
+- probe_id: LC15_cache_stability-p1
+  question: Verify synthetic fact 'STATIC_SYSTEM_RULE_V1' survives cache
+  expected_terms:
+  - STATIC_SYSTEM_RULE_V1
+  required: true

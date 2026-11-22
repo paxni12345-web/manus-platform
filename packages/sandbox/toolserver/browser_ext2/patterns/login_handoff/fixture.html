@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign In Required</title>
+</head>
+<body>
+  <main class="auth-container">
+    <h1>Sign in to your account</h1>
+    <form id="login-form" data-login-form="true" method="post" action="/auth/login">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required />
+      <label for="secret-field">Password</label>
+      <input id="secret-field" name="secret" type="password" autocomplete="current-password" required />
+      <button id="btn-signin" type="submit">Sign In</button>
+    </form>
+  </main>
+</body>
+</html>

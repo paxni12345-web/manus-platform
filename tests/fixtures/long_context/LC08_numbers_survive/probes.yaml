@@ -1,0 +1,15 @@
+scenario: LC08_numbers_survive
+description: Exact financial/engineering numbers survive compaction
+mode: extractive
+token_budget: 900
+probes:
+- probe_id: LC08_numbers_survive-p1
+  question: Verify synthetic fact '1250000.75' survives extractive
+  expected_terms:
+  - '1250000.75'
+  required: true
+- probe_id: LC08_numbers_survive-p2
+  question: Verify synthetic fact '99.97%' survives extractive
+  expected_terms:
+  - 99.97%
+  required: true

@@ -1,0 +1,15 @@
+scenario: LC14_thai_long_dialogue
+description: บทสนทนาภาษาไทยยาวหลายหัวข้อ
+mode: rolling
+token_budget: 900
+probes:
+- probe_id: LC14_thai_long_dialogue-p1
+  question: Verify synthetic fact 'ข้อกำหนด_ห้ามลบข้อมูลเก่า' survives rolling
+  expected_terms:
+  - ข้อกำหนด_ห้ามลบข้อมูลเก่า
+  required: true
+- probe_id: LC14_thai_long_dialogue-p2
+  question: Verify synthetic fact 'งบประมาณ_250000_บาท' survives rolling
+  expected_terms:
+  - งบประมาณ_250000_บาท
+  required: true

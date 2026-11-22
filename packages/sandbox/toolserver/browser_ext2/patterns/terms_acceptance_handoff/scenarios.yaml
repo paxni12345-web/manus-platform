@@ -1,0 +1,21 @@
+pattern_id: terms_acceptance_handoff
+description: Detect legal terms acceptance gate and require human handoff without auto-accept.
+scenarios:
+  - name: detect_and_handoff_terms_gate
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: false
+      requires_handoff: true
+      actions_count: 0
+  - name: ignore_regular_page
+    html: "<html><body><h1>Help Center</h1><p>Documentation</p></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+      requires_handoff: false
+  - name: verify_after_human_accepts_terms
+    before_file: fixture.html
+    after_html: "<html><title>Workspace</title><body><p>Account ready</p></body></html>"
+    expected:
+      verified: true

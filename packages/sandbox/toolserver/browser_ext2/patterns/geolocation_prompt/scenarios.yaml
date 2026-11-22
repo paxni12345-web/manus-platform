@@ -1,0 +1,19 @@
+pattern_id: geolocation_prompt
+description: Detect geolocation permission prompt and dismiss safely without spoofing.
+scenarios:
+  - name: deny_geolocation_prompt
+    html_file: fixture.html
+    expected:
+      detected: true
+      succeeded: true
+      decision: deny
+  - name: ignore_normal_map_page
+    html: "<html><body><main><h1>Store Map</h1></main></body></html>"
+    expected:
+      detected: false
+      succeeded: false
+  - name: verify_prompt_dismissed
+    before_file: fixture.html
+    after_html: "<html><body><main><h1>Enter Postal Code</h1></main></body></html>"
+    expected:
+      verified: true
