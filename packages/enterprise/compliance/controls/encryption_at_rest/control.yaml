@@ -1,0 +1,9 @@
+id: encryption_at_rest
+title: Encryption At Rest
+description: ข้อมูลใน DB/ที่เก็บไฟล์/สำรองถูกเข้ารหัส
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

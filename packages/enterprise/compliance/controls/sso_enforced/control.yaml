@@ -1,0 +1,9 @@
+id: sso_enforced
+title: Sso Enforced
+description: org ที่ตั้งบังคับ SSO ไม่มีทางเข้าด้วยรหัสผ่าน
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

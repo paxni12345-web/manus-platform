@@ -1,0 +1,9 @@
+id: dr_test
+title: Dr Test
+description: ซ้อมแผนกู้ระบบ (RTO/RPO)
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

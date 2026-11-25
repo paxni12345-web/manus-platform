@@ -1,0 +1,9 @@
+id: availability_slo
+title: Availability Slo
+description: ติดตาม SLO ความพร้อมใช้งาน
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

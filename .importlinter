@@ -140,3 +140,13 @@ forbidden_modules =
     packages.agent_core
     packages.tools
     apps
+
+[importlinter:contract:enterprise-isolated]
+name = Enterprise governance/DLP/compliance package never imports agent_core, tools, or apps
+type = forbidden
+source_modules =
+    packages.enterprise
+forbidden_modules =
+    packages.agent_core
+    packages.tools
+    apps

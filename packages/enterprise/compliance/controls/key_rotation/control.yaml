@@ -1,0 +1,9 @@
+id: key_rotation
+title: Key Rotation
+description: หมุน key เข้ารหัสตามรอบ
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

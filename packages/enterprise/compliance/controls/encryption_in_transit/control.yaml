@@ -1,0 +1,9 @@
+id: encryption_in_transit
+title: Encryption In Transit
+description: ทุกเส้นทางใช้ TLS ตามเวอร์ชันขั้นต่ำ
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

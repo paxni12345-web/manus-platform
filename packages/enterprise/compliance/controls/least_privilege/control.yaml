@@ -1,0 +1,9 @@
+id: least_privilege
+title: Least Privilege
+description: สิทธิ์ IAM ไม่เกินจำเป็น
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

@@ -1,0 +1,9 @@
+id: data_classification
+title: Data Classification
+description: ข้อมูลถูกจัดชั้น/ติดป้าย
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

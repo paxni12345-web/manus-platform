@@ -1,0 +1,9 @@
+id: dependency_updates
+title: Dependency Updates
+description: อัปเดต dependency ที่มีช่องโหว่ตาม SLA
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

@@ -1,0 +1,9 @@
+id: log_retention
+title: Log Retention
+description: อายุเก็บล็อกตามนโยบาย
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

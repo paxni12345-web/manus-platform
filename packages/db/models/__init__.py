@@ -9,16 +9,19 @@ from packages.db.base import Base
 from packages.db.models.agent_run import AgentRunModel, BlackboardEntryModel
 from packages.db.models.api_key import ApiKeyModel
 from packages.db.models.approval import ApprovalModel
+from packages.db.models.approval_workflow import ApprovalRequestMultiModel
 from packages.db.models.audit_log import AuditLogModel
 from packages.db.models.browser_profile import BrowserProfileModel
 from packages.db.models.call_record import CallRecordModel
 from packages.db.models.channel_config import ChannelConfigModel
 from packages.db.models.channel_message_log import ChannelMessageLogModel
 from packages.db.models.checkpoint import CheckpointModel
+from packages.db.models.compliance_evidence import ComplianceEvidenceModel
 from packages.db.models.connector_account import ConnectorAccountModel
 from packages.db.models.connector_token import ConnectorTokenModel
 from packages.db.models.cost_estimate import CostEstimateModel
 from packages.db.models.credit_ledger import CreditLedgerModel
+from packages.db.models.dlp_policy import DlpFindingModel, DlpPolicyModel
 from packages.db.models.document import DocumentModel
 from packages.db.models.event import EventModel
 from packages.db.models.external_identity import ExternalIdentityModel
@@ -28,11 +31,13 @@ from packages.db.models.file import FileModel
 from packages.db.models.invitation import InvitationModel
 from packages.db.models.invoice import InvoiceModel
 from packages.db.models.job_run import JobRunModel
+from packages.db.models.key_config import OrgKeyConfigModel
 from packages.db.models.learning_proposal import (
     LearningConsentModel,
     LearningLineageModel,
     LearningProposalModel,
 )
+from packages.db.models.legal_hold import HoldCustodianModel, LegalHoldModel
 from packages.db.models.mcp_server import McpServerModel
 from packages.db.models.member import MemberModel
 from packages.db.models.memory_chunk import MemoryChunkModel
@@ -49,7 +54,9 @@ from packages.db.models.sandbox import SandboxModel
 from packages.db.models.sandbox_branch import SandboxBranchModel, SandboxSnapshotModel
 from packages.db.models.schedule import ScheduleModel
 from packages.db.models.scim_token import ScimTokenModel
+from packages.db.models.session_policy import OrgIpAllowlistModel, OrgSessionPolicyModel
 from packages.db.models.share_link import ShareLinkModel
+from packages.db.models.siem_config import SiemConfigModel
 from packages.db.models.skill import SkillModel
 from packages.db.models.sso_connection import SsoConnectionModel
 from packages.db.models.step import StepModel
@@ -131,4 +138,14 @@ __all__ = [
     "VoiceSessionModel",
     "WebhookDeliveryModel",
     "WebhookEndpointModel",
+    "ApprovalRequestMultiModel",
+    "ComplianceEvidenceModel",
+    "DlpFindingModel",
+    "DlpPolicyModel",
+    "HoldCustodianModel",
+    "LegalHoldModel",
+    "OrgIpAllowlistModel",
+    "OrgKeyConfigModel",
+    "OrgSessionPolicyModel",
+    "SiemConfigModel",
 ]

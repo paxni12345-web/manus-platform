@@ -1,0 +1,9 @@
+id: vuln_scans
+title: Vuln Scans
+description: สแกนช่องโหว่ตามรอบและปิดตาม SLA
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

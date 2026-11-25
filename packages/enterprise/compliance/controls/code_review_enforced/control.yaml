@@ -1,0 +1,9 @@
+id: code_review_enforced
+title: Code Review Enforced
+description: branch สำคัญบังคับรีวิว
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

@@ -1,0 +1,9 @@
+id: mfa_enforced
+title: Mfa Enforced
+description: บังคับ MFA สำหรับผู้ดูแลและบัญชีที่เข้าถึงข้อมูลลูกค้า
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

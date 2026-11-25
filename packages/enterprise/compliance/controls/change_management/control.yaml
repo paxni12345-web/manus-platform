@@ -1,0 +1,9 @@
+id: change_management
+title: Change Management
+description: การเปลี่ยนแปลงผ่านรีวิว/อนุมัติ/ย้อนกลับได้
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops

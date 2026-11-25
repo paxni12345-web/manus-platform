@@ -1,0 +1,9 @@
+id: offboarding_timely
+title: Offboarding Timely
+description: ถอนสิทธิ์ผู้ออกจากงานภายในเวลาที่กำหนด
+frameworks:
+- SOC2
+- ISO27001
+automated: true
+frequency_hours: 24
+owner_role: security_ops
