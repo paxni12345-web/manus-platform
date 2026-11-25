@@ -42,7 +42,7 @@
         }
       ],
       "expect": {
-        "error": "ConnectorAuthError"
+        "error": "AuthRequiredError"
       }
     }
   ]

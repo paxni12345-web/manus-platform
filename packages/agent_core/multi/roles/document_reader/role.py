@@ -14,11 +14,11 @@ def build_role_spec() -> RoleSpec:
     """Return canonical RoleSpec for `document_reader`."""
     prompt = (_DIR / "prompt.md").read_text(encoding="utf-8").strip()
     return RoleSpec(
-        name='document_reader',
-        title='Document Reader',
+        name="document_reader",
+        title="Document Reader",
         prompt=prompt,
-        allowed_tools=['read_file'],
-        budget_cap_usd=Decimal('0.350000'),
+        allowed_tools=["read_file"],
+        budget_cap_usd=Decimal("0.350000"),
         trust_tier=TrustTier.restricted,
         can_write_blackboard=True,
     )

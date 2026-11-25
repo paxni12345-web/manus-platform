@@ -14,11 +14,11 @@ def build_role_spec() -> RoleSpec:
     """Return canonical RoleSpec for `spreadsheet_modeler`."""
     prompt = (_DIR / "prompt.md").read_text(encoding="utf-8").strip()
     return RoleSpec(
-        name='spreadsheet_modeler',
-        title='Spreadsheet Modeler',
+        name="spreadsheet_modeler",
+        title="Spreadsheet Modeler",
         prompt=prompt,
-        allowed_tools=['read_file', 'xlsx_create'],
-        budget_cap_usd=Decimal('0.450000'),
+        allowed_tools=["read_file", "xlsx_create"],
+        budget_cap_usd=Decimal("0.450000"),
         trust_tier=TrustTier.restricted,
         can_write_blackboard=False,
     )

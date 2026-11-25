@@ -14,11 +14,11 @@ def build_role_spec() -> RoleSpec:
     """Return canonical RoleSpec for `researcher`."""
     prompt = (_DIR / "prompt.md").read_text(encoding="utf-8").strip()
     return RoleSpec(
-        name='researcher',
-        title='Researcher',
+        name="researcher",
+        title="Researcher",
         prompt=prompt,
-        allowed_tools=['read_file', 'search_web', 'fetch_url'],
-        budget_cap_usd=Decimal('0.500000'),
+        allowed_tools=["read_file", "search_web", "fetch_url"],
+        budget_cap_usd=Decimal("0.500000"),
         trust_tier=TrustTier.restricted,
         can_write_blackboard=True,
     )

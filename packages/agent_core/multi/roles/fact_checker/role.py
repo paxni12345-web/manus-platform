@@ -14,11 +14,11 @@ def build_role_spec() -> RoleSpec:
     """Return canonical RoleSpec for `fact_checker`."""
     prompt = (_DIR / "prompt.md").read_text(encoding="utf-8").strip()
     return RoleSpec(
-        name='fact_checker',
-        title='Fact Checker',
+        name="fact_checker",
+        title="Fact Checker",
         prompt=prompt,
-        allowed_tools=['read_file', 'search_web', 'fetch_url'],
-        budget_cap_usd=Decimal('0.350000'),
+        allowed_tools=["read_file", "search_web", "fetch_url"],
+        budget_cap_usd=Decimal("0.350000"),
         trust_tier=TrustTier.trusted,
         can_write_blackboard=True,
     )

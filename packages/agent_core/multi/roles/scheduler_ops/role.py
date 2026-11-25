@@ -14,11 +14,11 @@ def build_role_spec() -> RoleSpec:
     """Return canonical RoleSpec for `scheduler_ops`."""
     prompt = (_DIR / "prompt.md").read_text(encoding="utf-8").strip()
     return RoleSpec(
-        name='scheduler_ops',
-        title='Scheduler Ops',
+        name="scheduler_ops",
+        title="Scheduler Ops",
         prompt=prompt,
-        allowed_tools=['schedule_list', 'schedule_create'],
-        budget_cap_usd=Decimal('0.300000'),
+        allowed_tools=["schedule_list", "schedule_create"],
+        budget_cap_usd=Decimal("0.300000"),
         trust_tier=TrustTier.restricted,
         can_write_blackboard=False,
     )

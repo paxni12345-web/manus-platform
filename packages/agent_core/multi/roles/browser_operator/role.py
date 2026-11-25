@@ -14,11 +14,16 @@ def build_role_spec() -> RoleSpec:
     """Return canonical RoleSpec for `browser_operator`."""
     prompt = (_DIR / "prompt.md").read_text(encoding="utf-8").strip()
     return RoleSpec(
-        name='browser_operator',
-        title='Browser Operator',
+        name="browser_operator",
+        title="Browser Operator",
         prompt=prompt,
-        allowed_tools=['browser_navigate', 'browser_view', 'browser_click', 'request_takeover'],
-        budget_cap_usd=Decimal('0.500000'),
+        allowed_tools=[
+            "browser_navigate",
+            "browser_view",
+            "browser_click",
+            "request_takeover",
+        ],
+        budget_cap_usd=Decimal("0.500000"),
         trust_tier=TrustTier.restricted,
         can_write_blackboard=False,
     )

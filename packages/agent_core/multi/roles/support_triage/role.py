@@ -14,11 +14,11 @@ def build_role_spec() -> RoleSpec:
     """Return canonical RoleSpec for `support_triage`."""
     prompt = (_DIR / "prompt.md").read_text(encoding="utf-8").strip()
     return RoleSpec(
-        name='support_triage',
-        title='Support Triage',
+        name="support_triage",
+        title="Support Triage",
         prompt=prompt,
-        allowed_tools=['read_file', 'knowledge_search'],
-        budget_cap_usd=Decimal('0.300000'),
+        allowed_tools=["read_file", "knowledge_search"],
+        budget_cap_usd=Decimal("0.300000"),
         trust_tier=TrustTier.restricted,
         can_write_blackboard=False,
     )
