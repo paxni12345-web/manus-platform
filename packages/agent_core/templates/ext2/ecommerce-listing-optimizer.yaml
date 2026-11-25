@@ -1,0 +1,21 @@
+id: ecommerce-listing-optimizer
+title: "E-Commerce Listing Optimizer / ปรับรายการสินค้า Shopee/Lazada"
+description: "Optimize Shopee and Lazada product titles, bullet points, and search keywords."
+category: ecommerce
+mode: fast
+recommended_tools:
+  - connector_read
+variables:
+  - key: marketplace
+    label: "Marketplace / แพลตฟอร์ม"
+    type: select
+    required: true
+    options: ["shopee", "lazada"]
+  - key: product_details
+    label: "Product Details / รายละเอียดสินค้า"
+    type: string
+    required: true
+prompt: |
+  Draft optimized {{marketplace}} listing copy for: {{product_details}}.
+  Provide SEO-friendly Thai/English title variants, key benefits, and attribute tags.
+  Do not publish changes without human approval.

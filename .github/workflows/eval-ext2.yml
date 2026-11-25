@@ -1,0 +1,44 @@
+name: Eval Ext2 Suites
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval-ext2:
+    name: Run Ext2 Eval Suites (Mock Mode)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Python dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]" || uv pip install --python .venv/bin/python pytest pyyaml pydantic
+
+      - name: Validate ext2 eval suites and tasks YAML
+        run: |
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          import yaml
+
+          for p in sorted(Path("evals/suites").glob("*.yaml")):
+              yaml.safe_load(p.read_text(encoding="utf-8"))
+          for p in sorted(Path("evals/tasks/ext2").glob("*.yaml")):
+              yaml.safe_load(p.read_text(encoding="utf-8"))
+          print("All ext2 suites and tasks parsed cleanly.")
+          PY

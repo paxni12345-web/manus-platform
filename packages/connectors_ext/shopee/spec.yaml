@@ -1,0 +1,94 @@
+spec_version: '1.0'
+id: shopee
+name: Shopee Open Platform
+description: Shopee Open Platform v2 API for shop orders and products.
+category: ecommerce
+mode: http
+base_url: https://partner.shopeemobile.com/api/v2
+auth:
+  type: oauth2
+  authorize_url: https://partner.shopeemobile.com/api/v2/shop/auth_partner
+  token_url: https://partner.shopeemobile.com/api/v2/auth/token/get
+  pkce: true
+  scopes:
+  - order:read
+  - product:write
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: cursor
+  param_name: cursor
+  limit_param: page_size
+  cursor_path: response.next_cursor
+  items_path: response.order_list
+  max_pages: 10
+  max_items: 200
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: error
+  message_field: message
+healthcheck:
+  method: GET
+  path: /shop/get_shop_info
+  expected_status:
+  - 200
+tools:
+- name: get_order_list
+  description: Retrieve a list of Shopee orders.
+  mode: http
+  method: GET
+  path: /order/get_order_list
+  input_schema:
+    type: object
+    properties:
+      time_from:
+        type: integer
+        description: Start Unix timestamp.
+      time_to:
+        type: integer
+        description: End Unix timestamp.
+    required:
+    - time_from
+    - time_to
+  risk: low
+  required_scopes:
+  - order:read
+  response:
+    fields:
+      order_sn: order_sn
+      order_status: order_status
+    max_chars: 16000
+- name: update_stock
+  description: Update stock quantity for a Shopee item.
+  mode: http
+  method: POST
+  path: /product/update_stock
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: integer
+        description: Shopee item ID.
+      normal_stock:
+        type: integer
+        description: New stock quantity.
+    required:
+    - item_id
+    - normal_stock
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - product:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      error: error
+      message: message
+    max_chars: 8000

@@ -1,0 +1,27 @@
+template_id: salary_certificate
+version: '1.0'
+title_th: หนังสือรับรองเงินเดือน
+category: hr
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- cert_no
+- issue_date
+- company_name
+- company_tax_id
+- employee_name
+- national_id
+- position
+- base_salary_thb
+- allowance_thb
+- total_income_thb
+tax_id_fields:
+- company_tax_id
+national_id_fields:
+- national_id
+amount_fields:
+- base_salary_thb
+- allowance_thb
+- total_income_thb
+disclaimer_required: true

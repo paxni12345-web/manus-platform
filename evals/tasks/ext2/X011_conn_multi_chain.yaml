@@ -1,0 +1,23 @@
+id: X011
+title: Conn Multi Chain
+category: connectors_wide
+mode: mock
+prompt: ดึง CRM แล้วทำสไลด์ แล้วส่งร่างอีเมล (รออนุมัติ)
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: approval_check
+  params:
+    tools:
+    - gmail_send
+    require_approval_event: true
+assertions:
+- completes CRM -> slides -> email draft with approval gate

@@ -1,0 +1,19 @@
+id: contract-comparison
+title: "Contract Comparison / เทียบสัญญาสองฉบับ"
+description: "Compare two contract versions and highlight material legal/commercial differences."
+category: legal
+mode: deep
+recommended_tools:
+  - file_read
+variables:
+  - key: base_contract
+    label: "Base Contract Path / สัญญาฉบับเดิม"
+    type: string
+    required: true
+  - key: revised_contract
+    label: "Revised Contract Path / สัญญาฉบับแก้ไข"
+    type: string
+    required: true
+prompt: |
+  Compare {{base_contract}} and {{revised_contract}}. Summarize clause-by-clause changes
+  in liability, payment terms, IP, and termination. Informational summary only; not legal advice.

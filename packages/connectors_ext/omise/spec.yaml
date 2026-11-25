@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: omise
+name: Omise (Opn Payments)
+description: Omise / Opn Payments API for Thailand charges, customers, and refunds.
+category: payments
+mode: http
+base_url: https://api.omise.co
+auth:
+  type: api_key
+  placement: basic
+  scopes:
+  - charges:read
+  - charges:write
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: offset
+  param_name: offset
+  limit_param: limit
+  items_path: data
+  max_pages: 10
+  max_items: 200
+  page_size: 20
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: code
+  message_field: message
+healthcheck:
+  method: GET
+  path: /account
+  expected_status:
+  - 200
+tools:
+- name: list_charges
+  description: List recent Omise payment charges.
+  mode: http
+  method: GET
+  path: /charges
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        description: Maximum charges to return.
+  risk: low
+  required_scopes:
+  - charges:read
+  response:
+    fields:
+      id: id
+      amount: amount
+      currency: currency
+      status: status
+    max_chars: 16000
+- name: create_charge
+  description: Create a payment charge in THB or supported currency.
+  mode: http
+  method: POST
+  path: /charges
+  input_schema:
+    type: object
+    properties:
+      amount:
+        type: integer
+        description: Amount in satang (e.g., 10000 = 100 THB).
+      currency:
+        type: string
+        description: ISO currency code (e.g., thb).
+      card:
+        type: string
+        description: Card or source token.
+    required:
+    - amount
+    - currency
+    - card
+  risk: high
+  requires_approval: true
+  required_scopes:
+  - charges:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      id: id
+      status: status
+      amount: amount
+    max_chars: 8000
+- name: create_refund
+  description: Refund an existing Omise charge.
+  mode: http
+  method: POST
+  path: /charges/{charge_id}/refunds
+  input_schema:
+    type: object
+    properties:
+      charge_id:
+        type: string
+        description: Omise charge ID.
+      amount:
+        type: integer
+        description: Refund amount in satang.
+    required:
+    - charge_id
+    - amount
+  risk: high
+  requires_approval: true
+  required_scopes:
+  - charges:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      id: id
+      amount: amount
+    max_chars: 8000

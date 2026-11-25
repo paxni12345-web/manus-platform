@@ -1,0 +1,23 @@
+template_id: pnd53_worksheet
+version: '1.0'
+title_th: ใบงานสรุป ภ.ง.ด.53 (ข้อมูลช่วยเตรียม)
+category: tax_worksheet
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- tax_month
+- tax_year
+- company_name
+- company_tax_id
+- transaction_count
+- total_paid_thb
+- total_tax_thb
+tax_id_fields:
+- company_tax_id
+national_id_fields: []
+amount_fields:
+- transaction_count
+- total_paid_thb
+- total_tax_thb
+disclaimer_required: true

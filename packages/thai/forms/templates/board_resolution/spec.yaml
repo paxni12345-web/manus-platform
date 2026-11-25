@@ -1,0 +1,22 @@
+template_id: board_resolution
+version: '1.0'
+title_th: มติที่ประชุมคณะกรรมการ
+category: corporate
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- resolution_no
+- meeting_date
+- company_name
+- company_tax_id
+- chairperson
+- directors_present
+- agenda_title
+- resolution_text
+tax_id_fields:
+- company_tax_id
+national_id_fields: []
+amount_fields:
+- directors_present
+disclaimer_required: true

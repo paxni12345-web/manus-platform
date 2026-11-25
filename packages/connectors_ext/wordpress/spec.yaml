@@ -1,0 +1,115 @@
+spec_version: '1.0'
+id: wordpress
+name: WordPress
+description: WordPress REST API v2 for posts, pages, and categories.
+category: cms
+mode: http
+base_url: https://public-api.wordpress.com/wp/v2
+auth:
+  type: oauth2
+  authorize_url: https://public-api.wordpress.com/oauth2/authorize
+  token_url: https://public-api.wordpress.com/oauth2/token
+  pkce: true
+  scopes:
+  - posts:read
+  - posts:write
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: page
+  param_name: page
+  limit_param: per_page
+  items_path: $
+  max_pages: 10
+  max_items: 200
+  page_size: 20
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: code
+  message_field: message
+healthcheck:
+  method: GET
+  path: /posts
+  expected_status:
+  - 200
+tools:
+- name: list_posts
+  description: List published WordPress posts.
+  mode: http
+  method: GET
+  path: /posts
+  input_schema:
+    type: object
+    properties:
+      search:
+        type: string
+        description: Search keyword.
+  risk: low
+  required_scopes:
+  - posts:read
+  response:
+    fields:
+      id: id
+      slug: slug
+      status: status
+    max_chars: 16000
+- name: create_post
+  description: Create a new WordPress post.
+  mode: http
+  method: POST
+  path: /posts
+  input_schema:
+    type: object
+    properties:
+      title:
+        type: string
+        description: Post title.
+      content:
+        type: string
+        description: Post HTML content.
+      status:
+        type: string
+        description: Post status (draft or publish).
+    required:
+    - title
+    - content
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - posts:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      id: id
+      status: status
+    max_chars: 8000
+- name: delete_post
+  description: Delete a WordPress post by ID.
+  mode: http
+  method: DELETE
+  path: /posts/{post_id}
+  input_schema:
+    type: object
+    properties:
+      post_id:
+        type: integer
+        description: WordPress post ID.
+    required:
+    - post_id
+  risk: high
+  requires_approval: true
+  required_scopes:
+  - posts:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      id: id
+      deleted: deleted
+    max_chars: 4000

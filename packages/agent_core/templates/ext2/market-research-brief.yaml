@@ -1,0 +1,21 @@
+id: market-research-brief
+title: "Market Research Brief / บรีฟวิจัยตลาด"
+description: "Produce a structured market sizing, competitor landscape, and entry brief."
+category: research
+mode: deep
+recommended_tools:
+  - web_search
+  - web_fetch
+variables:
+  - key: market_topic
+    label: "Market or Industry / ตลาดหรืออุตสาหกรรม"
+    type: string
+    required: true
+  - key: region
+    label: "Target Region / ภูมิภาคเป้าหมาย"
+    type: string
+    required: true
+    default: "Thailand & SEA"
+prompt: |
+  Prepare a market research brief on {{market_topic}} in {{region}}.
+  Cover market size, key players, customer segments, regulatory notes, and citations.

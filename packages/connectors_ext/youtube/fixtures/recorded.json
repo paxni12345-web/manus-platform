@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "name": "search_videos",
+      "tool": "youtube_search_videos",
+      "args": {
+        "query": "python asyncio",
+        "max_results": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://www.googleapis.com/youtube/v3/search",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": {
+                  "videoId": "vid_001"
+                },
+                "snippet": {
+                  "title": "Asyncio Deep Dive"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Asyncio Deep Dive"
+      }
+    },
+    {
+      "name": "get_video",
+      "tool": "youtube_get_video",
+      "args": {
+        "video_id": "vid_001"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://www.googleapis.com/youtube/v3/videos",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "vid_001",
+                "statistics": {
+                  "viewCount": "12000"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "12000"
+      }
+    },
+    {
+      "name": "create_playlist",
+      "tool": "youtube_create_playlist",
+      "args": {
+        "title": "Learning Queue",
+        "description": "Saved talks"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://www.googleapis.com/youtube/v3/playlists",
+          "status_code": 200,
+          "json": {
+            "id": "PL_123",
+            "snippet": {
+              "title": "Learning Queue"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "PL_123"
+      }
+    }
+  ]
+}

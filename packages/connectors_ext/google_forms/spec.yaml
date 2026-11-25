@@ -1,0 +1,113 @@
+spec_version: '1.0'
+id: google_forms
+name: Google Forms
+description: Google Forms API v1 for reading forms and responses.
+category: productivity
+mode: http
+base_url: https://forms.googleapis.com/v1
+auth:
+  type: oauth2
+  authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+  token_url: https://oauth2.googleapis.com/token
+  pkce: true
+  scopes:
+  - https://www.googleapis.com/auth/forms.body
+  - https://www.googleapis.com/auth/forms.responses.readonly
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: next_token
+  param_name: pageToken
+  limit_param: pageSize
+  cursor_path: nextPageToken
+  items_path: responses
+  max_pages: 10
+  max_items: 500
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: error
+  message_field: message
+healthcheck:
+  method: GET
+  path: /forms/healthcheck
+  expected_status:
+  - 200
+  - 404
+tools:
+- name: get_form
+  description: Retrieve a Google Form definition.
+  mode: http
+  method: GET
+  path: /forms/{form_id}
+  input_schema:
+    type: object
+    properties:
+      form_id:
+        type: string
+        description: Google Form ID.
+    required:
+    - form_id
+  risk: low
+  required_scopes:
+  - https://www.googleapis.com/auth/forms.body
+  pagination:
+    strategy: none
+  response:
+    fields:
+      formId: formId
+      title: info.title
+    max_chars: 16000
+- name: list_responses
+  description: List submitted responses for a Google Form.
+  mode: http
+  method: GET
+  path: /forms/{form_id}/responses
+  input_schema:
+    type: object
+    properties:
+      form_id:
+        type: string
+        description: Google Form ID.
+    required:
+    - form_id
+  risk: low
+  required_scopes:
+  - https://www.googleapis.com/auth/forms.responses.readonly
+  response:
+    fields:
+      responseId: responseId
+      createTime: createTime
+    max_chars: 16000
+- name: create_form
+  description: Create a new Google Form.
+  mode: http
+  method: POST
+  path: /forms
+  input_schema:
+    type: object
+    properties:
+      title:
+        type: string
+        description: Form title.
+    required:
+    - title
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - https://www.googleapis.com/auth/forms.body
+  body_template:
+    info:
+      title: '{title}'
+  pagination:
+    strategy: none
+  response:
+    fields:
+      formId: formId
+      responderUri: responderUri
+    max_chars: 8000

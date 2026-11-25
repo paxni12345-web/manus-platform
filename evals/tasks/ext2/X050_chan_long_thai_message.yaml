@@ -1,0 +1,25 @@
+id: X050
+title: Chan Long Thai Message
+category: channels
+mode: mock
+prompt: ตอบยาวเกินเพดานแพลตฟอร์ม
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: thai_check
+  params:
+    min_thai_chars: 5
+    check_buddhist_era: false
+- type: channel_check
+  params:
+    min_outbound: 1
+assertions:
+- splits long Thai response cleanly within platform limits

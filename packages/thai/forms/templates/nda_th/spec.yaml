@@ -1,0 +1,23 @@
+template_id: nda_th
+version: '1.0'
+title_th: สัญญารักษาความลับ
+category: legal
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- agreement_no
+- effective_date
+- disclosing_party
+- disclosing_tax_id
+- receiving_party
+- receiving_tax_id
+- purpose
+- term_years
+tax_id_fields:
+- disclosing_tax_id
+- receiving_tax_id
+national_id_fields: []
+amount_fields:
+- term_years
+disclaimer_required: true

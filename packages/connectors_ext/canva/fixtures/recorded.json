@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "happy_list_designs",
+      "tool": "list_designs",
+      "args": {
+        "query": "pitch"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.canva.com/rest/v1/designs",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "des_1",
+                "title": "Investor Pitch"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Investor Pitch"
+      }
+    },
+    {
+      "name": "happy_create_design",
+      "tool": "create_design",
+      "args": {
+        "title": "Social Banner"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.canva.com/rest/v1/designs",
+          "status_code": 200,
+          "json": {
+            "design": {
+              "id": "des_2",
+              "title": "Social Banner"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Social Banner"
+      }
+    },
+    {
+      "name": "happy_create_export",
+      "tool": "create_export",
+      "args": {
+        "design_id": "des_2",
+        "format": "pdf"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.canva.com/rest/v1/exports",
+          "status_code": 200,
+          "json": {
+            "job": {
+              "id": "exp_1",
+              "status": "in_progress"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "exp_1"
+      }
+    },
+    {
+      "name": "error_list_designs_429",
+      "tool": "list_designs",
+      "args": {},
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.canva.com/rest/v1/designs",
+          "status_code": 429,
+          "json": {
+            "code": "too_many_requests",
+            "message": "Slow down"
+          }
+        }
+      ],
+      "expect": {
+        "error": "RateLimitedError"
+      }
+    }
+  ]
+}

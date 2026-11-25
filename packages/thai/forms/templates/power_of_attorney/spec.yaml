@@ -1,0 +1,23 @@
+template_id: power_of_attorney
+version: '1.0'
+title_th: หนังสือมอบอำนาจ
+category: legal
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- doc_date
+- location
+- grantor_name
+- grantor_national_id
+- attorney_name
+- attorney_national_id
+- purpose
+- valid_days
+tax_id_fields: []
+national_id_fields:
+- grantor_national_id
+- attorney_national_id
+amount_fields:
+- valid_days
+disclaimer_required: true

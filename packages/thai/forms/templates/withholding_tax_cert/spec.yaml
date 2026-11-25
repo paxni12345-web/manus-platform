@@ -1,0 +1,26 @@
+template_id: withholding_tax_cert
+version: '1.0'
+title_th: หนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ)
+category: tax_accounting
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- cert_no
+- issue_date
+- tax_year
+- payer_name
+- payer_tax_id
+- payee_name
+- payee_tax_id
+- income_type
+- gross_amount_thb
+- withheld_tax_thb
+tax_id_fields:
+- payer_tax_id
+- payee_tax_id
+national_id_fields: []
+amount_fields:
+- gross_amount_thb
+- withheld_tax_thb
+disclaimer_required: true

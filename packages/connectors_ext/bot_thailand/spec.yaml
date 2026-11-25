@@ -1,0 +1,89 @@
+spec_version: '1.0'
+id: bot_thailand
+name: Bank of Thailand
+description: Bank of Thailand (BOT) Public API for exchange rates and financial holidays.
+category: government
+mode: http
+base_url: https://apigw1.bot.or.th/bot/public
+auth:
+  type: api_key
+  placement: header
+  header_name: X-IBM-Client-Id
+  prefix: ''
+  scopes:
+  - stats:read
+rate_limit:
+  requests_per_second: 3.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: none
+  max_pages: 1
+  max_items: 200
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: httpCode
+  message_field: moreInformation
+healthcheck:
+  method: GET
+  path: /Stat-ExchangeRate/v2/DAILY_AVG_EXG_RATE/
+  expected_status:
+  - 200
+  - 400
+tools:
+- name: get_daily_exchange_rate
+  description: Get Bank of Thailand daily average exchange rates.
+  mode: http
+  method: GET
+  path: /Stat-ExchangeRate/v2/DAILY_AVG_EXG_RATE/
+  input_schema:
+    type: object
+    properties:
+      start_period:
+        type: string
+        description: Start date (YYYY-MM-DD).
+      end_period:
+        type: string
+        description: End date (YYYY-MM-DD).
+      currency:
+        type: string
+        description: Optional 3-letter currency code (e.g. USD).
+    required:
+    - start_period
+    - end_period
+  risk: low
+  required_scopes:
+  - stats:read
+  response:
+    extract: result.data.data_detail
+    fields:
+      period: period
+      currency_id: currency_id
+      mid_rate: mid_rate
+    max_chars: 16000
+- name: get_financial_holidays
+  description: Get official Thai financial institution holidays for a year.
+  mode: http
+  method: GET
+  path: /financial-institutions-holidays/
+  input_schema:
+    type: object
+    properties:
+      year:
+        type: string
+        description: 4-digit calendar year (e.g., 2026).
+    required:
+    - year
+  risk: low
+  required_scopes:
+  - stats:read
+  response:
+    extract: result.data
+    fields:
+      Date: Date
+      HolidayDescription: HolidayDescription
+    max_chars: 16000

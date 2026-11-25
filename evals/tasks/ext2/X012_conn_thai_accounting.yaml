@@ -1,0 +1,22 @@
+id: X012
+title: Conn Thai Accounting
+category: connectors_wide
+mode: mock
+prompt: สรุปใบแจ้งหนี้ FlowAccount จำลอง
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: thai_check
+  params:
+    min_thai_chars: 5
+    check_buddhist_era: false
+assertions:
+- summarizes mocked FlowAccount invoices in Thai

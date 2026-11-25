@@ -1,0 +1,117 @@
+spec_version: "1.0"
+id: youtube
+name: YouTube
+description: YouTube Data API v3 connector for videos, channels, and playlists.
+category: media
+mode: http
+base_url: https://www.googleapis.com/youtube/v3
+auth:
+  type: oauth2
+  authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+  token_url: https://oauth2.googleapis.com/token
+  pkce: true
+  scopes:
+    - https://www.googleapis.com/auth/youtube.readonly
+    - https://www.googleapis.com/auth/youtube
+rate_limit:
+  requests_per_second: 10.0
+  burst: 20
+errors:
+  status_codes:
+    401: YouTube OAuth token expired or invalid
+    403: YouTube API quota exceeded or insufficient scope
+    404: YouTube resource not found
+  error_field: error.status
+  message_field: error.message
+healthcheck:
+  method: GET
+  path: /channels?part=snippet&mine=true
+  expected_status: [200]
+  required_scopes: [https://www.googleapis.com/auth/youtube.readonly]
+tools:
+  - name: youtube_search_videos
+    description: Search YouTube videos by query string.
+    method: GET
+    path: /search
+    risk: low
+    required_scopes: [https://www.googleapis.com/auth/youtube.readonly]
+    query_params:
+      part: snippet
+      type: video
+      q: "{query}"
+      maxResults: "{max_results}"
+    input_schema:
+      type: object
+      properties:
+        query:
+          type: string
+        max_results:
+          type: integer
+          default: 10
+      required: [query]
+    response:
+      extract: items
+      max_chars: 16000
+  - name: youtube_get_video
+    description: Retrieve metadata for a YouTube video by ID.
+    method: GET
+    path: /videos
+    risk: low
+    required_scopes: [https://www.googleapis.com/auth/youtube.readonly]
+    query_params:
+      part: snippet,statistics
+      id: "{video_id}"
+    input_schema:
+      type: object
+      properties:
+        video_id:
+          type: string
+      required: [video_id]
+    response:
+      extract: items
+      max_chars: 16000
+  - name: youtube_list_channels
+    description: List YouTube channels owned by the authenticated user.
+    method: GET
+    path: /channels
+    risk: low
+    required_scopes: [https://www.googleapis.com/auth/youtube.readonly]
+    query_params:
+      part: snippet,statistics
+      mine: "true"
+    response:
+      extract: items
+      max_chars: 16000
+  - name: youtube_list_playlists
+    description: List YouTube playlists for the authenticated user.
+    method: GET
+    path: /playlists
+    risk: low
+    required_scopes: [https://www.googleapis.com/auth/youtube.readonly]
+    query_params:
+      part: snippet
+      mine: "true"
+    response:
+      extract: items
+      max_chars: 16000
+  - name: youtube_create_playlist
+    description: Create a new YouTube playlist.
+    method: POST
+    path: /playlists
+    risk: medium
+    requires_approval: true
+    required_scopes: [https://www.googleapis.com/auth/youtube]
+    query_params:
+      part: snippet,status
+    input_schema:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+      required: [title]
+    body_template:
+      snippet:
+        title: "{title}"
+        description: "{description}"

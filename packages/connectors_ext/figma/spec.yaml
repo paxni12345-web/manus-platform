@@ -1,0 +1,106 @@
+spec_version: '1.0'
+id: figma
+name: Figma
+description: Figma REST API for inspecting design files and posting comments.
+category: design
+mode: http
+base_url: https://api.figma.com/v1
+auth:
+  type: oauth2
+  authorize_url: https://www.figma.com/oauth
+  token_url: https://api.figma.com/v1/oauth/token
+  pkce: true
+  scopes:
+  - file_read
+  - file_comments:write
+rate_limit:
+  requests_per_second: 4.0
+  burst: 12
+  retry_after_header: Retry-After
+pagination:
+  strategy: none
+  max_pages: 5
+  max_items: 200
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: status
+  message_field: err
+healthcheck:
+  method: GET
+  path: /me
+  expected_status:
+  - 200
+tools:
+- name: get_file
+  description: Retrieve metadata and document tree for a Figma file.
+  mode: http
+  method: GET
+  path: /files/{file_key}
+  input_schema:
+    type: object
+    properties:
+      file_key:
+        type: string
+        description: Figma file key.
+    required:
+    - file_key
+  risk: low
+  required_scopes:
+  - file_read
+  response:
+    fields:
+      name: name
+      version: version
+    max_chars: 16000
+- name: list_comments
+  description: List comments on a Figma file.
+  mode: http
+  method: GET
+  path: /files/{file_key}/comments
+  input_schema:
+    type: object
+    properties:
+      file_key:
+        type: string
+        description: Figma file key.
+    required:
+    - file_key
+  risk: low
+  required_scopes:
+  - file_read
+  response:
+    extract: comments
+    fields:
+      id: id
+      message: message
+    max_chars: 16000
+- name: post_comment
+  description: Post a comment onto a Figma file.
+  mode: http
+  method: POST
+  path: /files/{file_key}/comments
+  input_schema:
+    type: object
+    properties:
+      file_key:
+        type: string
+        description: Figma file key.
+      message:
+        type: string
+        description: Comment message text.
+    required:
+    - file_key
+    - message
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - file_comments:write
+  response:
+    fields:
+      id: id
+      message: message
+    max_chars: 8000

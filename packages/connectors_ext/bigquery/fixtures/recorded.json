@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "list_datasets",
+      "tool": "bigquery_list_datasets",
+      "args": {
+        "project_id": "analytics-prod"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/analytics-prod/datasets",
+          "status_code": 200,
+          "json": {
+            "datasets": [
+              {
+                "id": "analytics-prod:events",
+                "datasetReference": {
+                  "datasetId": "events",
+                  "projectId": "analytics-prod"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "events"
+      }
+    },
+    {
+      "name": "list_tables",
+      "tool": "bigquery_list_tables",
+      "args": {
+        "project_id": "analytics-prod",
+        "dataset_id": "events"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/analytics-prod/datasets/events/tables",
+          "status_code": 200,
+          "json": {
+            "tables": [
+              {
+                "id": "analytics-prod:events.page_views",
+                "tableReference": {
+                  "tableId": "page_views"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "page_views"
+      }
+    },
+    {
+      "name": "run_query",
+      "tool": "bigquery_run_query",
+      "args": {
+        "project_id": "analytics-prod",
+        "query": "SELECT user_id, COUNT(*) AS cnt FROM events.page_views GROUP BY user_id LIMIT 10",
+        "useLegacySql": false
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://bigquery.googleapis.com/bigquery/v2/projects/analytics-prod/queries",
+          "status_code": 200,
+          "json": {
+            "jobComplete": true,
+            "totalRows": "1",
+            "rows": [
+              {
+                "f": [
+                  {
+                    "v": "u_123"
+                  },
+                  {
+                    "v": "42"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "u_123"
+      }
+    }
+  ]
+}

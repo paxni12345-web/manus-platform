@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "name": "list_products",
+      "tool": "shopify_list_products",
+      "args": {
+        "limit": 10
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://myshop.myshopify.com/admin/api/2024-01/products.json",
+          "status_code": 200,
+          "json": {
+            "products": [
+              {
+                "id": 7001,
+                "title": "Canvas Tote"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Canvas Tote"
+      }
+    },
+    {
+      "name": "list_orders",
+      "tool": "shopify_list_orders",
+      "args": {
+        "status": "open"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://myshop.myshopify.com/admin/api/2024-01/orders.json",
+          "status_code": 200,
+          "json": {
+            "orders": [
+              {
+                "id": 9001,
+                "total_price": "49.00"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "49.00"
+      }
+    },
+    {
+      "name": "create_product",
+      "tool": "shopify_create_product",
+      "args": {
+        "product": {
+          "title": "Ceramic Mug"
+        }
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://myshop.myshopify.com/admin/api/2024-01/products.json",
+          "status_code": 201,
+          "json": {
+            "product": {
+              "id": 7002,
+              "title": "Ceramic Mug"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Ceramic Mug"
+      }
+    }
+  ]
+}

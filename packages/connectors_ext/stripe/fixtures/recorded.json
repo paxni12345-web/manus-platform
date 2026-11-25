@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "name": "list_customers",
+      "tool": "stripe_list_customers",
+      "args": {
+        "limit": 10
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/customers",
+          "status_code": 200,
+          "json": {
+            "object": "list",
+            "has_more": false,
+            "data": [
+              {
+                "id": "cus_001",
+                "email": "billing@acme.example"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "cus_001"
+      }
+    },
+    {
+      "name": "get_invoice",
+      "tool": "stripe_get_invoice",
+      "args": {
+        "invoice_id": "in_001"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/invoices/in_001",
+          "status_code": 200,
+          "json": {
+            "id": "in_001",
+            "status": "paid",
+            "amount_paid": 2500
+          }
+        }
+      ],
+      "expect": {
+        "contains": "in_001"
+      }
+    },
+    {
+      "name": "list_payouts",
+      "tool": "stripe_list_payouts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/payouts",
+          "status_code": 200,
+          "json": {
+            "object": "list",
+            "has_more": false,
+            "data": [
+              {
+                "id": "po_001",
+                "amount": 10000,
+                "status": "paid"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "po_001"
+      }
+    },
+    {
+      "name": "list_events",
+      "tool": "stripe_list_events",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.stripe.com/v1/events",
+          "status_code": 200,
+          "json": {
+            "object": "list",
+            "has_more": false,
+            "data": [
+              {
+                "id": "evt_001",
+                "type": "invoice.paid"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "invoice.paid"
+      }
+    }
+  ]
+}

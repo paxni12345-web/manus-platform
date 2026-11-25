@@ -1,0 +1,92 @@
+spec_version: '1.0'
+id: peak_accounting
+name: PEAK Accounting
+description: PEAK Thai cloud accounting API for contacts, invoices, and expenses.
+category: finance
+mode: http
+base_url: https://api.peakaccount.com/api/v1
+auth:
+  type: api_key
+  placement: header
+  header_name: Client-Token
+  prefix: ''
+  scopes:
+  - accounting:read
+  - accounting:write
+rate_limit:
+  requests_per_second: 3.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: page
+  param_name: page
+  limit_param: limit
+  items_path: data
+  max_pages: 10
+  max_items: 200
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: resCode
+  message_field: resDesc
+healthcheck:
+  method: GET
+  path: /contacts
+  expected_status:
+  - 200
+tools:
+- name: list_contacts
+  description: List customer and vendor contacts in PEAK.
+  mode: http
+  method: GET
+  path: /contacts
+  input_schema:
+    type: object
+    properties:
+      page:
+        type: integer
+        description: Page number.
+  risk: low
+  required_scopes:
+  - accounting:read
+  response:
+    fields:
+      id: id
+      name: name
+      taxId: taxId
+    max_chars: 16000
+- name: create_invoice
+  description: Create a sales invoice in PEAK Accounting.
+  mode: http
+  method: POST
+  path: /invoices
+  input_schema:
+    type: object
+    properties:
+      contactId:
+        type: string
+        description: PEAK contact ID.
+      issuedDate:
+        type: string
+        description: Invoice date (YYYY-MM-DD).
+      totalAmount:
+        type: number
+        description: Total amount in THB.
+    required:
+    - contactId
+    - issuedDate
+    - totalAmount
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - accounting:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      id: id
+      code: code
+    max_chars: 8000

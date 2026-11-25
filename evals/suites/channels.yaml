@@ -1,0 +1,16 @@
+name: channels
+description: Ext2 chat channels gateway, security, rate-limit, and PDPA flows (X046-X057)
+mode: mock
+min_pass_rate: 1.0
+tasks:
+  - X046
+  - X047
+  - X048
+  - X049
+  - X050
+  - X051
+  - X052
+  - X053
+  - X055
+  - X056
+  - X057

@@ -1,0 +1,22 @@
+id: inventory-reorder-plan
+title: "Inventory Reorder Plan / แผนสั่งซื้อสินค้าคงคลัง"
+description: "Calculate SKU reorder points and quantities based on sales velocity and lead time."
+category: ecommerce
+mode: deep
+recommended_tools:
+  - connector_read
+  - file_write
+variables:
+  - key: lead_time_days
+    label: "Supplier Lead Time (Days) / ระยะเวลารอสินค้า"
+    type: number
+    required: true
+    default: "14"
+  - key: safety_stock_days
+    label: "Safety Stock (Days) / สต็อกเผื่อขาด"
+    type: number
+    required: true
+    default: "7"
+prompt: |
+  Analyze inventory levels and 30-day sales velocity using a {{lead_time_days}}-day lead time
+  and {{safety_stock_days}}-day safety stock buffer. Output a prioritized SKU reorder plan.

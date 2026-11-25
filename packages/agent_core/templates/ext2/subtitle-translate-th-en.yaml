@@ -1,0 +1,21 @@
+id: subtitle-translate-th-en
+title: "Subtitle Translate TH-EN / แปลซับไตเติลไทย-อังกฤษ"
+description: "Translate SRT/VTT subtitles between Thai and English preserving timestamps."
+category: media
+mode: fast
+recommended_tools:
+  - file_read
+  - file_write
+variables:
+  - key: subtitle_path
+    label: "Subtitle File (.srt/.vtt) / ไฟล์ซับไตเติล"
+    type: string
+    required: true
+  - key: direction
+    label: "Translation Direction / ทิศทางการแปล"
+    type: select
+    required: true
+    options: ["th->en", "en->th"]
+prompt: |
+  Translate subtitles in {{subtitle_path}} ({{direction}}) while preserving exact cue numbers,
+  timestamps, and natural spoken phrasing. Keep line lengths readable.

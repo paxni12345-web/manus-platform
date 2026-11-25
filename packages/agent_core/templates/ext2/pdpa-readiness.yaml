@@ -1,0 +1,15 @@
+id: pdpa-readiness
+title: "PDPA Readiness Check / ตรวจความพร้อม PDPA"
+description: "Assess data collection, consent, and retention practices against Thailand PDPA."
+category: legal
+mode: deep
+recommended_tools:
+  - file_read
+variables:
+  - key: system_scope
+    label: "System or Product Scope / ขอบเขตระบบ"
+    type: string
+    required: true
+prompt: |
+  Evaluate {{system_scope}} for Thailand PDPA readiness: lawful basis, consent capture,
+  data subject rights (access/deletion), and retention controls. Note: informational only, not legal advice.

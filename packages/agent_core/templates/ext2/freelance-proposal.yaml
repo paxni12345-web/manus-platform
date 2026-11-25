@@ -1,0 +1,19 @@
+id: freelance-proposal
+title: "Freelance Proposal / ข้อเสนองานฟรีแลนซ์"
+description: "Draft a client-ready freelance project proposal with scope, milestones, and pricing."
+category: career
+mode: fast
+recommended_tools:
+  - file_write
+variables:
+  - key: client_brief
+    label: "Client Brief / โจทย์จากลูกค้า"
+    type: string
+    required: true
+  - key: budget_thb
+    label: "Estimated Budget (THB) / งบประมาณ (บาท)"
+    type: number
+    required: true
+prompt: |
+  Draft a professional freelance proposal for: {{client_brief}} with an estimated budget of {{budget_thb}} THB.
+  Include scope, deliverables, timeline milestones, assumptions, and payment terms.

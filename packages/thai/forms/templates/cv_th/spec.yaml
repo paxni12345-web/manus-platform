@@ -1,0 +1,21 @@
+template_id: cv_th
+version: '1.0'
+title_th: ประวัติย่อ (ไทย)
+category: career
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- full_name
+- email
+- phone
+- target_position
+- summary
+- experience_years
+- education
+- skills
+tax_id_fields: []
+national_id_fields: []
+amount_fields:
+- experience_years
+disclaimer_required: true

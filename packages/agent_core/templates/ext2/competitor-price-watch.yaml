@@ -1,0 +1,20 @@
+id: competitor-price-watch
+title: "Competitor Price Watch / เฝ้าราคาคู่แข่ง"
+description: "Compare product pricing, promotions, and positioning against competitors."
+category: ecommerce
+mode: fast
+recommended_tools:
+  - web_search
+  - web_fetch
+variables:
+  - key: product_category
+    label: "Product Category / หมวดสินค้า"
+    type: string
+    required: true
+  - key: competitors
+    label: "Competitors / รายชื่อคู่แข่ง"
+    type: string
+    required: true
+prompt: |
+  Compare current pricing and active promotions in {{product_category}} across {{competitors}}.
+  Present a comparison table with price gaps and margin-safe recommendations.

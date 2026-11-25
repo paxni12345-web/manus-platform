@@ -1,0 +1,93 @@
+spec_version: '1.0'
+id: flowaccount
+name: FlowAccount
+description: FlowAccount Open API for Thai SME invoices, expenses, and contacts.
+category: finance
+mode: http
+base_url: https://openapi.flowaccount.com/v1
+auth:
+  type: oauth2
+  authorize_url: https://openapi.flowaccount.com/v1/token
+  token_url: https://openapi.flowaccount.com/v1/token
+  pkce: true
+  scopes:
+  - invoices:read
+  - invoices:write
+rate_limit:
+  requests_per_second: 4.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: page
+  param_name: currentPage
+  limit_param: pageSize
+  items_path: data.list
+  max_pages: 10
+  max_items: 200
+  page_size: 20
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: status
+  message_field: message
+healthcheck:
+  method: GET
+  path: /th/tax-invoices
+  expected_status:
+  - 200
+tools:
+- name: list_tax_invoices
+  description: List tax invoices in FlowAccount.
+  mode: http
+  method: GET
+  path: /th/tax-invoices
+  input_schema:
+    type: object
+    properties:
+      currentPage:
+        type: integer
+        description: Current page index.
+  risk: low
+  required_scopes:
+  - invoices:read
+  response:
+    fields:
+      recordId: recordId
+      documentSerial: documentSerial
+      grandTotal: grandTotal
+    max_chars: 16000
+- name: create_tax_invoice
+  description: Create a new tax invoice in FlowAccount.
+  mode: http
+  method: POST
+  path: /th/tax-invoices
+  input_schema:
+    type: object
+    properties:
+      contactName:
+        type: string
+        description: Customer name.
+      publishedOn:
+        type: string
+        description: Document date (YYYY-MM-DD).
+      grandTotal:
+        type: number
+        description: Grand total including VAT.
+    required:
+    - contactName
+    - publishedOn
+    - grandTotal
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - invoices:write
+  pagination:
+    strategy: none
+  response:
+    extract: data
+    fields:
+      recordId: recordId
+      documentSerial: documentSerial
+    max_chars: 8000

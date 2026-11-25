@@ -1,0 +1,82 @@
+spec_version: '1.0'
+id: lazada
+name: Lazada Open Platform
+description: Lazada Open Platform Thailand API for products and orders.
+category: ecommerce
+mode: http
+base_url: https://api.lazada.co.th/rest
+auth:
+  type: oauth2
+  authorize_url: https://auth.lazada.com/oauth/authorize
+  token_url: https://auth.lazada.com/rest/auth/token/create
+  pkce: true
+  scopes:
+  - orders:read
+  - products:write
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: offset
+  param_name: offset
+  limit_param: limit
+  items_path: data.orders
+  max_pages: 10
+  max_items: 200
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: code
+  message_field: message
+healthcheck:
+  method: GET
+  path: /seller/get
+  expected_status:
+  - 200
+tools:
+- name: get_orders
+  description: List orders from Lazada seller center.
+  mode: http
+  method: GET
+  path: /orders/get
+  input_schema:
+    type: object
+    properties:
+      status:
+        type: string
+        description: Order status filter (e.g., pending, shipped).
+  risk: low
+  required_scopes:
+  - orders:read
+  response:
+    fields:
+      order_id: order_id
+      price: price
+    max_chars: 16000
+- name: update_product_price
+  description: Update product SKU price and quantity on Lazada.
+  mode: http
+  method: POST
+  path: /product/price_quantity/update
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: string
+        description: XML/JSON SKU price/quantity payload.
+    required:
+    - payload
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - products:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      code: code
+    max_chars: 8000

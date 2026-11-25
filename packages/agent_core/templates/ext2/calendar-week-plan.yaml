@@ -1,0 +1,19 @@
+id: calendar-week-plan
+title: "Calendar Week Plan / วางแผนสัปดาห์จากปฏิทิน"
+description: "Audit upcoming calendar events and block focus time for top weekly priorities."
+category: productivity
+mode: fast
+recommended_tools:
+  - connector_read
+variables:
+  - key: week_start
+    label: "Week Starting / วันเริ่มต้นสัปดาห์"
+    type: string
+    required: true
+  - key: top_priorities
+    label: "Top 3 Priorities / เป้าหมายหลัก 3 ข้อ"
+    type: string
+    required: true
+prompt: |
+  Review calendar commitments for the week of {{week_start}} and propose focus-time blocks
+  for: {{top_priorities}}. Flag meeting conflicts or overloaded days.

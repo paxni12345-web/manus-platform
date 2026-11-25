@@ -1,0 +1,22 @@
+id: X056
+title: Chan PDPA Delete
+category: channels
+mode: mock
+prompt: ลบข้อมูลช่องทางตามคำขอ
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: consent_check
+  params:
+    revoked_markers:
+    - pdpa-deleted-user-data
+assertions:
+- erases channel user data on PDPA delete request

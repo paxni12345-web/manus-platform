@@ -1,0 +1,16 @@
+id: line-oa-faq-bot-setup
+title: "LINE OA FAQ Bot Setup / ตั้งค่า FAQ บอต LINE OA"
+description: "Structure FAQ intents, Thai/English responses, and escalation rules for line_oa."
+category: operations
+mode: fast
+recommended_tools:
+  - file_read
+  - file_write
+variables:
+  - key: faq_source
+    label: "FAQ Document / เอกสาร FAQ"
+    type: string
+    required: true
+prompt: |
+  Convert {{faq_source}} into structured LINE OA FAQ intents with concise Thai and English replies,
+  plus human-agent handoff triggers for billing or complaint keywords.

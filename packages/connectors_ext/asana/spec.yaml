@@ -1,0 +1,119 @@
+spec_version: '1.0'
+id: asana
+name: Asana
+description: Asana work management API for workspaces, projects, and tasks.
+category: productivity
+mode: http
+base_url: https://app.asana.com/api/1.0
+auth:
+  type: oauth2
+  authorize_url: https://app.asana.com/-/oauth_authorize
+  token_url: https://app.asana.com/-/oauth_token
+  pkce: true
+  scopes:
+  - tasks:read
+  - tasks:write
+rate_limit:
+  requests_per_second: 2.5
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: offset
+  param_name: offset
+  limit_param: limit
+  items_path: data
+  max_pages: 10
+  max_items: 200
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: errors
+  message_field: message
+healthcheck:
+  method: GET
+  path: /users/me
+  expected_status:
+  - 200
+tools:
+- name: list_tasks
+  description: List tasks in an Asana project.
+  mode: http
+  method: GET
+  path: /projects/{project_gid}/tasks
+  input_schema:
+    type: object
+    properties:
+      project_gid:
+        type: string
+        description: Asana project GID.
+      limit:
+        type: integer
+        description: Maximum tasks per page.
+    required:
+    - project_gid
+  risk: low
+  required_scopes:
+  - tasks:read
+  response:
+    fields:
+      gid: gid
+      name: name
+      completed: completed
+    max_chars: 16000
+- name: create_task
+  description: Create a new task in an Asana workspace or project.
+  mode: http
+  method: POST
+  path: /tasks
+  input_schema:
+    type: object
+    properties:
+      name:
+        type: string
+        description: Task title.
+      projects:
+        type: array
+        description: List of project GIDs.
+        items:
+          type: string
+      notes:
+        type: string
+        description: Task description notes.
+    required:
+    - name
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - tasks:write
+  pagination:
+    strategy: none
+  response:
+    extract: data
+    fields:
+      gid: gid
+      name: name
+    max_chars: 8000
+- name: delete_task
+  description: Delete an Asana task by GID.
+  mode: http
+  method: DELETE
+  path: /tasks/{task_gid}
+  input_schema:
+    type: object
+    properties:
+      task_gid:
+        type: string
+        description: Asana task GID.
+    required:
+    - task_gid
+  risk: high
+  requires_approval: true
+  required_scopes:
+  - tasks:write
+  pagination:
+    strategy: none
+  response:
+    max_chars: 4000

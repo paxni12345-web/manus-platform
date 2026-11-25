@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "name": "happy_search_datasets",
+      "tool": "search_datasets",
+      "args": {
+        "q": "budget",
+        "rows": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://data.go.th/api/3/action/package_search",
+          "status_code": 200,
+          "json": {
+            "success": true,
+            "result": {
+              "results": [
+                {
+                  "id": "ds_1",
+                  "title": "Annual Budget 2569",
+                  "name": "annual-budget-2569"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Annual Budget 2569"
+      }
+    },
+    {
+      "name": "happy_get_dataset",
+      "tool": "get_dataset",
+      "args": {
+        "id": "annual-budget-2569"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://data.go.th/api/3/action/package_show",
+          "status_code": 200,
+          "json": {
+            "success": true,
+            "result": {
+              "id": "ds_1",
+              "title": "Annual Budget 2569",
+              "organization": {
+                "title": "DGA"
+              }
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "DGA"
+      }
+    },
+    {
+      "name": "error_get_dataset_404",
+      "tool": "get_dataset",
+      "args": {
+        "id": "nonexistent"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://data.go.th/api/3/action/package_show",
+          "status_code": 404,
+          "json": {
+            "success": false,
+            "error": {
+              "message": "Not found"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "error": "NotFoundError"
+      }
+    }
+  ]
+}

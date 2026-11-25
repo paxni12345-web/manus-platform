@@ -1,0 +1,25 @@
+template_id: service_agreement_th
+version: '1.0'
+title_th: สัญญาบริการ
+category: legal
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- agreement_no
+- effective_date
+- client_name
+- client_tax_id
+- provider_name
+- provider_tax_id
+- scope_of_work
+- service_fee_thb
+- duration_months
+tax_id_fields:
+- client_tax_id
+- provider_tax_id
+national_id_fields: []
+amount_fields:
+- service_fee_thb
+- duration_months
+disclaimer_required: true

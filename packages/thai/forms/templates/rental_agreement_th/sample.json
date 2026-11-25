@@ -1,0 +1,12 @@
+{
+  "agreement_no": "RENT-2569-007",
+  "effective_date": "2569-12-01",
+  "landlord_name": "นายสมชาย ตัวอย่าง",
+  "landlord_national_id": "1100199000015",
+  "tenant_name": "นางสาวสมหญิง ตัวอย่าง",
+  "tenant_national_id": "1100199000023",
+  "property_address": "123/45 ถนนพหลโยธิน เขตจตุจักร กรุงเทพมหานคร 10900",
+  "monthly_rent_thb": "15000.00",
+  "deposit_thb": "30000.00",
+  "lease_months": 12
+}

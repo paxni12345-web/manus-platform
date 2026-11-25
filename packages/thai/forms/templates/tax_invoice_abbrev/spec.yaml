@@ -1,0 +1,21 @@
+template_id: tax_invoice_abbrev
+version: '1.0'
+title_th: ใบกำกับภาษีอย่างย่อ
+category: tax_accounting
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- invoice_no
+- issue_date
+- seller_name
+- seller_tax_id
+- pos_terminal_id
+- items
+- total_thb
+tax_id_fields:
+- seller_tax_id
+national_id_fields: []
+amount_fields:
+- total_thb
+disclaimer_required: true

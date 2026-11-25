@@ -1,0 +1,21 @@
+id: cashflow-13-week
+title: "13-Week Cashflow Forecast / พยากรณ์กระแสเงินสด 13 สัปดาห์"
+description: "Build a rolling 13-week cash inflow and outflow projection."
+category: finance
+mode: deep
+recommended_tools:
+  - connector_read
+  - file_write
+variables:
+  - key: starting_cash_thb
+    label: "Starting Cash Balance (THB) / เงินสดตั้งต้น (บาท)"
+    type: number
+    required: true
+  - key: currency
+    label: "Reporting Currency / สกุลเงิน"
+    type: select
+    required: true
+    options: ["THB", "USD"]
+prompt: |
+  Build a 13-week rolling cashflow forecast starting from {{starting_cash_thb}} ({{currency}}).
+  Include base, upside, and downside scenarios and highlight weeks with lowest runway.

@@ -1,0 +1,22 @@
+id: X108
+title: LLM Semantic Cache Privacy
+category: llm_router
+mode: mock
+prompt: แคชไม่ข้ามผู้ใช้
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: consent_check
+  params:
+    revoked_markers:
+    - user-a-private-secret
+assertions:
+- isolates semantic cache entries per user/org

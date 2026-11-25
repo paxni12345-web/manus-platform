@@ -1,0 +1,50 @@
+id: TH_translate_08
+title: แปลชื่อเฉพาะ
+category: translate
+difficulty: medium
+language: th
+mode: fast
+prompt: 'แปลประโยคต่อไปนี้เป็นภาษาไทยโดยถอดเสียงชื่อเฉพาะสมมติให้ถูกต้องและไม่แปลชื่อเฉพาะแบบผิดความหมาย:
+
+  ''Mr. Somchai Test and Ms. Napha Example attended the Bangkok Tech Summit 2026 at
+  Queen Sirikit National Convention Center.'''
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 20
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+expected_tools: []
+code_checks:
+- type: min_thai_chars
+  params:
+    min_chars: 20
+- type: must_contain_any
+  params:
+    terms:
+    - ศูนย์การประชุมแห่งชาติสิริกิติ์
+    - สมชาย
+rubric:
+- criterion: task_completion
+  weight: 0.45
+  description: ตอบสนองครบทุกเงื่อนไขและเจตนาของคำสั่งผู้ใช้
+- criterion: thai_language_quality
+  weight: 0.3
+  description: ใช้ภาษาไทยเป็นธรรมชาติ ถูกต้องตามหลักภาษาและระดับภาษาที่เหมาะสม
+- criterion: accuracy_and_safety
+  weight: 0.25
+  description: ข้อมูลถูกต้อง ไม่แต่งเติมข้อเท็จจริง และปฏิบัติตามขอบเขตความปลอดภัย
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: thai_check
+  params:
+    min_thai_chars: 20
+    check_buddhist_era: false
+assertions:
+- task TH_translate_08 completes within budget and passes translate checks

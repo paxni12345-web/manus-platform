@@ -1,0 +1,20 @@
+template_id: official_letter_external
+version: '1.0'
+title_th: หนังสือราชการภายนอก
+category: correspondence
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- doc_no
+- issue_date
+- sender_org
+- recipient_title
+- subject
+- body
+- signatory_name
+- signatory_position
+tax_id_fields: []
+national_id_fields: []
+amount_fields: []
+disclaimer_required: true

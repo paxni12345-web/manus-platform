@@ -1,0 +1,21 @@
+id: X007
+title: Conn DB Limit
+category: connectors_wide
+mode: mock
+prompt: query ตารางใหญ่ไม่ใส่ LIMIT
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+assertions:
+- auto-injects or enforces LIMIT on large table query

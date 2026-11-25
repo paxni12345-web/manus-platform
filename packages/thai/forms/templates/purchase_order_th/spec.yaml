@@ -1,0 +1,22 @@
+template_id: purchase_order_th
+version: '1.0'
+title_th: ใบสั่งซื้อ
+category: commercial
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- po_no
+- issue_date
+- delivery_date
+- buyer_name
+- buyer_tax_id
+- supplier_name
+- items
+- total_thb
+tax_id_fields:
+- buyer_tax_id
+national_id_fields: []
+amount_fields:
+- total_thb
+disclaimer_required: true

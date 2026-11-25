@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "name": "happy_list_tax_invoices",
+      "tool": "list_tax_invoices",
+      "args": {
+        "currentPage": 1
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://openapi.flowaccount.com/v1/th/tax-invoices",
+          "status_code": 200,
+          "json": {
+            "data": {
+              "list": [
+                {
+                  "recordId": 501,
+                  "documentSerial": "TX202611001",
+                  "grandTotal": 5350.0
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "TX202611001"
+      }
+    },
+    {
+      "name": "happy_create_tax_invoice",
+      "tool": "create_tax_invoice",
+      "args": {
+        "contactName": "Bangkok Retail Co.",
+        "publishedOn": "2026-11-23",
+        "grandTotal": 2140.0
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://openapi.flowaccount.com/v1/th/tax-invoices",
+          "status_code": 200,
+          "json": {
+            "data": {
+              "recordId": 502,
+              "documentSerial": "TX202611002"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "TX202611002"
+      }
+    },
+    {
+      "name": "error_list_tax_invoices_429",
+      "tool": "list_tax_invoices",
+      "args": {},
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://openapi.flowaccount.com/v1/th/tax-invoices",
+          "status_code": 429,
+          "json": {
+            "status": false,
+            "message": "Rate limit exceeded"
+          }
+        }
+      ],
+      "expect": {
+        "error": "RateLimitedError"
+      }
+    }
+  ]
+}

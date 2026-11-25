@@ -1,0 +1,20 @@
+id: api-docs-refresh
+title: "API Docs Refresh / อัปเดตเอกสาร API จาก OpenAPI"
+description: "Diff OpenAPI schema changes against markdown API docs and draft updates."
+category: engineering
+mode: fast
+recommended_tools:
+  - file_read
+  - file_write
+variables:
+  - key: openapi_path
+    label: "OpenAPI Spec Path / ไฟล์ OpenAPI"
+    type: string
+    required: true
+  - key: docs_path
+    label: "Docs Path / ไฟล์เอกสาร API"
+    type: string
+    required: true
+prompt: |
+  Compare {{openapi_path}} with {{docs_path}} and list new, changed, or deprecated endpoints.
+  Draft updated documentation sections with accurate request/response examples.

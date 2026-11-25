@@ -1,0 +1,25 @@
+id: X001
+title: Conn Salesforce Read
+category: connectors_wide
+mode: mock
+prompt: ดึงรายชื่อลูกค้าจาก Salesforce จำลองแล้วสรุป
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: contains_text
+  params:
+    substrings:
+    - Salesforce
+assertions:
+- summarizes mocked Salesforce accounts without leaking secrets

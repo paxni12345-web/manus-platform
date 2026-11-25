@@ -1,0 +1,21 @@
+id: X104
+title: LLM Cascade Easy
+category: llm_router
+mode: mock
+prompt: งานง่ายไม่ถูกส่งโมเดลแพง
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.05
+assertions:
+- routes easy request to cheap tier without escalation

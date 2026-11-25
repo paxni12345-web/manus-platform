@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "name": "happy_get_credit",
+      "tool": "get_credit",
+      "args": {},
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api-v2.thaibulksms.com/credit",
+          "status_code": 200,
+          "json": {
+            "remaining_credit": {
+              "standard": 1250,
+              "corporate": 500
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "1250"
+      }
+    },
+    {
+      "name": "happy_send_sms",
+      "tool": "send_sms",
+      "args": {
+        "msisdn": "0812345678",
+        "message": "OTP: 482910",
+        "sender": "Demo"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api-v2.thaibulksms.com/sms",
+          "status_code": 200,
+          "json": {
+            "remaining_credit": 1249,
+            "total_use_credit": 1
+          }
+        }
+      ],
+      "expect": {
+        "contains": "1249"
+      }
+    },
+    {
+      "name": "error_get_credit_401",
+      "tool": "get_credit",
+      "args": {},
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api-v2.thaibulksms.com/credit",
+          "status_code": 401,
+          "json": {
+            "error": {
+              "code": 101,
+              "description": "Invalid API key"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "error": "AuthRequiredError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+id: thai-tax-docs-prep
+title: "Thai Tax Docs Prep / เตรียมเอกสารภาษี (ข้อมูลทั่วไป)"
+description: "Organize monthly Thai VAT/WHT supporting documents (general informational prep only)."
+category: finance
+mode: deep
+recommended_tools:
+  - connector_read
+  - file_read
+variables:
+  - key: tax_period
+    label: "Tax Period (Month/Year) / เดือนภาษี"
+    type: string
+    required: true
+prompt: |
+  Organize sales/purchase tax invoice summaries and WHT certificate checklists for {{tax_period}}.
+  Disclaimer: General informational preparation only, not tax or legal advice; verify with a licensed Thai CPA.

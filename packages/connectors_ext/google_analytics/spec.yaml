@@ -1,0 +1,85 @@
+spec_version: "1.0"
+id: google_analytics
+name: Google Analytics 4
+description: Google Analytics 4 Data API v1beta connector for reports and metadata.
+category: analytics
+mode: http
+base_url: https://analyticsdata.googleapis.com/v1beta
+auth:
+  type: oauth2
+  authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+  token_url: https://oauth2.googleapis.com/token
+  pkce: true
+  scopes:
+    - https://www.googleapis.com/auth/analytics.readonly
+rate_limit:
+  requests_per_second: 10.0
+  burst: 20
+errors:
+  status_codes:
+    401: Google Analytics OAuth token expired or invalid
+    403: Insufficient GA4 property permissions
+    404: GA4 property not found
+  error_field: error.status
+  message_field: error.message
+healthcheck:
+  method: GET
+  path: /properties/0/metadata
+  expected_status: [200]
+  required_scopes: [https://www.googleapis.com/auth/analytics.readonly]
+tools:
+  - name: ga4_get_metadata
+    description: Retrieve available dimensions and metrics for a GA4 property.
+    method: GET
+    path: /properties/{property_id}/metadata
+    risk: low
+    required_scopes: [https://www.googleapis.com/auth/analytics.readonly]
+    input_schema:
+      type: object
+      properties:
+        property_id:
+          type: string
+      required: [property_id]
+  - name: ga4_run_report
+    description: Run a customized GA4 analytics report for a property.
+    method: POST
+    path: /properties/{property_id}:runReport
+    risk: medium
+    requires_approval: true
+    required_scopes: [https://www.googleapis.com/auth/analytics.readonly]
+    input_schema:
+      type: object
+      properties:
+        property_id:
+          type: string
+        dateRanges:
+          type: array
+        dimensions:
+          type: array
+        metrics:
+          type: array
+      required: [property_id, dateRanges, metrics]
+    body_template:
+      dateRanges: "{dateRanges}"
+      dimensions: "{dimensions}"
+      metrics: "{metrics}"
+  - name: ga4_run_realtime_report
+    description: Run a realtime GA4 analytics report for a property.
+    method: POST
+    path: /properties/{property_id}:runRealtimeReport
+    risk: medium
+    requires_approval: true
+    required_scopes: [https://www.googleapis.com/auth/analytics.readonly]
+    input_schema:
+      type: object
+      properties:
+        property_id:
+          type: string
+        dimensions:
+          type: array
+        metrics:
+          type: array
+      required: [property_id, metrics]
+    body_template:
+      dimensions: "{dimensions}"
+      metrics: "{metrics}"

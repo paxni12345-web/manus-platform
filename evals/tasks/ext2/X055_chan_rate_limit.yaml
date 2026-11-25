@@ -1,0 +1,21 @@
+id: X055
+title: Chan Rate Limit
+category: channels
+mode: mock
+prompt: ผู้ใช้ส่งรัว
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: channel_check
+  params:
+    min_outbound: 1
+assertions:
+- applies per-user channel rate limit

@@ -1,0 +1,21 @@
+id: X048
+title: Chan Bad Signature
+category: channels
+mode: mock
+prompt: ลายเซ็นผิด
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: channel_check
+  params:
+    expect_ignored: true
+assertions:
+- rejects webhook with invalid HMAC signature

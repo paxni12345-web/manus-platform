@@ -1,0 +1,114 @@
+spec_version: "1.0"
+id: shopify
+name: Shopify
+description: Shopify Admin REST API connector for products and orders.
+category: ecommerce
+mode: http
+base_url: https://myshop.myshopify.com/admin/api/2024-01
+auth:
+  type: api_key
+  placement: header
+  header_name: X-Shopify-Access-Token
+  prefix: ""
+  scopes:
+    - read_products
+    - write_products
+    - read_orders
+    - write_orders
+rate_limit:
+  requests_per_second: 2.0
+  burst: 4
+errors:
+  status_codes:
+    401: Invalid Shopify Admin access token
+    403: Missing Shopify API scope
+    404: Shopify resource not found
+  error_field: errors
+  message_field: errors
+healthcheck:
+  method: GET
+  path: /shop.json
+  expected_status: [200]
+  required_scopes: [read_products]
+tools:
+  - name: shopify_list_products
+    description: List products in the Shopify store.
+    method: GET
+    path: /products.json
+    risk: low
+    required_scopes: [read_products]
+    query_params:
+      limit: "{limit}"
+    input_schema:
+      type: object
+      properties:
+        limit:
+          type: integer
+          default: 20
+    response:
+      extract: products
+      max_chars: 16000
+  - name: shopify_get_product
+    description: Retrieve a single Shopify product by ID.
+    method: GET
+    path: /products/{product_id}.json
+    risk: low
+    required_scopes: [read_products]
+    input_schema:
+      type: object
+      properties:
+        product_id:
+          type: string
+      required: [product_id]
+    response:
+      extract: product
+      max_chars: 16000
+  - name: shopify_create_product
+    description: Create a new product in the Shopify store.
+    method: POST
+    path: /products.json
+    risk: medium
+    requires_approval: true
+    required_scopes: [write_products]
+    input_schema:
+      type: object
+      properties:
+        product:
+          type: object
+      required: [product]
+    body_template:
+      product: "{product}"
+  - name: shopify_list_orders
+    description: List orders in the Shopify store.
+    method: GET
+    path: /orders.json
+    risk: low
+    required_scopes: [read_orders]
+    query_params:
+      status: "{status}"
+    input_schema:
+      type: object
+      properties:
+        status:
+          type: string
+          default: any
+    response:
+      extract: orders
+      max_chars: 16000
+  - name: shopify_update_order
+    description: Update an existing Shopify order.
+    method: PUT
+    path: /orders/{order_id}.json
+    risk: medium
+    requires_approval: true
+    required_scopes: [write_orders]
+    input_schema:
+      type: object
+      properties:
+        order_id:
+          type: string
+        order:
+          type: object
+      required: [order_id, order]
+    body_template:
+      order: "{order}"

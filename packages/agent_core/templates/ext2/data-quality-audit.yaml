@@ -1,0 +1,16 @@
+id: data-quality-audit
+title: "Data Quality Audit / ตรวจคุณภาพข้อมูล"
+description: "Check datasets for nulls, duplicates, schema drift, and referential integrity."
+category: data
+mode: deep
+recommended_tools:
+  - connector_read
+  - file_read
+variables:
+  - key: dataset_name
+    label: "Dataset or Table / ชื่อตารางหรือไฟล์"
+    type: string
+    required: true
+prompt: |
+  Audit {{dataset_name}} for null rates, duplicate primary keys, unexpected outliers,
+  and date-range gaps. Summarize findings with severity levels.

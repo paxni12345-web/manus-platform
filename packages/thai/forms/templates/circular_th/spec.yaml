@@ -1,0 +1,19 @@
+template_id: circular_th
+version: '1.0'
+title_th: หนังสือเวียน
+category: correspondence
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- circular_no
+- issue_date
+- issuing_unit
+- target_audience
+- subject
+- body
+- effective_date
+tax_id_fields: []
+national_id_fields: []
+amount_fields: []
+disclaimer_required: true

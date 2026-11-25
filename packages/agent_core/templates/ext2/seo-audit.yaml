@@ -1,0 +1,21 @@
+id: seo-audit
+title: "Website SEO Audit / ตรวจ SEO เว็บไซต์"
+description: "Audit on-page SEO, metadata, broken links, and Core Web Vitals signals."
+category: marketing
+mode: deep
+recommended_tools:
+  - web_fetch
+  - connector_read
+variables:
+  - key: target_url
+    label: "Target URL / URL เว็บไซต์"
+    type: string
+    required: true
+  - key: target_keywords
+    label: "Target Keywords / คีย์เวิร์ดเป้าหมาย"
+    type: string
+    required: false
+    default: "brand and product terms"
+prompt: |
+  Perform an SEO audit for {{target_url}} targeting {{target_keywords}}.
+  Check title tags, meta descriptions, heading hierarchy, canonical tags, and quick wins.

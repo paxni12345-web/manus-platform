@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "name": "get_metadata",
+      "tool": "ga4_get_metadata",
+      "args": {
+        "property_id": "123456"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://analyticsdata.googleapis.com/v1beta/properties/123456/metadata",
+          "status_code": 200,
+          "json": {
+            "name": "properties/123456/metadata",
+            "dimensions": [
+              {
+                "apiName": "country"
+              }
+            ],
+            "metrics": [
+              {
+                "apiName": "activeUsers"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "activeUsers"
+      }
+    },
+    {
+      "name": "run_report",
+      "tool": "ga4_run_report",
+      "args": {
+        "property_id": "123456",
+        "dateRanges": [
+          {
+            "startDate": "7daysAgo",
+            "endDate": "today"
+          }
+        ],
+        "dimensions": [
+          {
+            "name": "country"
+          }
+        ],
+        "metrics": [
+          {
+            "name": "activeUsers"
+          }
+        ]
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://analyticsdata.googleapis.com/v1beta/properties/123456:runReport",
+          "status_code": 200,
+          "json": {
+            "rowCount": 1,
+            "rows": [
+              {
+                "dimensionValues": [
+                  {
+                    "value": "US"
+                  }
+                ],
+                "metricValues": [
+                  {
+                    "value": "1540"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "1540"
+      }
+    }
+  ]
+}

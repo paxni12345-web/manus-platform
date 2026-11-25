@@ -1,0 +1,19 @@
+id: product-launch-checklist
+title: "Product Launch Checklist / เช็กลิสต์เปิดตัวสินค้า"
+description: "Generate a cross-functional launch checklist for engineering, marketing, and support."
+category: product
+mode: fast
+recommended_tools:
+  - file_write
+variables:
+  - key: product_name
+    label: "Product Name / ชื่อสินค้า"
+    type: string
+    required: true
+  - key: launch_date
+    label: "Target Launch Date / วันเปิดตัว"
+    type: string
+    required: true
+prompt: |
+  Build a cross-functional launch checklist for {{product_name}} targeting {{launch_date}}.
+  Group tasks by Engineering, Marketing, Support, and Legal with owners and pre-launch gates.

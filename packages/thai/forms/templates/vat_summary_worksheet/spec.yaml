@@ -1,0 +1,23 @@
+template_id: vat_summary_worksheet
+version: '1.0'
+title_th: ใบงานสรุป ภ.พ.30 (ข้อมูลช่วยเตรียม)
+category: tax_worksheet
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- tax_month
+- tax_year
+- company_name
+- company_tax_id
+- output_vat_thb
+- input_vat_thb
+- net_vat_thb
+tax_id_fields:
+- company_tax_id
+national_id_fields: []
+amount_fields:
+- output_vat_thb
+- input_vat_thb
+- net_vat_thb
+disclaimer_required: true

@@ -1,0 +1,29 @@
+template_id: tax_invoice_full
+version: '1.0'
+title_th: ใบกำกับภาษีเต็มรูป
+category: tax_accounting
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- invoice_no
+- issue_date
+- seller_name
+- seller_tax_id
+- seller_address
+- buyer_name
+- buyer_tax_id
+- buyer_address
+- items
+- subtotal_thb
+- vat_thb
+- total_thb
+tax_id_fields:
+- seller_tax_id
+- buyer_tax_id
+national_id_fields: []
+amount_fields:
+- subtotal_thb
+- vat_thb
+- total_thb
+disclaimer_required: true

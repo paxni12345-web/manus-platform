@@ -1,0 +1,20 @@
+id: dashboard-from-csv
+title: "Dashboard from CSV / สร้างแดชบอร์ดจาก CSV"
+description: "Analyze a CSV file and generate an interactive HTML/chart summary dashboard."
+category: data
+mode: fast
+recommended_tools:
+  - file_read
+  - file_write
+variables:
+  - key: csv_path
+    label: "CSV File Path / ไฟล์ CSV"
+    type: string
+    required: true
+  - key: kpi_columns
+    label: "KPI Columns / คอลัมน์ตัวชี้วัด"
+    type: string
+    required: true
+prompt: |
+  Load {{csv_path}}, compute summary statistics for {{kpi_columns}},
+  and generate a clean single-file HTML dashboard with charts and key insights.

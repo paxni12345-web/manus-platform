@@ -1,0 +1,12 @@
+{
+  "agreement_no": "LOAN-2569-002",
+  "contract_date": "2569-11-23",
+  "lender_name": "นายสมชาย ตัวอย่าง",
+  "lender_national_id": "1100199000015",
+  "borrower_name": "นางสาวสมหญิง ตัวอย่าง",
+  "borrower_national_id": "1100199000023",
+  "principal_thb": "50000.00",
+  "interest_rate_pct": "5.0",
+  "repayment_months": 12,
+  "due_date": "2570-11-23"
+}

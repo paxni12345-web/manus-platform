@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "name": "happy_get_hourly_forecast",
+      "tool": "get_hourly_forecast",
+      "args": {
+        "lat": 13.7563,
+        "lon": 100.5018
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://data.tmd.go.th/nwpapi/v1/forecast/location/hourly/at",
+          "status_code": 200,
+          "json": {
+            "WeatherForecasts": [
+              {
+                "location": {
+                  "lat": 13.7563,
+                  "lon": 100.5018
+                },
+                "forecasts": [
+                  {
+                    "data": {
+                      "tc": 32.5
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "32.5"
+      }
+    },
+    {
+      "name": "happy_get_daily_forecast",
+      "tool": "get_daily_forecast",
+      "args": {
+        "province": "กรุงเทพมหานคร"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://data.tmd.go.th/nwpapi/v1/forecast/location/daily/place",
+          "status_code": 200,
+          "json": {
+            "WeatherForecasts": [
+              {
+                "location": {
+                  "province": "กรุงเทพมหานคร"
+                },
+                "forecasts": [
+                  {
+                    "data": {
+                      "tc_max": 35.0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "35.0"
+      }
+    },
+    {
+      "name": "error_get_hourly_forecast_401",
+      "tool": "get_hourly_forecast",
+      "args": {
+        "lat": 13.75,
+        "lon": 100.5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://data.tmd.go.th/nwpapi/v1/forecast/location/hourly/at",
+          "status_code": 401,
+          "json": {
+            "code": 401,
+            "message": "Invalid bearer token"
+          }
+        }
+      ],
+      "expect": {
+        "error": "AuthRequiredError"
+      }
+    }
+  ]
+}

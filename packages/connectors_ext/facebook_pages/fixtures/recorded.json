@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "list_pages",
+      "tool": "fb_list_pages",
+      "args": {},
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://graph.facebook.com/v19.0/me/accounts",
+          "status_code": 200,
+          "json": {
+            "data": [
+              {
+                "id": "998877",
+                "name": "Acme Official"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Acme Official"
+      }
+    },
+    {
+      "name": "list_page_posts",
+      "tool": "fb_list_page_posts",
+      "args": {
+        "page_id": "998877"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://graph.facebook.com/v19.0/998877/posts",
+          "status_code": 200,
+          "json": {
+            "data": [
+              {
+                "id": "998877_1",
+                "message": "Product launch today!"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Product launch today!"
+      }
+    },
+    {
+      "name": "publish_post",
+      "tool": "fb_publish_post",
+      "args": {
+        "page_id": "998877",
+        "message": "Hello followers"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://graph.facebook.com/v19.0/998877/feed",
+          "status_code": 200,
+          "json": {
+            "id": "998877_2"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "998877_2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+template_id: expense_claim_th
+version: '1.0'
+title_th: ใบเบิกค่าใช้จ่าย
+category: finance
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- claim_no
+- claim_date
+- claimant_name
+- department
+- expense_items
+- total_claim_thb
+- approver_name
+tax_id_fields: []
+national_id_fields: []
+amount_fields:
+- total_claim_thb
+disclaimer_required: true

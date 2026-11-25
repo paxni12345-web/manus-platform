@@ -1,0 +1,20 @@
+id: sql-report-weekly
+title: "Weekly SQL Report / รายงาน SQL ประจำสัปดาห์"
+description: "Run read-only analytical SQL queries and summarize KPI movements."
+category: data
+mode: fast
+recommended_tools:
+  - connector_read
+variables:
+  - key: warehouse
+    label: "Data Warehouse / คลังข้อมูล"
+    type: select
+    required: true
+    options: ["postgres", "bigquery"]
+  - key: metric_question
+    label: "Metric Question / คำถามเชิงตัวชี้วัด"
+    type: string
+    required: true
+prompt: |
+  Query {{warehouse}} in read-only mode to answer: {{metric_question}}.
+  Present the SQL used, summary table, and key takeaways.

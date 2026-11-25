@@ -1,0 +1,16 @@
+id: test-coverage-gaps
+title: "Test Coverage Gaps / หาช่องว่างเทสต์"
+description: "Identify untested branches, error paths, and edge cases in target modules."
+category: engineering
+mode: deep
+recommended_tools:
+  - file_read
+  - shell_exec
+variables:
+  - key: target_path
+    label: "Module or Directory / โฟลเดอร์เป้าหมาย"
+    type: string
+    required: true
+prompt: |
+  Inspect {{target_path}} and its unit tests to identify untested error paths,
+  boundary conditions, and high-risk branches. Propose concrete test cases.

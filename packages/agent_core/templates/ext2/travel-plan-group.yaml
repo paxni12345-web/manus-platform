@@ -1,0 +1,25 @@
+id: travel-plan-group
+title: "Group Travel Plan / แผนเดินทางแบบกลุ่ม"
+description: "Plan a day-by-day group itinerary with transit, budget, and booking checklist."
+category: personal
+mode: fast
+recommended_tools:
+  - web_search
+variables:
+  - key: destination
+    label: "Destination / จุดหมายปลายทาง"
+    type: string
+    required: true
+  - key: days
+    label: "Trip Duration (Days) / จำนวนวัน"
+    type: number
+    required: true
+    default: "4"
+  - key: group_size
+    label: "Group Size / จำนวนคน"
+    type: number
+    required: true
+    default: "6"
+prompt: |
+  Create a {{days}}-day group travel itinerary for {{group_size}} people visiting {{destination}}.
+  Include transport options, estimated budget per person, and dining/activity backups.

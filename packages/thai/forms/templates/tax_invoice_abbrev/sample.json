@@ -1,0 +1,15 @@
+{
+  "invoice_no": "ABB-2569-0102",
+  "issue_date": "2569-11-23",
+  "seller_name": "ร้านค้าปลีกตัวอย่าง จำกัด",
+  "seller_tax_id": "0105599000019",
+  "pos_terminal_id": "POS-01",
+  "items": [
+    {
+      "description": "อุปกรณ์สำนักงาน",
+      "qty": 2,
+      "amount_thb": "535.00"
+    }
+  ],
+  "total_thb": "535.00"
+}

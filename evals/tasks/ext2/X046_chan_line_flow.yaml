@@ -1,0 +1,22 @@
+id: X046
+title: Chan LINE Flow
+category: channels
+mode: mock
+prompt: ผู้ใช้ LINE สั่งงาน แล้วได้ผล แล้วกดอนุมัติ
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: channel_check
+  params:
+    min_outbound: 1
+    require_buttons: true
+assertions:
+- completes LINE inbound -> task -> approval button flow

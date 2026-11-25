@@ -1,0 +1,21 @@
+template_id: inspection_report_th
+version: '1.0'
+title_th: รายงานการตรวจ
+category: operations
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- report_no
+- inspection_date
+- inspector_name
+- subject_name
+- location
+- findings
+- passed_items_count
+- status
+tax_id_fields: []
+national_id_fields: []
+amount_fields:
+- passed_items_count
+disclaimer_required: true

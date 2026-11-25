@@ -1,0 +1,56 @@
+spec_version: "1.0"
+id: postgres
+name: PostgreSQL
+description: Read-only PostgreSQL database proxy connector enforced by sql_guard.
+category: database
+mode: db
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+    - db:read
+db:
+  engine: postgres
+  proxy_url: https://db-proxy.internal/v1/query
+  max_rows: 200
+  timeout_s: 10.0
+tools:
+  - name: postgres_query
+    description: Execute a guarded read-only SELECT or WITH SQL query on PostgreSQL.
+    mode: db
+    risk: low
+    required_scopes: [db:read]
+    sql_template: "SELECT 1"
+    db_max_rows: 200
+    db_timeout_s: 10.0
+    input_schema:
+      type: object
+      properties:
+        sql:
+          type: string
+          description: Read-only SELECT or WITH query.
+      required: [sql]
+  - name: postgres_list_tables
+    description: List public tables in the PostgreSQL database.
+    mode: db
+    risk: low
+    required_scopes: [db:read]
+    sql_template: "SELECT table_schema, table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name"
+    db_max_rows: 200
+    db_timeout_s: 10.0
+    input_schema:
+      type: object
+      properties: {}
+  - name: postgres_describe_table
+    description: Inspect column metadata for public PostgreSQL tables.
+    mode: db
+    risk: low
+    required_scopes: [db:read]
+    sql_template: "SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns WHERE table_schema = 'public' ORDER BY table_name, ordinal_position"
+    db_max_rows: 200
+    db_timeout_s: 10.0
+    input_schema:
+      type: object
+      properties: {}

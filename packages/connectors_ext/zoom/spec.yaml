@@ -1,0 +1,115 @@
+spec_version: '1.0'
+id: zoom
+name: Zoom
+description: Zoom REST API v2 for users, meetings, and cloud recordings.
+category: communication
+mode: http
+base_url: https://api.zoom.us/v2
+auth:
+  type: oauth2
+  authorize_url: https://zoom.us/oauth/authorize
+  token_url: https://zoom.us/oauth/token
+  pkce: true
+  scopes:
+  - meeting:read
+  - meeting:write
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: next_token
+  param_name: next_page_token
+  limit_param: page_size
+  cursor_path: next_page_token
+  items_path: meetings
+  max_pages: 10
+  max_items: 300
+  page_size: 30
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: code
+  message_field: message
+healthcheck:
+  method: GET
+  path: /users/me
+  expected_status:
+  - 200
+tools:
+- name: list_meetings
+  description: List scheduled Zoom meetings for a user.
+  mode: http
+  method: GET
+  path: /users/{user_id}/meetings
+  input_schema:
+    type: object
+    properties:
+      user_id:
+        type: string
+        description: Zoom user ID or 'me'.
+    required:
+    - user_id
+  risk: low
+  required_scopes:
+  - meeting:read
+  response:
+    fields:
+      id: id
+      topic: topic
+      start_time: start_time
+    max_chars: 16000
+- name: create_meeting
+  description: Create a new Zoom meeting.
+  mode: http
+  method: POST
+  path: /users/{user_id}/meetings
+  input_schema:
+    type: object
+    properties:
+      user_id:
+        type: string
+        description: Zoom user ID or 'me'.
+      topic:
+        type: string
+        description: Meeting topic.
+      duration:
+        type: integer
+        description: Duration in minutes.
+    required:
+    - user_id
+    - topic
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - meeting:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      id: id
+      join_url: join_url
+    max_chars: 8000
+- name: delete_meeting
+  description: Delete a scheduled Zoom meeting.
+  mode: http
+  method: DELETE
+  path: /meetings/{meeting_id}
+  input_schema:
+    type: object
+    properties:
+      meeting_id:
+        type: integer
+        description: Zoom meeting ID.
+    required:
+    - meeting_id
+  risk: high
+  requires_approval: true
+  required_scopes:
+  - meeting:write
+  pagination:
+    strategy: none
+  response:
+    max_chars: 4000

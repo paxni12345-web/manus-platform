@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "name": "list_contacts",
+      "tool": "hubspot_list_contacts",
+      "args": {
+        "limit": 10
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts",
+          "status_code": 200,
+          "json": {
+            "results": [
+              {
+                "id": "101",
+                "properties": {
+                  "email": "ada@example.com",
+                  "firstname": "Ada"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "ada@example.com"
+      }
+    },
+    {
+      "name": "create_contact",
+      "tool": "hubspot_create_contact",
+      "args": {
+        "properties": {
+          "email": "grace@example.com",
+          "firstname": "Grace"
+        }
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.hubapi.com/crm/v3/objects/contacts",
+          "status_code": 201,
+          "json": {
+            "id": "102",
+            "properties": {
+              "email": "grace@example.com"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "grace@example.com"
+      }
+    },
+    {
+      "name": "list_deals",
+      "tool": "hubspot_list_deals",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.hubapi.com/crm/v3/objects/deals",
+          "status_code": 200,
+          "json": {
+            "results": [
+              {
+                "id": "501",
+                "properties": {
+                  "dealname": "Enterprise Renewal"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Enterprise Renewal"
+      }
+    }
+  ]
+}

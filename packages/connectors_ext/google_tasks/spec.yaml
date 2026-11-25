@@ -1,0 +1,119 @@
+spec_version: '1.0'
+id: google_tasks
+name: Google Tasks
+description: Google Tasks API v1 for task lists and tasks.
+category: productivity
+mode: http
+base_url: https://tasks.googleapis.com/tasks/v1
+auth:
+  type: oauth2
+  authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+  token_url: https://oauth2.googleapis.com/token
+  pkce: true
+  scopes:
+  - https://www.googleapis.com/auth/tasks.readonly
+  - https://www.googleapis.com/auth/tasks
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: next_token
+  param_name: pageToken
+  limit_param: maxResults
+  cursor_path: nextPageToken
+  items_path: items
+  max_pages: 10
+  max_items: 200
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: error
+  message_field: message
+healthcheck:
+  method: GET
+  path: /users/@me/lists
+  expected_status:
+  - 200
+tools:
+- name: list_tasks
+  description: List tasks in a Google Tasks tasklist.
+  mode: http
+  method: GET
+  path: /lists/{tasklist_id}/tasks
+  input_schema:
+    type: object
+    properties:
+      tasklist_id:
+        type: string
+        description: Google Tasks list ID.
+    required:
+    - tasklist_id
+  risk: low
+  required_scopes:
+  - https://www.googleapis.com/auth/tasks.readonly
+  response:
+    fields:
+      id: id
+      title: title
+      status: status
+    max_chars: 16000
+- name: create_task
+  description: Create a new task in a Google Tasks list.
+  mode: http
+  method: POST
+  path: /lists/{tasklist_id}/tasks
+  input_schema:
+    type: object
+    properties:
+      tasklist_id:
+        type: string
+        description: Google Tasks list ID.
+      title:
+        type: string
+        description: Task title.
+      notes:
+        type: string
+        description: Task notes.
+    required:
+    - tasklist_id
+    - title
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - https://www.googleapis.com/auth/tasks
+  pagination:
+    strategy: none
+  response:
+    fields:
+      id: id
+      title: title
+    max_chars: 8000
+- name: delete_task
+  description: Delete a task from a Google Tasks list.
+  mode: http
+  method: DELETE
+  path: /lists/{tasklist_id}/tasks/{task_id}
+  input_schema:
+    type: object
+    properties:
+      tasklist_id:
+        type: string
+        description: Google Tasks list ID.
+      task_id:
+        type: string
+        description: Task ID.
+    required:
+    - tasklist_id
+    - task_id
+  risk: high
+  requires_approval: true
+  required_scopes:
+  - https://www.googleapis.com/auth/tasks
+  pagination:
+    strategy: none
+  response:
+    max_chars: 4000

@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "name": "happy_list_board_cards",
+      "tool": "list_board_cards",
+      "args": {
+        "board_id": "brd_1"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.trello.com/1/boards/brd_1/cards",
+          "status_code": 200,
+          "json": [
+            {
+              "id": "c_1",
+              "name": "Sprint Planning",
+              "idList": "lst_1"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "contains": "Sprint Planning"
+      }
+    },
+    {
+      "name": "happy_create_card",
+      "tool": "create_card",
+      "args": {
+        "idList": "lst_1",
+        "name": "Review PR"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.trello.com/1/cards",
+          "status_code": 200,
+          "json": {
+            "id": "c_2",
+            "name": "Review PR"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Review PR"
+      }
+    },
+    {
+      "name": "happy_delete_card",
+      "tool": "delete_card",
+      "args": {
+        "card_id": "c_2"
+      },
+      "http_mocks": [
+        {
+          "method": "DELETE",
+          "url": "https://api.trello.com/1/cards/c_2",
+          "status_code": 200,
+          "json": {
+            "limits": {}
+          }
+        }
+      ],
+      "expect": {
+        "contains": "limits"
+      }
+    },
+    {
+      "name": "error_list_board_cards_429",
+      "tool": "list_board_cards",
+      "args": {
+        "board_id": "brd_429"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.trello.com/1/boards/brd_429/cards",
+          "status_code": 429,
+          "json": {
+            "message": "Rate limit exceeded"
+          }
+        }
+      ],
+      "expect": {
+        "error": "RateLimitedError"
+      }
+    }
+  ]
+}

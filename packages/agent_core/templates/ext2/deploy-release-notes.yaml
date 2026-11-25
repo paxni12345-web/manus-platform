@@ -1,0 +1,20 @@
+id: deploy-release-notes
+title: "Deploy Release Notes / สรุป Release Notes"
+description: "Generate user-facing and engineering release notes from recent commits and tickets."
+category: engineering
+mode: fast
+recommended_tools:
+  - connector_read
+  - file_read
+variables:
+  - key: version_tag
+    label: "Release Version / เวอร์ชัน"
+    type: string
+    required: true
+  - key: since_ref
+    label: "Previous Tag or Commit / แท็กก่อนหน้า"
+    type: string
+    required: true
+prompt: |
+  Generate release notes for {{version_tag}} covering changes since {{since_ref}}.
+  Group items into Features, Bug Fixes, Breaking Changes, and Security/Ops notes.

@@ -1,0 +1,16 @@
+id: meeting-to-actions
+title: "Meeting to Action Items / สรุปประชุมเป็น Action Items"
+description: "Extract decisions, owners, and due dates from meeting notes or Zoom transcripts."
+category: productivity
+mode: fast
+recommended_tools:
+  - file_read
+  - connector_read
+variables:
+  - key: transcript_source
+    label: "Transcript or Notes / บันทึกการประชุม"
+    type: string
+    required: true
+prompt: |
+  Extract key decisions, open questions, and a structured action-item table (Task, Owner, Due Date)
+  from {{transcript_source}}.

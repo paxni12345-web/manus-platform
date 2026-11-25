@@ -1,0 +1,23 @@
+template_id: employment_certificate
+version: '1.0'
+title_th: หนังสือรับรองการทำงาน
+category: hr
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- cert_no
+- issue_date
+- company_name
+- company_tax_id
+- employee_name
+- national_id
+- position
+- start_date
+- employment_status
+tax_id_fields:
+- company_tax_id
+national_id_fields:
+- national_id
+amount_fields: []
+disclaimer_required: true

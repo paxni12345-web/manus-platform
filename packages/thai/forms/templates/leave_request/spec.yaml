@@ -1,0 +1,22 @@
+template_id: leave_request
+version: '1.0'
+title_th: ใบลา
+category: hr
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- request_date
+- employee_name
+- employee_id
+- department
+- leave_type
+- start_date
+- end_date
+- leave_days
+- reason
+tax_id_fields: []
+national_id_fields: []
+amount_fields:
+- leave_days
+disclaimer_required: true

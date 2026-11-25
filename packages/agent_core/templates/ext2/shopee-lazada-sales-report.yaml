@@ -1,0 +1,17 @@
+id: shopee-lazada-sales-report
+title: "Shopee & Lazada Sales Report / รายงานยอดขาย Marketplace"
+description: "Consolidate Shopee and Lazada orders, fees, and top SKUs into one report."
+category: ecommerce
+mode: fast
+recommended_tools:
+  - connector_read
+  - file_write
+variables:
+  - key: date_range
+    label: "Date Range / ช่วงวันที่"
+    type: string
+    required: true
+    default: "last 30 days"
+prompt: |
+  Fetch read-only order data from Shopee and Lazada for {{date_range}}.
+  Summarize GMV, platform fees, net payout, return rate, and top 10 SKUs by revenue.

@@ -1,0 +1,19 @@
+id: line-oa-broadcast-plan
+title: "LINE OA Broadcast Plan / แผนบรอดแคสต์ LINE OA"
+description: "Draft segmented LINE OA broadcast messages and Flex cards (sending requires approval)."
+category: marketing
+mode: fast
+recommended_tools:
+  - file_write
+variables:
+  - key: promotion_goal
+    label: "Campaign Goal / เป้าหมายแคมเปญ"
+    type: string
+    required: true
+  - key: audience_segment
+    label: "Audience Segment / กลุ่มเป้าหมาย"
+    type: string
+    required: true
+prompt: |
+  Draft a LINE OA broadcast plan for "{{promotion_goal}}" targeting {{audience_segment}}.
+  Include 2 Thai message variants, Flex card copy, and optimal send window. Sending requires human approval.

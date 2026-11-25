@@ -1,0 +1,27 @@
+template_id: simple_loan_agreement
+version: '1.0'
+title_th: สัญญากู้ยืมเงินอย่างง่าย
+category: legal
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- agreement_no
+- contract_date
+- lender_name
+- lender_national_id
+- borrower_name
+- borrower_national_id
+- principal_thb
+- interest_rate_pct
+- repayment_months
+- due_date
+tax_id_fields: []
+national_id_fields:
+- lender_national_id
+- borrower_national_id
+amount_fields:
+- principal_thb
+- interest_rate_pct
+- repayment_months
+disclaimer_required: true

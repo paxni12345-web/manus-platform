@@ -1,0 +1,22 @@
+id: weekly-business-review
+title: "Weekly Business Review / สรุปทบทวนธุรกิจรายสัปดาห์"
+description: "Compile a weekly business review from connected analytics, CRM, and billing sources."
+category: operations
+mode: deep
+recommended_tools:
+  - connector_read
+  - file_write
+variables:
+  - key: period
+    label: "Review Period / ช่วงเวลา"
+    type: string
+    required: true
+    default: "last 7 days"
+  - key: focus_metrics
+    label: "Key Metrics / ตัวชี้วัดหลัก"
+    type: string
+    required: false
+    default: "revenue, pipeline, support_tickets"
+prompt: |
+  Compile a Weekly Business Review for {{period}} covering {{focus_metrics}}.
+  Highlight week-over-week trends, anomalies, and top 3 recommended actions.

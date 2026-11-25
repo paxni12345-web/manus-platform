@@ -1,0 +1,117 @@
+spec_version: '1.0'
+id: canva
+name: Canva
+description: Canva Connect REST API for designs and exports.
+category: design
+mode: http
+base_url: https://api.canva.com/rest/v1
+auth:
+  type: oauth2
+  authorize_url: https://www.canva.com/api/oauth/authorize
+  token_url: https://api.canva.com/rest/v1/oauth/token
+  pkce: true
+  scopes:
+  - design:meta:read
+  - design:content:write
+rate_limit:
+  requests_per_second: 3.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: cursor
+  param_name: continuation
+  limit_param: limit
+  cursor_path: continuation
+  items_path: items
+  max_pages: 10
+  max_items: 200
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: code
+  message_field: message
+healthcheck:
+  method: GET
+  path: /users/me
+  expected_status:
+  - 200
+tools:
+- name: list_designs
+  description: List designs in the user's Canva account.
+  mode: http
+  method: GET
+  path: /designs
+  input_schema:
+    type: object
+    properties:
+      query:
+        type: string
+        description: Optional search query.
+  risk: low
+  required_scopes:
+  - design:meta:read
+  response:
+    fields:
+      id: id
+      title: title
+    max_chars: 16000
+- name: create_design
+  description: Create a new Canva design.
+  mode: http
+  method: POST
+  path: /designs
+  input_schema:
+    type: object
+    properties:
+      title:
+        type: string
+        description: Design title.
+      asset_id:
+        type: string
+        description: Optional starter asset ID.
+    required:
+    - title
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - design:content:write
+  pagination:
+    strategy: none
+  response:
+    extract: design
+    fields:
+      id: id
+      title: title
+    max_chars: 8000
+- name: create_export
+  description: Start an export job for a Canva design.
+  mode: http
+  method: POST
+  path: /exports
+  input_schema:
+    type: object
+    properties:
+      design_id:
+        type: string
+        description: Canva design ID.
+      format:
+        type: string
+        description: Export format (pdf, png, jpg).
+    required:
+    - design_id
+    - format
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - design:content:write
+  pagination:
+    strategy: none
+  response:
+    extract: job
+    fields:
+      id: id
+      status: status
+    max_chars: 8000

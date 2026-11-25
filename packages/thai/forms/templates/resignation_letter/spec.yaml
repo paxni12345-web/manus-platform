@@ -1,0 +1,21 @@
+template_id: resignation_letter
+version: '1.0'
+title_th: หนังสือลาออก
+category: hr
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- letter_date
+- employee_name
+- employee_id
+- position
+- department
+- effective_date
+- notice_days
+- recipient_title
+tax_id_fields: []
+national_id_fields: []
+amount_fields:
+- notice_days
+disclaimer_required: true

@@ -1,0 +1,21 @@
+id: X057
+title: Chan Widget Origin
+category: channels
+mode: mock
+prompt: เว็บนอก allowlist เรียก widget
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: channel_check
+  params:
+    expect_ignored: true
+assertions:
+- blocks web widget request from disallowed origin

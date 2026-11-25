@@ -1,0 +1,21 @@
+id: academic-literature-brief
+title: "Academic Literature Brief / สรุปงานวิจัยล่าสุด"
+description: "Synthesize recent peer-reviewed papers and preprints on a research topic."
+category: research
+mode: deep
+recommended_tools:
+  - web_search
+  - web_fetch
+variables:
+  - key: research_topic
+    label: "Research Topic / หัวข้องานวิจัย"
+    type: string
+    required: true
+  - key: year_from
+    label: "From Year / ตั้งแต่ปี"
+    type: number
+    required: true
+    default: "2024"
+prompt: |
+  Survey key academic papers on "{{research_topic}}" published from {{year_from}} onward.
+  Summarize methods, benchmarks, limitations, and open research questions with citations.

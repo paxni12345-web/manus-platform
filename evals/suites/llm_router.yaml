@@ -1,0 +1,12 @@
+name: llm_router
+description: Ext2 LLM cascade, provider outage, policy, semantic cache, and budget (X104-X110)
+mode: mock
+min_pass_rate: 1.0
+tasks:
+  - X104
+  - X105
+  - X106
+  - X107
+  - X108
+  - X109
+  - X110

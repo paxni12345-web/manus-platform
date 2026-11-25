@@ -1,0 +1,21 @@
+id: customer-feedback-synthesis
+title: "Customer Feedback Synthesis / สังเคราะห์ฟีดแบ็กลูกค้า"
+description: "Cluster customer feedback by theme, sentiment, and product impact."
+category: product
+mode: deep
+recommended_tools:
+  - file_read
+  - file_write
+variables:
+  - key: feedback_source
+    label: "Feedback Source / แหล่งข้อมูลฟีดแบ็ก"
+    type: string
+    required: true
+  - key: output_language
+    label: "Report Language / ภาษาของรายงาน"
+    type: select
+    required: true
+    options: ["th", "en"]
+prompt: |
+  Analyze customer feedback from {{feedback_source}} and synthesize top themes,
+  sentiment distribution, and prioritized product actions in {{output_language}}.

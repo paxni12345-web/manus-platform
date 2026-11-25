@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "name": "happy_get_list_tasks",
+      "tool": "get_list_tasks",
+      "args": {
+        "list_id": "9001"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.clickup.com/api/v2/list/9001/task",
+          "status_code": 200,
+          "json": {
+            "tasks": [
+              {
+                "id": "cu_1",
+                "name": "Fix CI",
+                "status": {
+                  "status": "open"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Fix CI"
+      }
+    },
+    {
+      "name": "happy_create_task",
+      "tool": "create_task",
+      "args": {
+        "list_id": "9001",
+        "name": "Write docs"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.clickup.com/api/v2/list/9001/task",
+          "status_code": 200,
+          "json": {
+            "id": "cu_2",
+            "name": "Write docs"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Write docs"
+      }
+    },
+    {
+      "name": "happy_update_task",
+      "tool": "update_task",
+      "args": {
+        "task_id": "cu_2",
+        "status": "complete"
+      },
+      "http_mocks": [
+        {
+          "method": "PUT",
+          "url": "https://api.clickup.com/api/v2/task/cu_2",
+          "status_code": 200,
+          "json": {
+            "id": "cu_2",
+            "name": "Write docs"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "cu_2"
+      }
+    },
+    {
+      "name": "error_get_list_tasks_401",
+      "tool": "get_list_tasks",
+      "args": {
+        "list_id": "missing"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.clickup.com/api/v2/list/missing/task",
+          "status_code": 401,
+          "json": {
+            "err": "Token invalid",
+            "ECODE": "OAUTH_025"
+          }
+        }
+      ],
+      "expect": {
+        "error": "AuthRequiredError"
+      }
+    }
+  ]
+}

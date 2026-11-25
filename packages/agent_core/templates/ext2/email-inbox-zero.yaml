@@ -1,0 +1,16 @@
+id: email-inbox-zero
+title: "Email Inbox Zero / จัดการกล่องอีเมล (ร่างตอบ)"
+description: "Triage unread emails by priority and draft replies (sending requires human approval)."
+category: productivity
+mode: fast
+recommended_tools:
+  - connector_read
+variables:
+  - key: lookback_hours
+    label: "Lookback Window (Hours) / ย้อนหลัง (ชั่วโมง)"
+    type: number
+    required: true
+    default: "24"
+prompt: |
+  Triage emails received in the last {{lookback_hours}} hours into Urgent, Reply Needed, and FYI.
+  Draft concise replies for Reply Needed items. Do NOT send any email without human approval.

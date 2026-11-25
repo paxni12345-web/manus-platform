@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "name": "happy_list_charges",
+      "tool": "list_charges",
+      "args": {
+        "limit": 10
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.omise.co/charges",
+          "status_code": 200,
+          "json": {
+            "data": [
+              {
+                "id": "chrg_test_1",
+                "amount": 100000,
+                "currency": "THB",
+                "status": "successful"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "chrg_test_1"
+      }
+    },
+    {
+      "name": "happy_create_charge",
+      "tool": "create_charge",
+      "args": {
+        "amount": 50000,
+        "currency": "thb",
+        "card": "tokn_test_1"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.omise.co/charges",
+          "status_code": 200,
+          "json": {
+            "id": "chrg_test_2",
+            "status": "successful",
+            "amount": 50000
+          }
+        }
+      ],
+      "expect": {
+        "contains": "chrg_test_2"
+      }
+    },
+    {
+      "name": "happy_create_refund",
+      "tool": "create_refund",
+      "args": {
+        "charge_id": "chrg_test_1",
+        "amount": 50000
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.omise.co/charges/chrg_test_1/refunds",
+          "status_code": 200,
+          "json": {
+            "id": "rfnd_test_1",
+            "amount": 50000
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rfnd_test_1"
+      }
+    },
+    {
+      "name": "error_list_charges_401",
+      "tool": "list_charges",
+      "args": {},
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.omise.co/charges",
+          "status_code": 401,
+          "json": {
+            "code": "authentication_failure",
+            "message": "Invalid key"
+          }
+        }
+      ],
+      "expect": {
+        "error": "AuthRequiredError"
+      }
+    }
+  ]
+}

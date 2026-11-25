@@ -1,0 +1,22 @@
+template_id: project_proposal_th
+version: '1.0'
+title_th: เสนอโครงการ
+category: project
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- proposal_no
+- issue_date
+- project_title
+- proposer_name
+- proposer_org
+- objectives
+- budget_thb
+- duration_months
+tax_id_fields: []
+national_id_fields: []
+amount_fields:
+- budget_thb
+- duration_months
+disclaimer_required: true

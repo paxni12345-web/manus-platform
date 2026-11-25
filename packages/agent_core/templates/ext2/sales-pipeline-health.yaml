@@ -1,0 +1,21 @@
+id: sales-pipeline-health
+title: "Sales Pipeline Health / ตรวจสุขภาพ Pipeline ขาย"
+description: "Audit CRM deal stages, stalled opportunities, and forecast coverage."
+category: sales
+mode: deep
+recommended_tools:
+  - connector_read
+variables:
+  - key: crm_source
+    label: "CRM Source / ระบบ CRM"
+    type: select
+    required: true
+    options: ["salesforce", "hubspot"]
+  - key: stale_days
+    label: "Stale Threshold (Days) / จำนวนวันที่ไม่มีความเคลื่อนไหว"
+    type: number
+    required: true
+    default: "14"
+prompt: |
+  Inspect active deals in {{crm_source}} and flag opportunities unchanged for over {{stale_days}} days.
+  Summarize stage conversion rates, at-risk revenue, and next-step recommendations.

@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "name": "happy_get_order_list",
+      "tool": "get_order_list",
+      "args": {
+        "time_from": 1700000000,
+        "time_to": 1700086400
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://partner.shopeemobile.com/api/v2/order/get_order_list",
+          "status_code": 200,
+          "json": {
+            "response": {
+              "order_list": [
+                {
+                  "order_sn": "261123ABC",
+                  "order_status": "READY_TO_SHIP"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "261123ABC"
+      }
+    },
+    {
+      "name": "happy_update_stock",
+      "tool": "update_stock",
+      "args": {
+        "item_id": 55123,
+        "normal_stock": 25
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://partner.shopeemobile.com/api/v2/product/update_stock",
+          "status_code": 200,
+          "json": {
+            "error": "",
+            "message": "success"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "success"
+      }
+    },
+    {
+      "name": "error_get_order_list_401",
+      "tool": "get_order_list",
+      "args": {
+        "time_from": 1700000000,
+        "time_to": 1700086400
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://partner.shopeemobile.com/api/v2/order/get_order_list",
+          "status_code": 401,
+          "json": {
+            "error": "error_auth",
+            "message": "Invalid partner token"
+          }
+        }
+      ],
+      "expect": {
+        "error": "AuthRequiredError"
+      }
+    }
+  ]
+}

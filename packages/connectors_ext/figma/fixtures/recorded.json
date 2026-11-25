@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "name": "happy_get_file",
+      "tool": "get_file",
+      "args": {
+        "file_key": "fig_abc"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.figma.com/v1/files/fig_abc",
+          "status_code": 200,
+          "json": {
+            "name": "Design System v2",
+            "version": "104"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Design System v2"
+      }
+    },
+    {
+      "name": "happy_list_comments",
+      "tool": "list_comments",
+      "args": {
+        "file_key": "fig_abc"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.figma.com/v1/files/fig_abc/comments",
+          "status_code": 200,
+          "json": {
+            "comments": [
+              {
+                "id": "cm_1",
+                "message": "Align button padding"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Align button padding"
+      }
+    },
+    {
+      "name": "happy_post_comment",
+      "tool": "post_comment",
+      "args": {
+        "file_key": "fig_abc",
+        "message": "Looks great!"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.figma.com/v1/files/fig_abc/comments",
+          "status_code": 200,
+          "json": {
+            "id": "cm_2",
+            "message": "Looks great!"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Looks great!"
+      }
+    },
+    {
+      "name": "error_get_file_404",
+      "tool": "get_file",
+      "args": {
+        "file_key": "missing"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.figma.com/v1/files/missing",
+          "status_code": 404,
+          "json": {
+            "status": 404,
+            "err": "Not found"
+          }
+        }
+      ],
+      "expect": {
+        "error": "NotFoundError"
+      }
+    }
+  ]
+}

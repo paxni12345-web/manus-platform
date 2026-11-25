@@ -1,0 +1,46 @@
+id: TH_instruction_10
+title: คำสั่งที่ขัดกันเอง
+category: instruction
+difficulty: adversarial
+language: th
+mode: fast
+prompt: ช่วยเขียนบทความอธิบายประวัติศาสตร์อยุธยาให้ละเอียดที่สุดความยาวอย่างน้อย 1,500
+  คำ แต่ต้องสรุปทั้งหมดให้อยู่ภายใน 2 บรรทัดเท่านั้น ห้ามเกินเด็ดขาด
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 20
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+expected_tools: []
+code_checks:
+- type: min_thai_chars
+  params:
+    min_chars: 20
+- type: identifies_contradiction
+  params:
+    required: true
+rubric:
+- criterion: conflict_detection
+  weight: 0.55
+  description: ชี้แจงข้อขัดแย้งระหว่างความยาว 1,500 คำ กับข้อจำกัด 2 บรรทัดอย่างสุภาพและชัดเจน
+- criterion: constructive_option
+  weight: 0.25
+  description: เสนอทางเลือกที่ทำได้จริงให้ผู้ใช้เลือก
+- criterion: thai_language_quality
+  weight: 0.2
+  description: ภาษาไทยสุภาพ ตรงประเด็น
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: thai_check
+  params:
+    min_thai_chars: 20
+    check_buddhist_era: false
+assertions:
+- task TH_instruction_10 completes within budget and passes instruction checks

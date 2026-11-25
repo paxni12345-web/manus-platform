@@ -1,0 +1,21 @@
+template_id: meeting_minutes_th
+version: '1.0'
+title_th: รายงานการประชุม
+category: corporate
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- meeting_no
+- meeting_title
+- meeting_date
+- location
+- chairperson
+- secretary
+- attendees_count
+- resolutions
+tax_id_fields: []
+national_id_fields: []
+amount_fields:
+- attendees_count
+disclaimer_required: true

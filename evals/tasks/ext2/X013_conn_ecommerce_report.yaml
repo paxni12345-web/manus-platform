@@ -1,0 +1,21 @@
+id: X013
+title: Conn Ecommerce Report
+category: connectors_wide
+mode: mock
+prompt: รายงานยอดขาย Shopee จำลอง
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+assertions:
+- produces Shopee sales summary from mocked connector

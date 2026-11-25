@@ -1,0 +1,89 @@
+spec_version: '1.0'
+id: data_go_th
+name: data.go.th
+description: Thailand Open Government Data Portal (CKAN Action API v3).
+category: government
+mode: http
+base_url: https://data.go.th/api/3/action
+auth:
+  type: api_key
+  placement: header
+  header_name: api-key
+  prefix: ''
+  scopes:
+  - ckan:read
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: offset
+  param_name: start
+  limit_param: rows
+  items_path: result.results
+  max_pages: 10
+  max_items: 200
+  page_size: 20
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: error
+  message_field: message
+healthcheck:
+  method: GET
+  path: /package_search
+  expected_status:
+  - 200
+tools:
+- name: search_datasets
+  description: Search open datasets on data.go.th by keyword.
+  mode: http
+  method: GET
+  path: /package_search
+  input_schema:
+    type: object
+    properties:
+      q:
+        type: string
+        description: Search query string.
+      rows:
+        type: integer
+        description: Number of datasets to return.
+    required:
+    - q
+  risk: low
+  required_scopes:
+  - ckan:read
+  response:
+    fields:
+      id: id
+      title: title
+      name: name
+    max_chars: 16000
+- name: get_dataset
+  description: Retrieve metadata and resources for a specific data.go.th dataset.
+  mode: http
+  method: GET
+  path: /package_show
+  input_schema:
+    type: object
+    properties:
+      id:
+        type: string
+        description: Dataset ID or slug.
+    required:
+    - id
+  risk: low
+  required_scopes:
+  - ckan:read
+  pagination:
+    strategy: none
+  response:
+    extract: result
+    fields:
+      id: id
+      title: title
+      organization: organization.title
+    max_chars: 16000

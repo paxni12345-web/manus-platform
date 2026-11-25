@@ -1,0 +1,70 @@
+spec_version: '1.0'
+id: wikipedia
+name: Wikipedia
+description: Wikipedia REST v1 API for page summaries and media.
+category: knowledge
+mode: http
+base_url: https://en.wikipedia.org/api/rest_v1
+auth:
+  type: none
+rate_limit:
+  requests_per_second: 10.0
+  burst: 20
+  retry_after_header: Retry-After
+pagination:
+  strategy: none
+  max_pages: 1
+  max_items: 100
+  page_size: 20
+errors:
+  status_codes:
+    404: not_found
+    429: rate_limited
+  error_field: type
+  message_field: detail
+healthcheck:
+  method: GET
+  path: /page/summary/Main_Page
+  expected_status:
+  - 200
+tools:
+- name: get_page_summary
+  description: Get summary extract and metadata for a Wikipedia page.
+  mode: http
+  method: GET
+  path: /page/summary/{title}
+  input_schema:
+    type: object
+    properties:
+      title:
+        type: string
+        description: URL-encoded Wikipedia page title.
+    required:
+    - title
+  risk: low
+  response:
+    fields:
+      title: title
+      extract: extract
+      pageid: pageid
+    max_chars: 16000
+- name: get_page_media
+  description: List media items referenced on a Wikipedia page.
+  mode: http
+  method: GET
+  path: /page/media-list/{title}
+  input_schema:
+    type: object
+    properties:
+      title:
+        type: string
+        description: URL-encoded Wikipedia page title.
+    required:
+    - title
+  risk: low
+  response:
+    extract: items
+    fields:
+      title: title
+      type: type
+    max_chars: 16000

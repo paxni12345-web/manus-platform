@@ -1,0 +1,85 @@
+spec_version: '1.0'
+id: tmd_thailand
+name: TMD Thailand Weather
+description: Thai Meteorological Department (TMD) NWP API for weather forecasts.
+category: government
+mode: http
+base_url: https://data.tmd.go.th/nwpapi/v1
+auth:
+  type: bot_token
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - forecast:read
+rate_limit:
+  requests_per_second: 3.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: none
+  max_pages: 1
+  max_items: 100
+  page_size: 24
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: code
+  message_field: message
+healthcheck:
+  method: GET
+  path: /forecast/location/hourly/at
+  expected_status:
+  - 200
+  - 400
+tools:
+- name: get_hourly_forecast
+  description: Get hourly weather forecast for a latitude/longitude in Thailand.
+  mode: http
+  method: GET
+  path: /forecast/location/hourly/at
+  input_schema:
+    type: object
+    properties:
+      lat:
+        type: number
+        description: Latitude in decimal degrees.
+      lon:
+        type: number
+        description: Longitude in decimal degrees.
+    required:
+    - lat
+    - lon
+  risk: low
+  required_scopes:
+  - forecast:read
+  response:
+    extract: WeatherForecasts
+    fields:
+      location: location
+      forecasts: forecasts
+    max_chars: 16000
+- name: get_daily_forecast
+  description: Get daily weather forecast for a province in Thailand.
+  mode: http
+  method: GET
+  path: /forecast/location/daily/place
+  input_schema:
+    type: object
+    properties:
+      province:
+        type: string
+        description: Thai province name.
+    required:
+    - province
+  risk: low
+  required_scopes:
+  - forecast:read
+  response:
+    extract: WeatherForecasts
+    fields:
+      location: location
+      forecasts: forecasts
+    max_chars: 16000

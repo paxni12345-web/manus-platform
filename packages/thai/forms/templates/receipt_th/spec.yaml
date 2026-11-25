@@ -1,0 +1,22 @@
+template_id: receipt_th
+version: '1.0'
+title_th: ใบเสร็จรับเงิน
+category: tax_accounting
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- receipt_no
+- issue_date
+- receiver_name
+- receiver_tax_id
+- payer_name
+- payment_method
+- amount_thb
+- description
+tax_id_fields:
+- receiver_tax_id
+national_id_fields: []
+amount_fields:
+- amount_thb
+disclaimer_required: true

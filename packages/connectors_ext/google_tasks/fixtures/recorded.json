@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "name": "happy_list_tasks",
+      "tool": "list_tasks",
+      "args": {
+        "tasklist_id": "@default"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://tasks.googleapis.com/tasks/v1/lists/@default/tasks",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "gt_1",
+                "title": "Submit expense report",
+                "status": "needsAction"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Submit expense report"
+      }
+    },
+    {
+      "name": "happy_create_task",
+      "tool": "create_task",
+      "args": {
+        "tasklist_id": "@default",
+        "title": "Book flight"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://tasks.googleapis.com/tasks/v1/lists/@default/tasks",
+          "status_code": 200,
+          "json": {
+            "id": "gt_2",
+            "title": "Book flight"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Book flight"
+      }
+    },
+    {
+      "name": "happy_delete_task",
+      "tool": "delete_task",
+      "args": {
+        "tasklist_id": "@default",
+        "task_id": "gt_2"
+      },
+      "http_mocks": [
+        {
+          "method": "DELETE",
+          "url": "https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/gt_2",
+          "status_code": 200,
+          "json": {
+            "deleted": true
+          }
+        }
+      ],
+      "expect": {
+        "contains": "deleted"
+      }
+    },
+    {
+      "name": "error_list_tasks_404",
+      "tool": "list_tasks",
+      "args": {
+        "tasklist_id": "missing"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://tasks.googleapis.com/tasks/v1/lists/missing/tasks",
+          "status_code": 404,
+          "json": {
+            "error": {
+              "code": 404,
+              "message": "Not Found"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "error": "NotFoundError"
+      }
+    }
+  ]
+}

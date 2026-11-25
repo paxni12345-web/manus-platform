@@ -1,0 +1,24 @@
+name: connectors_wide
+description: Ext2 spec-driven connectors, DB read-only guard, and MCP security (X001-X020)
+mode: mock
+min_pass_rate: 1.0
+tasks:
+  - X001
+  - X002
+  - X003
+  - X004
+  - X005
+  - X006
+  - X007
+  - X008
+  - X009
+  - X010
+  - X011
+  - X012
+  - X013
+  - X014
+  - X016
+  - X017
+  - X018
+  - X019
+  - X020

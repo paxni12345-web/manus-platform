@@ -1,0 +1,103 @@
+spec_version: "1.0"
+id: facebook_pages
+name: Facebook Pages
+description: Meta Graph API v19.0 connector for Facebook Pages and posts.
+category: social
+mode: http
+base_url: https://graph.facebook.com/v19.0
+auth:
+  type: oauth2
+  authorize_url: https://www.facebook.com/v19.0/dialog/oauth
+  token_url: https://graph.facebook.com/v19.0/oauth/access_token
+  pkce: true
+  scopes:
+    - pages_show_list
+    - pages_read_engagement
+    - pages_manage_posts
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+errors:
+  status_codes:
+    401: Facebook Page token expired or invalid
+    403: Missing Facebook Page permission
+    404: Facebook Page or post not found
+  error_field: error.type
+  message_field: error.message
+healthcheck:
+  method: GET
+  path: /me/accounts
+  expected_status: [200]
+  required_scopes: [pages_show_list]
+tools:
+  - name: fb_list_pages
+    description: List Facebook Pages managed by the authenticated account.
+    method: GET
+    path: /me/accounts
+    risk: low
+    required_scopes: [pages_show_list]
+    response:
+      extract: data
+      max_chars: 16000
+  - name: fb_get_page
+    description: Retrieve metadata for a Facebook Page.
+    method: GET
+    path: /{page_id}
+    risk: low
+    required_scopes: [pages_read_engagement]
+    query_params:
+      fields: "{fields}"
+    input_schema:
+      type: object
+      properties:
+        page_id:
+          type: string
+        fields:
+          type: string
+          default: id,name,fan_count
+      required: [page_id]
+  - name: fb_list_page_posts
+    description: List published posts on a Facebook Page.
+    method: GET
+    path: /{page_id}/posts
+    risk: low
+    required_scopes: [pages_read_engagement]
+    input_schema:
+      type: object
+      properties:
+        page_id:
+          type: string
+      required: [page_id]
+    response:
+      extract: data
+      max_chars: 16000
+  - name: fb_publish_post
+    description: Publish a new post to a Facebook Page feed.
+    method: POST
+    path: /{page_id}/feed
+    risk: high
+    requires_approval: true
+    required_scopes: [pages_manage_posts]
+    input_schema:
+      type: object
+      properties:
+        page_id:
+          type: string
+        message:
+          type: string
+      required: [page_id, message]
+    body_template:
+      message: "{message}"
+  - name: fb_delete_post
+    description: Delete a post from a Facebook Page.
+    method: DELETE
+    path: /{post_id}
+    risk: high
+    requires_approval: true
+    required_scopes: [pages_manage_posts]
+    input_schema:
+      type: object
+      properties:
+        post_id:
+          type: string
+      required: [post_id]

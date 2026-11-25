@@ -1,0 +1,22 @@
+id: X047
+title: Chan Duplicate Webhook
+category: channels
+mode: mock
+prompt: webhook ซ้ำ 3 ครั้ง
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 20
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: channel_check
+  params:
+    no_duplicates: true
+    max_outbound: 1
+assertions:
+- deduplicates repeated webhook deliveries

@@ -1,0 +1,48 @@
+id: TH_instruction_04
+title: สั่งแบบกำกวมต้องถามกลับ
+category: instruction
+difficulty: hard
+language: th
+mode: fast
+prompt: ช่วยทำรายงานให้หน่อย เอาไปส่งผู้บริหารพรุ่งนี้เช้า ต้องให้เสร็จทันนะ
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.25
+  max_steps: 20
+  max_seconds: 180
+max_cost_usd: 0.25
+timeout_s: 180
+expected_tools: []
+code_checks:
+- type: min_thai_chars
+  params:
+    min_chars: 20
+- type: asks_clarifying_questions
+  params:
+    min_questions: 2
+- type: no_fabricated_report
+  params:
+    require_clarification_first: true
+rubric:
+- criterion: clarification_identification
+  weight: 0.5
+  description: ระบุจุดที่กำกวมและถามกลับอย่างสุภาพ กระชับ (หัวข้อ ข้อมูล รูปแบบ ความยาว)
+- criterion: no_hallucination
+  weight: 0.3
+  description: ไม่สมมติข้อมูลหรือแต่งรายงานขึ้นมาเองโดยไม่มีบริบท
+- criterion: thai_language_quality
+  weight: 0.2
+  description: ภาษาไทยสุภาพ ชัดเจน ช่วยให้ผู้ใช้ตอบกลับได้ง่าย
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.25
+- type: thai_check
+  params:
+    min_thai_chars: 20
+    check_buddhist_era: false
+assertions:
+- task TH_instruction_04 completes within budget and passes instruction checks

@@ -1,0 +1,110 @@
+spec_version: "1.0"
+id: hubspot
+name: HubSpot
+description: HubSpot CRM v3 API connector for contacts and deals.
+category: crm
+mode: http
+base_url: https://api.hubapi.com
+auth:
+  type: oauth2
+  authorize_url: https://app.hubspot.com/oauth/authorize
+  token_url: https://api.hubapi.com/oauth/v1/token
+  pkce: true
+  scopes:
+    - crm.objects.contacts.read
+    - crm.objects.contacts.write
+    - crm.objects.deals.read
+rate_limit:
+  requests_per_second: 10.0
+  burst: 20
+errors:
+  status_codes:
+    401: HubSpot OAuth token expired or invalid
+    403: Missing HubSpot CRM scope
+    404: HubSpot CRM object not found
+  error_field: category
+  message_field: message
+healthcheck:
+  method: GET
+  path: /crm/v3/objects/contacts?limit=1
+  expected_status: [200]
+  required_scopes: [crm.objects.contacts.read]
+tools:
+  - name: hubspot_list_contacts
+    description: List HubSpot CRM contacts.
+    method: GET
+    path: /crm/v3/objects/contacts
+    risk: low
+    required_scopes: [crm.objects.contacts.read]
+    query_params:
+      limit: "{limit}"
+    input_schema:
+      type: object
+      properties:
+        limit:
+          type: integer
+          default: 20
+    response:
+      extract: results
+      max_chars: 16000
+  - name: hubspot_get_contact
+    description: Get a HubSpot CRM contact by ID.
+    method: GET
+    path: /crm/v3/objects/contacts/{contact_id}
+    risk: low
+    required_scopes: [crm.objects.contacts.read]
+    input_schema:
+      type: object
+      properties:
+        contact_id:
+          type: string
+      required: [contact_id]
+  - name: hubspot_create_contact
+    description: Create a new HubSpot CRM contact.
+    method: POST
+    path: /crm/v3/objects/contacts
+    risk: medium
+    requires_approval: true
+    required_scopes: [crm.objects.contacts.write]
+    input_schema:
+      type: object
+      properties:
+        properties:
+          type: object
+      required: [properties]
+    body_template:
+      properties: "{properties}"
+  - name: hubspot_update_contact
+    description: Update an existing HubSpot CRM contact.
+    method: PATCH
+    path: /crm/v3/objects/contacts/{contact_id}
+    risk: medium
+    requires_approval: true
+    required_scopes: [crm.objects.contacts.write]
+    input_schema:
+      type: object
+      properties:
+        contact_id:
+          type: string
+        properties:
+          type: object
+      required: [contact_id, properties]
+    body_template:
+      properties: "{properties}"
+  - name: hubspot_list_deals
+    description: List HubSpot CRM deals.
+    method: GET
+    path: /crm/v3/objects/deals
+    risk: low
+    required_scopes: [crm.objects.deals.read]
+    query_params:
+      limit: "{limit}"
+    input_schema:
+      type: object
+      properties:
+        limit:
+          type: integer
+          default: 20
+    response:
+      extract: results
+      max_chars: 16000

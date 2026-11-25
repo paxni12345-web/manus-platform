@@ -15,7 +15,7 @@ layers =
     packages.docgen | packages.connectors | packages.memory | packages.sandbox | packages.llm | packages.channels
     packages.notifications
     packages.orgs | packages.platform | packages.scheduler
-    packages.security | packages.db | packages.observability
+    packages.security | packages.db | packages.observability | packages.thai
     packages.config
     packages.contracts
 
@@ -114,4 +114,19 @@ forbidden_modules =
     packages.llm
     packages.context
     packages.sandbox
+    apps
+
+[importlinter:contract:thai-pure-library]
+name = Thai NLP/forms/validators package stays a pure library isolated from db, docgen, tools, channels, connectors, agent_core, and apps
+type = forbidden
+source_modules =
+    packages.thai
+forbidden_modules =
+    packages.db
+    packages.docgen
+    packages.agent_core
+    packages.tools
+    packages.connectors
+    packages.connectors_ext
+    packages.channels
     apps

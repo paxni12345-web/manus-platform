@@ -1,0 +1,16 @@
+{
+  "quotation_no": "QT-2569-0018",
+  "issue_date": "2569-11-23",
+  "valid_until": "2569-12-23",
+  "vendor_name": "บริษัท เทคโนโลยีตัวอย่าง จำกัด",
+  "vendor_tax_id": "0105599000019",
+  "customer_name": "บริษัท ลูกค้าทดสอบ จำกัด",
+  "items": [
+    {
+      "description": "พัฒนาระบบเอกสาร",
+      "qty": 1,
+      "amount_thb": "25000.00"
+    }
+  ],
+  "total_thb": "25000.00"
+}

@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "name": "happy_get_page_summary",
+      "tool": "get_page_summary",
+      "args": {
+        "title": "Bangkok"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Bangkok",
+          "status_code": 200,
+          "json": {
+            "title": "Bangkok",
+            "extract": "Bangkok is the capital of Thailand.",
+            "pageid": 3691
+          }
+        }
+      ],
+      "expect": {
+        "contains": "capital of Thailand"
+      }
+    },
+    {
+      "name": "happy_get_page_media",
+      "tool": "get_page_media",
+      "args": {
+        "title": "Bangkok"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://en.wikipedia.org/api/rest_v1/page/media-list/Bangkok",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "title": "File:Bangkok_skyline.jpg",
+                "type": "image"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Bangkok_skyline.jpg"
+      }
+    },
+    {
+      "name": "error_get_page_summary_404",
+      "tool": "get_page_summary",
+      "args": {
+        "title": "Nonexistent_Page_XYZ"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Nonexistent_Page_XYZ",
+          "status_code": 404,
+          "json": {
+            "type": "https://mediawiki.org/wiki/HyperSwitch/errors/not_found",
+            "detail": "Page not found"
+          }
+        }
+      ],
+      "expect": {
+        "error": "NotFoundError"
+      }
+    }
+  ]
+}

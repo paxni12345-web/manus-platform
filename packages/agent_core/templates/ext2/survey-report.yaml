@@ -1,0 +1,16 @@
+id: survey-report
+title: "Survey Report / รายงานผลแบบสอบถาม"
+description: "Aggregate quantitative survey scores and summarize open-ended responses."
+category: research
+mode: fast
+recommended_tools:
+  - file_read
+  - file_write
+variables:
+  - key: survey_file
+    label: "Survey Data File / ไฟล์ผลสำรวจ"
+    type: string
+    required: true
+prompt: |
+  Analyze survey responses in {{survey_file}}. Report response count, NPS/CSAT breakdown,
+  segment comparisons, and top qualitative themes.

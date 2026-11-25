@@ -1,0 +1,22 @@
+template_id: quotation_th
+version: '1.0'
+title_th: ใบเสนอราคา
+category: commercial
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- quotation_no
+- issue_date
+- valid_until
+- vendor_name
+- vendor_tax_id
+- customer_name
+- items
+- total_thb
+tax_id_fields:
+- vendor_tax_id
+national_id_fields: []
+amount_fields:
+- total_thb
+disclaimer_required: true

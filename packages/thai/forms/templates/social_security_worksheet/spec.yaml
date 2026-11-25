@@ -1,0 +1,27 @@
+template_id: social_security_worksheet
+version: '1.0'
+title_th: ใบงานสรุปเงินสมทบประกันสังคม (ข้อมูลช่วยเตรียม)
+category: tax_worksheet
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- contribution_month
+- contribution_year
+- employer_name
+- employer_tax_id
+- insured_count
+- total_wages_thb
+- employer_contrib_thb
+- employee_contrib_thb
+- total_contrib_thb
+tax_id_fields:
+- employer_tax_id
+national_id_fields: []
+amount_fields:
+- insured_count
+- total_wages_thb
+- employer_contrib_thb
+- employee_contrib_thb
+- total_contrib_thb
+disclaimer_required: true

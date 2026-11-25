@@ -1,0 +1,99 @@
+spec_version: '1.0'
+id: two_c_two_p
+name: 2C2P
+description: 2C2P Payment Gateway v4.3 API for payment tokens, inquiry, and refunds.
+category: payments
+mode: http
+base_url: https://sandbox-pgw.2c2p.com/payment/4.3
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - payments:read
+  - payments:write
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: none
+  max_pages: 1
+  max_items: 100
+  page_size: 20
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: respCode
+  message_field: respDesc
+healthcheck:
+  method: POST
+  path: /paymentInquiry
+  expected_status:
+  - 200
+  - 400
+tools:
+- name: payment_inquiry
+  description: Query the status of a 2C2P payment transaction.
+  mode: http
+  method: POST
+  path: /paymentInquiry
+  input_schema:
+    type: object
+    properties:
+      merchantID:
+        type: string
+        description: 2C2P merchant ID.
+      invoiceNo:
+        type: string
+        description: Merchant invoice number.
+    required:
+    - merchantID
+    - invoiceNo
+  risk: high
+  requires_approval: true
+  required_scopes:
+  - payments:read
+  response:
+    fields:
+      invoiceNo: invoiceNo
+      respCode: respCode
+      respDesc: respDesc
+    max_chars: 8000
+- name: create_payment_token
+  description: Create a 2C2P payment token for checkout.
+  mode: http
+  method: POST
+  path: /paymentToken
+  input_schema:
+    type: object
+    properties:
+      merchantID:
+        type: string
+        description: 2C2P merchant ID.
+      invoiceNo:
+        type: string
+        description: Unique invoice number.
+      amount:
+        type: number
+        description: Transaction amount.
+      currencyCode:
+        type: string
+        description: 3-letter currency code (e.g. THB).
+    required:
+    - merchantID
+    - invoiceNo
+    - amount
+    - currencyCode
+  risk: high
+  requires_approval: true
+  required_scopes:
+  - payments:write
+  response:
+    fields:
+      paymentToken: paymentToken
+      webPaymentUrl: webPaymentUrl
+    max_chars: 8000

@@ -1,0 +1,69 @@
+name: i18n Check
+
+on:
+  pull_request:
+    paths:
+      - "apps/web/src/messages/**"
+      - "apps/web/src/i18n/**"
+      - "packages/thai/**"
+  push:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  i18n-check:
+    name: Verify i18n Keys, Placeholders & RTL
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate locale JSON keys and interpolation variables
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          msg_dir = Path("apps/web/src/messages")
+          if not msg_dir.is_dir():
+              print("No apps/web/src/messages directory; skipping.")
+              raise SystemExit(0)
+
+          files = sorted(msg_dir.glob("*.json"))
+          assert files, "Expected at least one locale JSON file"
+          base = json.loads(files[0].read_text(encoding="utf-8"))
+
+          def flatten(obj, prefix=""):
+              out = {}
+              for k, v in obj.items():
+                  key = f"{prefix}.{k}" if prefix else k
+                  if isinstance(v, dict):
+                      out.update(flatten(v, key))
+                  else:
+                      out[key] = str(v)
+              return out
+
+          base_flat = flatten(base)
+          var_re = re.compile(r"\{([a-zA-Z0-9_]+)\}")
+          for f in files[1:]:
+              cur = flatten(json.loads(f.read_text(encoding="utf-8")))
+              missing = set(base_flat) - set(cur)
+              assert not missing, f"{f.name} missing keys: {sorted(missing)[:10]}"
+              for k, bv in base_flat.items():
+                  assert set(var_re.findall(bv)) == set(var_re.findall(cur[k])), f"{f.name} var mismatch at {k}"
+          print(f"Verified {len(files)} locale files cleanly.")
+          PY

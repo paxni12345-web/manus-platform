@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "name": "happy_get_daily_exchange_rate",
+      "tool": "get_daily_exchange_rate",
+      "args": {
+        "start_period": "2026-11-20",
+        "end_period": "2026-11-23",
+        "currency": "USD"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://apigw1.bot.or.th/bot/public/Stat-ExchangeRate/v2/DAILY_AVG_EXG_RATE/",
+          "status_code": 200,
+          "json": {
+            "result": {
+              "data": {
+                "data_detail": [
+                  {
+                    "period": "2026-11-23",
+                    "currency_id": "USD",
+                    "mid_rate": "34.2500"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "34.2500"
+      }
+    },
+    {
+      "name": "happy_get_financial_holidays",
+      "tool": "get_financial_holidays",
+      "args": {
+        "year": "2026"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://apigw1.bot.or.th/bot/public/financial-institutions-holidays/",
+          "status_code": 200,
+          "json": {
+            "result": {
+              "data": [
+                {
+                  "Date": "2026-12-07",
+                  "HolidayDescription": "Substitution for H.M. King Bhumibol Adulyadej's Birthday"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "2026-12-07"
+      }
+    },
+    {
+      "name": "error_get_daily_exchange_rate_429",
+      "tool": "get_daily_exchange_rate",
+      "args": {
+        "start_period": "2026-11-20",
+        "end_period": "2026-11-23"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://apigw1.bot.or.th/bot/public/Stat-ExchangeRate/v2/DAILY_AVG_EXG_RATE/",
+          "status_code": 429,
+          "json": {
+            "httpCode": "429",
+            "moreInformation": "Quota exceeded"
+          }
+        }
+      ],
+      "expect": {
+        "error": "RateLimitedError"
+      }
+    }
+  ]
+}

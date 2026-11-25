@@ -1,0 +1,20 @@
+template_id: memo_internal
+version: '1.0'
+title_th: บันทึกข้อความ
+category: correspondence
+fonts:
+  docx: TH Sarabun New
+  pdf: THSarabunNew
+required_fields:
+- doc_no
+- issue_date
+- department
+- recipient
+- subject
+- body
+- sender_name
+- sender_position
+tax_id_fields: []
+national_id_fields: []
+amount_fields: []
+disclaimer_required: true

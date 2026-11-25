@@ -1,0 +1,20 @@
+id: campaign-performance
+title: "Campaign Performance / สรุปผลแคมเปญโฆษณา"
+description: "Evaluate ad and email campaign ROAS, CTR, and conversion funnels."
+category: marketing
+mode: fast
+recommended_tools:
+  - connector_read
+variables:
+  - key: campaign_name
+    label: "Campaign Name / ชื่อแคมเปญ"
+    type: string
+    required: true
+  - key: date_range
+    label: "Date Range / ช่วงวันที่"
+    type: string
+    required: true
+    default: "last 30 days"
+prompt: |
+  Evaluate performance for campaign "{{campaign_name}}" over {{date_range}}.
+  Report impressions, CTR, CPA, ROAS, and budget reallocation suggestions.

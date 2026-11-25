@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "name": "happy_get_orders",
+      "tool": "get_orders",
+      "args": {
+        "status": "pending"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.lazada.co.th/rest/orders/get",
+          "status_code": 200,
+          "json": {
+            "data": {
+              "orders": [
+                {
+                  "order_id": 900123,
+                  "price": "499.00"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "900123"
+      }
+    },
+    {
+      "name": "happy_update_product_price",
+      "tool": "update_product_price",
+      "args": {
+        "payload": "<Request><Product><Skus/></Product></Request>"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.lazada.co.th/rest/product/price_quantity/update",
+          "status_code": 200,
+          "json": {
+            "code": "0"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "0"
+      }
+    },
+    {
+      "name": "error_get_orders_429",
+      "tool": "get_orders",
+      "args": {},
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.lazada.co.th/rest/orders/get",
+          "status_code": 429,
+          "json": {
+            "code": "ApiCallLimit",
+            "message": "Call limit exceeded"
+          }
+        }
+      ],
+      "expect": {
+        "error": "RateLimitedError"
+      }
+    }
+  ]
+}

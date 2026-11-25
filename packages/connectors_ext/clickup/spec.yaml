@@ -1,0 +1,123 @@
+spec_version: '1.0'
+id: clickup
+name: ClickUp
+description: ClickUp API v2 for workspaces, lists, and tasks.
+category: productivity
+mode: http
+base_url: https://api.clickup.com/api/v2
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: ''
+  scopes:
+  - tasks:read
+  - tasks:write
+rate_limit:
+  requests_per_second: 3.0
+  burst: 10
+  retry_after_header: Retry-After
+pagination:
+  strategy: page
+  param_name: page
+  limit_param: limit
+  items_path: tasks
+  max_pages: 10
+  max_items: 200
+  page_size: 50
+errors:
+  status_codes:
+    401: auth_required
+    404: not_found
+    429: rate_limited
+  error_field: ECODE
+  message_field: err
+healthcheck:
+  method: GET
+  path: /user
+  expected_status:
+  - 200
+tools:
+- name: get_list_tasks
+  description: Get tasks inside a ClickUp list.
+  mode: http
+  method: GET
+  path: /list/{list_id}/task
+  input_schema:
+    type: object
+    properties:
+      list_id:
+        type: string
+        description: ClickUp list ID.
+    required:
+    - list_id
+  risk: low
+  required_scopes:
+  - tasks:read
+  response:
+    fields:
+      id: id
+      name: name
+      status: status.status
+    max_chars: 16000
+- name: create_task
+  description: Create a task in a ClickUp list.
+  mode: http
+  method: POST
+  path: /list/{list_id}/task
+  input_schema:
+    type: object
+    properties:
+      list_id:
+        type: string
+        description: ClickUp list ID.
+      name:
+        type: string
+        description: Task name.
+      description:
+        type: string
+        description: Task description.
+    required:
+    - list_id
+    - name
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - tasks:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      id: id
+      name: name
+    max_chars: 8000
+- name: update_task
+  description: Update an existing ClickUp task.
+  mode: http
+  method: PUT
+  path: /task/{task_id}
+  input_schema:
+    type: object
+    properties:
+      task_id:
+        type: string
+        description: ClickUp task ID.
+      name:
+        type: string
+        description: Updated task name.
+      status:
+        type: string
+        description: Updated status.
+    required:
+    - task_id
+  risk: medium
+  requires_approval: true
+  required_scopes:
+  - tasks:write
+  pagination:
+    strategy: none
+  response:
+    fields:
+      id: id
+      name: name
+    max_chars: 8000

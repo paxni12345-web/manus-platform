@@ -1,0 +1,20 @@
+id: expense-report-audit
+title: "Expense Report Audit / ตรวจรายงานค่าใช้จ่าย"
+description: "Audit expense claims against company policy, VAT receipts, and duplicate entries."
+category: finance
+mode: fast
+recommended_tools:
+  - file_read
+variables:
+  - key: expense_file
+    label: "Expense Report Path / ไฟล์รายงานค่าใช้จ่าย"
+    type: string
+    required: true
+  - key: policy_limit_thb
+    label: "Per-Item Limit (THB) / วงเงินต่อรายการ (บาท)"
+    type: number
+    required: true
+    default: "5000"
+prompt: |
+  Audit expense report {{expense_file}} against a {{policy_limit_thb}} THB per-item threshold.
+  Flag missing receipts, potential duplicates, and out-of-policy categories.

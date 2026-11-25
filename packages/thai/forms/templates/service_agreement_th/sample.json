@@ -1,0 +1,11 @@
+{
+  "agreement_no": "SVC-2569-011",
+  "effective_date": "2569-11-23",
+  "client_name": "บริษัท ลูกค้าทดสอบ จำกัด",
+  "client_tax_id": "0105599000027",
+  "provider_name": "บริษัท ตัวอย่างการค้า จำกัด",
+  "provider_tax_id": "0105599000019",
+  "scope_of_work": "บริการบำรุงรักษาระบบสารสนเทศรายเดือน",
+  "service_fee_thb": "60000.00",
+  "duration_months": 12
+}

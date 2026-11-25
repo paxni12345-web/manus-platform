@@ -1,0 +1,21 @@
+id: okr-quarterly-review
+title: "OKR Quarterly Review / ทบทวน OKR รายไตรมาส"
+description: "Score quarterly OKRs, summarize key wins/misses, and draft next-quarter proposals."
+category: operations
+mode: deep
+recommended_tools:
+  - file_read
+  - file_write
+variables:
+  - key: quarter
+    label: "Quarter / ไตรมาส"
+    type: string
+    required: true
+    default: "Q4"
+  - key: team_name
+    label: "Team Name / ชื่อทีม"
+    type: string
+    required: true
+prompt: |
+  Review {{quarter}} OKRs for {{team_name}}. Calculate attainment scores (0.0-1.0),
+  summarize blockers and learnings, and propose 3 draft objectives for next quarter.

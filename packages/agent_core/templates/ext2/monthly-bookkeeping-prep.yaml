@@ -1,0 +1,21 @@
+id: monthly-bookkeeping-prep
+title: "Monthly Bookkeeping Prep / เตรียมข้อมูลปิดบัญชีรายเดือน"
+description: "Reconcile invoices, receipts, and bank statements for monthly accounting close."
+category: finance
+mode: deep
+recommended_tools:
+  - connector_read
+  - file_write
+variables:
+  - key: accounting_month
+    label: "Accounting Month / เดือนบัญชี"
+    type: string
+    required: true
+  - key: accounting_system
+    label: "Accounting System / ระบบบัญชี"
+    type: select
+    required: true
+    options: ["flowaccount", "peak", "csv"]
+prompt: |
+  Prepare monthly bookkeeping reconciliation for {{accounting_month}} from {{accounting_system}} (read-only).
+  List unmatched transactions, missing tax invoices, and items requiring human accountant review.

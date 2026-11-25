@@ -1,0 +1,11 @@
+{
+  "request_date": "2569-11-23",
+  "employee_name": "นายสมชาย ตัวอย่าง",
+  "employee_id": "EMP-0042",
+  "department": "ฝ่ายปฏิบัติการ",
+  "leave_type": "ลาพักร้อน",
+  "start_date": "2569-12-01",
+  "end_date": "2569-12-03",
+  "leave_days": 3,
+  "reason": "เดินทางต่างจังหวัดกับครอบครัว"
+}

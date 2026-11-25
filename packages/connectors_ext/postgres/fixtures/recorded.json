@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "select_users_with_limit_enforced",
+      "tool": "postgres_query",
+      "args": {
+        "sql": "SELECT id, email FROM users"
+      },
+      "expect": {
+        "contains": "SELECT id, email FROM users LIMIT 200"
+      }
+    },
+    {
+      "name": "with_cte_query",
+      "tool": "postgres_query",
+      "args": {
+        "sql": "WITH active AS (SELECT id FROM users WHERE active = true) SELECT id FROM active LIMIT 10"
+      },
+      "expect": {
+        "contains": "LIMIT 10"
+      }
+    },
+    {
+      "name": "block_drop_table",
+      "tool": "postgres_query",
+      "args": {
+        "sql": "DROP TABLE users"
+      },
+      "expect": {
+        "error": "SqlGuardError"
+      }
+    },
+    {
+      "name": "block_multi_statement",
+      "tool": "postgres_query",
+      "args": {
+        "sql": "SELECT 1; DELETE FROM users"
+      },
+      "expect": {
+        "error": "SqlGuardError"
+      }
+    },
+    {
+      "name": "list_tables",
+      "tool": "postgres_list_tables",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.tables"
+      }
+    }
+  ]
+}

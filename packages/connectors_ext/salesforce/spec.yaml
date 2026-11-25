@@ -1,0 +1,114 @@
+spec_version: "1.0"
+id: salesforce
+name: Salesforce
+description: Salesforce CRM REST API connector for SOQL queries and SObject records.
+category: crm
+mode: http
+base_url: https://api.salesforce.com
+auth:
+  type: oauth2
+  authorize_url: https://login.salesforce.com/services/oauth2/authorize
+  token_url: https://login.salesforce.com/services/oauth2/token
+  pkce: true
+  scopes:
+    - api
+    - refresh_token
+rate_limit:
+  requests_per_second: 10.0
+  burst: 20
+errors:
+  status_codes:
+    401: Salesforce session expired or invalid
+    403: Insufficient Salesforce object permissions
+    404: Salesforce record not found
+  error_field: errorCode
+  message_field: message
+healthcheck:
+  method: GET
+  path: /services/data/v59.0/limits
+  expected_status: [200]
+  required_scopes: [api]
+tools:
+  - name: salesforce_query_records
+    description: Execute a read-only SOQL query against Salesforce records.
+    method: GET
+    path: /services/data/v59.0/query
+    risk: low
+    required_scopes: [api]
+    query_params:
+      q: "{soql}"
+    input_schema:
+      type: object
+      properties:
+        soql:
+          type: string
+          description: SOQL SELECT query string.
+      required: [soql]
+    response:
+      extract: records
+      max_chars: 16000
+  - name: salesforce_get_record
+    description: Retrieve a single Salesforce SObject record by ID.
+    method: GET
+    path: /services/data/v59.0/sobjects/{sobject}/{record_id}
+    risk: low
+    required_scopes: [api]
+    input_schema:
+      type: object
+      properties:
+        sobject:
+          type: string
+        record_id:
+          type: string
+      required: [sobject, record_id]
+  - name: salesforce_create_record
+    description: Create a new Salesforce SObject record.
+    method: POST
+    path: /services/data/v59.0/sobjects/{sobject}
+    risk: medium
+    requires_approval: true
+    required_scopes: [api, refresh_token]
+    input_schema:
+      type: object
+      properties:
+        sobject:
+          type: string
+        fields:
+          type: object
+      required: [sobject, fields]
+    body_template:
+      fields: "{fields}"
+  - name: salesforce_update_record
+    description: Update an existing Salesforce SObject record.
+    method: PATCH
+    path: /services/data/v59.0/sobjects/{sobject}/{record_id}
+    risk: medium
+    requires_approval: true
+    required_scopes: [api]
+    input_schema:
+      type: object
+      properties:
+        sobject:
+          type: string
+        record_id:
+          type: string
+        fields:
+          type: object
+      required: [sobject, record_id, fields]
+    body_template:
+      fields: "{fields}"
+  - name: salesforce_delete_record
+    description: Delete a Salesforce SObject record by ID.
+    method: DELETE
+    path: /services/data/v59.0/sobjects/{sobject}/{record_id}
+    risk: high
+    requires_approval: true
+    required_scopes: [api]
+    input_schema:
+      type: object
+      properties:
+        sobject:
+          type: string
+        record_id:
+          type: string
+      required: [sobject, record_id]

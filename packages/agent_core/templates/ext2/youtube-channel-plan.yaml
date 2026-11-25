@@ -1,0 +1,19 @@
+id: youtube-channel-plan
+title: "YouTube Channel Plan / แผนช่อง YouTube"
+description: "Plan video topics, hook scripts, thumbnail concepts, and upload cadence."
+category: marketing
+mode: fast
+recommended_tools:
+  - file_write
+variables:
+  - key: channel_niche
+    label: "Channel Niche / แนวทางช่อง"
+    type: string
+    required: true
+  - key: target_audience
+    label: "Target Audience / กลุ่มผู้ชม"
+    type: string
+    required: true
+prompt: |
+  Create a 10-video YouTube growth plan for a {{channel_niche}} channel targeting {{target_audience}}.
+  Include title ideas, 15-second hooks, thumbnail concepts, and retention structure.

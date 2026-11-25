@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "name": "happy_list_tasks",
+      "tool": "list_tasks",
+      "args": {
+        "project_gid": "proj_123"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://app.asana.com/api/1.0/projects/proj_123/tasks",
+          "status_code": 200,
+          "json": {
+            "data": [
+              {
+                "gid": "t_1",
+                "name": "Launch checklist",
+                "completed": false
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Launch checklist"
+      }
+    },
+    {
+      "name": "happy_create_task",
+      "tool": "create_task",
+      "args": {
+        "name": "Prepare Q4 deck",
+        "notes": "Draft slides"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://app.asana.com/api/1.0/tasks",
+          "status_code": 200,
+          "json": {
+            "data": {
+              "gid": "t_99",
+              "name": "Prepare Q4 deck"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Prepare Q4 deck"
+      }
+    },
+    {
+      "name": "happy_delete_task",
+      "tool": "delete_task",
+      "args": {
+        "task_gid": "t_99"
+      },
+      "http_mocks": [
+        {
+          "method": "DELETE",
+          "url": "https://app.asana.com/api/1.0/tasks/t_99",
+          "status_code": 200,
+          "json": {
+            "data": {}
+          }
+        }
+      ],
+      "expect": {
+        "contains": "data"
+      }
+    },
+    {
+      "name": "error_list_tasks_404",
+      "tool": "list_tasks",
+      "args": {
+        "project_gid": "proj_missing"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://app.asana.com/api/1.0/projects/proj_missing/tasks",
+          "status_code": 404,
+          "json": {
+            "errors": [
+              {
+                "message": "Not Found"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "error": "NotFoundError"
+      }
+    }
+  ]
+}

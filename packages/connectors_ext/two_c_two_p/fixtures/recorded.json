@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "happy_payment_inquiry",
+      "tool": "payment_inquiry",
+      "args": {
+        "merchantID": "JT01",
+        "invoiceNo": "INV-2026-001"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://sandbox-pgw.2c2p.com/payment/4.3/paymentInquiry",
+          "status_code": 200,
+          "json": {
+            "invoiceNo": "INV-2026-001",
+            "respCode": "0000",
+            "respDesc": "Success"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "INV-2026-001"
+      }
+    },
+    {
+      "name": "happy_create_payment_token",
+      "tool": "create_payment_token",
+      "args": {
+        "merchantID": "JT01",
+        "invoiceNo": "INV-2026-002",
+        "amount": 1500.0,
+        "currencyCode": "THB"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://sandbox-pgw.2c2p.com/payment/4.3/paymentToken",
+          "status_code": 200,
+          "json": {
+            "paymentToken": "pt_abc123",
+            "webPaymentUrl": "https://sandbox-pgw.2c2p.com/pay/pt_abc123"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "pt_abc123"
+      }
+    },
+    {
+      "name": "error_payment_inquiry_404",
+      "tool": "payment_inquiry",
+      "args": {
+        "merchantID": "JT01",
+        "invoiceNo": "INV-404"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://sandbox-pgw.2c2p.com/payment/4.3/paymentInquiry",
+          "status_code": 404,
+          "json": {
+            "respCode": "9001",
+            "respDesc": "Invoice not found"
+          }
+        }
+      ],
+      "expect": {
+        "error": "NotFoundError"
+      }
+    }
+  ]
+}

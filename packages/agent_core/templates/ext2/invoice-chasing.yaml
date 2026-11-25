@@ -1,0 +1,21 @@
+id: invoice-chasing
+title: "Invoice Chasing / ตามใบแจ้งหนี้ค้างชำระ (ร่างข้อความ)"
+description: "Identify overdue invoices and draft polite reminder messages (sending requires approval)."
+category: finance
+mode: fast
+recommended_tools:
+  - connector_read
+variables:
+  - key: overdue_days
+    label: "Minimum Overdue Days / เกินกำหนดขั้นต่ำ (วัน)"
+    type: number
+    required: true
+    default: "7"
+  - key: tone
+    label: "Reminder Tone / น้ำเสียงข้อความ"
+    type: select
+    required: true
+    options: ["polite", "firm"]
+prompt: |
+  List invoices overdue by at least {{overdue_days}} days (read-only) and draft {{tone}} follow-up
+  emails in Thai and English. Do NOT send any messages without explicit human approval.

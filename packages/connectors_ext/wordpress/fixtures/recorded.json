@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "name": "happy_list_posts",
+      "tool": "list_posts",
+      "args": {
+        "search": "release"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://public-api.wordpress.com/wp/v2/posts",
+          "status_code": 200,
+          "json": [
+            {
+              "id": 101,
+              "slug": "v2-release",
+              "status": "publish"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "contains": "v2-release"
+      }
+    },
+    {
+      "name": "happy_create_post",
+      "tool": "create_post",
+      "args": {
+        "title": "Hello World",
+        "content": "<p>Hi</p>",
+        "status": "draft"
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://public-api.wordpress.com/wp/v2/posts",
+          "status_code": 200,
+          "json": {
+            "id": 102,
+            "status": "draft"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "draft"
+      }
+    },
+    {
+      "name": "happy_delete_post",
+      "tool": "delete_post",
+      "args": {
+        "post_id": 102
+      },
+      "http_mocks": [
+        {
+          "method": "DELETE",
+          "url": "https://public-api.wordpress.com/wp/v2/posts/102",
+          "status_code": 200,
+          "json": {
+            "id": 102,
+            "deleted": true
+          }
+        }
+      ],
+      "expect": {
+        "contains": "deleted"
+      }
+    },
+    {
+      "name": "error_list_posts_401",
+      "tool": "list_posts",
+      "args": {},
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://public-api.wordpress.com/wp/v2/posts",
+          "status_code": 401,
+          "json": {
+            "code": "rest_forbidden",
+            "message": "Unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "AuthRequiredError"
+      }
+    }
+  ]
+}

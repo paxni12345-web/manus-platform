@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "name": "query_accounts",
+      "tool": "salesforce_query_records",
+      "args": {
+        "soql": "SELECT Id, Name FROM Account LIMIT 2"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.salesforce.com/services/data/v59.0/query",
+          "status_code": 200,
+          "json": {
+            "totalSize": 1,
+            "done": true,
+            "records": [
+              {
+                "Id": "001xx000003DGbYAAW",
+                "Name": "Acme Corp"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Acme Corp"
+      }
+    },
+    {
+      "name": "get_account_record",
+      "tool": "salesforce_get_record",
+      "args": {
+        "sobject": "Account",
+        "record_id": "001xx000003DGbYAAW"
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.salesforce.com/services/data/v59.0/sobjects/Account/001xx000003DGbYAAW",
+          "status_code": 200,
+          "json": {
+            "Id": "001xx000003DGbYAAW",
+            "Name": "Acme Corp",
+            "Industry": "Technology"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Technology"
+      }
+    },
+    {
+      "name": "create_account_record",
+      "tool": "salesforce_create_record",
+      "args": {
+        "sobject": "Account",
+        "fields": {
+          "Name": "Beta LLC"
+        }
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.salesforce.com/services/data/v59.0/sobjects/Account",
+          "status_code": 201,
+          "json": {
+            "id": "001xx000003DGbZAAW",
+            "success": true
+          }
+        }
+      ],
+      "expect": {
+        "contains": "001xx000003DGbZAAW"
+      }
+    }
+  ]
+}

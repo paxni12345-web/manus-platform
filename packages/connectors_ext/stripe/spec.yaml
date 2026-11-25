@@ -1,0 +1,122 @@
+spec_version: "1.0"
+id: stripe
+name: Stripe (Read-Only)
+description: Strictly read-only Stripe API v1 connector for inspecting customers, invoices, payouts, and events.
+category: finance
+mode: http
+base_url: https://api.stripe.com/v1
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+    - read_only
+rate_limit:
+  requests_per_second: 10.0
+  burst: 20
+errors:
+  status_codes:
+    401: Invalid Stripe restricted read-only key
+    403: Stripe key lacks read-only permission
+    404: Stripe object not found
+  error_field: error.type
+  message_field: error.message
+healthcheck:
+  method: GET
+  path: /customers?limit=1
+  expected_status: [200]
+  required_scopes: [read_only]
+tools:
+  - name: stripe_list_customers
+    description: List Stripe customers (read-only).
+    method: GET
+    path: /customers
+    risk: low
+    required_scopes: [read_only]
+    query_params:
+      limit: "{limit}"
+    input_schema:
+      type: object
+      properties:
+        limit:
+          type: integer
+          default: 20
+    response:
+      extract: data
+      max_chars: 16000
+  - name: stripe_get_customer
+    description: Retrieve a single Stripe customer by ID (read-only).
+    method: GET
+    path: /customers/{customer_id}
+    risk: low
+    required_scopes: [read_only]
+    input_schema:
+      type: object
+      properties:
+        customer_id:
+          type: string
+      required: [customer_id]
+  - name: stripe_list_invoices
+    description: List Stripe invoices (read-only).
+    method: GET
+    path: /invoices
+    risk: low
+    required_scopes: [read_only]
+    query_params:
+      limit: "{limit}"
+    input_schema:
+      type: object
+      properties:
+        limit:
+          type: integer
+          default: 20
+    response:
+      extract: data
+      max_chars: 16000
+  - name: stripe_get_invoice
+    description: Retrieve a single Stripe invoice by ID (read-only).
+    method: GET
+    path: /invoices/{invoice_id}
+    risk: low
+    required_scopes: [read_only]
+    input_schema:
+      type: object
+      properties:
+        invoice_id:
+          type: string
+      required: [invoice_id]
+  - name: stripe_list_payouts
+    description: List Stripe payouts (read-only).
+    method: GET
+    path: /payouts
+    risk: low
+    required_scopes: [read_only]
+    query_params:
+      limit: "{limit}"
+    input_schema:
+      type: object
+      properties:
+        limit:
+          type: integer
+          default: 20
+    response:
+      extract: data
+      max_chars: 16000
+  - name: stripe_list_events
+    description: List Stripe events (read-only).
+    method: GET
+    path: /events
+    risk: low
+    required_scopes: [read_only]
+    query_params:
+      limit: "{limit}"
+    input_schema:
+      type: object
+      properties:
+        limit:
+          type: integer
+          default: 20
+    response:
+      extract: data
+      max_chars: 16000

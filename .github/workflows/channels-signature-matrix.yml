@@ -1,0 +1,39 @@
+name: Channels Signature Matrix
+
+on:
+  pull_request:
+    paths:
+      - "packages/channels/**"
+      - "tests/security/test_channel_signature_matrix.py"
+      - "tests/security/test_channel_idor.py"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  signature-matrix:
+    name: Channel Signature & IDOR Security Matrix
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Python dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]" || uv pip install --python .venv/bin/python pytest pytest-asyncio cryptography pydantic
+
+      - name: Run channel signature & IDOR security tests
+        run: |
+          .venv/bin/pytest --import-mode=importlib \
+            tests/security/test_channel_signature_matrix.py \
+            tests/security/test_channel_idor.py

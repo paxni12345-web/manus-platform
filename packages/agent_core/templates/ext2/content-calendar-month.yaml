@@ -1,0 +1,20 @@
+id: content-calendar-month
+title: "Monthly Content Calendar / ปฏิทินคอนเทนต์รายเดือน"
+description: "Plan a 4-week multi-channel content calendar with topics and CTAs."
+category: marketing
+mode: fast
+recommended_tools:
+  - file_write
+variables:
+  - key: brand_topic
+    label: "Brand & Topic / แบรนด์และหัวข้อหลัก"
+    type: string
+    required: true
+  - key: channels
+    label: "Channels / ช่องทางเผยแพร่"
+    type: string
+    required: true
+    default: "LINE OA, Facebook, Blog"
+prompt: |
+  Create a 4-week content calendar for {{brand_topic}} across {{channels}}.
+  Include post dates, content pillar, headline, format, and call-to-action.

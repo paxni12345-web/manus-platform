@@ -10,11 +10,15 @@ from packages.db.models.api_key import ApiKeyModel
 from packages.db.models.approval import ApprovalModel
 from packages.db.models.audit_log import AuditLogModel
 from packages.db.models.browser_profile import BrowserProfileModel
+from packages.db.models.channel_config import ChannelConfigModel
+from packages.db.models.channel_message_log import ChannelMessageLogModel
 from packages.db.models.checkpoint import CheckpointModel
 from packages.db.models.connector_account import ConnectorAccountModel
 from packages.db.models.connector_token import ConnectorTokenModel
+from packages.db.models.cost_estimate import CostEstimateModel
 from packages.db.models.document import DocumentModel
 from packages.db.models.event import EventModel
+from packages.db.models.external_identity import ExternalIdentityModel
 from packages.db.models.feature_flag import FeatureFlagModel
 from packages.db.models.feedback import FeedbackModel
 from packages.db.models.file import FileModel
@@ -29,6 +33,7 @@ from packages.db.models.notification import NotificationModel
 from packages.db.models.notification_pref import NotificationPrefModel
 from packages.db.models.org_policy import OrgPolicyModel
 from packages.db.models.organization import OrganizationModel
+from packages.db.models.policy_doc import CanaryEventModel, OrgPolicyDocModel
 from packages.db.models.retention_job import RetentionJobModel
 from packages.db.models.sandbox import SandboxModel
 from packages.db.models.schedule import ScheduleModel
@@ -42,6 +47,7 @@ from packages.db.models.task_template import TaskTemplateModel
 from packages.db.models.trigger import TriggerModel
 from packages.db.models.usage_ledger import UsageLedgerModel
 from packages.db.models.user import UserModel
+from packages.db.models.verification_run import VerificationRunModel
 from packages.db.models.webhook_delivery import WebhookDeliveryModel
 from packages.db.models.webhook_endpoint import WebhookEndpointModel
 
@@ -51,11 +57,16 @@ __all__ = [
     "AuditLogModel",
     "Base",
     "BrowserProfileModel",
+    "CanaryEventModel",
+    "ChannelConfigModel",
+    "ChannelMessageLogModel",
     "CheckpointModel",
     "ConnectorAccountModel",
     "ConnectorTokenModel",
+    "CostEstimateModel",
     "DocumentModel",
     "EventModel",
+    "ExternalIdentityModel",
     "FeatureFlagModel",
     "FeedbackModel",
     "FileModel",
@@ -68,6 +79,7 @@ __all__ = [
     "MessageModel",
     "NotificationModel",
     "NotificationPrefModel",
+    "OrgPolicyDocModel",
     "OrgPolicyModel",
     "OrganizationModel",
     "PlanModel",
@@ -84,6 +96,7 @@ __all__ = [
     "TriggerModel",
     "UsageLedgerModel",
     "UserModel",
+    "VerificationRunModel",
     "WebhookDeliveryModel",
     "WebhookEndpointModel",
 ]

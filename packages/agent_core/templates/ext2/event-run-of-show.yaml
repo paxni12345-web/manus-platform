@@ -1,0 +1,19 @@
+id: event-run-of-show
+title: "Event Run of Show / กำหนดการงานอีเวนต์"
+description: "Create a minute-by-minute event run-of-show schedule with AV and owner cues."
+category: operations
+mode: fast
+recommended_tools:
+  - file_write
+variables:
+  - key: event_name
+    label: "Event Name / ชื่องาน"
+    type: string
+    required: true
+  - key: event_date
+    label: "Event Date / วันที่จัดงาน"
+    type: string
+    required: true
+prompt: |
+  Build a detailed Run of Show for "{{event_name}}" on {{event_date}}.
+  Include time slots, segment owner, AV/lighting cues, and contingency buffers.

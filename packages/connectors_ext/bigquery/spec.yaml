@@ -1,0 +1,84 @@
+spec_version: "1.0"
+id: bigquery
+name: Google BigQuery
+description: Google BigQuery REST v2 API connector with read-only SQL guardrails.
+category: database
+mode: http
+base_url: https://bigquery.googleapis.com/bigquery/v2
+auth:
+  type: oauth2
+  authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+  token_url: https://oauth2.googleapis.com/token
+  pkce: true
+  scopes:
+    - https://www.googleapis.com/auth/bigquery.readonly
+rate_limit:
+  requests_per_second: 10.0
+  burst: 20
+errors:
+  status_codes:
+    401: BigQuery OAuth token expired or invalid
+    403: Insufficient BigQuery dataset permissions
+    404: BigQuery project, dataset, or table not found
+  error_field: error.status
+  message_field: error.message
+healthcheck:
+  method: GET
+  path: /projects
+  expected_status: [200]
+  required_scopes: [https://www.googleapis.com/auth/bigquery.readonly]
+tools:
+  - name: bigquery_list_datasets
+    description: List BigQuery datasets in a GCP project.
+    method: GET
+    path: /projects/{project_id}/datasets
+    risk: low
+    required_scopes: [https://www.googleapis.com/auth/bigquery.readonly]
+    input_schema:
+      type: object
+      properties:
+        project_id:
+          type: string
+      required: [project_id]
+    response:
+      extract: datasets
+      max_chars: 16000
+  - name: bigquery_list_tables
+    description: List tables in a BigQuery dataset.
+    method: GET
+    path: /projects/{project_id}/datasets/{dataset_id}/tables
+    risk: low
+    required_scopes: [https://www.googleapis.com/auth/bigquery.readonly]
+    input_schema:
+      type: object
+      properties:
+        project_id:
+          type: string
+        dataset_id:
+          type: string
+      required: [project_id, dataset_id]
+    response:
+      extract: tables
+      max_chars: 16000
+  - name: bigquery_run_query
+    description: Execute a guarded read-only SELECT/WITH SQL query against BigQuery.
+    method: POST
+    path: /projects/{project_id}/queries
+    risk: medium
+    requires_approval: true
+    required_scopes: [https://www.googleapis.com/auth/bigquery.readonly]
+    input_schema:
+      type: object
+      properties:
+        project_id:
+          type: string
+        query:
+          type: string
+          description: Read-only SELECT or WITH SQL query.
+        useLegacySql:
+          type: boolean
+          default: false
+      required: [project_id, query]
+    body_template:
+      query: "{query}"
+      useLegacySql: "{useLegacySql}"

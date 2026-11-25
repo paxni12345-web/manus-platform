@@ -1,0 +1,14 @@
+{
+  "claim_no": "EXP-2569-077",
+  "claim_date": "2569-11-23",
+  "claimant_name": "นางสาวสมหญิง ตัวอย่าง",
+  "department": "ฝ่ายขาย",
+  "expense_items": [
+    {
+      "description": "ค่าเดินทางพบลูกค้า",
+      "amount_thb": "1250.00"
+    }
+  ],
+  "total_claim_thb": "1250.00",
+  "approver_name": "นายสมชาย ตัวอย่าง"
+}

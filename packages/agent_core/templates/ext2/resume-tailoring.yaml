@@ -1,0 +1,19 @@
+id: resume-tailoring
+title: "Resume Tailoring / ปรับเรซูเม่ตามประกาศงาน"
+description: "Tailor resume bullet points and keywords to match a target job description."
+category: career
+mode: fast
+recommended_tools:
+  - file_read
+variables:
+  - key: resume_path
+    label: "Resume File / ไฟล์เรซูเม่"
+    type: string
+    required: true
+  - key: job_description
+    label: "Job Description / รายละเอียดงาน"
+    type: string
+    required: true
+prompt: |
+  Compare {{resume_path}} against this job description: {{job_description}}.
+  Suggest ATS-friendly keyword alignment and rewritten impact bullets without fabricating experience.

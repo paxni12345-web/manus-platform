@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "name": "happy_list_contacts",
+      "tool": "list_contacts",
+      "args": {
+        "page": 1
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.peakaccount.com/api/v1/contacts",
+          "status_code": 200,
+          "json": {
+            "data": [
+              {
+                "id": "pk_c1",
+                "name": "Siam Tech Co., Ltd.",
+                "taxId": "0105559001234"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "Siam Tech"
+      }
+    },
+    {
+      "name": "happy_create_invoice",
+      "tool": "create_invoice",
+      "args": {
+        "contactId": "pk_c1",
+        "issuedDate": "2026-11-23",
+        "totalAmount": 10700.0
+      },
+      "http_mocks": [
+        {
+          "method": "POST",
+          "url": "https://api.peakaccount.com/api/v1/invoices",
+          "status_code": 200,
+          "json": {
+            "id": "inv_101",
+            "code": "IV2026110001"
+          }
+        }
+      ],
+      "expect": {
+        "contains": "IV2026110001"
+      }
+    },
+    {
+      "name": "error_list_contacts_401",
+      "tool": "list_contacts",
+      "args": {},
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.peakaccount.com/api/v1/contacts",
+          "status_code": 401,
+          "json": {
+            "resCode": "401",
+            "resDesc": "Unauthorized client token"
+          }
+        }
+      ],
+      "expect": {
+        "error": "AuthRequiredError"
+      }
+    }
+  ]
+}

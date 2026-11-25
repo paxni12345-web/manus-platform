@@ -1,0 +1,20 @@
+id: study-plan-exam
+title: "Exam Study Plan / แผนอ่านสอบ"
+description: "Generate a spaced-repetition study schedule leading up to an exam date."
+category: education
+mode: fast
+recommended_tools:
+  - file_write
+variables:
+  - key: exam_subject
+    label: "Exam Subject / วิชาที่สอบ"
+    type: string
+    required: true
+  - key: weeks_left
+    label: "Weeks Until Exam / จำนวนสัปดาห์ก่อนสอบ"
+    type: number
+    required: true
+    default: "4"
+prompt: |
+  Design a {{weeks_left}}-week study plan for {{exam_subject}} using active recall and mock tests.
+  Include weekly milestones, daily time blocks, and review checkpoints.
