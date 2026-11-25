@@ -32,8 +32,8 @@ def test_telegram_bot_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "telegram_bot_list_messages" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["telegram_bot_send_messages"].requires_approval is True
     assert tools["telegram_bot_send_messages"].is_read_only is False
 

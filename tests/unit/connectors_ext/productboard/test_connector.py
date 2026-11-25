@@ -32,8 +32,8 @@ def test_productboard_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "productboard_list_features" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["productboard_create_features"].requires_approval is True
     assert tools["productboard_create_features"].is_read_only is False
     assert spec_tools["productboard_update_features"].requires_approval is True

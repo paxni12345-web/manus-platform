@@ -32,8 +32,8 @@ def test_lemlist_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "lemlist_list_campaigns" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["lemlist_create_campaigns"].requires_approval is True
     assert tools["lemlist_create_campaigns"].is_read_only is False
     assert spec_tools["lemlist_update_campaigns"].requires_approval is True

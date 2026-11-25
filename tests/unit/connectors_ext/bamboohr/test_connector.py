@@ -32,8 +32,8 @@ def test_bamboohr_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "bamboohr_list_employees" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["bamboohr_create_employees"].requires_approval is True
     assert tools["bamboohr_create_employees"].is_read_only is False
     assert spec_tools["bamboohr_update_employees"].requires_approval is True

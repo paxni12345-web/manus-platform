@@ -32,8 +32,8 @@ def test_close_crm_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "close_crm_list_leads" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["close_crm_create_leads"].requires_approval is True
     assert tools["close_crm_create_leads"].is_read_only is False
     assert spec_tools["close_crm_update_leads"].requires_approval is True

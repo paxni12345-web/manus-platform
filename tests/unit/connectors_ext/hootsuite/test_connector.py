@@ -32,8 +32,8 @@ def test_hootsuite_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "hootsuite_list_messages" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["hootsuite_create_messages"].requires_approval is True
     assert tools["hootsuite_create_messages"].is_read_only is False
     assert spec_tools["hootsuite_update_messages"].requires_approval is True

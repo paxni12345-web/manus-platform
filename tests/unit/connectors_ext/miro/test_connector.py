@@ -32,8 +32,8 @@ def test_miro_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "miro_list_boards" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["miro_create_boards"].requires_approval is True
     assert tools["miro_create_boards"].is_read_only is False
     assert spec_tools["miro_update_boards"].requires_approval is True

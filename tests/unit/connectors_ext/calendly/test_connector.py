@@ -32,8 +32,8 @@ def test_calendly_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "calendly_list_event_types" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["calendly_create_event_types"].requires_approval is True
     assert tools["calendly_create_event_types"].is_read_only is False
     assert spec_tools["calendly_update_event_types"].requires_approval is True

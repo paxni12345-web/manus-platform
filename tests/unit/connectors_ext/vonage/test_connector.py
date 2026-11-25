@@ -32,8 +32,8 @@ def test_vonage_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "vonage_list_sms" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["vonage_send_sms"].requires_approval is True
     assert tools["vonage_send_sms"].is_read_only is False
 

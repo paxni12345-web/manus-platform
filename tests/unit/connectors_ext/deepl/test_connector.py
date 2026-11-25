@@ -32,8 +32,8 @@ def test_deepl_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "deepl_list_translations" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["deepl_create_translations"].requires_approval is True
     assert tools["deepl_create_translations"].is_read_only is False
     assert spec_tools["deepl_update_translations"].requires_approval is True

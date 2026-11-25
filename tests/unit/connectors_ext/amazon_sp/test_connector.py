@@ -32,8 +32,8 @@ def test_amazon_sp_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "amazon_sp_list_orders" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["amazon_sp_create_orders"].requires_approval is True
     assert tools["amazon_sp_create_orders"].is_read_only is False
     assert spec_tools["amazon_sp_update_orders"].requires_approval is True

@@ -32,8 +32,8 @@ def test_ebay_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "ebay_list_listings" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["ebay_create_listings"].requires_approval is True
     assert tools["ebay_create_listings"].is_read_only is False
     assert spec_tools["ebay_update_listings"].requires_approval is True

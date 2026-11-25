@@ -32,8 +32,8 @@ def test_intercom_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "intercom_list_conversations" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["intercom_create_conversations"].requires_approval is True
     assert tools["intercom_create_conversations"].is_read_only is False
     assert spec_tools["intercom_update_conversations"].requires_approval is True

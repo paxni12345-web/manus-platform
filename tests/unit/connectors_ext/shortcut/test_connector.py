@@ -32,8 +32,8 @@ def test_shortcut_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "shortcut_list_stories" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["shortcut_create_stories"].requires_approval is True
     assert tools["shortcut_create_stories"].is_read_only is False
     assert spec_tools["shortcut_update_stories"].requires_approval is True

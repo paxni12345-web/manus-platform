@@ -32,8 +32,8 @@ def test_youtrack_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "youtrack_list_issues" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["youtrack_create_issues"].requires_approval is True
     assert tools["youtrack_create_issues"].is_read_only is False
     assert spec_tools["youtrack_update_issues"].requires_approval is True

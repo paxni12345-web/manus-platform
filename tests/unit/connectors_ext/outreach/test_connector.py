@@ -32,8 +32,8 @@ def test_outreach_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "outreach_list_prospects" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["outreach_create_prospects"].requires_approval is True
     assert tools["outreach_create_prospects"].is_read_only is False
     assert spec_tools["outreach_update_prospects"].requires_approval is True

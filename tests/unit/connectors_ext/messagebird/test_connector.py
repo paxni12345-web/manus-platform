@@ -32,8 +32,8 @@ def test_messagebird_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "messagebird_list_messages" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["messagebird_send_messages"].requires_approval is True
     assert tools["messagebird_send_messages"].is_read_only is False
 

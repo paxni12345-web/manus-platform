@@ -32,8 +32,8 @@ def test_mailgun_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "mailgun_list_domains" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["mailgun_send_domains"].requires_approval is True
     assert tools["mailgun_send_domains"].is_read_only is False
 

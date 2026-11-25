@@ -32,8 +32,8 @@ def test_google_translate_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "google_translate_list_translations" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["google_translate_create_translations"].requires_approval is True
     assert tools["google_translate_create_translations"].is_read_only is False
     assert spec_tools["google_translate_update_translations"].requires_approval is True

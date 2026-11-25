@@ -32,7 +32,6 @@ def test_google_photos_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "google_photos_list_albums" in tools
     assert all(t.is_read_only for t in tools.values())
 

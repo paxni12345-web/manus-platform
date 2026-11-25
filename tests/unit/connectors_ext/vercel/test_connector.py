@@ -32,8 +32,8 @@ def test_vercel_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "vercel_list_projects" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["vercel_create_projects"].requires_approval is True
     assert tools["vercel_create_projects"].is_read_only is False
     assert spec_tools["vercel_update_projects"].requires_approval is True

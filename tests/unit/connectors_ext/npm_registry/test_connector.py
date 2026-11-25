@@ -32,7 +32,6 @@ def test_npm_registry_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "npm_registry_list_packages" in tools
     assert all(t.is_read_only for t in tools.values())
 

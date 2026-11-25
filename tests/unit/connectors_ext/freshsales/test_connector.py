@@ -32,8 +32,8 @@ def test_freshsales_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "freshsales_list_contacts" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["freshsales_create_contacts"].requires_approval is True
     assert tools["freshsales_create_contacts"].is_read_only is False
     assert spec_tools["freshsales_update_contacts"].requires_approval is True

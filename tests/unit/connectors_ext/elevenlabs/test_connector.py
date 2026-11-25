@@ -32,8 +32,8 @@ def test_elevenlabs_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "elevenlabs_list_voices" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["elevenlabs_create_voices"].requires_approval is True
     assert tools["elevenlabs_create_voices"].is_read_only is False
     assert spec_tools["elevenlabs_update_voices"].requires_approval is True

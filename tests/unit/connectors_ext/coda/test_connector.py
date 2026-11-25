@@ -32,8 +32,8 @@ def test_coda_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "coda_list_docs" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["coda_create_docs"].requires_approval is True
     assert tools["coda_create_docs"].is_read_only is False
     assert spec_tools["coda_update_docs"].requires_approval is True

@@ -32,8 +32,8 @@ def test_microsoft_teams_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "microsoft_teams_list_teams" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["microsoft_teams_create_teams"].requires_approval is True
     assert tools["microsoft_teams_create_teams"].is_read_only is False
     assert spec_tools["microsoft_teams_update_teams"].requires_approval is True

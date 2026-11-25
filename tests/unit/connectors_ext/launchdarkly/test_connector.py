@@ -32,8 +32,8 @@ def test_launchdarkly_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "launchdarkly_list_flags" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["launchdarkly_create_flags"].requires_approval is True
     assert tools["launchdarkly_create_flags"].is_read_only is False
     assert spec_tools["launchdarkly_update_flags"].requires_approval is True

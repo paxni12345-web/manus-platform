@@ -32,8 +32,8 @@ def test_heroku_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "heroku_list_apps" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["heroku_create_apps"].requires_approval is True
     assert tools["heroku_create_apps"].is_read_only is False
     assert spec_tools["heroku_update_apps"].requires_approval is True

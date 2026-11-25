@@ -32,8 +32,8 @@ def test_apollo_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "apollo_list_people" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["apollo_create_people"].requires_approval is True
     assert tools["apollo_create_people"].is_read_only is False
     assert spec_tools["apollo_update_people"].requires_approval is True

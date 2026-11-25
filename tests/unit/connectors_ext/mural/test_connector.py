@@ -32,8 +32,8 @@ def test_mural_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "mural_list_murals" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["mural_create_murals"].requires_approval is True
     assert tools["mural_create_murals"].is_read_only is False
     assert spec_tools["mural_update_murals"].requires_approval is True

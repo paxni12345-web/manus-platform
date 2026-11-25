@@ -32,8 +32,8 @@ def test_wise_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "wise_list_balances" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["wise_create_balances"].requires_approval is True
     assert tools["wise_create_balances"].is_read_only is False
     assert spec_tools["wise_update_balances"].requires_approval is True

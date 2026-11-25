@@ -32,8 +32,8 @@ def test_bitbucket_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "bitbucket_list_repositories" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["bitbucket_create_repositories"].requires_approval is True
     assert tools["bitbucket_create_repositories"].is_read_only is False
     assert spec_tools["bitbucket_update_repositories"].requires_approval is True

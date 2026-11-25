@@ -32,8 +32,8 @@ def test_docusign_spec_lint_and_approval_policy() -> None:
 
     connector = SpecConnector(spec)
     tools = {t.name: t for t in connector.tools(_ACCOUNT)}
-    spec_tools = {t.name: t for t in spec.tools}
     assert "docusign_list_envelopes" in tools
+    spec_tools = {t.name: t for t in spec.tools}
     assert spec_tools["docusign_create_envelopes"].requires_approval is True
     assert tools["docusign_create_envelopes"].is_read_only is False
     assert spec_tools["docusign_update_envelopes"].requires_approval is True
