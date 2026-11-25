@@ -1,0 +1,30 @@
+{
+  "chat_text": {
+    "id": "chatcmpl-vllm-001",
+    "object": "chat.completion",
+    "model": "Qwen/Qwen2.5-72B-Instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "vLLM Server ok."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 10,
+      "completion_tokens": 3,
+      "total_tokens": 13
+    }
+  },
+  "stream_sse": "data: {\"id\":\"s-vllm\",\"model\":\"Qwen/Qwen2.5-72B-Instruct\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello \"}}]}\n\ndata: {\"id\":\"s-vllm\",\"model\":\"Qwen/Qwen2.5-72B-Instruct\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"vLLM Server\"}}]}\n\ndata: {\"id\":\"s-vllm\",\"model\":\"Qwen/Qwen2.5-72B-Instruct\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":8,\"completion_tokens\":2}}\n\ndata: [DONE]\n\n",
+  "error_rate_limit": {
+    "error": {
+      "message": "Rate limit exceeded",
+      "type": "rate_limit",
+      "code": "rate_limit_exceeded"
+    }
+  }
+}

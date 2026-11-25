@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว ยืนยันขยายแผนครบทุก pack (`E0`–`E16` + `E17`–`E39` รวม `9,393` ไฟล์) — ลำดับ `A (เสร็จแล้ว) → B → C → Ext1 → D → E`
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 9393 (`written`: 6577, `planned`: 2816, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 9393 (`written`: 6812, `planned`: 2581, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -192,11 +192,11 @@
 | `B133` | E17 Connectors Group 1 — Thai Commerce/Pay/Gov (`10` × 4 files) | 76 | 0 | 76 | 0 | 0 | complete |
 | `B138` | E17 Connectors Group 2 — Productivity/Design (`10` × 4 files) | 72 | 0 | 72 | 0 | 0 | complete |
 | `B143` | E17 Connectors Group 3 — Commerce/CRM/DB/Dev (`10` × 4 files) | 81 | 1 | 80 | 0 | 0 | in_progress |
-| `B259` | E28 LLM Router Ext (`cascade`, `cache`, `key_pool`, `price_book`) | 64 | 12 | 52 | 0 | 0 | in_progress |
-| `B263` | E28 Selected Providers (`groq`, `fireworks`, `freemodel_gateway`, `openrouter`) | 21 | 4 | 17 | 0 | 0 | in_progress |
+| `B259` | E28 LLM Router Ext (`cascade`, `cache`, `key_pool`, `price_book`) | 64 | 0 | 64 | 0 | 0 | complete |
+| `B263` | E28 Selected Providers (`groq`, `fireworks`, `freemodel_gateway`, `openrouter`) | 21 | 0 | 21 | 0 | 0 | complete |
 | `B239` | E25 `contracts/channels.py` & Gateway Core (`gateway`, `dedupe`, `approval_ui`, `privacy`) | 40 | 0 | 40 | 0 | 0 | complete |
-| `B244` | E25 Channels DB `0023`, Models, Repo, API, Worker & Web UI (excl. admin) | 27 | 7 | 20 | 0 | 0 | in_progress |
-| `B248` | E25 Selected Adapters (`web_widget`, `line_oa`, `telegram`, `discord`) | 36 | 7 | 29 | 0 | 0 | in_progress |
+| `B244` | E25 Channels DB `0023`, Models, Repo, API, Worker & Web UI (excl. admin) | 27 | 0 | 27 | 0 | 0 | complete |
+| `B248` | E25 Selected Adapters (`web_widget`, `line_oa`, `telegram`, `discord`) | 36 | 0 | 36 | 0 | 0 | complete |
 | `B635` | E38 `packages/thai` Deep Core, PromptPay QR & 6 Normalized Thai Tools | 81 | 0 | 81 | 0 | 0 | complete |
 | `B649` | E38 `packages/channels/line_ext` (Flex, Quick Reply, Rich Menu, LIFF) | 21 | 0 | 21 | 0 | 0 | complete |
 | `B655` | E38 Thai Form Templates Pt1 (`15` templates × 4 files) | 60 | 0 | 60 | 0 | 0 | complete |
@@ -347,29 +347,29 @@
 | `B236` | E26 Full-Scope Batch `B236` | 6 | 6 | 0 | 0 | 0 | planned |
 | `B237` | E26 Full-Scope Batch `B237` | 6 | 6 | 0 | 0 | 0 | planned |
 | `B238` | E26 Full-Scope Batch `B238` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B240` | E25, E29 Full-Scope Batch `B240` | 8 | 8 | 0 | 0 | 0 | planned |
-| `B241` | E25 Full-Scope Batch `B241` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B242` | E25 Full-Scope Batch `B242` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B243` | E25 Full-Scope Batch `B243` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B245` | E25 Full-Scope Batch `B245` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B246` | E25 Full-Scope Batch `B246` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B247` | E25 Full-Scope Batch `B247` | 16 | 16 | 0 | 0 | 0 | planned |
-| `B249` | E25 Full-Scope Batch `B249` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B250` | E25 Full-Scope Batch `B250` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B251` | E25 Full-Scope Batch `B251` | 14 | 14 | 0 | 0 | 0 | planned |
-| `B252` | E25 Full-Scope Batch `B252` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B253` | E25, E29 Full-Scope Batch `B253` | 8 | 8 | 0 | 0 | 0 | planned |
-| `B254` | E25 Full-Scope Batch `B254` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B255` | E25 Full-Scope Batch `B255` | 14 | 14 | 0 | 0 | 0 | planned |
-| `B256` | E25 Full-Scope Batch `B256` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B258` | E25 Full-Scope Batch `B258` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B260` | E28, E29 Full-Scope Batch `B260` | 13 | 13 | 0 | 0 | 0 | planned |
-| `B262` | E28 Full-Scope Batch `B262` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B264` | E28 Full-Scope Batch `B264` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B265` | E28 Full-Scope Batch `B265` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B266` | E28, E29 Full-Scope Batch `B266` | 9 | 9 | 0 | 0 | 0 | planned |
-| `B267` | E28 Full-Scope Batch `B267` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B268` | E28 Full-Scope Batch `B268` | 4 | 4 | 0 | 0 | 0 | planned |
+| `B240` | E25, E29 Full-Scope Batch `B240` | 8 | 1 | 7 | 0 | 0 | in_progress |
+| `B241` | E25 Full-Scope Batch `B241` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B242` | E25 Full-Scope Batch `B242` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B243` | E25 Full-Scope Batch `B243` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B245` | E25 Full-Scope Batch `B245` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B246` | E25 Full-Scope Batch `B246` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B247` | E25 Full-Scope Batch `B247` | 16 | 2 | 14 | 0 | 0 | in_progress |
+| `B249` | E25 Full-Scope Batch `B249` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B250` | E25 Full-Scope Batch `B250` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B251` | E25 Full-Scope Batch `B251` | 14 | 0 | 14 | 0 | 0 | complete |
+| `B252` | E25 Full-Scope Batch `B252` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B253` | E25, E29 Full-Scope Batch `B253` | 8 | 1 | 7 | 0 | 0 | in_progress |
+| `B254` | E25 Full-Scope Batch `B254` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B255` | E25 Full-Scope Batch `B255` | 14 | 0 | 14 | 0 | 0 | complete |
+| `B256` | E25 Full-Scope Batch `B256` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B258` | E25 Full-Scope Batch `B258` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B260` | E28, E29 Full-Scope Batch `B260` | 13 | 1 | 12 | 0 | 0 | in_progress |
+| `B262` | E28 Full-Scope Batch `B262` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B264` | E28 Full-Scope Batch `B264` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B265` | E28 Full-Scope Batch `B265` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B266` | E28, E29 Full-Scope Batch `B266` | 9 | 1 | 8 | 0 | 0 | in_progress |
+| `B267` | E28 Full-Scope Batch `B267` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B268` | E28 Full-Scope Batch `B268` | 4 | 0 | 4 | 0 | 0 | complete |
 | `B269` | E21 Full-Scope Batch `B269` | 18 | 18 | 0 | 0 | 0 | planned |
 | `B270` | E21 Full-Scope Batch `B270` | 17 | 17 | 0 | 0 | 0 | planned |
 | `B271` | E21 Full-Scope Batch `B271` | 18 | 18 | 0 | 0 | 0 | planned |

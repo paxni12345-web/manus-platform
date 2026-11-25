@@ -28,12 +28,33 @@ _BOT_TOKEN_RE = re.compile(r"^\d{6,}:[a-z0-9_-]{16,}$", re.IGNORECASE)
 
 
 class ChannelKind(StrEnum):
-    """Supported Ext2 messaging channels."""
+    """Supported Ext2 messaging channels (all 25 platforms)."""
 
     web_widget = "web_widget"
     line_oa = "line_oa"
     telegram = "telegram"
     discord = "discord"
+    whatsapp = "whatsapp"
+    facebook_messenger = "facebook_messenger"
+    instagram_dm = "instagram_dm"
+    slack = "slack"
+    microsoft_teams = "microsoft_teams"
+    google_chat = "google_chat"
+    wechat_official = "wechat_official"
+    kakaotalk = "kakaotalk"
+    viber = "viber"
+    zalo = "zalo"
+    sms_twilio = "sms_twilio"
+    email_inbound = "email_inbound"
+    matrix = "matrix"
+    mattermost = "mattermost"
+    rocket_chat = "rocket_chat"
+    zulip = "zulip"
+    twitch_chat = "twitch_chat"
+    webex = "webex"
+    intercom_inbox = "intercom_inbox"
+    zendesk_messaging = "zendesk_messaging"
+    band = "band"
 
 
 class GroupPolicyMode(StrEnum):

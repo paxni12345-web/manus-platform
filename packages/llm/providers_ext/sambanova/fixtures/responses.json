@@ -1,0 +1,30 @@
+{
+  "chat_text": {
+    "id": "chatcmpl-sambanova-001",
+    "object": "chat.completion",
+    "model": "Meta-Llama-3.3-70B-Instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "SambaNova ok."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 10,
+      "completion_tokens": 3,
+      "total_tokens": 13
+    }
+  },
+  "stream_sse": "data: {\"id\":\"s-sambanova\",\"model\":\"Meta-Llama-3.3-70B-Instruct\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello \"}}]}\n\ndata: {\"id\":\"s-sambanova\",\"model\":\"Meta-Llama-3.3-70B-Instruct\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"SambaNova\"}}]}\n\ndata: {\"id\":\"s-sambanova\",\"model\":\"Meta-Llama-3.3-70B-Instruct\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":8,\"completion_tokens\":2}}\n\ndata: [DONE]\n\n",
+  "error_rate_limit": {
+    "error": {
+      "message": "Rate limit exceeded",
+      "type": "rate_limit",
+      "code": "rate_limit_exceeded"
+    }
+  }
+}

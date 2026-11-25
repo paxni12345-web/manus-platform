@@ -1,0 +1,18 @@
+provider: vllm
+display_name: vLLM Server
+base_url: http://localhost:8000/v1
+auth_type: bearer
+capabilities:
+  supports_tools: true
+  supports_vision: false
+  supports_streaming: true
+  supports_prompt_cache: false
+  max_context_tokens: 131072
+limits:
+  rpm: 60
+  tpm: 120000
+models:
+- id: Qwen/Qwen2.5-72B-Instruct
+  context_window: 131072
+  price_in_per_mtok: '0.50'
+  price_out_per_mtok: '1.50'

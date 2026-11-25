@@ -1,0 +1,18 @@
+provider: xai
+display_name: xAI
+base_url: https://api.x.ai/v1
+auth_type: bearer
+capabilities:
+  supports_tools: true
+  supports_vision: true
+  supports_streaming: true
+  supports_prompt_cache: false
+  max_context_tokens: 131072
+limits:
+  rpm: 60
+  tpm: 120000
+models:
+- id: grok-3-mini
+  context_window: 131072
+  price_in_per_mtok: '0.50'
+  price_out_per_mtok: '1.50'
