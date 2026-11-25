@@ -18,6 +18,7 @@ from packages.db.models.checkpoint import CheckpointModel
 from packages.db.models.connector_account import ConnectorAccountModel
 from packages.db.models.connector_token import ConnectorTokenModel
 from packages.db.models.cost_estimate import CostEstimateModel
+from packages.db.models.credit_ledger import CreditLedgerModel
 from packages.db.models.document import DocumentModel
 from packages.db.models.event import EventModel
 from packages.db.models.external_identity import ExternalIdentityModel
@@ -25,6 +26,7 @@ from packages.db.models.feature_flag import FeatureFlagModel
 from packages.db.models.feedback import FeedbackModel
 from packages.db.models.file import FileModel
 from packages.db.models.invitation import InvitationModel
+from packages.db.models.invoice import InvoiceModel
 from packages.db.models.job_run import JobRunModel
 from packages.db.models.learning_proposal import (
     LearningConsentModel,
@@ -46,9 +48,12 @@ from packages.db.models.retention_job import RetentionJobModel
 from packages.db.models.sandbox import SandboxModel
 from packages.db.models.sandbox_branch import SandboxBranchModel, SandboxSnapshotModel
 from packages.db.models.schedule import ScheduleModel
+from packages.db.models.scim_token import ScimTokenModel
 from packages.db.models.share_link import ShareLinkModel
 from packages.db.models.skill import SkillModel
+from packages.db.models.sso_connection import SsoConnectionModel
 from packages.db.models.step import StepModel
+from packages.db.models.stripe_event import StripeEventModel
 from packages.db.models.subscription import PlanModel, SubscriptionModel
 from packages.db.models.takeover_session import TakeoverSessionModel
 from packages.db.models.task import TaskModel
@@ -78,6 +83,7 @@ __all__ = [
     "ConnectorAccountModel",
     "ConnectorTokenModel",
     "CostEstimateModel",
+    "CreditLedgerModel",
     "DocumentModel",
     "EventModel",
     "ExternalIdentityModel",
@@ -85,6 +91,7 @@ __all__ = [
     "FeedbackModel",
     "FileModel",
     "InvitationModel",
+    "InvoiceModel",
     "JobRunModel",
     "LearningConsentModel",
     "LearningLineageModel",
@@ -106,9 +113,12 @@ __all__ = [
     "SandboxModel",
     "SandboxSnapshotModel",
     "ScheduleModel",
+    "ScimTokenModel",
     "ShareLinkModel",
     "SkillModel",
+    "SsoConnectionModel",
     "StepModel",
+    "StripeEventModel",
     "SubscriptionModel",
     "TakeoverSessionModel",
     "TaskModel",

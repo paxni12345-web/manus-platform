@@ -1,0 +1,102 @@
+{
+  "uid": "manus-billing-e9",
+  "title": "Manus Platform — Billing, Credits & Stripe",
+  "tags": ["manus", "billing", "credits", "stripe"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-24h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Active Credit Holds",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [
+        { "refId": "A", "expr": "sum(billing_credit_holds_active)" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Credit Hold vs Settle Ratio (1h)",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1 } },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(billing_credit_settled_total[1h])) / clamp_min(sum(rate(billing_credit_held_total[1h])), 1e-9)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Recognized Revenue (24h USD)",
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "currencyUSD" } },
+      "targets": [
+        { "refId": "A", "expr": "sum(increase(billing_revenue_usd_total[24h]))" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Payment & Webhook Failures (24h)",
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "targets": [
+        { "refId": "A", "expr": "sum(increase(billing_payment_failures_total[24h]))" }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Credits Held, Settled & Released (per min)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "held",
+          "expr": "sum(rate(billing_credit_held_total[5m])) * 60"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "settled",
+          "expr": "sum(rate(billing_credit_settled_total[5m])) * 60"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "released",
+          "expr": "sum(rate(billing_credit_released_total[5m])) * 60"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Stripe Webhook Events by Status",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{event_type}} ({{status}})",
+          "expr": "sum by (event_type, status) (rate(stripe_webhook_events_total[5m]))"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Orphaned Credit Holds Reclaimed by Settler",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 14 },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "reclaimed",
+          "expr": "sum(rate(billing_orphan_holds_released_total[5m])) * 60"
+        }
+      ]
+    }
+  ]
+}

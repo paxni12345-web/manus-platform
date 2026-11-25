@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว ยืนยันขยายแผนครบทุก pack (`E0`–`E16` + `E17`–`E39` รวม `9,393` ไฟล์) — ลำดับ `A (เสร็จแล้ว) → B → C → Ext1 → D → E`
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 9393 (`written`: 7229, `planned`: 2164, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 9393 (`written`: 7351, `planned`: 2042, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -104,7 +104,7 @@
 | `B88` | API Public Replay Share Service | 2 | 0 | 2 | 0 | 0 | complete |
 | `B89` | E10 Notifications Engine, 6 Channels, th/en Templates & Worker | 35 | 0 | 35 | 0 | 0 | complete |
 | `B90` | E10 Platform Flags, Outbound Webhooks, Kill Switch, Status & Workers | 40 | 0 | 40 | 0 | 0 | complete |
-| `B91` | E10 Retention/PDPA Hard-Delete, Export Builder, Privacy Router & Worker | 40 | 23 | 17 | 0 | 0 | in_progress |
+| `B91` | E10 Retention/PDPA Hard-Delete, Export Builder, Privacy Router & Worker | 40 | 0 | 40 | 0 | 0 | complete |
 | `B92` | E8-basic Orgs, RBAC Matrix, PolicyEvaluator, Workspaces & BYOK | 23 | 0 | 23 | 0 | 0 | complete |
 | `B93` | E8-basic Org Context Middleware & Org/Member/Invite/Policy/Workspace API | 12 | 0 | 12 | 0 | 0 | complete |
 | `B98` | E12-web-ui @agent/ui Core/Tokens/Storybook & Components Batch 1 | 49 | 0 | 49 | 0 | 0 | complete |
@@ -113,7 +113,7 @@
 | `B101` | E12-web-ui @agent/ui Components Batch 4 (Menu..Slider) | 31 | 0 | 31 | 0 | 0 | complete |
 | `B102` | E12-web-ui @agent/ui Components Batch 5 (Spinner..VirtualList) | 32 | 0 | 32 | 0 | 0 | complete |
 | `B104` | E12-web-ui Web Stores, 7-Locale i18n, Libs & 13 Custom Hooks | 46 | 0 | 46 | 0 | 0 | complete |
-| `B105` | E12-web-ui Web Connectors/MCP & Skills Pages + Components | 32 | 6 | 26 | 0 | 0 | in_progress |
+| `B105` | E12-web-ui Web Connectors/MCP & Skills Pages + Components | 32 | 0 | 32 | 0 | 0 | complete |
 | `B106` | E12-web-ui Web Memory/Knowledge, Schedules & Templates Pages + Components | 33 | 0 | 33 | 0 | 0 | complete |
 | `B107` | E12-web-ui Web Onboarding, Org, Notifications, Privacy & Status Pages | 31 | 0 | 31 | 0 | 0 | complete |
 | `B108` | E12-web-ui Web Takeover Page + Chat & Computer Extensions | 26 | 0 | 26 | 0 | 0 | complete |
@@ -231,8 +231,8 @@
 |---|---|---:|---:|---:|---:|---:|---|
 | `B57` | E1 Full-Scope Batch `B57` | 10 | 10 | 0 | 0 | 0 | planned |
 | `B60` | E1 Full-Scope Batch `B60` | 15 | 15 | 0 | 0 | 0 | planned |
-| `B96` | E9 Full-Scope Batch `B96` | 45 | 45 | 0 | 0 | 0 | planned |
-| `B97` | E9 Full-Scope Batch `B97` | 18 | 18 | 0 | 0 | 0 | planned |
+| `B96` | E9 Full-Scope Batch `B96` | 45 | 0 | 45 | 0 | 0 | complete |
+| `B97` | E9 Full-Scope Batch `B97` | 18 | 0 | 18 | 0 | 0 | complete |
 | `B109` | E12-admin Full-Scope Batch `B109` | 13 | 13 | 0 | 0 | 0 | planned |
 | `B110` | E12-admin Full-Scope Batch `B110` | 22 | 22 | 0 | 0 | 0 | planned |
 | `B111` | E12-admin Full-Scope Batch `B111` | 13 | 13 | 0 | 0 | 0 | planned |

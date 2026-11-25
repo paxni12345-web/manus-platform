@@ -1,0 +1,7 @@
+{% if locale == 'en' %}
+<p><strong>Low credit balance alert:</strong> You have used {{ threshold_pct | default(80) }}% of your credits ({{ remaining_credits | default('0') }} remaining).</p>
+{% if topup_url %}<p><a href="{{ topup_url }}">Top up credits</a></p>{% endif %}
+{% else %}
+<p><strong>แจ้งเตือนเครดิตใกล้หมด:</strong> คุณใช้เครดิตไปแล้ว {{ threshold_pct | default(80) }}% (คงเหลือ {{ remaining_credits | default('0') }} เครดิต)</p>
+{% if topup_url %}<p><a href="{{ topup_url }}">เติมเครดิต</a></p>{% endif %}
+{% endif %}
