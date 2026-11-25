@@ -20,6 +20,13 @@ class ToolPermissionSpec:
     required_scopes: frozenset[str]
 
 
+_TP = ToolPermissionSpec
+_L, _M, _H = RiskLevel.low, RiskLevel.medium, RiskLevel.high
+_GD_RO = frozenset({"https://www.googleapis.com/auth/documents.readonly"})
+_GD_RW = frozenset({"https://www.googleapis.com/auth/documents"})
+_GS_RO = frozenset({"https://www.googleapis.com/auth/spreadsheets.readonly"})
+_GS_RW = frozenset({"https://www.googleapis.com/auth/spreadsheets"})
+
 CONNECTOR_TOOL_PERMISSIONS: Final[dict[str, ToolPermissionSpec]] = {
     # Gmail
     "gmail_search": ToolPermissionSpec(
@@ -109,6 +116,48 @@ CONNECTOR_TOOL_PERMISSIONS: Final[dict[str, ToolPermissionSpec]] = {
     ),
     "line_push_message": ToolPermissionSpec(RiskLevel.high, frozenset({"messaging"})),
     "line_reply_message": ToolPermissionSpec(RiskLevel.high, frozenset({"messaging"})),
+    # Google Docs & Sheets
+    "gdocs_read": _TP(_L, _GD_RO),
+    "gdocs_create": _TP(_M, _GD_RW),
+    "gdocs_append": _TP(_M, _GD_RW),
+    "gdocs_replace_text": _TP(_M, _GD_RW),
+    "gsheets_read_range": _TP(_L, _GS_RO),
+    "gsheets_write_range": _TP(_M, _GS_RW),
+    "gsheets_append_rows": _TP(_M, _GS_RW),
+    "gsheets_create": _TP(_M, _GS_RW),
+    # Discord
+    "discord_list_guilds": _TP(_L, frozenset({"guilds"})),
+    "discord_read_channel": _TP(_L, frozenset({"messages.read"})),
+    "discord_create_thread": _TP(_M, frozenset({"bot"})),
+    "discord_post_message": _TP(_H, frozenset({"bot"})),
+    # Linear
+    "linear_search_issues": _TP(_L, frozenset({"read"})),
+    "linear_create_issue": _TP(_M, frozenset({"write"})),
+    "linear_update_issue": _TP(_M, frozenset({"write"})),
+    "linear_comment": _TP(_M, frozenset({"comments:create"})),
+    # Jira
+    "jira_search": _TP(_L, frozenset({"read:jira-work"})),
+    "jira_get_issue": _TP(_L, frozenset({"read:jira-work"})),
+    "jira_create_issue": _TP(_M, frozenset({"write:jira-work"})),
+    "jira_transition": _TP(_M, frozenset({"write:jira-work"})),
+    "jira_comment": _TP(_M, frozenset({"write:jira-work"})),
+    # Outlook & OneDrive
+    "outlook_search_mail": _TP(_L, frozenset({"Mail.Read"})),
+    "outlook_list_events": _TP(_L, frozenset({"Calendars.Read"})),
+    "outlook_create_event": _TP(_M, frozenset({"Calendars.ReadWrite"})),
+    "outlook_send_mail": _TP(_H, frozenset({"Mail.Send"})),
+    "onedrive_search": _TP(_L, frozenset({"Files.Read"})),
+    "onedrive_read": _TP(_L, frozenset({"Files.Read"})),
+    "onedrive_upload": _TP(_M, frozenset({"Files.ReadWrite"})),
+    # Dropbox & Airtable
+    "dropbox_search": _TP(_L, frozenset({"files.metadata.read"})),
+    "dropbox_read": _TP(_L, frozenset({"files.content.read"})),
+    "dropbox_upload": _TP(_M, frozenset({"files.content.write"})),
+    "dropbox_share": _TP(_H, frozenset({"sharing.write"})),
+    "airtable_list_bases": _TP(_L, frozenset({"schema.bases:read"})),
+    "airtable_query": _TP(_L, frozenset({"data.records:read"})),
+    "airtable_create_records": _TP(_M, frozenset({"data.records:write"})),
+    "airtable_update_records": _TP(_M, frozenset({"data.records:write"})),
 }
 
 

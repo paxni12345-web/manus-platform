@@ -65,6 +65,64 @@ _PROVIDERS: Final[dict[str, OAuthProviderConfig]] = {
         token_url="https://api.line.me/oauth2/v2.1/token",  # noqa: S106
         default_scopes=frozenset({"profile"}),
     ),
+    "google_docs": OAuthProviderConfig(
+        provider_id="google_docs",
+        authorize_url="https://accounts.google.com/o/oauth2/v2/auth",
+        token_url="https://oauth2.googleapis.com/token",  # noqa: S106
+        default_scopes=frozenset(
+            {"https://www.googleapis.com/auth/documents.readonly"}
+        ),
+    ),
+    "google_sheets": OAuthProviderConfig(
+        provider_id="google_sheets",
+        authorize_url="https://accounts.google.com/o/oauth2/v2/auth",
+        token_url="https://oauth2.googleapis.com/token",  # noqa: S106
+        default_scopes=frozenset(
+            {"https://www.googleapis.com/auth/spreadsheets.readonly"}
+        ),
+    ),
+    "discord": OAuthProviderConfig(
+        provider_id="discord",
+        authorize_url="https://discord.com/oauth2/authorize",
+        token_url="https://discord.com/api/oauth2/token",  # noqa: S106
+        default_scopes=frozenset({"guilds", "messages.read"}),
+    ),
+    "linear": OAuthProviderConfig(
+        provider_id="linear",
+        authorize_url="https://linear.app/oauth/authorize",
+        token_url="https://api.linear.app/oauth/token",  # noqa: S106
+        default_scopes=frozenset({"read"}),
+    ),
+    "jira": OAuthProviderConfig(
+        provider_id="jira",
+        authorize_url="https://auth.atlassian.com/authorize",
+        token_url="https://auth.atlassian.com/oauth/token",  # noqa: S106
+        default_scopes=frozenset({"read:jira-work"}),
+    ),
+    "outlook": OAuthProviderConfig(
+        provider_id="outlook",
+        authorize_url="https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        token_url="https://login.microsoftonline.com/common/oauth2/v2.0/token",  # noqa: S106
+        default_scopes=frozenset({"Mail.Read", "Calendars.Read"}),
+    ),
+    "onedrive": OAuthProviderConfig(
+        provider_id="onedrive",
+        authorize_url="https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        token_url="https://login.microsoftonline.com/common/oauth2/v2.0/token",  # noqa: S106
+        default_scopes=frozenset({"Files.Read"}),
+    ),
+    "dropbox": OAuthProviderConfig(
+        provider_id="dropbox",
+        authorize_url="https://www.dropbox.com/oauth2/authorize",
+        token_url="https://api.dropboxapi.com/oauth2/token",  # noqa: S106
+        default_scopes=frozenset({"files.metadata.read", "files.content.read"}),
+    ),
+    "airtable": OAuthProviderConfig(
+        provider_id="airtable",
+        authorize_url="https://airtable.com/oauth2/v1/authorize",
+        token_url="https://airtable.com/oauth2/v1/token",  # noqa: S106
+        default_scopes=frozenset({"data.records:read", "schema.bases:read"}),
+    ),
 }
 
 

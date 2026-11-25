@@ -1,0 +1,38 @@
+registry: ghcr.io/manus-ai
+version: "0.1.0"
+platforms:
+  - linux/amd64
+  - linux/arm64
+variants:
+  minimal:
+    dockerfile: packages/sandbox/image/variants/minimal.Dockerfile
+    repository: sandbox-minimal
+    tags:
+      - "0.1.0"
+      - latest
+    cache_from:
+      - ghcr.io/manus-ai/sandbox-minimal:buildcache
+  browser:
+    dockerfile: packages/sandbox/image/variants/browser.Dockerfile
+    repository: sandbox-browser
+    tags:
+      - "0.1.0"
+      - latest
+    cache_from:
+      - ghcr.io/manus-ai/sandbox-browser:buildcache
+  data-science:
+    dockerfile: packages/sandbox/image/variants/data-science.Dockerfile
+    repository: sandbox-data-science
+    tags:
+      - "0.1.0"
+      - latest
+    cache_from:
+      - ghcr.io/manus-ai/sandbox-data-science:buildcache
+  node-web:
+    dockerfile: packages/sandbox/image/variants/node-web.Dockerfile
+    repository: sandbox-node-web
+    tags:
+      - "0.1.0"
+      - latest
+    cache_from:
+      - ghcr.io/manus-ai/sandbox-node-web:buildcache
