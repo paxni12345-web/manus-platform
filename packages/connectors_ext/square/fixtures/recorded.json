@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "square_list_payments_success",
+      "tool": "square_list_payments",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.square.example.com/v1/payments",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Square"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "square_list_payments_unauthorized",
+      "tool": "square_list_payments",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.square.example.com/v1/payments",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

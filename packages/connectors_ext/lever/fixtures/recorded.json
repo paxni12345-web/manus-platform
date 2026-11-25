@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "lever_list_opportunities_success",
+      "tool": "lever_list_opportunities",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.lever.example.com/v1/opportunities",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Lever"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "lever_list_opportunities_unauthorized",
+      "tool": "lever_list_opportunities",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.lever.example.com/v1/opportunities",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

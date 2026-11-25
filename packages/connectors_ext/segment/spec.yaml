@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: segment
+name: Segment
+description: Segment spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - segment:read
+errors:
+  status_codes:
+    401: Segment credentials expired or invalid
+    403: Segment scope insufficient
+    429: Segment rate limit exceeded
+tools:
+- name: segment_list_sources
+  description: 'Segment: segment list sources'
+  method: GET
+  path: /sources
+  risk: low
+  required_scopes: &id001
+  - segment:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: segment_get_sources
+  description: 'Segment: segment get sources'
+  method: GET
+  path: /sources/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: segment_list_destinations
+  description: 'Segment: segment list destinations'
+  method: GET
+  path: /destinations
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: segment_get_destinations
+  description: 'Segment: segment get destinations'
+  method: GET
+  path: /destinations/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: segment_list_tracking_plans
+  description: 'Segment: segment list tracking plans'
+  method: GET
+  path: /tracking_plans
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: segment_get_tracking_plans
+  description: 'Segment: segment get tracking plans'
+  method: GET
+  path: /tracking_plans/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.segment.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /sources
+  expected_status:
+  - 200
+  required_scopes: *id001

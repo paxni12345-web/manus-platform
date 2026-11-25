@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "keap_list_contacts_success",
+      "tool": "keap_list_contacts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.keap.example.com/v1/contacts",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Keap"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "keap_list_contacts_unauthorized",
+      "tool": "keap_list_contacts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.keap.example.com/v1/contacts",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

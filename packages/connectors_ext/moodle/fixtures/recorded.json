@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "moodle_list_courses_success",
+      "tool": "moodle_list_courses",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.moodle.example.com/v1/courses",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Moodle"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "moodle_list_courses_unauthorized",
+      "tool": "moodle_list_courses",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.moodle.example.com/v1/courses",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

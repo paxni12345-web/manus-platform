@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "crossref_list_works_success",
+      "tool": "crossref_list_works",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.crossref.example.com/v1/works",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Crossref"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "crossref_list_works_unauthorized",
+      "tool": "crossref_list_works",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.crossref.example.com/v1/works",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

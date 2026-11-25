@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: bitbucket
+name: Bitbucket
+description: Bitbucket spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.bitbucket.example.com/oauth/authorize
+  token_url: https://api.bitbucket.example.com/oauth/token
+  pkce: true
+  scopes:
+  - bitbucket:read
+  - bitbucket:write
+errors:
+  status_codes:
+    401: Bitbucket credentials expired or invalid
+    403: Bitbucket scope insufficient
+    429: Bitbucket rate limit exceeded
+tools:
+- name: bitbucket_list_repositories
+  description: 'Bitbucket: bitbucket list repositories'
+  method: GET
+  path: /repositories
+  risk: low
+  required_scopes: &id001
+  - bitbucket:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: bitbucket_get_repositories
+  description: 'Bitbucket: bitbucket get repositories'
+  method: GET
+  path: /repositories/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: bitbucket_create_repositories
+  description: 'Bitbucket: bitbucket create repositories'
+  method: POST
+  path: /repositories
+  risk: medium
+  required_scopes: &id002
+  - bitbucket:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: bitbucket_update_repositories
+  description: 'Bitbucket: bitbucket update repositories'
+  method: PATCH
+  path: /repositories/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: bitbucket_list_pull_requests
+  description: 'Bitbucket: bitbucket list pull requests'
+  method: GET
+  path: /pull_requests
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: bitbucket_get_pull_requests
+  description: 'Bitbucket: bitbucket get pull requests'
+  method: GET
+  path: /pull_requests/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: bitbucket_list_pipelines
+  description: 'Bitbucket: bitbucket list pipelines'
+  method: GET
+  path: /pipelines
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: bitbucket_get_pipelines
+  description: 'Bitbucket: bitbucket get pipelines'
+  method: GET
+  path: /pipelines/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.bitbucket.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /repositories
+  expected_status:
+  - 200
+  required_scopes: *id001

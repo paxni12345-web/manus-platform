@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: jamf
+name: Jamf Pro
+description: Jamf Pro spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - jamf:read
+errors:
+  status_codes:
+    401: Jamf Pro credentials expired or invalid
+    403: Jamf Pro scope insufficient
+    429: Jamf Pro rate limit exceeded
+tools:
+- name: jamf_list_computers
+  description: 'Jamf Pro: jamf list computers'
+  method: GET
+  path: /computers
+  risk: low
+  required_scopes: &id001
+  - jamf:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: jamf_get_computers
+  description: 'Jamf Pro: jamf get computers'
+  method: GET
+  path: /computers/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: jamf_list_mobile_devices
+  description: 'Jamf Pro: jamf list mobile devices'
+  method: GET
+  path: /mobile_devices
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: jamf_get_mobile_devices
+  description: 'Jamf Pro: jamf get mobile devices'
+  method: GET
+  path: /mobile_devices/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.jamf.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /computers
+  expected_status:
+  - 200
+  required_scopes: *id001

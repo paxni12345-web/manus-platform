@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: mapbox
+name: Mapbox
+description: Mapbox spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - mapbox:read
+errors:
+  status_codes:
+    401: Mapbox credentials expired or invalid
+    403: Mapbox scope insufficient
+    429: Mapbox rate limit exceeded
+tools:
+- name: mapbox_list_geocoding
+  description: 'Mapbox: mapbox list geocoding'
+  method: GET
+  path: /geocoding
+  risk: low
+  required_scopes: &id001
+  - mapbox:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mapbox_get_geocoding
+  description: 'Mapbox: mapbox get geocoding'
+  method: GET
+  path: /geocoding/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: mapbox_list_directions
+  description: 'Mapbox: mapbox list directions'
+  method: GET
+  path: /directions
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mapbox_get_directions
+  description: 'Mapbox: mapbox get directions'
+  method: GET
+  path: /directions/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.mapbox.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /geocoding
+  expected_status:
+  - 200
+  required_scopes: *id001

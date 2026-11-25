@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: aircall
+name: Aircall
+description: Aircall spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - aircall:read
+errors:
+  status_codes:
+    401: Aircall credentials expired or invalid
+    403: Aircall scope insufficient
+    429: Aircall rate limit exceeded
+tools:
+- name: aircall_list_calls
+  description: 'Aircall: aircall list calls'
+  method: GET
+  path: /calls
+  risk: low
+  required_scopes: &id001
+  - aircall:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: aircall_get_calls
+  description: 'Aircall: aircall get calls'
+  method: GET
+  path: /calls/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: aircall_list_contacts
+  description: 'Aircall: aircall list contacts'
+  method: GET
+  path: /contacts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: aircall_get_contacts
+  description: 'Aircall: aircall get contacts'
+  method: GET
+  path: /contacts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.aircall.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /calls
+  expected_status:
+  - 200
+  required_scopes: *id001

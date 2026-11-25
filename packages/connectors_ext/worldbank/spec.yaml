@@ -1,0 +1,85 @@
+spec_version: '1.0'
+id: worldbank
+name: World Bank Data
+description: World Bank Data spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: none
+  scopes: []
+errors:
+  status_codes:
+    401: World Bank Data credentials expired or invalid
+    403: World Bank Data scope insufficient
+    429: World Bank Data rate limit exceeded
+tools:
+- name: worldbank_list_indicators
+  description: 'World Bank Data: worldbank list indicators'
+  method: GET
+  path: /indicators
+  risk: low
+  required_scopes: &id001 []
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: worldbank_get_indicators
+  description: 'World Bank Data: worldbank get indicators'
+  method: GET
+  path: /indicators/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: worldbank_list_countries
+  description: 'World Bank Data: worldbank list countries'
+  method: GET
+  path: /countries
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: worldbank_get_countries
+  description: 'World Bank Data: worldbank get countries'
+  method: GET
+  path: /countries/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.worldbank.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /indicators
+  expected_status:
+  - 200
+  required_scopes: *id001

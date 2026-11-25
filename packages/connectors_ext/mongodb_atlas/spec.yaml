@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: mongodb_atlas
+name: MongoDB Atlas
+description: MongoDB Atlas spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - mongodb_atlas:read
+errors:
+  status_codes:
+    401: MongoDB Atlas credentials expired or invalid
+    403: MongoDB Atlas scope insufficient
+    429: MongoDB Atlas rate limit exceeded
+tools:
+- name: mongodb_atlas_list_clusters
+  description: 'MongoDB Atlas: mongodb atlas list clusters'
+  method: GET
+  path: /clusters
+  risk: low
+  required_scopes: &id001
+  - mongodb_atlas:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mongodb_atlas_get_clusters
+  description: 'MongoDB Atlas: mongodb atlas get clusters'
+  method: GET
+  path: /clusters/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: mongodb_atlas_list_databases
+  description: 'MongoDB Atlas: mongodb atlas list databases'
+  method: GET
+  path: /databases
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mongodb_atlas_get_databases
+  description: 'MongoDB Atlas: mongodb atlas get databases'
+  method: GET
+  path: /databases/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: mongodb_atlas_list_alerts
+  description: 'MongoDB Atlas: mongodb atlas list alerts'
+  method: GET
+  path: /alerts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mongodb_atlas_get_alerts
+  description: 'MongoDB Atlas: mongodb atlas get alerts'
+  method: GET
+  path: /alerts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.mongodb-atlas.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /clusters
+  expected_status:
+  - 200
+  required_scopes: *id001

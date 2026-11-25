@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "databricks_list_schemas_ok",
+      "tool": "databricks_list_schemas",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.tables"
+      }
+    },
+    {
+      "name": "databricks_describe_table_ok",
+      "tool": "databricks_describe_table",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.columns"
+      }
+    },
+    {
+      "name": "databricks_run_query_select_ok",
+      "tool": "databricks_run_query",
+      "args": {
+        "sql": "SELECT id, name FROM records"
+      },
+      "expect": {
+        "contains": "LIMIT 200"
+      }
+    },
+    {
+      "name": "databricks_run_query_block_drop",
+      "tool": "databricks_run_query",
+      "args": {
+        "sql": "DROP TABLE records"
+      },
+      "expect": {
+        "error": "SqlGuardError"
+      }
+    }
+  ]
+}

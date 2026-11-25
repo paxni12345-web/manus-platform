@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "mysql_list_schemas_ok",
+      "tool": "mysql_list_schemas",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.tables"
+      }
+    },
+    {
+      "name": "mysql_describe_table_ok",
+      "tool": "mysql_describe_table",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.columns"
+      }
+    },
+    {
+      "name": "mysql_run_query_select_ok",
+      "tool": "mysql_run_query",
+      "args": {
+        "sql": "SELECT id, name FROM records"
+      },
+      "expect": {
+        "contains": "LIMIT 200"
+      }
+    },
+    {
+      "name": "mysql_run_query_block_drop",
+      "tool": "mysql_run_query",
+      "args": {
+        "sql": "DROP TABLE records"
+      },
+      "expect": {
+        "error": "SqlGuardError"
+      }
+    }
+  ]
+}

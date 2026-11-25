@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "worldbank_list_indicators_success",
+      "tool": "worldbank_list_indicators",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.worldbank.example.com/v1/indicators",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "World Bank Data"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "worldbank_list_indicators_unauthorized",
+      "tool": "worldbank_list_indicators",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.worldbank.example.com/v1/indicators",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

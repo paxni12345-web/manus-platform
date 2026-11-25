@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "whatsapp_business_list_messages_success",
+      "tool": "whatsapp_business_list_messages",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.whatsapp-business.example.com/v1/messages",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "WhatsApp Business Cloud API"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "whatsapp_business_list_messages_unauthorized",
+      "tool": "whatsapp_business_list_messages",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.whatsapp-business.example.com/v1/messages",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: productboard
+name: Productboard
+description: Productboard spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.productboard.example.com/oauth/authorize
+  token_url: https://api.productboard.example.com/oauth/token
+  pkce: true
+  scopes:
+  - productboard:read
+  - productboard:write
+errors:
+  status_codes:
+    401: Productboard credentials expired or invalid
+    403: Productboard scope insufficient
+    429: Productboard rate limit exceeded
+tools:
+- name: productboard_list_features
+  description: 'Productboard: productboard list features'
+  method: GET
+  path: /features
+  risk: low
+  required_scopes: &id001
+  - productboard:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: productboard_get_features
+  description: 'Productboard: productboard get features'
+  method: GET
+  path: /features/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: productboard_create_features
+  description: 'Productboard: productboard create features'
+  method: POST
+  path: /features
+  risk: medium
+  required_scopes: &id002
+  - productboard:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: productboard_update_features
+  description: 'Productboard: productboard update features'
+  method: PATCH
+  path: /features/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: productboard_list_notes
+  description: 'Productboard: productboard list notes'
+  method: GET
+  path: /notes
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: productboard_get_notes
+  description: 'Productboard: productboard get notes'
+  method: GET
+  path: /notes/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: productboard_list_insights
+  description: 'Productboard: productboard list insights'
+  method: GET
+  path: /insights
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: productboard_get_insights
+  description: 'Productboard: productboard get insights'
+  method: GET
+  path: /insights/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.productboard.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /features
+  expected_status:
+  - 200
+  required_scopes: *id001

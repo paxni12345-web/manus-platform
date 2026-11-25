@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: shortcut
+name: Shortcut
+description: Shortcut spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - shortcut:read
+  - shortcut:write
+errors:
+  status_codes:
+    401: Shortcut credentials expired or invalid
+    403: Shortcut scope insufficient
+    429: Shortcut rate limit exceeded
+tools:
+- name: shortcut_list_stories
+  description: 'Shortcut: shortcut list stories'
+  method: GET
+  path: /stories
+  risk: low
+  required_scopes: &id001
+  - shortcut:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: shortcut_get_stories
+  description: 'Shortcut: shortcut get stories'
+  method: GET
+  path: /stories/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: shortcut_create_stories
+  description: 'Shortcut: shortcut create stories'
+  method: POST
+  path: /stories
+  risk: medium
+  required_scopes: &id002
+  - shortcut:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: shortcut_update_stories
+  description: 'Shortcut: shortcut update stories'
+  method: PATCH
+  path: /stories/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: shortcut_list_epics
+  description: 'Shortcut: shortcut list epics'
+  method: GET
+  path: /epics
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: shortcut_get_epics
+  description: 'Shortcut: shortcut get epics'
+  method: GET
+  path: /epics/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: shortcut_list_iterations
+  description: 'Shortcut: shortcut list iterations'
+  method: GET
+  path: /iterations
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: shortcut_get_iterations
+  description: 'Shortcut: shortcut get iterations'
+  method: GET
+  path: /iterations/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.shortcut.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /stories
+  expected_status:
+  - 200
+  required_scopes: *id001

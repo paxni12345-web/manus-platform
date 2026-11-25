@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: coda
+name: Coda
+description: Coda spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - coda:read
+  - coda:write
+errors:
+  status_codes:
+    401: Coda credentials expired or invalid
+    403: Coda scope insufficient
+    429: Coda rate limit exceeded
+tools:
+- name: coda_list_docs
+  description: 'Coda: coda list docs'
+  method: GET
+  path: /docs
+  risk: low
+  required_scopes: &id001
+  - coda:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: coda_get_docs
+  description: 'Coda: coda get docs'
+  method: GET
+  path: /docs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: coda_create_docs
+  description: 'Coda: coda create docs'
+  method: POST
+  path: /docs
+  risk: medium
+  required_scopes: &id002
+  - coda:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: coda_update_docs
+  description: 'Coda: coda update docs'
+  method: PATCH
+  path: /docs/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: coda_list_tables
+  description: 'Coda: coda list tables'
+  method: GET
+  path: /tables
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: coda_get_tables
+  description: 'Coda: coda get tables'
+  method: GET
+  path: /tables/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: coda_list_rows
+  description: 'Coda: coda list rows'
+  method: GET
+  path: /rows
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: coda_get_rows
+  description: 'Coda: coda get rows'
+  method: GET
+  path: /rows/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.coda.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /docs
+  expected_status:
+  - 200
+  required_scopes: *id001

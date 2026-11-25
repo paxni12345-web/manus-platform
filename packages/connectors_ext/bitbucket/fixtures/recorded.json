@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "bitbucket_list_repositories_success",
+      "tool": "bitbucket_list_repositories",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.bitbucket.example.com/v1/repositories",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Bitbucket"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "bitbucket_list_repositories_unauthorized",
+      "tool": "bitbucket_list_repositories",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.bitbucket.example.com/v1/repositories",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

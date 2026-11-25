@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "crowdstrike_list_detections_success",
+      "tool": "crowdstrike_list_detections",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.crowdstrike.example.com/v1/detections",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "CrowdStrike Falcon"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "crowdstrike_list_detections_unauthorized",
+      "tool": "crowdstrike_list_detections",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.crowdstrike.example.com/v1/detections",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

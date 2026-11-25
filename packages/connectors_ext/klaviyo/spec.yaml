@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: klaviyo
+name: Klaviyo
+description: Klaviyo spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - klaviyo:read
+  - klaviyo:write
+errors:
+  status_codes:
+    401: Klaviyo credentials expired or invalid
+    403: Klaviyo scope insufficient
+    429: Klaviyo rate limit exceeded
+tools:
+- name: klaviyo_list_profiles
+  description: 'Klaviyo: klaviyo list profiles'
+  method: GET
+  path: /profiles
+  risk: low
+  required_scopes: &id001
+  - klaviyo:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: klaviyo_get_profiles
+  description: 'Klaviyo: klaviyo get profiles'
+  method: GET
+  path: /profiles/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: klaviyo_create_profiles
+  description: 'Klaviyo: klaviyo create profiles'
+  method: POST
+  path: /profiles
+  risk: medium
+  required_scopes: &id002
+  - klaviyo:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: klaviyo_update_profiles
+  description: 'Klaviyo: klaviyo update profiles'
+  method: PATCH
+  path: /profiles/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: klaviyo_list_lists
+  description: 'Klaviyo: klaviyo list lists'
+  method: GET
+  path: /lists
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: klaviyo_get_lists
+  description: 'Klaviyo: klaviyo get lists'
+  method: GET
+  path: /lists/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: klaviyo_list_campaigns
+  description: 'Klaviyo: klaviyo list campaigns'
+  method: GET
+  path: /campaigns
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: klaviyo_get_campaigns
+  description: 'Klaviyo: klaviyo get campaigns'
+  method: GET
+  path: /campaigns/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.klaviyo.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /profiles
+  expected_status:
+  - 200
+  required_scopes: *id001

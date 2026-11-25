@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: sharepoint
+name: SharePoint
+description: SharePoint spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.sharepoint.example.com/oauth/authorize
+  token_url: https://api.sharepoint.example.com/oauth/token
+  pkce: true
+  scopes:
+  - sharepoint:read
+  - sharepoint:write
+errors:
+  status_codes:
+    401: SharePoint credentials expired or invalid
+    403: SharePoint scope insufficient
+    429: SharePoint rate limit exceeded
+tools:
+- name: sharepoint_list_sites
+  description: 'SharePoint: sharepoint list sites'
+  method: GET
+  path: /sites
+  risk: low
+  required_scopes: &id001
+  - sharepoint:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sharepoint_get_sites
+  description: 'SharePoint: sharepoint get sites'
+  method: GET
+  path: /sites/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sharepoint_create_sites
+  description: 'SharePoint: sharepoint create sites'
+  method: POST
+  path: /sites
+  risk: medium
+  required_scopes: &id002
+  - sharepoint:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: sharepoint_update_sites
+  description: 'SharePoint: sharepoint update sites'
+  method: PATCH
+  path: /sites/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: sharepoint_list_lists
+  description: 'SharePoint: sharepoint list lists'
+  method: GET
+  path: /lists
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sharepoint_get_lists
+  description: 'SharePoint: sharepoint get lists'
+  method: GET
+  path: /lists/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sharepoint_list_documents
+  description: 'SharePoint: sharepoint list documents'
+  method: GET
+  path: /documents
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sharepoint_get_documents
+  description: 'SharePoint: sharepoint get documents'
+  method: GET
+  path: /documents/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.sharepoint.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /sites
+  expected_status:
+  - 200
+  required_scopes: *id001

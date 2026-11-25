@@ -1,0 +1,187 @@
+spec_version: '1.0'
+id: zoho_crm
+name: Zoho CRM
+description: Zoho CRM spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.zoho-crm.example.com/oauth/authorize
+  token_url: https://api.zoho-crm.example.com/oauth/token
+  pkce: true
+  scopes:
+  - zoho_crm:read
+  - zoho_crm:write
+errors:
+  status_codes:
+    401: Zoho CRM credentials expired or invalid
+    403: Zoho CRM scope insufficient
+    429: Zoho CRM rate limit exceeded
+tools:
+- name: zoho_crm_list_contacts
+  description: 'Zoho CRM: zoho crm list contacts'
+  method: GET
+  path: /contacts
+  risk: low
+  required_scopes: &id001
+  - zoho_crm:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: zoho_crm_get_contacts
+  description: 'Zoho CRM: zoho crm get contacts'
+  method: GET
+  path: /contacts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: zoho_crm_create_contacts
+  description: 'Zoho CRM: zoho crm create contacts'
+  method: POST
+  path: /contacts
+  risk: medium
+  required_scopes: &id002
+  - zoho_crm:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: zoho_crm_update_contacts
+  description: 'Zoho CRM: zoho crm update contacts'
+  method: PATCH
+  path: /contacts/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: zoho_crm_list_accounts
+  description: 'Zoho CRM: zoho crm list accounts'
+  method: GET
+  path: /accounts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: zoho_crm_get_accounts
+  description: 'Zoho CRM: zoho crm get accounts'
+  method: GET
+  path: /accounts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: zoho_crm_list_deals
+  description: 'Zoho CRM: zoho crm list deals'
+  method: GET
+  path: /deals
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: zoho_crm_get_deals
+  description: 'Zoho CRM: zoho crm get deals'
+  method: GET
+  path: /deals/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: zoho_crm_list_leads
+  description: 'Zoho CRM: zoho crm list leads'
+  method: GET
+  path: /leads
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: zoho_crm_get_leads
+  description: 'Zoho CRM: zoho crm get leads'
+  method: GET
+  path: /leads/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.zoho-crm.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /contacts
+  expected_status:
+  - 200
+  required_scopes: *id001

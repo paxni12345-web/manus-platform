@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: snyk
+name: Snyk
+description: Snyk spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - snyk:read
+errors:
+  status_codes:
+    401: Snyk credentials expired or invalid
+    403: Snyk scope insufficient
+    429: Snyk rate limit exceeded
+tools:
+- name: snyk_list_projects
+  description: 'Snyk: snyk list projects'
+  method: GET
+  path: /projects
+  risk: low
+  required_scopes: &id001
+  - snyk:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: snyk_get_projects
+  description: 'Snyk: snyk get projects'
+  method: GET
+  path: /projects/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: snyk_list_issues
+  description: 'Snyk: snyk list issues'
+  method: GET
+  path: /issues
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: snyk_get_issues
+  description: 'Snyk: snyk get issues'
+  method: GET
+  path: /issues/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: snyk_list_orgs
+  description: 'Snyk: snyk list orgs'
+  method: GET
+  path: /orgs
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: snyk_get_orgs
+  description: 'Snyk: snyk get orgs'
+  method: GET
+  path: /orgs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.snyk.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /projects
+  expected_status:
+  - 200
+  required_scopes: *id001

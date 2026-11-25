@@ -1,0 +1,108 @@
+spec_version: '1.0'
+id: telegram_bot
+name: Telegram Bot API
+description: Telegram Bot API spec-driven connector (send).
+category: ext2
+mode: http
+auth:
+  type: bot_token
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - telegram_bot:read
+  - telegram_bot:write
+errors:
+  status_codes:
+    401: Telegram Bot API credentials expired or invalid
+    403: Telegram Bot API scope insufficient
+    429: Telegram Bot API rate limit exceeded
+tools:
+- name: telegram_bot_list_messages
+  description: 'Telegram Bot API: telegram bot list messages'
+  method: GET
+  path: /messages
+  risk: low
+  required_scopes: &id001
+  - telegram_bot:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: telegram_bot_get_messages
+  description: 'Telegram Bot API: telegram bot get messages'
+  method: GET
+  path: /messages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: telegram_bot_send_messages
+  description: 'Telegram Bot API: telegram bot send messages'
+  method: POST
+  path: /messages/send
+  risk: high
+  required_scopes:
+  - telegram_bot:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: telegram_bot_list_chats
+  description: 'Telegram Bot API: telegram bot list chats'
+  method: GET
+  path: /chats
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: telegram_bot_get_chats
+  description: 'Telegram Bot API: telegram bot get chats'
+  method: GET
+  path: /chats/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.telegram-bot.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /messages
+  expected_status:
+  - 200
+  required_scopes: *id001

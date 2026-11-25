@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: gbprimepay
+name: GB Prime Pay
+description: GB Prime Pay spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - gbprimepay:read
+  - gbprimepay:write
+errors:
+  status_codes:
+    401: GB Prime Pay credentials expired or invalid
+    403: GB Prime Pay scope insufficient
+    429: GB Prime Pay rate limit exceeded
+tools:
+- name: gbprimepay_list_qr_payments
+  description: 'GB Prime Pay: gbprimepay list qr payments'
+  method: GET
+  path: /qr_payments
+  risk: low
+  required_scopes: &id001
+  - gbprimepay:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: gbprimepay_get_qr_payments
+  description: 'GB Prime Pay: gbprimepay get qr payments'
+  method: GET
+  path: /qr_payments/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: gbprimepay_create_qr_payments
+  description: 'GB Prime Pay: gbprimepay create qr payments'
+  method: POST
+  path: /qr_payments
+  risk: medium
+  required_scopes: &id002
+  - gbprimepay:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: gbprimepay_update_qr_payments
+  description: 'GB Prime Pay: gbprimepay update qr payments'
+  method: PATCH
+  path: /qr_payments/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: gbprimepay_list_charges
+  description: 'GB Prime Pay: gbprimepay list charges'
+  method: GET
+  path: /charges
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: gbprimepay_get_charges
+  description: 'GB Prime Pay: gbprimepay get charges'
+  method: GET
+  path: /charges/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.gbprimepay.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /qr_payments
+  expected_status:
+  - 200
+  required_scopes: *id001

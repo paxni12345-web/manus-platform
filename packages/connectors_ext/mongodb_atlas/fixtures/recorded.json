@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "mongodb_atlas_list_clusters_success",
+      "tool": "mongodb_atlas_list_clusters",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.mongodb-atlas.example.com/v1/clusters",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "MongoDB Atlas"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "mongodb_atlas_list_clusters_unauthorized",
+      "tool": "mongodb_atlas_list_clusters",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.mongodb-atlas.example.com/v1/clusters",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

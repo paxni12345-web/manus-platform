@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "hotjar_list_surveys_success",
+      "tool": "hotjar_list_surveys",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.hotjar.example.com/v1/surveys",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Hotjar"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "hotjar_list_surveys_unauthorized",
+      "tool": "hotjar_list_surveys",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.hotjar.example.com/v1/surveys",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

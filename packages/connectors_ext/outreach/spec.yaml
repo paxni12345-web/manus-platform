@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: outreach
+name: Outreach
+description: Outreach spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.outreach.example.com/oauth/authorize
+  token_url: https://api.outreach.example.com/oauth/token
+  pkce: true
+  scopes:
+  - outreach:read
+  - outreach:write
+errors:
+  status_codes:
+    401: Outreach credentials expired or invalid
+    403: Outreach scope insufficient
+    429: Outreach rate limit exceeded
+tools:
+- name: outreach_list_prospects
+  description: 'Outreach: outreach list prospects'
+  method: GET
+  path: /prospects
+  risk: low
+  required_scopes: &id001
+  - outreach:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: outreach_get_prospects
+  description: 'Outreach: outreach get prospects'
+  method: GET
+  path: /prospects/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: outreach_create_prospects
+  description: 'Outreach: outreach create prospects'
+  method: POST
+  path: /prospects
+  risk: medium
+  required_scopes: &id002
+  - outreach:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: outreach_update_prospects
+  description: 'Outreach: outreach update prospects'
+  method: PATCH
+  path: /prospects/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: outreach_list_sequences
+  description: 'Outreach: outreach list sequences'
+  method: GET
+  path: /sequences
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: outreach_get_sequences
+  description: 'Outreach: outreach get sequences'
+  method: GET
+  path: /sequences/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: outreach_list_mailings
+  description: 'Outreach: outreach list mailings'
+  method: GET
+  path: /mailings
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: outreach_get_mailings
+  description: 'Outreach: outreach get mailings'
+  method: GET
+  path: /mailings/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.outreach.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /prospects
+  expected_status:
+  - 200
+  required_scopes: *id001

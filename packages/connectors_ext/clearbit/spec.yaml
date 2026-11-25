@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: clearbit
+name: Clearbit
+description: Clearbit spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - clearbit:read
+errors:
+  status_codes:
+    401: Clearbit credentials expired or invalid
+    403: Clearbit scope insufficient
+    429: Clearbit rate limit exceeded
+tools:
+- name: clearbit_list_persons
+  description: 'Clearbit: clearbit list persons'
+  method: GET
+  path: /persons
+  risk: low
+  required_scopes: &id001
+  - clearbit:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: clearbit_get_persons
+  description: 'Clearbit: clearbit get persons'
+  method: GET
+  path: /persons/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: clearbit_list_companies
+  description: 'Clearbit: clearbit list companies'
+  method: GET
+  path: /companies
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: clearbit_get_companies
+  description: 'Clearbit: clearbit get companies'
+  method: GET
+  path: /companies/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.clearbit.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /persons
+  expected_status:
+  - 200
+  required_scopes: *id001

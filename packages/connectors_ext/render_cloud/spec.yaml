@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: render_cloud
+name: Render
+description: Render spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - render_cloud:read
+  - render_cloud:write
+errors:
+  status_codes:
+    401: Render credentials expired or invalid
+    403: Render scope insufficient
+    429: Render rate limit exceeded
+tools:
+- name: render_cloud_list_services
+  description: 'Render: render cloud list services'
+  method: GET
+  path: /services
+  risk: low
+  required_scopes: &id001
+  - render_cloud:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: render_cloud_get_services
+  description: 'Render: render cloud get services'
+  method: GET
+  path: /services/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: render_cloud_create_services
+  description: 'Render: render cloud create services'
+  method: POST
+  path: /services
+  risk: medium
+  required_scopes: &id002
+  - render_cloud:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: render_cloud_update_services
+  description: 'Render: render cloud update services'
+  method: PATCH
+  path: /services/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: render_cloud_list_deploys
+  description: 'Render: render cloud list deploys'
+  method: GET
+  path: /deploys
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: render_cloud_get_deploys
+  description: 'Render: render cloud get deploys'
+  method: GET
+  path: /deploys/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: render_cloud_list_env_vars
+  description: 'Render: render cloud list env vars'
+  method: GET
+  path: /env_vars
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: render_cloud_get_env_vars
+  description: 'Render: render cloud get env vars'
+  method: GET
+  path: /env_vars/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.render-cloud.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /services
+  expected_status:
+  - 200
+  required_scopes: *id001

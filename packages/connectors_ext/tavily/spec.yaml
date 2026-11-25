@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: tavily
+name: Tavily
+description: Tavily spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - tavily:read
+errors:
+  status_codes:
+    401: Tavily credentials expired or invalid
+    403: Tavily scope insufficient
+    429: Tavily rate limit exceeded
+tools:
+- name: tavily_list_searches
+  description: 'Tavily: tavily list searches'
+  method: GET
+  path: /searches
+  risk: low
+  required_scopes: &id001
+  - tavily:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: tavily_get_searches
+  description: 'Tavily: tavily get searches'
+  method: GET
+  path: /searches/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: tavily_list_extracts
+  description: 'Tavily: tavily list extracts'
+  method: GET
+  path: /extracts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: tavily_get_extracts
+  description: 'Tavily: tavily get extracts'
+  method: GET
+  path: /extracts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.tavily.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /searches
+  expected_status:
+  - 200
+  required_scopes: *id001

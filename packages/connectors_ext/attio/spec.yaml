@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: attio
+name: Attio
+description: Attio spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.attio.example.com/oauth/authorize
+  token_url: https://api.attio.example.com/oauth/token
+  pkce: true
+  scopes:
+  - attio:read
+  - attio:write
+errors:
+  status_codes:
+    401: Attio credentials expired or invalid
+    403: Attio scope insufficient
+    429: Attio rate limit exceeded
+tools:
+- name: attio_list_records
+  description: 'Attio: attio list records'
+  method: GET
+  path: /records
+  risk: low
+  required_scopes: &id001
+  - attio:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: attio_get_records
+  description: 'Attio: attio get records'
+  method: GET
+  path: /records/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: attio_create_records
+  description: 'Attio: attio create records'
+  method: POST
+  path: /records
+  risk: medium
+  required_scopes: &id002
+  - attio:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: attio_update_records
+  description: 'Attio: attio update records'
+  method: PATCH
+  path: /records/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: attio_list_lists
+  description: 'Attio: attio list lists'
+  method: GET
+  path: /lists
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: attio_get_lists
+  description: 'Attio: attio get lists'
+  method: GET
+  path: /lists/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: attio_list_notes
+  description: 'Attio: attio list notes'
+  method: GET
+  path: /notes
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: attio_get_notes
+  description: 'Attio: attio get notes'
+  method: GET
+  path: /notes/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.attio.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /records
+  expected_status:
+  - 200
+  required_scopes: *id001

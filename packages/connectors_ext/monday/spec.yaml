@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: monday
+name: monday.com
+description: monday.com spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.monday.example.com/oauth/authorize
+  token_url: https://api.monday.example.com/oauth/token
+  pkce: true
+  scopes:
+  - monday:read
+  - monday:write
+errors:
+  status_codes:
+    401: monday.com credentials expired or invalid
+    403: monday.com scope insufficient
+    429: monday.com rate limit exceeded
+tools:
+- name: monday_list_items
+  description: 'monday.com: monday list items'
+  method: GET
+  path: /items
+  risk: low
+  required_scopes: &id001
+  - monday:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: monday_get_items
+  description: 'monday.com: monday get items'
+  method: GET
+  path: /items/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: monday_create_items
+  description: 'monday.com: monday create items'
+  method: POST
+  path: /items
+  risk: medium
+  required_scopes: &id002
+  - monday:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: monday_update_items
+  description: 'monday.com: monday update items'
+  method: PATCH
+  path: /items/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: monday_list_boards
+  description: 'monday.com: monday list boards'
+  method: GET
+  path: /boards
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: monday_get_boards
+  description: 'monday.com: monday get boards'
+  method: GET
+  path: /boards/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: monday_list_updates
+  description: 'monday.com: monday list updates'
+  method: GET
+  path: /updates
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: monday_get_updates
+  description: 'monday.com: monday get updates'
+  method: GET
+  path: /updates/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.monday.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /items
+  expected_status:
+  - 200
+  required_scopes: *id001

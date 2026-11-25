@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: deepl
+name: DeepL
+description: DeepL spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - deepl:read
+  - deepl:write
+errors:
+  status_codes:
+    401: DeepL credentials expired or invalid
+    403: DeepL scope insufficient
+    429: DeepL rate limit exceeded
+tools:
+- name: deepl_list_translations
+  description: 'DeepL: deepl list translations'
+  method: GET
+  path: /translations
+  risk: low
+  required_scopes: &id001
+  - deepl:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: deepl_get_translations
+  description: 'DeepL: deepl get translations'
+  method: GET
+  path: /translations/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: deepl_create_translations
+  description: 'DeepL: deepl create translations'
+  method: POST
+  path: /translations
+  risk: medium
+  required_scopes: &id002
+  - deepl:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: deepl_update_translations
+  description: 'DeepL: deepl update translations'
+  method: PATCH
+  path: /translations/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: deepl_list_glossaries
+  description: 'DeepL: deepl list glossaries'
+  method: GET
+  path: /glossaries
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: deepl_get_glossaries
+  description: 'DeepL: deepl get glossaries'
+  method: GET
+  path: /glossaries/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.deepl.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /translations
+  expected_status:
+  - 200
+  required_scopes: *id001

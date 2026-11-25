@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: calendly
+name: Calendly
+description: Calendly spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.calendly.example.com/oauth/authorize
+  token_url: https://api.calendly.example.com/oauth/token
+  pkce: true
+  scopes:
+  - calendly:read
+  - calendly:write
+errors:
+  status_codes:
+    401: Calendly credentials expired or invalid
+    403: Calendly scope insufficient
+    429: Calendly rate limit exceeded
+tools:
+- name: calendly_list_event_types
+  description: 'Calendly: calendly list event types'
+  method: GET
+  path: /event_types
+  risk: low
+  required_scopes: &id001
+  - calendly:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: calendly_get_event_types
+  description: 'Calendly: calendly get event types'
+  method: GET
+  path: /event_types/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: calendly_create_event_types
+  description: 'Calendly: calendly create event types'
+  method: POST
+  path: /event_types
+  risk: medium
+  required_scopes: &id002
+  - calendly:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: calendly_update_event_types
+  description: 'Calendly: calendly update event types'
+  method: PATCH
+  path: /event_types/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: calendly_list_scheduled_events
+  description: 'Calendly: calendly list scheduled events'
+  method: GET
+  path: /scheduled_events
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: calendly_get_scheduled_events
+  description: 'Calendly: calendly get scheduled events'
+  method: GET
+  path: /scheduled_events/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.calendly.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /event_types
+  expected_status:
+  - 200
+  required_scopes: *id001

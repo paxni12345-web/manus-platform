@@ -1,0 +1,63 @@
+spec_version: '1.0'
+id: mysql
+name: MySQL
+description: MySQL spec-driven connector (db).
+category: database
+mode: db
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - mysql:read
+  - mysql:write
+errors:
+  status_codes:
+    401: MySQL credentials expired or invalid
+    403: MySQL scope insufficient
+    429: MySQL rate limit exceeded
+tools:
+- name: mysql_list_schemas
+  description: List database schemas/tables in MySQL.
+  mode: db
+  risk: low
+  required_scopes: &id001
+  - mysql:read
+  sql_template: SELECT table_schema, table_name FROM information_schema.tables
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties: {}
+- name: mysql_describe_table
+  description: Describe table columns in MySQL.
+  mode: db
+  risk: low
+  required_scopes: *id001
+  sql_template: SELECT table_name, column_name FROM information_schema.columns
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties: {}
+- name: mysql_run_query
+  description: Execute a read-only SQL query on MySQL.
+  mode: db
+  risk: low
+  required_scopes: *id001
+  sql_template: SELECT 1
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties:
+      sql:
+        type: string
+    required:
+    - sql
+db:
+  engine: mysql
+  proxy_url: https://db-proxy.internal/v1/query
+  max_rows: 200
+  timeout_s: 10.0

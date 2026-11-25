@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "sharepoint_list_sites_success",
+      "tool": "sharepoint_list_sites",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.sharepoint.example.com/v1/sites",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "SharePoint"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "sharepoint_list_sites_unauthorized",
+      "tool": "sharepoint_list_sites",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.sharepoint.example.com/v1/sites",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+spec_version: '1.0'
+id: sec_edgar
+name: SEC EDGAR
+description: SEC EDGAR spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: none
+  scopes: []
+errors:
+  status_codes:
+    401: SEC EDGAR credentials expired or invalid
+    403: SEC EDGAR scope insufficient
+    429: SEC EDGAR rate limit exceeded
+tools:
+- name: sec_edgar_list_filings
+  description: 'SEC EDGAR: sec edgar list filings'
+  method: GET
+  path: /filings
+  risk: low
+  required_scopes: &id001 []
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sec_edgar_get_filings
+  description: 'SEC EDGAR: sec edgar get filings'
+  method: GET
+  path: /filings/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sec_edgar_list_companies
+  description: 'SEC EDGAR: sec edgar list companies'
+  method: GET
+  path: /companies
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sec_edgar_get_companies
+  description: 'SEC EDGAR: sec edgar get companies'
+  method: GET
+  path: /companies/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.sec-edgar.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /filings
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: kustomer
+name: Kustomer
+description: Kustomer spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - kustomer:read
+  - kustomer:write
+errors:
+  status_codes:
+    401: Kustomer credentials expired or invalid
+    403: Kustomer scope insufficient
+    429: Kustomer rate limit exceeded
+tools:
+- name: kustomer_list_conversations
+  description: 'Kustomer: kustomer list conversations'
+  method: GET
+  path: /conversations
+  risk: low
+  required_scopes: &id001
+  - kustomer:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: kustomer_get_conversations
+  description: 'Kustomer: kustomer get conversations'
+  method: GET
+  path: /conversations/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: kustomer_create_conversations
+  description: 'Kustomer: kustomer create conversations'
+  method: POST
+  path: /conversations
+  risk: medium
+  required_scopes: &id002
+  - kustomer:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: kustomer_update_conversations
+  description: 'Kustomer: kustomer update conversations'
+  method: PATCH
+  path: /conversations/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: kustomer_list_customers
+  description: 'Kustomer: kustomer list customers'
+  method: GET
+  path: /customers
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: kustomer_get_customers
+  description: 'Kustomer: kustomer get customers'
+  method: GET
+  path: /customers/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.kustomer.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /conversations
+  expected_status:
+  - 200
+  required_scopes: *id001

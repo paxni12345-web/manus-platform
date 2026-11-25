@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "zoho_books_list_invoices_success",
+      "tool": "zoho_books_list_invoices",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zoho-books.example.com/v1/invoices",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Zoho Books"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "zoho_books_list_invoices_unauthorized",
+      "tool": "zoho_books_list_invoices",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zoho-books.example.com/v1/invoices",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

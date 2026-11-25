@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "twelve_data_list_time_series_success",
+      "tool": "twelve_data_list_time_series",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.twelve-data.example.com/v1/time_series",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Twelve Data"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "twelve_data_list_time_series_unauthorized",
+      "tool": "twelve_data_list_time_series",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.twelve-data.example.com/v1/time_series",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

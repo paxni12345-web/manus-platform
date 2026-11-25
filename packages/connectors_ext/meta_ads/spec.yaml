@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: meta_ads
+name: Meta Ads
+description: Meta Ads spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.meta-ads.example.com/oauth/authorize
+  token_url: https://api.meta-ads.example.com/oauth/token
+  pkce: true
+  scopes:
+  - meta_ads:read
+errors:
+  status_codes:
+    401: Meta Ads credentials expired or invalid
+    403: Meta Ads scope insufficient
+    429: Meta Ads rate limit exceeded
+tools:
+- name: meta_ads_list_campaigns
+  description: 'Meta Ads: meta ads list campaigns'
+  method: GET
+  path: /campaigns
+  risk: low
+  required_scopes: &id001
+  - meta_ads:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: meta_ads_get_campaigns
+  description: 'Meta Ads: meta ads get campaigns'
+  method: GET
+  path: /campaigns/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: meta_ads_list_ad_sets
+  description: 'Meta Ads: meta ads list ad sets'
+  method: GET
+  path: /ad_sets
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: meta_ads_get_ad_sets
+  description: 'Meta Ads: meta ads get ad sets'
+  method: GET
+  path: /ad_sets/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: meta_ads_list_insights
+  description: 'Meta Ads: meta ads list insights'
+  method: GET
+  path: /insights
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: meta_ads_get_insights
+  description: 'Meta Ads: meta ads get insights'
+  method: GET
+  path: /insights/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.meta-ads.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /campaigns
+  expected_status:
+  - 200
+  required_scopes: *id001

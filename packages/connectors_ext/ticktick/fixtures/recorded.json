@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "ticktick_list_tasks_success",
+      "tool": "ticktick_list_tasks",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.ticktick.example.com/v1/tasks",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "TickTick"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "ticktick_list_tasks_unauthorized",
+      "tool": "ticktick_list_tasks",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.ticktick.example.com/v1/tasks",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

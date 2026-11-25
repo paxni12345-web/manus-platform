@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "mapbox_list_geocoding_success",
+      "tool": "mapbox_list_geocoding",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.mapbox.example.com/v1/geocoding",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Mapbox"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "mapbox_list_geocoding_unauthorized",
+      "tool": "mapbox_list_geocoding",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.mapbox.example.com/v1/geocoding",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

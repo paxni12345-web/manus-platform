@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: ebay
+name: eBay
+description: eBay spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.ebay.example.com/oauth/authorize
+  token_url: https://api.ebay.example.com/oauth/token
+  pkce: true
+  scopes:
+  - ebay:read
+  - ebay:write
+errors:
+  status_codes:
+    401: eBay credentials expired or invalid
+    403: eBay scope insufficient
+    429: eBay rate limit exceeded
+tools:
+- name: ebay_list_listings
+  description: 'eBay: ebay list listings'
+  method: GET
+  path: /listings
+  risk: low
+  required_scopes: &id001
+  - ebay:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: ebay_get_listings
+  description: 'eBay: ebay get listings'
+  method: GET
+  path: /listings/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: ebay_create_listings
+  description: 'eBay: ebay create listings'
+  method: POST
+  path: /listings
+  risk: medium
+  required_scopes: &id002
+  - ebay:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: ebay_update_listings
+  description: 'eBay: ebay update listings'
+  method: PATCH
+  path: /listings/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: ebay_list_orders
+  description: 'eBay: ebay list orders'
+  method: GET
+  path: /orders
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: ebay_get_orders
+  description: 'eBay: ebay get orders'
+  method: GET
+  path: /orders/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.ebay.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /listings
+  expected_status:
+  - 200
+  required_scopes: *id001

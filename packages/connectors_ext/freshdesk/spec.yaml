@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: freshdesk
+name: Freshdesk
+description: Freshdesk spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - freshdesk:read
+  - freshdesk:write
+errors:
+  status_codes:
+    401: Freshdesk credentials expired or invalid
+    403: Freshdesk scope insufficient
+    429: Freshdesk rate limit exceeded
+tools:
+- name: freshdesk_list_tickets
+  description: 'Freshdesk: freshdesk list tickets'
+  method: GET
+  path: /tickets
+  risk: low
+  required_scopes: &id001
+  - freshdesk:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: freshdesk_get_tickets
+  description: 'Freshdesk: freshdesk get tickets'
+  method: GET
+  path: /tickets/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: freshdesk_create_tickets
+  description: 'Freshdesk: freshdesk create tickets'
+  method: POST
+  path: /tickets
+  risk: medium
+  required_scopes: &id002
+  - freshdesk:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: freshdesk_update_tickets
+  description: 'Freshdesk: freshdesk update tickets'
+  method: PATCH
+  path: /tickets/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: freshdesk_list_contacts
+  description: 'Freshdesk: freshdesk list contacts'
+  method: GET
+  path: /contacts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: freshdesk_get_contacts
+  description: 'Freshdesk: freshdesk get contacts'
+  method: GET
+  path: /contacts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: freshdesk_list_companies
+  description: 'Freshdesk: freshdesk list companies'
+  method: GET
+  path: /companies
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: freshdesk_get_companies
+  description: 'Freshdesk: freshdesk get companies'
+  method: GET
+  path: /companies/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.freshdesk.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /tickets
+  expected_status:
+  - 200
+  required_scopes: *id001

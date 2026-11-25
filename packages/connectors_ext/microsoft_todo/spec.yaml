@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: microsoft_todo
+name: Microsoft To Do
+description: Microsoft To Do spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.microsoft-todo.example.com/oauth/authorize
+  token_url: https://api.microsoft-todo.example.com/oauth/token
+  pkce: true
+  scopes:
+  - microsoft_todo:read
+  - microsoft_todo:write
+errors:
+  status_codes:
+    401: Microsoft To Do credentials expired or invalid
+    403: Microsoft To Do scope insufficient
+    429: Microsoft To Do rate limit exceeded
+tools:
+- name: microsoft_todo_list_lists
+  description: 'Microsoft To Do: microsoft todo list lists'
+  method: GET
+  path: /lists
+  risk: low
+  required_scopes: &id001
+  - microsoft_todo:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: microsoft_todo_get_lists
+  description: 'Microsoft To Do: microsoft todo get lists'
+  method: GET
+  path: /lists/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: microsoft_todo_create_lists
+  description: 'Microsoft To Do: microsoft todo create lists'
+  method: POST
+  path: /lists
+  risk: medium
+  required_scopes: &id002
+  - microsoft_todo:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: microsoft_todo_update_lists
+  description: 'Microsoft To Do: microsoft todo update lists'
+  method: PATCH
+  path: /lists/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: microsoft_todo_list_tasks
+  description: 'Microsoft To Do: microsoft todo list tasks'
+  method: GET
+  path: /tasks
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: microsoft_todo_get_tasks
+  description: 'Microsoft To Do: microsoft todo get tasks'
+  method: GET
+  path: /tasks/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.microsoft-todo.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /lists
+  expected_status:
+  - 200
+  required_scopes: *id001

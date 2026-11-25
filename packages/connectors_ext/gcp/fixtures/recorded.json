@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "gcp_list_compute_instances_success",
+      "tool": "gcp_list_compute_instances",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.gcp.example.com/v1/compute_instances",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Google Cloud"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "gcp_list_compute_instances_unauthorized",
+      "tool": "gcp_list_compute_instances",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.gcp.example.com/v1/compute_instances",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

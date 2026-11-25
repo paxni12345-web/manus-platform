@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "lemlist_list_campaigns_success",
+      "tool": "lemlist_list_campaigns",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.lemlist.example.com/v1/campaigns",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "lemlist"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "lemlist_list_campaigns_unauthorized",
+      "tool": "lemlist_list_campaigns",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.lemlist.example.com/v1/campaigns",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

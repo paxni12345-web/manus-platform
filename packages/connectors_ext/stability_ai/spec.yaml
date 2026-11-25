@@ -1,0 +1,97 @@
+spec_version: '1.0'
+id: stability_ai
+name: Stability AI
+description: Stability AI spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - stability_ai:read
+  - stability_ai:write
+errors:
+  status_codes:
+    401: Stability AI credentials expired or invalid
+    403: Stability AI scope insufficient
+    429: Stability AI rate limit exceeded
+tools:
+- name: stability_ai_list_images
+  description: 'Stability AI: stability ai list images'
+  method: GET
+  path: /images
+  risk: low
+  required_scopes: &id001
+  - stability_ai:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: stability_ai_get_images
+  description: 'Stability AI: stability ai get images'
+  method: GET
+  path: /images/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: stability_ai_create_images
+  description: 'Stability AI: stability ai create images'
+  method: POST
+  path: /images
+  risk: medium
+  required_scopes: &id002
+  - stability_ai:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: stability_ai_update_images
+  description: 'Stability AI: stability ai update images'
+  method: PATCH
+  path: /images/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+base_url: https://api.stability-ai.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /images
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: microsoft_teams
+name: Microsoft Teams
+description: Microsoft Teams spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.microsoft-teams.example.com/oauth/authorize
+  token_url: https://api.microsoft-teams.example.com/oauth/token
+  pkce: true
+  scopes:
+  - microsoft_teams:read
+  - microsoft_teams:write
+errors:
+  status_codes:
+    401: Microsoft Teams credentials expired or invalid
+    403: Microsoft Teams scope insufficient
+    429: Microsoft Teams rate limit exceeded
+tools:
+- name: microsoft_teams_list_teams
+  description: 'Microsoft Teams: microsoft teams list teams'
+  method: GET
+  path: /teams
+  risk: low
+  required_scopes: &id001
+  - microsoft_teams:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: microsoft_teams_get_teams
+  description: 'Microsoft Teams: microsoft teams get teams'
+  method: GET
+  path: /teams/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: microsoft_teams_create_teams
+  description: 'Microsoft Teams: microsoft teams create teams'
+  method: POST
+  path: /teams
+  risk: medium
+  required_scopes: &id002
+  - microsoft_teams:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: microsoft_teams_update_teams
+  description: 'Microsoft Teams: microsoft teams update teams'
+  method: PATCH
+  path: /teams/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: microsoft_teams_list_channels
+  description: 'Microsoft Teams: microsoft teams list channels'
+  method: GET
+  path: /channels
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: microsoft_teams_get_channels
+  description: 'Microsoft Teams: microsoft teams get channels'
+  method: GET
+  path: /channels/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: microsoft_teams_list_messages
+  description: 'Microsoft Teams: microsoft teams list messages'
+  method: GET
+  path: /messages
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: microsoft_teams_get_messages
+  description: 'Microsoft Teams: microsoft teams get messages'
+  method: GET
+  path: /messages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.microsoft-teams.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /teams
+  expected_status:
+  - 200
+  required_scopes: *id001

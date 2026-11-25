@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "fullstory_list_sessions_success",
+      "tool": "fullstory_list_sessions",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.fullstory.example.com/v1/sessions",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "FullStory"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "fullstory_list_sessions_unauthorized",
+      "tool": "fullstory_list_sessions",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.fullstory.example.com/v1/sessions",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "terraform_cloud_list_workspaces_success",
+      "tool": "terraform_cloud_list_workspaces",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.terraform-cloud.example.com/v1/workspaces",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Terraform Cloud"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "terraform_cloud_list_workspaces_unauthorized",
+      "tool": "terraform_cloud_list_workspaces",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.terraform-cloud.example.com/v1/workspaces",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

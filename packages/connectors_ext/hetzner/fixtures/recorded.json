@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "hetzner_list_servers_success",
+      "tool": "hetzner_list_servers",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.hetzner.example.com/v1/servers",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Hetzner Cloud"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "hetzner_list_servers_unauthorized",
+      "tool": "hetzner_list_servers",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.hetzner.example.com/v1/servers",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

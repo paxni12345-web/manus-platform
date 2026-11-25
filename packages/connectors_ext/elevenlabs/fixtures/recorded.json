@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "elevenlabs_list_voices_success",
+      "tool": "elevenlabs_list_voices",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.elevenlabs.example.com/v1/voices",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "ElevenLabs"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "elevenlabs_list_voices_unauthorized",
+      "tool": "elevenlabs_list_voices",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.elevenlabs.example.com/v1/voices",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

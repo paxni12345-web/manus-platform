@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: tableau
+name: Tableau
+description: Tableau spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - tableau:read
+errors:
+  status_codes:
+    401: Tableau credentials expired or invalid
+    403: Tableau scope insufficient
+    429: Tableau rate limit exceeded
+tools:
+- name: tableau_list_workbooks
+  description: 'Tableau: tableau list workbooks'
+  method: GET
+  path: /workbooks
+  risk: low
+  required_scopes: &id001
+  - tableau:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: tableau_get_workbooks
+  description: 'Tableau: tableau get workbooks'
+  method: GET
+  path: /workbooks/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: tableau_list_views
+  description: 'Tableau: tableau list views'
+  method: GET
+  path: /views
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: tableau_get_views
+  description: 'Tableau: tableau get views'
+  method: GET
+  path: /views/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: tableau_list_datasources
+  description: 'Tableau: tableau list datasources'
+  method: GET
+  path: /datasources
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: tableau_get_datasources
+  description: 'Tableau: tableau get datasources'
+  method: GET
+  path: /datasources/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.tableau.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /workbooks
+  expected_status:
+  - 200
+  required_scopes: *id001

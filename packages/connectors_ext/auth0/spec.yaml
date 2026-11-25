@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: auth0
+name: Auth0
+description: Auth0 spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.auth0.example.com/oauth/authorize
+  token_url: https://api.auth0.example.com/oauth/token
+  pkce: true
+  scopes:
+  - auth0:read
+errors:
+  status_codes:
+    401: Auth0 credentials expired or invalid
+    403: Auth0 scope insufficient
+    429: Auth0 rate limit exceeded
+tools:
+- name: auth0_list_users
+  description: 'Auth0: auth0 list users'
+  method: GET
+  path: /users
+  risk: low
+  required_scopes: &id001
+  - auth0:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: auth0_get_users
+  description: 'Auth0: auth0 get users'
+  method: GET
+  path: /users/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: auth0_list_logs
+  description: 'Auth0: auth0 list logs'
+  method: GET
+  path: /logs
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: auth0_get_logs
+  description: 'Auth0: auth0 get logs'
+  method: GET
+  path: /logs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: auth0_list_clients
+  description: 'Auth0: auth0 list clients'
+  method: GET
+  path: /clients
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: auth0_get_clients
+  description: 'Auth0: auth0 get clients'
+  method: GET
+  path: /clients/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.auth0.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /users
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "sendgrid_list_templates_success",
+      "tool": "sendgrid_list_templates",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.sendgrid.example.com/v1/templates",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "SendGrid"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "sendgrid_list_templates_unauthorized",
+      "tool": "sendgrid_list_templates",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.sendgrid.example.com/v1/templates",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

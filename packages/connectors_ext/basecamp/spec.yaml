@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: basecamp
+name: Basecamp
+description: Basecamp spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.basecamp.example.com/oauth/authorize
+  token_url: https://api.basecamp.example.com/oauth/token
+  pkce: true
+  scopes:
+  - basecamp:read
+  - basecamp:write
+errors:
+  status_codes:
+    401: Basecamp credentials expired or invalid
+    403: Basecamp scope insufficient
+    429: Basecamp rate limit exceeded
+tools:
+- name: basecamp_list_todos
+  description: 'Basecamp: basecamp list todos'
+  method: GET
+  path: /todos
+  risk: low
+  required_scopes: &id001
+  - basecamp:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: basecamp_get_todos
+  description: 'Basecamp: basecamp get todos'
+  method: GET
+  path: /todos/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: basecamp_create_todos
+  description: 'Basecamp: basecamp create todos'
+  method: POST
+  path: /todos
+  risk: medium
+  required_scopes: &id002
+  - basecamp:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: basecamp_update_todos
+  description: 'Basecamp: basecamp update todos'
+  method: PATCH
+  path: /todos/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: basecamp_list_projects
+  description: 'Basecamp: basecamp list projects'
+  method: GET
+  path: /projects
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: basecamp_get_projects
+  description: 'Basecamp: basecamp get projects'
+  method: GET
+  path: /projects/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: basecamp_list_messages
+  description: 'Basecamp: basecamp list messages'
+  method: GET
+  path: /messages
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: basecamp_get_messages
+  description: 'Basecamp: basecamp get messages'
+  method: GET
+  path: /messages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.basecamp.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /todos
+  expected_status:
+  - 200
+  required_scopes: *id001

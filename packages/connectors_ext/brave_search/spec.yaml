@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: brave_search
+name: Brave Search API
+description: Brave Search API spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - brave_search:read
+errors:
+  status_codes:
+    401: Brave Search API credentials expired or invalid
+    403: Brave Search API scope insufficient
+    429: Brave Search API rate limit exceeded
+tools:
+- name: brave_search_list_web_results
+  description: 'Brave Search API: brave search list web results'
+  method: GET
+  path: /web_results
+  risk: low
+  required_scopes: &id001
+  - brave_search:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: brave_search_get_web_results
+  description: 'Brave Search API: brave search get web results'
+  method: GET
+  path: /web_results/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: brave_search_list_news
+  description: 'Brave Search API: brave search list news'
+  method: GET
+  path: /news
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: brave_search_get_news
+  description: 'Brave Search API: brave search get news'
+  method: GET
+  path: /news/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.brave-search.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /web_results
+  expected_status:
+  - 200
+  required_scopes: *id001

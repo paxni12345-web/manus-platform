@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: metabase
+name: Metabase
+description: Metabase spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - metabase:read
+errors:
+  status_codes:
+    401: Metabase credentials expired or invalid
+    403: Metabase scope insufficient
+    429: Metabase rate limit exceeded
+tools:
+- name: metabase_list_dashboards
+  description: 'Metabase: metabase list dashboards'
+  method: GET
+  path: /dashboards
+  risk: low
+  required_scopes: &id001
+  - metabase:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: metabase_get_dashboards
+  description: 'Metabase: metabase get dashboards'
+  method: GET
+  path: /dashboards/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: metabase_list_questions
+  description: 'Metabase: metabase list questions'
+  method: GET
+  path: /questions
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: metabase_get_questions
+  description: 'Metabase: metabase get questions'
+  method: GET
+  path: /questions/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: metabase_list_databases
+  description: 'Metabase: metabase list databases'
+  method: GET
+  path: /databases
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: metabase_get_databases
+  description: 'Metabase: metabase get databases'
+  method: GET
+  path: /databases/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.metabase.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /dashboards
+  expected_status:
+  - 200
+  required_scopes: *id001

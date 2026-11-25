@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: dropbox_sign
+name: Dropbox Sign
+description: Dropbox Sign spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - dropbox_sign:read
+  - dropbox_sign:write
+errors:
+  status_codes:
+    401: Dropbox Sign credentials expired or invalid
+    403: Dropbox Sign scope insufficient
+    429: Dropbox Sign rate limit exceeded
+tools:
+- name: dropbox_sign_list_signature_requests
+  description: 'Dropbox Sign: dropbox sign list signature requests'
+  method: GET
+  path: /signature_requests
+  risk: low
+  required_scopes: &id001
+  - dropbox_sign:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: dropbox_sign_get_signature_requests
+  description: 'Dropbox Sign: dropbox sign get signature requests'
+  method: GET
+  path: /signature_requests/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: dropbox_sign_create_signature_requests
+  description: 'Dropbox Sign: dropbox sign create signature requests'
+  method: POST
+  path: /signature_requests
+  risk: medium
+  required_scopes: &id002
+  - dropbox_sign:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: dropbox_sign_update_signature_requests
+  description: 'Dropbox Sign: dropbox sign update signature requests'
+  method: PATCH
+  path: /signature_requests/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: dropbox_sign_list_templates
+  description: 'Dropbox Sign: dropbox sign list templates'
+  method: GET
+  path: /templates
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: dropbox_sign_get_templates
+  description: 'Dropbox Sign: dropbox sign get templates'
+  method: GET
+  path: /templates/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.dropbox-sign.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /signature_requests
+  expected_status:
+  - 200
+  required_scopes: *id001

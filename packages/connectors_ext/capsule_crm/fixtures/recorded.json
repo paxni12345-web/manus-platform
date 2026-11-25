@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "capsule_crm_list_parties_success",
+      "tool": "capsule_crm_list_parties",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.capsule-crm.example.com/v1/parties",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Capsule CRM"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "capsule_crm_list_parties_unauthorized",
+      "tool": "capsule_crm_list_parties",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.capsule-crm.example.com/v1/parties",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

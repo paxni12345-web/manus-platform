@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: evernote
+name: Evernote
+description: Evernote spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.evernote.example.com/oauth/authorize
+  token_url: https://api.evernote.example.com/oauth/token
+  pkce: true
+  scopes:
+  - evernote:read
+  - evernote:write
+errors:
+  status_codes:
+    401: Evernote credentials expired or invalid
+    403: Evernote scope insufficient
+    429: Evernote rate limit exceeded
+tools:
+- name: evernote_list_notes
+  description: 'Evernote: evernote list notes'
+  method: GET
+  path: /notes
+  risk: low
+  required_scopes: &id001
+  - evernote:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: evernote_get_notes
+  description: 'Evernote: evernote get notes'
+  method: GET
+  path: /notes/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: evernote_create_notes
+  description: 'Evernote: evernote create notes'
+  method: POST
+  path: /notes
+  risk: medium
+  required_scopes: &id002
+  - evernote:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: evernote_update_notes
+  description: 'Evernote: evernote update notes'
+  method: PATCH
+  path: /notes/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: evernote_list_notebooks
+  description: 'Evernote: evernote list notebooks'
+  method: GET
+  path: /notebooks
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: evernote_get_notebooks
+  description: 'Evernote: evernote get notebooks'
+  method: GET
+  path: /notebooks/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.evernote.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /notes
+  expected_status:
+  - 200
+  required_scopes: *id001

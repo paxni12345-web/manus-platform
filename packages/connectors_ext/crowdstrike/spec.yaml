@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: crowdstrike
+name: CrowdStrike Falcon
+description: CrowdStrike Falcon spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.crowdstrike.example.com/oauth/authorize
+  token_url: https://api.crowdstrike.example.com/oauth/token
+  pkce: true
+  scopes:
+  - crowdstrike:read
+errors:
+  status_codes:
+    401: CrowdStrike Falcon credentials expired or invalid
+    403: CrowdStrike Falcon scope insufficient
+    429: CrowdStrike Falcon rate limit exceeded
+tools:
+- name: crowdstrike_list_detections
+  description: 'CrowdStrike Falcon: crowdstrike list detections'
+  method: GET
+  path: /detections
+  risk: low
+  required_scopes: &id001
+  - crowdstrike:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: crowdstrike_get_detections
+  description: 'CrowdStrike Falcon: crowdstrike get detections'
+  method: GET
+  path: /detections/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: crowdstrike_list_hosts
+  description: 'CrowdStrike Falcon: crowdstrike list hosts'
+  method: GET
+  path: /hosts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: crowdstrike_get_hosts
+  description: 'CrowdStrike Falcon: crowdstrike get hosts'
+  method: GET
+  path: /hosts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.crowdstrike.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /detections
+  expected_status:
+  - 200
+  required_scopes: *id001

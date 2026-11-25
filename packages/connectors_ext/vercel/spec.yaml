@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: vercel
+name: Vercel
+description: Vercel spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.vercel.example.com/oauth/authorize
+  token_url: https://api.vercel.example.com/oauth/token
+  pkce: true
+  scopes:
+  - vercel:read
+  - vercel:write
+errors:
+  status_codes:
+    401: Vercel credentials expired or invalid
+    403: Vercel scope insufficient
+    429: Vercel rate limit exceeded
+tools:
+- name: vercel_list_projects
+  description: 'Vercel: vercel list projects'
+  method: GET
+  path: /projects
+  risk: low
+  required_scopes: &id001
+  - vercel:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: vercel_get_projects
+  description: 'Vercel: vercel get projects'
+  method: GET
+  path: /projects/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: vercel_create_projects
+  description: 'Vercel: vercel create projects'
+  method: POST
+  path: /projects
+  risk: medium
+  required_scopes: &id002
+  - vercel:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: vercel_update_projects
+  description: 'Vercel: vercel update projects'
+  method: PATCH
+  path: /projects/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: vercel_list_deployments
+  description: 'Vercel: vercel list deployments'
+  method: GET
+  path: /deployments
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: vercel_get_deployments
+  description: 'Vercel: vercel get deployments'
+  method: GET
+  path: /deployments/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: vercel_list_domains
+  description: 'Vercel: vercel list domains'
+  method: GET
+  path: /domains
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: vercel_get_domains
+  description: 'Vercel: vercel get domains'
+  method: GET
+  path: /domains/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.vercel.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /projects
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: ahrefs
+name: Ahrefs
+description: Ahrefs spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - ahrefs:read
+errors:
+  status_codes:
+    401: Ahrefs credentials expired or invalid
+    403: Ahrefs scope insufficient
+    429: Ahrefs rate limit exceeded
+tools:
+- name: ahrefs_list_domains
+  description: 'Ahrefs: ahrefs list domains'
+  method: GET
+  path: /domains
+  risk: low
+  required_scopes: &id001
+  - ahrefs:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: ahrefs_get_domains
+  description: 'Ahrefs: ahrefs get domains'
+  method: GET
+  path: /domains/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: ahrefs_list_keywords
+  description: 'Ahrefs: ahrefs list keywords'
+  method: GET
+  path: /keywords
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: ahrefs_get_keywords
+  description: 'Ahrefs: ahrefs get keywords'
+  method: GET
+  path: /keywords/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: ahrefs_list_backlinks
+  description: 'Ahrefs: ahrefs list backlinks'
+  method: GET
+  path: /backlinks
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: ahrefs_get_backlinks
+  description: 'Ahrefs: ahrefs get backlinks'
+  method: GET
+  path: /backlinks/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.ahrefs.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /domains
+  expected_status:
+  - 200
+  required_scopes: *id001

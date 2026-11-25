@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "circleci_list_pipelines_success",
+      "tool": "circleci_list_pipelines",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.circleci.example.com/v1/pipelines",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "CircleCI"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "circleci_list_pipelines_unauthorized",
+      "tool": "circleci_list_pipelines",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.circleci.example.com/v1/pipelines",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

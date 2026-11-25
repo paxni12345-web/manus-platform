@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: heap
+name: Heap
+description: Heap spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - heap:read
+errors:
+  status_codes:
+    401: Heap credentials expired or invalid
+    403: Heap scope insufficient
+    429: Heap rate limit exceeded
+tools:
+- name: heap_list_events
+  description: 'Heap: heap list events'
+  method: GET
+  path: /events
+  risk: low
+  required_scopes: &id001
+  - heap:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: heap_get_events
+  description: 'Heap: heap get events'
+  method: GET
+  path: /events/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: heap_list_users
+  description: 'Heap: heap list users'
+  method: GET
+  path: /users
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: heap_get_users
+  description: 'Heap: heap get users'
+  method: GET
+  path: /users/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.heap.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /events
+  expected_status:
+  - 200
+  required_scopes: *id001

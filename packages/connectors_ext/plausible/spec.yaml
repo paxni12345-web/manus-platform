@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: plausible
+name: Plausible
+description: Plausible spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - plausible:read
+errors:
+  status_codes:
+    401: Plausible credentials expired or invalid
+    403: Plausible scope insufficient
+    429: Plausible rate limit exceeded
+tools:
+- name: plausible_list_sites
+  description: 'Plausible: plausible list sites'
+  method: GET
+  path: /sites
+  risk: low
+  required_scopes: &id001
+  - plausible:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: plausible_get_sites
+  description: 'Plausible: plausible get sites'
+  method: GET
+  path: /sites/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: plausible_list_stats
+  description: 'Plausible: plausible list stats'
+  method: GET
+  path: /stats
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: plausible_get_stats
+  description: 'Plausible: plausible get stats'
+  method: GET
+  path: /stats/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.plausible.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /sites
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: spotify
+name: Spotify
+description: Spotify spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.spotify.example.com/oauth/authorize
+  token_url: https://api.spotify.example.com/oauth/token
+  pkce: true
+  scopes:
+  - spotify:read
+  - spotify:write
+errors:
+  status_codes:
+    401: Spotify credentials expired or invalid
+    403: Spotify scope insufficient
+    429: Spotify rate limit exceeded
+tools:
+- name: spotify_list_playlists
+  description: 'Spotify: spotify list playlists'
+  method: GET
+  path: /playlists
+  risk: low
+  required_scopes: &id001
+  - spotify:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: spotify_get_playlists
+  description: 'Spotify: spotify get playlists'
+  method: GET
+  path: /playlists/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: spotify_create_playlists
+  description: 'Spotify: spotify create playlists'
+  method: POST
+  path: /playlists
+  risk: medium
+  required_scopes: &id002
+  - spotify:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: spotify_update_playlists
+  description: 'Spotify: spotify update playlists'
+  method: PATCH
+  path: /playlists/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: spotify_list_tracks
+  description: 'Spotify: spotify list tracks'
+  method: GET
+  path: /tracks
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: spotify_get_tracks
+  description: 'Spotify: spotify get tracks'
+  method: GET
+  path: /tracks/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: spotify_list_artists
+  description: 'Spotify: spotify list artists'
+  method: GET
+  path: /artists
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: spotify_get_artists
+  description: 'Spotify: spotify get artists'
+  method: GET
+  path: /artists/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.spotify.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /playlists
+  expected_status:
+  - 200
+  required_scopes: *id001

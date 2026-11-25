@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "cal_com_list_bookings_success",
+      "tool": "cal_com_list_bookings",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.cal-com.example.com/v1/bookings",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Cal.com"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "cal_com_list_bookings_unauthorized",
+      "tool": "cal_com_list_bookings",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.cal-com.example.com/v1/bookings",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

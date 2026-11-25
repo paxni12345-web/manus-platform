@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "tableau_list_workbooks_success",
+      "tool": "tableau_list_workbooks",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.tableau.example.com/v1/workbooks",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Tableau"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "tableau_list_workbooks_unauthorized",
+      "tool": "tableau_list_workbooks",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.tableau.example.com/v1/workbooks",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

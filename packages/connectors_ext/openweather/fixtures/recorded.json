@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "openweather_list_forecasts_success",
+      "tool": "openweather_list_forecasts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.openweather.example.com/v1/forecasts",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "OpenWeather"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "openweather_list_forecasts_unauthorized",
+      "tool": "openweather_list_forecasts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.openweather.example.com/v1/forecasts",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

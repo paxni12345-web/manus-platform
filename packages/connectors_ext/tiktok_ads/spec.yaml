@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: tiktok_ads
+name: TikTok Ads
+description: TikTok Ads spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.tiktok-ads.example.com/oauth/authorize
+  token_url: https://api.tiktok-ads.example.com/oauth/token
+  pkce: true
+  scopes:
+  - tiktok_ads:read
+errors:
+  status_codes:
+    401: TikTok Ads credentials expired or invalid
+    403: TikTok Ads scope insufficient
+    429: TikTok Ads rate limit exceeded
+tools:
+- name: tiktok_ads_list_campaigns
+  description: 'TikTok Ads: tiktok ads list campaigns'
+  method: GET
+  path: /campaigns
+  risk: low
+  required_scopes: &id001
+  - tiktok_ads:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: tiktok_ads_get_campaigns
+  description: 'TikTok Ads: tiktok ads get campaigns'
+  method: GET
+  path: /campaigns/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: tiktok_ads_list_reports
+  description: 'TikTok Ads: tiktok ads list reports'
+  method: GET
+  path: /reports
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: tiktok_ads_get_reports
+  description: 'TikTok Ads: tiktok ads get reports'
+  method: GET
+  path: /reports/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.tiktok-ads.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /campaigns
+  expected_status:
+  - 200
+  required_scopes: *id001

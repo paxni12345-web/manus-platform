@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: polygon_io
+name: Polygon.io
+description: Polygon.io spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - polygon_io:read
+errors:
+  status_codes:
+    401: Polygon.io credentials expired or invalid
+    403: Polygon.io scope insufficient
+    429: Polygon.io rate limit exceeded
+tools:
+- name: polygon_io_list_tickers
+  description: 'Polygon.io: polygon io list tickers'
+  method: GET
+  path: /tickers
+  risk: low
+  required_scopes: &id001
+  - polygon_io:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: polygon_io_get_tickers
+  description: 'Polygon.io: polygon io get tickers'
+  method: GET
+  path: /tickers/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: polygon_io_list_aggregates
+  description: 'Polygon.io: polygon io list aggregates'
+  method: GET
+  path: /aggregates
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: polygon_io_get_aggregates
+  description: 'Polygon.io: polygon io get aggregates'
+  method: GET
+  path: /aggregates/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.polygon-io.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /tickers
+  expected_status:
+  - 200
+  required_scopes: *id001

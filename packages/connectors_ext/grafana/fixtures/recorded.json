@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "grafana_list_dashboards_success",
+      "tool": "grafana_list_dashboards",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.grafana.example.com/v1/dashboards",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Grafana"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "grafana_list_dashboards_unauthorized",
+      "tool": "grafana_list_dashboards",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.grafana.example.com/v1/dashboards",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

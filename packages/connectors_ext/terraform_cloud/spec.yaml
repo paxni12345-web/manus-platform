@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: terraform_cloud
+name: Terraform Cloud
+description: Terraform Cloud spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - terraform_cloud:read
+errors:
+  status_codes:
+    401: Terraform Cloud credentials expired or invalid
+    403: Terraform Cloud scope insufficient
+    429: Terraform Cloud rate limit exceeded
+tools:
+- name: terraform_cloud_list_workspaces
+  description: 'Terraform Cloud: terraform cloud list workspaces'
+  method: GET
+  path: /workspaces
+  risk: low
+  required_scopes: &id001
+  - terraform_cloud:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: terraform_cloud_get_workspaces
+  description: 'Terraform Cloud: terraform cloud get workspaces'
+  method: GET
+  path: /workspaces/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: terraform_cloud_list_runs
+  description: 'Terraform Cloud: terraform cloud list runs'
+  method: GET
+  path: /runs
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: terraform_cloud_get_runs
+  description: 'Terraform Cloud: terraform cloud get runs'
+  method: GET
+  path: /runs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: terraform_cloud_list_state_versions
+  description: 'Terraform Cloud: terraform cloud list state versions'
+  method: GET
+  path: /state_versions
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: terraform_cloud_get_state_versions
+  description: 'Terraform Cloud: terraform cloud get state versions'
+  method: GET
+  path: /state_versions/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.terraform-cloud.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /workspaces
+  expected_status:
+  - 200
+  required_scopes: *id001

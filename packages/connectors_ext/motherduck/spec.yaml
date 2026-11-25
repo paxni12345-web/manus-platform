@@ -1,0 +1,63 @@
+spec_version: '1.0'
+id: motherduck
+name: MotherDuck
+description: MotherDuck spec-driven connector (db).
+category: database
+mode: db
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - motherduck:read
+  - motherduck:write
+errors:
+  status_codes:
+    401: MotherDuck credentials expired or invalid
+    403: MotherDuck scope insufficient
+    429: MotherDuck rate limit exceeded
+tools:
+- name: motherduck_list_schemas
+  description: List database schemas/tables in MotherDuck.
+  mode: db
+  risk: low
+  required_scopes: &id001
+  - motherduck:read
+  sql_template: SELECT table_schema, table_name FROM information_schema.tables
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties: {}
+- name: motherduck_describe_table
+  description: Describe table columns in MotherDuck.
+  mode: db
+  risk: low
+  required_scopes: *id001
+  sql_template: SELECT table_name, column_name FROM information_schema.columns
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties: {}
+- name: motherduck_run_query
+  description: Execute a read-only SQL query on MotherDuck.
+  mode: db
+  risk: low
+  required_scopes: *id001
+  sql_template: SELECT 1
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties:
+      sql:
+        type: string
+    required:
+    - sql
+db:
+  engine: postgres
+  proxy_url: https://db-proxy.internal/v1/query
+  max_rows: 200
+  timeout_s: 10.0

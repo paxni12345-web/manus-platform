@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: circleci
+name: CircleCI
+description: CircleCI spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - circleci:read
+errors:
+  status_codes:
+    401: CircleCI credentials expired or invalid
+    403: CircleCI scope insufficient
+    429: CircleCI rate limit exceeded
+tools:
+- name: circleci_list_pipelines
+  description: 'CircleCI: circleci list pipelines'
+  method: GET
+  path: /pipelines
+  risk: low
+  required_scopes: &id001
+  - circleci:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: circleci_get_pipelines
+  description: 'CircleCI: circleci get pipelines'
+  method: GET
+  path: /pipelines/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: circleci_list_workflows
+  description: 'CircleCI: circleci list workflows'
+  method: GET
+  path: /workflows
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: circleci_get_workflows
+  description: 'CircleCI: circleci get workflows'
+  method: GET
+  path: /workflows/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: circleci_list_jobs
+  description: 'CircleCI: circleci list jobs'
+  method: GET
+  path: /jobs
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: circleci_get_jobs
+  description: 'CircleCI: circleci get jobs'
+  method: GET
+  path: /jobs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.circleci.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /pipelines
+  expected_status:
+  - 200
+  required_scopes: *id001

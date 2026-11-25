@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: unsplash
+name: Unsplash
+description: Unsplash spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - unsplash:read
+errors:
+  status_codes:
+    401: Unsplash credentials expired or invalid
+    403: Unsplash scope insufficient
+    429: Unsplash rate limit exceeded
+tools:
+- name: unsplash_list_photos
+  description: 'Unsplash: unsplash list photos'
+  method: GET
+  path: /photos
+  risk: low
+  required_scopes: &id001
+  - unsplash:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: unsplash_get_photos
+  description: 'Unsplash: unsplash get photos'
+  method: GET
+  path: /photos/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: unsplash_list_collections
+  description: 'Unsplash: unsplash list collections'
+  method: GET
+  path: /collections
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: unsplash_get_collections
+  description: 'Unsplash: unsplash get collections'
+  method: GET
+  path: /collections/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.unsplash.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /photos
+  expected_status:
+  - 200
+  required_scopes: *id001

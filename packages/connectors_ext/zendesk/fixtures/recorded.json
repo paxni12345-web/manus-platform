@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "zendesk_list_tickets_success",
+      "tool": "zendesk_list_tickets",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zendesk.example.com/v1/tickets",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Zendesk"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "zendesk_list_tickets_unauthorized",
+      "tool": "zendesk_list_tickets",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zendesk.example.com/v1/tickets",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

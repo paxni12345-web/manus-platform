@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: reddit
+name: Reddit
+description: Reddit spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.reddit.example.com/oauth/authorize
+  token_url: https://api.reddit.example.com/oauth/token
+  pkce: true
+  scopes:
+  - reddit:read
+  - reddit:write
+errors:
+  status_codes:
+    401: Reddit credentials expired or invalid
+    403: Reddit scope insufficient
+    429: Reddit rate limit exceeded
+tools:
+- name: reddit_list_posts
+  description: 'Reddit: reddit list posts'
+  method: GET
+  path: /posts
+  risk: low
+  required_scopes: &id001
+  - reddit:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: reddit_get_posts
+  description: 'Reddit: reddit get posts'
+  method: GET
+  path: /posts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: reddit_create_posts
+  description: 'Reddit: reddit create posts'
+  method: POST
+  path: /posts
+  risk: medium
+  required_scopes: &id002
+  - reddit:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: reddit_update_posts
+  description: 'Reddit: reddit update posts'
+  method: PATCH
+  path: /posts/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: reddit_list_subreddits
+  description: 'Reddit: reddit list subreddits'
+  method: GET
+  path: /subreddits
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: reddit_get_subreddits
+  description: 'Reddit: reddit get subreddits'
+  method: GET
+  path: /subreddits/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: reddit_list_comments
+  description: 'Reddit: reddit list comments'
+  method: GET
+  path: /comments
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: reddit_get_comments
+  description: 'Reddit: reddit get comments'
+  method: GET
+  path: /comments/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.reddit.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /posts
+  expected_status:
+  - 200
+  required_scopes: *id001

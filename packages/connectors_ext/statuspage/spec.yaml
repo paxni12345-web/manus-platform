@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: statuspage
+name: Statuspage
+description: Statuspage spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - statuspage:read
+  - statuspage:write
+errors:
+  status_codes:
+    401: Statuspage credentials expired or invalid
+    403: Statuspage scope insufficient
+    429: Statuspage rate limit exceeded
+tools:
+- name: statuspage_list_incidents
+  description: 'Statuspage: statuspage list incidents'
+  method: GET
+  path: /incidents
+  risk: low
+  required_scopes: &id001
+  - statuspage:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: statuspage_get_incidents
+  description: 'Statuspage: statuspage get incidents'
+  method: GET
+  path: /incidents/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: statuspage_create_incidents
+  description: 'Statuspage: statuspage create incidents'
+  method: POST
+  path: /incidents
+  risk: medium
+  required_scopes: &id002
+  - statuspage:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: statuspage_update_incidents
+  description: 'Statuspage: statuspage update incidents'
+  method: PATCH
+  path: /incidents/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: statuspage_list_components
+  description: 'Statuspage: statuspage list components'
+  method: GET
+  path: /components
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: statuspage_get_components
+  description: 'Statuspage: statuspage get components'
+  method: GET
+  path: /components/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.statuspage.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /incidents
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "zoho_crm_list_contacts_success",
+      "tool": "zoho_crm_list_contacts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zoho-crm.example.com/v1/contacts",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Zoho CRM"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "zoho_crm_list_contacts_unauthorized",
+      "tool": "zoho_crm_list_contacts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zoho-crm.example.com/v1/contacts",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

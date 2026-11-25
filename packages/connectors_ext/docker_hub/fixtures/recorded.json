@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "docker_hub_list_repositories_success",
+      "tool": "docker_hub_list_repositories",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.docker-hub.example.com/v1/repositories",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Docker Hub"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "docker_hub_list_repositories_unauthorized",
+      "tool": "docker_hub_list_repositories",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.docker-hub.example.com/v1/repositories",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

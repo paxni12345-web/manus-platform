@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: bamboohr
+name: BambooHR
+description: BambooHR spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - bamboohr:read
+  - bamboohr:write
+errors:
+  status_codes:
+    401: BambooHR credentials expired or invalid
+    403: BambooHR scope insufficient
+    429: BambooHR rate limit exceeded
+tools:
+- name: bamboohr_list_employees
+  description: 'BambooHR: bamboohr list employees'
+  method: GET
+  path: /employees
+  risk: low
+  required_scopes: &id001
+  - bamboohr:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: bamboohr_get_employees
+  description: 'BambooHR: bamboohr get employees'
+  method: GET
+  path: /employees/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: bamboohr_create_employees
+  description: 'BambooHR: bamboohr create employees'
+  method: POST
+  path: /employees
+  risk: medium
+  required_scopes: &id002
+  - bamboohr:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: bamboohr_update_employees
+  description: 'BambooHR: bamboohr update employees'
+  method: PATCH
+  path: /employees/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: bamboohr_list_time_off
+  description: 'BambooHR: bamboohr list time off'
+  method: GET
+  path: /time_off
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: bamboohr_get_time_off
+  description: 'BambooHR: bamboohr get time off'
+  method: GET
+  path: /time_off/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: bamboohr_list_reports
+  description: 'BambooHR: bamboohr list reports'
+  method: GET
+  path: /reports
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: bamboohr_get_reports
+  description: 'BambooHR: bamboohr get reports'
+  method: GET
+  path: /reports/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.bamboohr.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /employees
+  expected_status:
+  - 200
+  required_scopes: *id001

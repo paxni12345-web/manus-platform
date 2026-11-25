@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "docusign_list_envelopes_success",
+      "tool": "docusign_list_envelopes",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.docusign.example.com/v1/envelopes",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "DocuSign"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "docusign_list_envelopes_unauthorized",
+      "tool": "docusign_list_envelopes",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.docusign.example.com/v1/envelopes",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

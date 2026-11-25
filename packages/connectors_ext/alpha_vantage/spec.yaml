@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: alpha_vantage
+name: Alpha Vantage
+description: Alpha Vantage spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - alpha_vantage:read
+errors:
+  status_codes:
+    401: Alpha Vantage credentials expired or invalid
+    403: Alpha Vantage scope insufficient
+    429: Alpha Vantage rate limit exceeded
+tools:
+- name: alpha_vantage_list_quotes
+  description: 'Alpha Vantage: alpha vantage list quotes'
+  method: GET
+  path: /quotes
+  risk: low
+  required_scopes: &id001
+  - alpha_vantage:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: alpha_vantage_get_quotes
+  description: 'Alpha Vantage: alpha vantage get quotes'
+  method: GET
+  path: /quotes/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: alpha_vantage_list_time_series
+  description: 'Alpha Vantage: alpha vantage list time series'
+  method: GET
+  path: /time_series
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: alpha_vantage_get_time_series
+  description: 'Alpha Vantage: alpha vantage get time series'
+  method: GET
+  path: /time_series/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.alpha-vantage.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /quotes
+  expected_status:
+  - 200
+  required_scopes: *id001

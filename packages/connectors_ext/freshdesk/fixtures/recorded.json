@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "freshdesk_list_tickets_success",
+      "tool": "freshdesk_list_tickets",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.freshdesk.example.com/v1/tickets",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Freshdesk"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "freshdesk_list_tickets_unauthorized",
+      "tool": "freshdesk_list_tickets",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.freshdesk.example.com/v1/tickets",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

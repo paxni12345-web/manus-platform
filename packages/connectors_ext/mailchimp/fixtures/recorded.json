@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "mailchimp_list_audiences_success",
+      "tool": "mailchimp_list_audiences",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.mailchimp.example.com/v1/audiences",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Mailchimp"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "mailchimp_list_audiences_unauthorized",
+      "tool": "mailchimp_list_audiences",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.mailchimp.example.com/v1/audiences",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

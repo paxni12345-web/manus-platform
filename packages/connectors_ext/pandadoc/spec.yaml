@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: pandadoc
+name: PandaDoc
+description: PandaDoc spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - pandadoc:read
+  - pandadoc:write
+errors:
+  status_codes:
+    401: PandaDoc credentials expired or invalid
+    403: PandaDoc scope insufficient
+    429: PandaDoc rate limit exceeded
+tools:
+- name: pandadoc_list_documents
+  description: 'PandaDoc: pandadoc list documents'
+  method: GET
+  path: /documents
+  risk: low
+  required_scopes: &id001
+  - pandadoc:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: pandadoc_get_documents
+  description: 'PandaDoc: pandadoc get documents'
+  method: GET
+  path: /documents/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: pandadoc_create_documents
+  description: 'PandaDoc: pandadoc create documents'
+  method: POST
+  path: /documents
+  risk: medium
+  required_scopes: &id002
+  - pandadoc:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: pandadoc_update_documents
+  description: 'PandaDoc: pandadoc update documents'
+  method: PATCH
+  path: /documents/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: pandadoc_list_templates
+  description: 'PandaDoc: pandadoc list templates'
+  method: GET
+  path: /templates
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: pandadoc_get_templates
+  description: 'PandaDoc: pandadoc get templates'
+  method: GET
+  path: /templates/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.pandadoc.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /documents
+  expected_status:
+  - 200
+  required_scopes: *id001

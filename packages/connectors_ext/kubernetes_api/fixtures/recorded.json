@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "kubernetes_api_list_pods_success",
+      "tool": "kubernetes_api_list_pods",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.kubernetes-api.example.com/v1/pods",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Kubernetes API"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "kubernetes_api_list_pods_unauthorized",
+      "tool": "kubernetes_api_list_pods",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.kubernetes-api.example.com/v1/pods",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

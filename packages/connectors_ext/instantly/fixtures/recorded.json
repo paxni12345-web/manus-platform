@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "instantly_list_campaigns_success",
+      "tool": "instantly_list_campaigns",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.instantly.example.com/v1/campaigns",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Instantly"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "instantly_list_campaigns_unauthorized",
+      "tool": "instantly_list_campaigns",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.instantly.example.com/v1/campaigns",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

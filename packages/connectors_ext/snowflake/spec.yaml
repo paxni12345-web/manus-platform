@@ -1,0 +1,63 @@
+spec_version: '1.0'
+id: snowflake
+name: Snowflake
+description: Snowflake spec-driven connector (db).
+category: database
+mode: db
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - snowflake:read
+  - snowflake:write
+errors:
+  status_codes:
+    401: Snowflake credentials expired or invalid
+    403: Snowflake scope insufficient
+    429: Snowflake rate limit exceeded
+tools:
+- name: snowflake_list_schemas
+  description: List database schemas/tables in Snowflake.
+  mode: db
+  risk: low
+  required_scopes: &id001
+  - snowflake:read
+  sql_template: SELECT table_schema, table_name FROM information_schema.tables
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties: {}
+- name: snowflake_describe_table
+  description: Describe table columns in Snowflake.
+  mode: db
+  risk: low
+  required_scopes: *id001
+  sql_template: SELECT table_name, column_name FROM information_schema.columns
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties: {}
+- name: snowflake_run_query
+  description: Execute a read-only SQL query on Snowflake.
+  mode: db
+  risk: low
+  required_scopes: *id001
+  sql_template: SELECT 1
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties:
+      sql:
+        type: string
+    required:
+    - sql
+db:
+  engine: postgres
+  proxy_url: https://db-proxy.internal/v1/query
+  max_rows: 200
+  timeout_s: 10.0

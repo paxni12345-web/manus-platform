@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: intercom
+name: Intercom
+description: Intercom spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.intercom.example.com/oauth/authorize
+  token_url: https://api.intercom.example.com/oauth/token
+  pkce: true
+  scopes:
+  - intercom:read
+  - intercom:write
+errors:
+  status_codes:
+    401: Intercom credentials expired or invalid
+    403: Intercom scope insufficient
+    429: Intercom rate limit exceeded
+tools:
+- name: intercom_list_conversations
+  description: 'Intercom: intercom list conversations'
+  method: GET
+  path: /conversations
+  risk: low
+  required_scopes: &id001
+  - intercom:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: intercom_get_conversations
+  description: 'Intercom: intercom get conversations'
+  method: GET
+  path: /conversations/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: intercom_create_conversations
+  description: 'Intercom: intercom create conversations'
+  method: POST
+  path: /conversations
+  risk: medium
+  required_scopes: &id002
+  - intercom:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: intercom_update_conversations
+  description: 'Intercom: intercom update conversations'
+  method: PATCH
+  path: /conversations/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: intercom_list_contacts
+  description: 'Intercom: intercom list contacts'
+  method: GET
+  path: /contacts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: intercom_get_contacts
+  description: 'Intercom: intercom get contacts'
+  method: GET
+  path: /contacts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: intercom_list_articles
+  description: 'Intercom: intercom list articles'
+  method: GET
+  path: /articles
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: intercom_get_articles
+  description: 'Intercom: intercom get articles'
+  method: GET
+  path: /articles/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.intercom.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /conversations
+  expected_status:
+  - 200
+  required_scopes: *id001

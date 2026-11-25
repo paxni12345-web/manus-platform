@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "planetscale_list_schemas_ok",
+      "tool": "planetscale_list_schemas",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.tables"
+      }
+    },
+    {
+      "name": "planetscale_describe_table_ok",
+      "tool": "planetscale_describe_table",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.columns"
+      }
+    },
+    {
+      "name": "planetscale_run_query_select_ok",
+      "tool": "planetscale_run_query",
+      "args": {
+        "sql": "SELECT id, name FROM records"
+      },
+      "expect": {
+        "contains": "LIMIT 200"
+      }
+    },
+    {
+      "name": "planetscale_run_query_block_drop",
+      "tool": "planetscale_run_query",
+      "args": {
+        "sql": "DROP TABLE records"
+      },
+      "expect": {
+        "error": "SqlGuardError"
+      }
+    }
+  ]
+}

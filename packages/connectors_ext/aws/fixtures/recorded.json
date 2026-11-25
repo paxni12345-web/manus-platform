@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "aws_list_ec2_instances_success",
+      "tool": "aws_list_ec2_instances",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.aws.example.com/v1/ec2_instances",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "AWS"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "aws_list_ec2_instances_unauthorized",
+      "tool": "aws_list_ec2_instances",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.aws.example.com/v1/ec2_instances",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

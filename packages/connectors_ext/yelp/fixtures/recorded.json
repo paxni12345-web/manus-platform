@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "yelp_list_businesses_success",
+      "tool": "yelp_list_businesses",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.yelp.example.com/v1/businesses",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Yelp Fusion"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "yelp_list_businesses_unauthorized",
+      "tool": "yelp_list_businesses",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.yelp.example.com/v1/businesses",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: amplitude
+name: Amplitude
+description: Amplitude spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - amplitude:read
+errors:
+  status_codes:
+    401: Amplitude credentials expired or invalid
+    403: Amplitude scope insufficient
+    429: Amplitude rate limit exceeded
+tools:
+- name: amplitude_list_events
+  description: 'Amplitude: amplitude list events'
+  method: GET
+  path: /events
+  risk: low
+  required_scopes: &id001
+  - amplitude:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: amplitude_get_events
+  description: 'Amplitude: amplitude get events'
+  method: GET
+  path: /events/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: amplitude_list_charts
+  description: 'Amplitude: amplitude list charts'
+  method: GET
+  path: /charts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: amplitude_get_charts
+  description: 'Amplitude: amplitude get charts'
+  method: GET
+  path: /charts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: amplitude_list_cohorts
+  description: 'Amplitude: amplitude list cohorts'
+  method: GET
+  path: /cohorts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: amplitude_get_cohorts
+  description: 'Amplitude: amplitude get cohorts'
+  method: GET
+  path: /cohorts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.amplitude.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /events
+  expected_status:
+  - 200
+  required_scopes: *id001

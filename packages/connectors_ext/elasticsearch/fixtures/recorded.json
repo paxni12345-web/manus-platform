@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "elasticsearch_list_schemas_ok",
+      "tool": "elasticsearch_list_schemas",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.tables"
+      }
+    },
+    {
+      "name": "elasticsearch_describe_table_ok",
+      "tool": "elasticsearch_describe_table",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.columns"
+      }
+    },
+    {
+      "name": "elasticsearch_run_query_select_ok",
+      "tool": "elasticsearch_run_query",
+      "args": {
+        "sql": "SELECT id, name FROM records"
+      },
+      "expect": {
+        "contains": "LIMIT 200"
+      }
+    },
+    {
+      "name": "elasticsearch_run_query_block_drop",
+      "tool": "elasticsearch_run_query",
+      "args": {
+        "sql": "DROP TABLE records"
+      },
+      "expect": {
+        "error": "SqlGuardError"
+      }
+    }
+  ]
+}

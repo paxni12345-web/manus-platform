@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: opsgenie
+name: Opsgenie
+description: Opsgenie spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - opsgenie:read
+  - opsgenie:write
+errors:
+  status_codes:
+    401: Opsgenie credentials expired or invalid
+    403: Opsgenie scope insufficient
+    429: Opsgenie rate limit exceeded
+tools:
+- name: opsgenie_list_alerts
+  description: 'Opsgenie: opsgenie list alerts'
+  method: GET
+  path: /alerts
+  risk: low
+  required_scopes: &id001
+  - opsgenie:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: opsgenie_get_alerts
+  description: 'Opsgenie: opsgenie get alerts'
+  method: GET
+  path: /alerts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: opsgenie_create_alerts
+  description: 'Opsgenie: opsgenie create alerts'
+  method: POST
+  path: /alerts
+  risk: medium
+  required_scopes: &id002
+  - opsgenie:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: opsgenie_update_alerts
+  description: 'Opsgenie: opsgenie update alerts'
+  method: PATCH
+  path: /alerts/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: opsgenie_list_schedules
+  description: 'Opsgenie: opsgenie list schedules'
+  method: GET
+  path: /schedules
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: opsgenie_get_schedules
+  description: 'Opsgenie: opsgenie get schedules'
+  method: GET
+  path: /schedules/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: opsgenie_list_teams
+  description: 'Opsgenie: opsgenie list teams'
+  method: GET
+  path: /teams
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: opsgenie_get_teams
+  description: 'Opsgenie: opsgenie get teams'
+  method: GET
+  path: /teams/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.opsgenie.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /alerts
+  expected_status:
+  - 200
+  required_scopes: *id001

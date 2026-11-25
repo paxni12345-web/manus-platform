@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: surveymonkey
+name: SurveyMonkey
+description: SurveyMonkey spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.surveymonkey.example.com/oauth/authorize
+  token_url: https://api.surveymonkey.example.com/oauth/token
+  pkce: true
+  scopes:
+  - surveymonkey:read
+errors:
+  status_codes:
+    401: SurveyMonkey credentials expired or invalid
+    403: SurveyMonkey scope insufficient
+    429: SurveyMonkey rate limit exceeded
+tools:
+- name: surveymonkey_list_surveys
+  description: 'SurveyMonkey: surveymonkey list surveys'
+  method: GET
+  path: /surveys
+  risk: low
+  required_scopes: &id001
+  - surveymonkey:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: surveymonkey_get_surveys
+  description: 'SurveyMonkey: surveymonkey get surveys'
+  method: GET
+  path: /surveys/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: surveymonkey_list_responses
+  description: 'SurveyMonkey: surveymonkey list responses'
+  method: GET
+  path: /responses
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: surveymonkey_get_responses
+  description: 'SurveyMonkey: surveymonkey get responses'
+  method: GET
+  path: /responses/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.surveymonkey.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /surveys
+  expected_status:
+  - 200
+  required_scopes: *id001

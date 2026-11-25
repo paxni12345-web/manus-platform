@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: docker_hub
+name: Docker Hub
+description: Docker Hub spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - docker_hub:read
+errors:
+  status_codes:
+    401: Docker Hub credentials expired or invalid
+    403: Docker Hub scope insufficient
+    429: Docker Hub rate limit exceeded
+tools:
+- name: docker_hub_list_repositories
+  description: 'Docker Hub: docker hub list repositories'
+  method: GET
+  path: /repositories
+  risk: low
+  required_scopes: &id001
+  - docker_hub:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: docker_hub_get_repositories
+  description: 'Docker Hub: docker hub get repositories'
+  method: GET
+  path: /repositories/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: docker_hub_list_tags
+  description: 'Docker Hub: docker hub list tags'
+  method: GET
+  path: /tags
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: docker_hub_get_tags
+  description: 'Docker Hub: docker hub get tags'
+  method: GET
+  path: /tags/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.docker-hub.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /repositories
+  expected_status:
+  - 200
+  required_scopes: *id001

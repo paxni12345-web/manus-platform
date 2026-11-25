@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: firebase
+name: Firebase
+description: Firebase spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.firebase.example.com/oauth/authorize
+  token_url: https://api.firebase.example.com/oauth/token
+  pkce: true
+  scopes:
+  - firebase:read
+  - firebase:write
+errors:
+  status_codes:
+    401: Firebase credentials expired or invalid
+    403: Firebase scope insufficient
+    429: Firebase rate limit exceeded
+tools:
+- name: firebase_list_projects
+  description: 'Firebase: firebase list projects'
+  method: GET
+  path: /projects
+  risk: low
+  required_scopes: &id001
+  - firebase:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: firebase_get_projects
+  description: 'Firebase: firebase get projects'
+  method: GET
+  path: /projects/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: firebase_create_projects
+  description: 'Firebase: firebase create projects'
+  method: POST
+  path: /projects
+  risk: medium
+  required_scopes: &id002
+  - firebase:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: firebase_update_projects
+  description: 'Firebase: firebase update projects'
+  method: PATCH
+  path: /projects/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: firebase_list_firestore_docs
+  description: 'Firebase: firebase list firestore docs'
+  method: GET
+  path: /firestore_docs
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: firebase_get_firestore_docs
+  description: 'Firebase: firebase get firestore docs'
+  method: GET
+  path: /firestore_docs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: firebase_list_auth_users
+  description: 'Firebase: firebase list auth users'
+  method: GET
+  path: /auth_users
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: firebase_get_auth_users
+  description: 'Firebase: firebase get auth users'
+  method: GET
+  path: /auth_users/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.firebase.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /projects
+  expected_status:
+  - 200
+  required_scopes: *id001

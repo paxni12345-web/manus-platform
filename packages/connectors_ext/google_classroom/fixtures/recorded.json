@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "google_classroom_list_courses_success",
+      "tool": "google_classroom_list_courses",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.google-classroom.example.com/v1/courses",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Google Classroom"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "google_classroom_list_courses_unauthorized",
+      "tool": "google_classroom_list_courses",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.google-classroom.example.com/v1/courses",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

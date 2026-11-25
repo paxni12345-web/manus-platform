@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: keap
+name: Keap
+description: Keap spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.keap.example.com/oauth/authorize
+  token_url: https://api.keap.example.com/oauth/token
+  pkce: true
+  scopes:
+  - keap:read
+  - keap:write
+errors:
+  status_codes:
+    401: Keap credentials expired or invalid
+    403: Keap scope insufficient
+    429: Keap rate limit exceeded
+tools:
+- name: keap_list_contacts
+  description: 'Keap: keap list contacts'
+  method: GET
+  path: /contacts
+  risk: low
+  required_scopes: &id001
+  - keap:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: keap_get_contacts
+  description: 'Keap: keap get contacts'
+  method: GET
+  path: /contacts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: keap_create_contacts
+  description: 'Keap: keap create contacts'
+  method: POST
+  path: /contacts
+  risk: medium
+  required_scopes: &id002
+  - keap:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: keap_update_contacts
+  description: 'Keap: keap update contacts'
+  method: PATCH
+  path: /contacts/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: keap_list_companies
+  description: 'Keap: keap list companies'
+  method: GET
+  path: /companies
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: keap_get_companies
+  description: 'Keap: keap get companies'
+  method: GET
+  path: /companies/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: keap_list_opportunities
+  description: 'Keap: keap list opportunities'
+  method: GET
+  path: /opportunities
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: keap_get_opportunities
+  description: 'Keap: keap get opportunities'
+  method: GET
+  path: /opportunities/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.keap.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /contacts
+  expected_status:
+  - 200
+  required_scopes: *id001

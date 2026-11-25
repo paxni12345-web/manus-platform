@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "servicenow_list_incidents_success",
+      "tool": "servicenow_list_incidents",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.servicenow.example.com/v1/incidents",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "ServiceNow"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "servicenow_list_incidents_unauthorized",
+      "tool": "servicenow_list_incidents",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.servicenow.example.com/v1/incidents",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

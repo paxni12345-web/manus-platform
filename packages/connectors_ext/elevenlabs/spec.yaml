@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: elevenlabs
+name: ElevenLabs
+description: ElevenLabs spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - elevenlabs:read
+  - elevenlabs:write
+errors:
+  status_codes:
+    401: ElevenLabs credentials expired or invalid
+    403: ElevenLabs scope insufficient
+    429: ElevenLabs rate limit exceeded
+tools:
+- name: elevenlabs_list_voices
+  description: 'ElevenLabs: elevenlabs list voices'
+  method: GET
+  path: /voices
+  risk: low
+  required_scopes: &id001
+  - elevenlabs:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: elevenlabs_get_voices
+  description: 'ElevenLabs: elevenlabs get voices'
+  method: GET
+  path: /voices/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: elevenlabs_create_voices
+  description: 'ElevenLabs: elevenlabs create voices'
+  method: POST
+  path: /voices
+  risk: medium
+  required_scopes: &id002
+  - elevenlabs:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: elevenlabs_update_voices
+  description: 'ElevenLabs: elevenlabs update voices'
+  method: PATCH
+  path: /voices/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: elevenlabs_list_speech_jobs
+  description: 'ElevenLabs: elevenlabs list speech jobs'
+  method: GET
+  path: /speech_jobs
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: elevenlabs_get_speech_jobs
+  description: 'ElevenLabs: elevenlabs get speech jobs'
+  method: GET
+  path: /speech_jobs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.elevenlabs.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /voices
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: google_photos
+name: Google Photos
+description: Google Photos spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.google-photos.example.com/oauth/authorize
+  token_url: https://api.google-photos.example.com/oauth/token
+  pkce: true
+  scopes:
+  - google_photos:read
+errors:
+  status_codes:
+    401: Google Photos credentials expired or invalid
+    403: Google Photos scope insufficient
+    429: Google Photos rate limit exceeded
+tools:
+- name: google_photos_list_albums
+  description: 'Google Photos: google photos list albums'
+  method: GET
+  path: /albums
+  risk: low
+  required_scopes: &id001
+  - google_photos:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: google_photos_get_albums
+  description: 'Google Photos: google photos get albums'
+  method: GET
+  path: /albums/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: google_photos_list_media_items
+  description: 'Google Photos: google photos list media items'
+  method: GET
+  path: /media_items
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: google_photos_get_media_items
+  description: 'Google Photos: google photos get media items'
+  method: GET
+  path: /media_items/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.google-photos.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /albums
+  expected_status:
+  - 200
+  required_scopes: *id001

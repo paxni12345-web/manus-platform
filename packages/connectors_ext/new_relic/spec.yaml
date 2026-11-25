@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: new_relic
+name: New Relic
+description: New Relic spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - new_relic:read
+errors:
+  status_codes:
+    401: New Relic credentials expired or invalid
+    403: New Relic scope insufficient
+    429: New Relic rate limit exceeded
+tools:
+- name: new_relic_list_entities
+  description: 'New Relic: new relic list entities'
+  method: GET
+  path: /entities
+  risk: low
+  required_scopes: &id001
+  - new_relic:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: new_relic_get_entities
+  description: 'New Relic: new relic get entities'
+  method: GET
+  path: /entities/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: new_relic_list_alerts
+  description: 'New Relic: new relic list alerts'
+  method: GET
+  path: /alerts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: new_relic_get_alerts
+  description: 'New Relic: new relic get alerts'
+  method: GET
+  path: /alerts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: new_relic_list_nrql
+  description: 'New Relic: new relic list nrql'
+  method: GET
+  path: /nrql
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: new_relic_get_nrql
+  description: 'New Relic: new relic get nrql'
+  method: GET
+  path: /nrql/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.new-relic.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /entities
+  expected_status:
+  - 200
+  required_scopes: *id001

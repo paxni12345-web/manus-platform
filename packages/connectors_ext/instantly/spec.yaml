@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: instantly
+name: Instantly
+description: Instantly spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - instantly:read
+  - instantly:write
+errors:
+  status_codes:
+    401: Instantly credentials expired or invalid
+    403: Instantly scope insufficient
+    429: Instantly rate limit exceeded
+tools:
+- name: instantly_list_campaigns
+  description: 'Instantly: instantly list campaigns'
+  method: GET
+  path: /campaigns
+  risk: low
+  required_scopes: &id001
+  - instantly:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: instantly_get_campaigns
+  description: 'Instantly: instantly get campaigns'
+  method: GET
+  path: /campaigns/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: instantly_create_campaigns
+  description: 'Instantly: instantly create campaigns'
+  method: POST
+  path: /campaigns
+  risk: medium
+  required_scopes: &id002
+  - instantly:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: instantly_update_campaigns
+  description: 'Instantly: instantly update campaigns'
+  method: PATCH
+  path: /campaigns/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: instantly_list_leads
+  description: 'Instantly: instantly list leads'
+  method: GET
+  path: /leads
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: instantly_get_leads
+  description: 'Instantly: instantly get leads'
+  method: GET
+  path: /leads/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.instantly.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /campaigns
+  expected_status:
+  - 200
+  required_scopes: *id001

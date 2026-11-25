@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: etsy
+name: Etsy
+description: Etsy spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.etsy.example.com/oauth/authorize
+  token_url: https://api.etsy.example.com/oauth/token
+  pkce: true
+  scopes:
+  - etsy:read
+  - etsy:write
+errors:
+  status_codes:
+    401: Etsy credentials expired or invalid
+    403: Etsy scope insufficient
+    429: Etsy rate limit exceeded
+tools:
+- name: etsy_list_listings
+  description: 'Etsy: etsy list listings'
+  method: GET
+  path: /listings
+  risk: low
+  required_scopes: &id001
+  - etsy:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: etsy_get_listings
+  description: 'Etsy: etsy get listings'
+  method: GET
+  path: /listings/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: etsy_create_listings
+  description: 'Etsy: etsy create listings'
+  method: POST
+  path: /listings
+  risk: medium
+  required_scopes: &id002
+  - etsy:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: etsy_update_listings
+  description: 'Etsy: etsy update listings'
+  method: PATCH
+  path: /listings/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: etsy_list_orders
+  description: 'Etsy: etsy list orders'
+  method: GET
+  path: /orders
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: etsy_get_orders
+  description: 'Etsy: etsy get orders'
+  method: GET
+  path: /orders/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.etsy.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /listings
+  expected_status:
+  - 200
+  required_scopes: *id001

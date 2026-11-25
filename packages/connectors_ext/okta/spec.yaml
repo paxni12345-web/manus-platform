@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: okta
+name: Okta
+description: Okta spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.okta.example.com/oauth/authorize
+  token_url: https://api.okta.example.com/oauth/token
+  pkce: true
+  scopes:
+  - okta:read
+errors:
+  status_codes:
+    401: Okta credentials expired or invalid
+    403: Okta scope insufficient
+    429: Okta rate limit exceeded
+tools:
+- name: okta_list_users
+  description: 'Okta: okta list users'
+  method: GET
+  path: /users
+  risk: low
+  required_scopes: &id001
+  - okta:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: okta_get_users
+  description: 'Okta: okta get users'
+  method: GET
+  path: /users/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: okta_list_groups
+  description: 'Okta: okta list groups'
+  method: GET
+  path: /groups
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: okta_get_groups
+  description: 'Okta: okta get groups'
+  method: GET
+  path: /groups/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: okta_list_apps
+  description: 'Okta: okta list apps'
+  method: GET
+  path: /apps
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: okta_get_apps
+  description: 'Okta: okta get apps'
+  method: GET
+  path: /apps/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.okta.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /users
+  expected_status:
+  - 200
+  required_scopes: *id001

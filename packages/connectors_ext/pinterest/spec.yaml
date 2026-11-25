@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: pinterest
+name: Pinterest
+description: Pinterest spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.pinterest.example.com/oauth/authorize
+  token_url: https://api.pinterest.example.com/oauth/token
+  pkce: true
+  scopes:
+  - pinterest:read
+  - pinterest:write
+errors:
+  status_codes:
+    401: Pinterest credentials expired or invalid
+    403: Pinterest scope insufficient
+    429: Pinterest rate limit exceeded
+tools:
+- name: pinterest_list_pins
+  description: 'Pinterest: pinterest list pins'
+  method: GET
+  path: /pins
+  risk: low
+  required_scopes: &id001
+  - pinterest:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: pinterest_get_pins
+  description: 'Pinterest: pinterest get pins'
+  method: GET
+  path: /pins/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: pinterest_create_pins
+  description: 'Pinterest: pinterest create pins'
+  method: POST
+  path: /pins
+  risk: medium
+  required_scopes: &id002
+  - pinterest:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: pinterest_update_pins
+  description: 'Pinterest: pinterest update pins'
+  method: PATCH
+  path: /pins/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: pinterest_list_boards
+  description: 'Pinterest: pinterest list boards'
+  method: GET
+  path: /boards
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: pinterest_get_boards
+  description: 'Pinterest: pinterest get boards'
+  method: GET
+  path: /boards/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.pinterest.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /pins
+  expected_status:
+  - 200
+  required_scopes: *id001

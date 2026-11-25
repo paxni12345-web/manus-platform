@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "amazon_sp_list_orders_success",
+      "tool": "amazon_sp_list_orders",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.amazon-sp.example.com/v1/orders",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Amazon Selling Partner"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "amazon_sp_list_orders_unauthorized",
+      "tool": "amazon_sp_list_orders",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.amazon-sp.example.com/v1/orders",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

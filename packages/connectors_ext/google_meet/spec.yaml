@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: google_meet
+name: Google Meet
+description: Google Meet spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.google-meet.example.com/oauth/authorize
+  token_url: https://api.google-meet.example.com/oauth/token
+  pkce: true
+  scopes:
+  - google_meet:read
+errors:
+  status_codes:
+    401: Google Meet credentials expired or invalid
+    403: Google Meet scope insufficient
+    429: Google Meet rate limit exceeded
+tools:
+- name: google_meet_list_spaces
+  description: 'Google Meet: google meet list spaces'
+  method: GET
+  path: /spaces
+  risk: low
+  required_scopes: &id001
+  - google_meet:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: google_meet_get_spaces
+  description: 'Google Meet: google meet get spaces'
+  method: GET
+  path: /spaces/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: google_meet_list_conference_records
+  description: 'Google Meet: google meet list conference records'
+  method: GET
+  path: /conference_records
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: google_meet_get_conference_records
+  description: 'Google Meet: google meet get conference records'
+  method: GET
+  path: /conference_records/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.google-meet.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /spaces
+  expected_status:
+  - 200
+  required_scopes: *id001

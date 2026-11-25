@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "microsoft_todo_list_lists_success",
+      "tool": "microsoft_todo_list_lists",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.microsoft-todo.example.com/v1/lists",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Microsoft To Do"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "microsoft_todo_list_lists_unauthorized",
+      "tool": "microsoft_todo_list_lists",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.microsoft-todo.example.com/v1/lists",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

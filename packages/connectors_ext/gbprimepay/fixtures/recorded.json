@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "gbprimepay_list_qr_payments_success",
+      "tool": "gbprimepay_list_qr_payments",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.gbprimepay.example.com/v1/qr_payments",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "GB Prime Pay"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "gbprimepay_list_qr_payments_unauthorized",
+      "tool": "gbprimepay_list_qr_payments",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.gbprimepay.example.com/v1/qr_payments",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

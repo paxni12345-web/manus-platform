@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: xero
+name: Xero
+description: Xero spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.xero.example.com/oauth/authorize
+  token_url: https://api.xero.example.com/oauth/token
+  pkce: true
+  scopes:
+  - xero:read
+  - xero:write
+errors:
+  status_codes:
+    401: Xero credentials expired or invalid
+    403: Xero scope insufficient
+    429: Xero rate limit exceeded
+tools:
+- name: xero_list_invoices
+  description: 'Xero: xero list invoices'
+  method: GET
+  path: /invoices
+  risk: low
+  required_scopes: &id001
+  - xero:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: xero_get_invoices
+  description: 'Xero: xero get invoices'
+  method: GET
+  path: /invoices/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: xero_create_invoices
+  description: 'Xero: xero create invoices'
+  method: POST
+  path: /invoices
+  risk: medium
+  required_scopes: &id002
+  - xero:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: xero_update_invoices
+  description: 'Xero: xero update invoices'
+  method: PATCH
+  path: /invoices/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: xero_list_contacts
+  description: 'Xero: xero list contacts'
+  method: GET
+  path: /contacts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: xero_get_contacts
+  description: 'Xero: xero get contacts'
+  method: GET
+  path: /contacts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: xero_list_bank_transactions
+  description: 'Xero: xero list bank transactions'
+  method: GET
+  path: /bank_transactions
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: xero_get_bank_transactions
+  description: 'Xero: xero get bank transactions'
+  method: GET
+  path: /bank_transactions/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.xero.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /invoices
+  expected_status:
+  - 200
+  required_scopes: *id001

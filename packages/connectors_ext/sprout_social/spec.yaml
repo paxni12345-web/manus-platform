@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: sprout_social
+name: Sprout Social
+description: Sprout Social spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.sprout-social.example.com/oauth/authorize
+  token_url: https://api.sprout-social.example.com/oauth/token
+  pkce: true
+  scopes:
+  - sprout_social:read
+  - sprout_social:write
+errors:
+  status_codes:
+    401: Sprout Social credentials expired or invalid
+    403: Sprout Social scope insufficient
+    429: Sprout Social rate limit exceeded
+tools:
+- name: sprout_social_list_messages
+  description: 'Sprout Social: sprout social list messages'
+  method: GET
+  path: /messages
+  risk: low
+  required_scopes: &id001
+  - sprout_social:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sprout_social_get_messages
+  description: 'Sprout Social: sprout social get messages'
+  method: GET
+  path: /messages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sprout_social_create_messages
+  description: 'Sprout Social: sprout social create messages'
+  method: POST
+  path: /messages
+  risk: medium
+  required_scopes: &id002
+  - sprout_social:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: sprout_social_update_messages
+  description: 'Sprout Social: sprout social update messages'
+  method: PATCH
+  path: /messages/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: sprout_social_list_profiles
+  description: 'Sprout Social: sprout social list profiles'
+  method: GET
+  path: /profiles
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sprout_social_get_profiles
+  description: 'Sprout Social: sprout social get profiles'
+  method: GET
+  path: /profiles/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sprout_social_list_reports
+  description: 'Sprout Social: sprout social list reports'
+  method: GET
+  path: /reports
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sprout_social_get_reports
+  description: 'Sprout Social: sprout social get reports'
+  method: GET
+  path: /reports/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.sprout-social.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /messages
+  expected_status:
+  - 200
+  required_scopes: *id001

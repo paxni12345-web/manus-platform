@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "runway_list_video_tasks_success",
+      "tool": "runway_list_video_tasks",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.runway.example.com/v1/video_tasks",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Runway"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "runway_list_video_tasks_unauthorized",
+      "tool": "runway_list_video_tasks",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.runway.example.com/v1/video_tasks",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

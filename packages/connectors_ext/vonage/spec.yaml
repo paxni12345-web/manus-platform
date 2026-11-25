@@ -1,0 +1,108 @@
+spec_version: '1.0'
+id: vonage
+name: Vonage
+description: Vonage spec-driven connector (send).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - vonage:read
+  - vonage:write
+errors:
+  status_codes:
+    401: Vonage credentials expired or invalid
+    403: Vonage scope insufficient
+    429: Vonage rate limit exceeded
+tools:
+- name: vonage_list_sms
+  description: 'Vonage: vonage list sms'
+  method: GET
+  path: /sms
+  risk: low
+  required_scopes: &id001
+  - vonage:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: vonage_get_sms
+  description: 'Vonage: vonage get sms'
+  method: GET
+  path: /sms/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: vonage_send_sms
+  description: 'Vonage: vonage send sms'
+  method: POST
+  path: /sms/send
+  risk: high
+  required_scopes:
+  - vonage:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: vonage_list_voice_calls
+  description: 'Vonage: vonage list voice calls'
+  method: GET
+  path: /voice_calls
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: vonage_get_voice_calls
+  description: 'Vonage: vonage get voice calls'
+  method: GET
+  path: /voice_calls/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.vonage.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /sms
+  expected_status:
+  - 200
+  required_scopes: *id001

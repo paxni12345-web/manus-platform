@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: webex
+name: Webex
+description: Webex spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.webex.example.com/oauth/authorize
+  token_url: https://api.webex.example.com/oauth/token
+  pkce: true
+  scopes:
+  - webex:read
+  - webex:write
+errors:
+  status_codes:
+    401: Webex credentials expired or invalid
+    403: Webex scope insufficient
+    429: Webex rate limit exceeded
+tools:
+- name: webex_list_meetings
+  description: 'Webex: webex list meetings'
+  method: GET
+  path: /meetings
+  risk: low
+  required_scopes: &id001
+  - webex:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: webex_get_meetings
+  description: 'Webex: webex get meetings'
+  method: GET
+  path: /meetings/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: webex_create_meetings
+  description: 'Webex: webex create meetings'
+  method: POST
+  path: /meetings
+  risk: medium
+  required_scopes: &id002
+  - webex:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: webex_update_meetings
+  description: 'Webex: webex update meetings'
+  method: PATCH
+  path: /meetings/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: webex_list_rooms
+  description: 'Webex: webex list rooms'
+  method: GET
+  path: /rooms
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: webex_get_rooms
+  description: 'Webex: webex get rooms'
+  method: GET
+  path: /rooms/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: webex_list_messages
+  description: 'Webex: webex list messages'
+  method: GET
+  path: /messages
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: webex_get_messages
+  description: 'Webex: webex get messages'
+  method: GET
+  path: /messages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.webex.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /meetings
+  expected_status:
+  - 200
+  required_scopes: *id001

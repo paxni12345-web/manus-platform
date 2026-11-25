@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: apollo
+name: Apollo.io
+description: Apollo.io spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - apollo:read
+  - apollo:write
+errors:
+  status_codes:
+    401: Apollo.io credentials expired or invalid
+    403: Apollo.io scope insufficient
+    429: Apollo.io rate limit exceeded
+tools:
+- name: apollo_list_people
+  description: 'Apollo.io: apollo list people'
+  method: GET
+  path: /people
+  risk: low
+  required_scopes: &id001
+  - apollo:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: apollo_get_people
+  description: 'Apollo.io: apollo get people'
+  method: GET
+  path: /people/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: apollo_create_people
+  description: 'Apollo.io: apollo create people'
+  method: POST
+  path: /people
+  risk: medium
+  required_scopes: &id002
+  - apollo:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: apollo_update_people
+  description: 'Apollo.io: apollo update people'
+  method: PATCH
+  path: /people/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: apollo_list_organizations
+  description: 'Apollo.io: apollo list organizations'
+  method: GET
+  path: /organizations
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: apollo_get_organizations
+  description: 'Apollo.io: apollo get organizations'
+  method: GET
+  path: /organizations/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: apollo_list_sequences
+  description: 'Apollo.io: apollo list sequences'
+  method: GET
+  path: /sequences
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: apollo_get_sequences
+  description: 'Apollo.io: apollo get sequences'
+  method: GET
+  path: /sequences/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.apollo.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /people
+  expected_status:
+  - 200
+  required_scopes: *id001

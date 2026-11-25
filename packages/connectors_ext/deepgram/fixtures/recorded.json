@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "deepgram_list_transcripts_success",
+      "tool": "deepgram_list_transcripts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.deepgram.example.com/v1/transcripts",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Deepgram"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "deepgram_list_transcripts_unauthorized",
+      "tool": "deepgram_list_transcripts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.deepgram.example.com/v1/transcripts",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

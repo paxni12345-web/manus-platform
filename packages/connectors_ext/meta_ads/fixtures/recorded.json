@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "meta_ads_list_campaigns_success",
+      "tool": "meta_ads_list_campaigns",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.meta-ads.example.com/v1/campaigns",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Meta Ads"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "meta_ads_list_campaigns_unauthorized",
+      "tool": "meta_ads_list_campaigns",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.meta-ads.example.com/v1/campaigns",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

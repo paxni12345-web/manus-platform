@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "brave_search_list_web_results_success",
+      "tool": "brave_search_list_web_results",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.brave-search.example.com/v1/web_results",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Brave Search API"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "brave_search_list_web_results_unauthorized",
+      "tool": "brave_search_list_web_results",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.brave-search.example.com/v1/web_results",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

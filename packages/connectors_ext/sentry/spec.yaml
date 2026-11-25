@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: sentry
+name: Sentry
+description: Sentry spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.sentry.example.com/oauth/authorize
+  token_url: https://api.sentry.example.com/oauth/token
+  pkce: true
+  scopes:
+  - sentry:read
+errors:
+  status_codes:
+    401: Sentry credentials expired or invalid
+    403: Sentry scope insufficient
+    429: Sentry rate limit exceeded
+tools:
+- name: sentry_list_issues
+  description: 'Sentry: sentry list issues'
+  method: GET
+  path: /issues
+  risk: low
+  required_scopes: &id001
+  - sentry:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sentry_get_issues
+  description: 'Sentry: sentry get issues'
+  method: GET
+  path: /issues/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sentry_list_events
+  description: 'Sentry: sentry list events'
+  method: GET
+  path: /events
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sentry_get_events
+  description: 'Sentry: sentry get events'
+  method: GET
+  path: /events/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sentry_list_releases
+  description: 'Sentry: sentry list releases'
+  method: GET
+  path: /releases
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sentry_get_releases
+  description: 'Sentry: sentry get releases'
+  method: GET
+  path: /releases/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.sentry.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /issues
+  expected_status:
+  - 200
+  required_scopes: *id001

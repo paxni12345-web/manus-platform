@@ -1,0 +1,63 @@
+spec_version: '1.0'
+id: planetscale
+name: PlanetScale
+description: PlanetScale spec-driven connector (db).
+category: database
+mode: db
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - planetscale:read
+  - planetscale:write
+errors:
+  status_codes:
+    401: PlanetScale credentials expired or invalid
+    403: PlanetScale scope insufficient
+    429: PlanetScale rate limit exceeded
+tools:
+- name: planetscale_list_schemas
+  description: List database schemas/tables in PlanetScale.
+  mode: db
+  risk: low
+  required_scopes: &id001
+  - planetscale:read
+  sql_template: SELECT table_schema, table_name FROM information_schema.tables
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties: {}
+- name: planetscale_describe_table
+  description: Describe table columns in PlanetScale.
+  mode: db
+  risk: low
+  required_scopes: *id001
+  sql_template: SELECT table_name, column_name FROM information_schema.columns
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties: {}
+- name: planetscale_run_query
+  description: Execute a read-only SQL query on PlanetScale.
+  mode: db
+  risk: low
+  required_scopes: *id001
+  sql_template: SELECT 1
+  db_max_rows: 200
+  db_timeout_s: 10.0
+  input_schema:
+    type: object
+    properties:
+      sql:
+        type: string
+    required:
+    - sql
+db:
+  engine: mysql
+  proxy_url: https://db-proxy.internal/v1/query
+  max_rows: 200
+  timeout_s: 10.0

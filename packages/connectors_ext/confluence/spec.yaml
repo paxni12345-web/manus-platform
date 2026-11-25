@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: confluence
+name: Confluence
+description: Confluence spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.confluence.example.com/oauth/authorize
+  token_url: https://api.confluence.example.com/oauth/token
+  pkce: true
+  scopes:
+  - confluence:read
+  - confluence:write
+errors:
+  status_codes:
+    401: Confluence credentials expired or invalid
+    403: Confluence scope insufficient
+    429: Confluence rate limit exceeded
+tools:
+- name: confluence_list_pages
+  description: 'Confluence: confluence list pages'
+  method: GET
+  path: /pages
+  risk: low
+  required_scopes: &id001
+  - confluence:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: confluence_get_pages
+  description: 'Confluence: confluence get pages'
+  method: GET
+  path: /pages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: confluence_create_pages
+  description: 'Confluence: confluence create pages'
+  method: POST
+  path: /pages
+  risk: medium
+  required_scopes: &id002
+  - confluence:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: confluence_update_pages
+  description: 'Confluence: confluence update pages'
+  method: PATCH
+  path: /pages/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: confluence_list_spaces
+  description: 'Confluence: confluence list spaces'
+  method: GET
+  path: /spaces
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: confluence_get_spaces
+  description: 'Confluence: confluence get spaces'
+  method: GET
+  path: /spaces/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: confluence_list_comments
+  description: 'Confluence: confluence list comments'
+  method: GET
+  path: /comments
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: confluence_get_comments
+  description: 'Confluence: confluence get comments'
+  method: GET
+  path: /comments/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.confluence.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /pages
+  expected_status:
+  - 200
+  required_scopes: *id001

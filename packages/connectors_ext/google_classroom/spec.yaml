@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: google_classroom
+name: Google Classroom
+description: Google Classroom spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.google-classroom.example.com/oauth/authorize
+  token_url: https://api.google-classroom.example.com/oauth/token
+  pkce: true
+  scopes:
+  - google_classroom:read
+errors:
+  status_codes:
+    401: Google Classroom credentials expired or invalid
+    403: Google Classroom scope insufficient
+    429: Google Classroom rate limit exceeded
+tools:
+- name: google_classroom_list_courses
+  description: 'Google Classroom: google classroom list courses'
+  method: GET
+  path: /courses
+  risk: low
+  required_scopes: &id001
+  - google_classroom:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: google_classroom_get_courses
+  description: 'Google Classroom: google classroom get courses'
+  method: GET
+  path: /courses/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: google_classroom_list_coursework
+  description: 'Google Classroom: google classroom list coursework'
+  method: GET
+  path: /coursework
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: google_classroom_get_coursework
+  description: 'Google Classroom: google classroom get coursework'
+  method: GET
+  path: /coursework/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.google-classroom.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /courses
+  expected_status:
+  - 200
+  required_scopes: *id001

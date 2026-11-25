@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "redshift_list_schemas_ok",
+      "tool": "redshift_list_schemas",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.tables"
+      }
+    },
+    {
+      "name": "redshift_describe_table_ok",
+      "tool": "redshift_describe_table",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.columns"
+      }
+    },
+    {
+      "name": "redshift_run_query_select_ok",
+      "tool": "redshift_run_query",
+      "args": {
+        "sql": "SELECT id, name FROM records"
+      },
+      "expect": {
+        "contains": "LIMIT 200"
+      }
+    },
+    {
+      "name": "redshift_run_query_block_drop",
+      "tool": "redshift_run_query",
+      "args": {
+        "sql": "DROP TABLE records"
+      },
+      "expect": {
+        "error": "SqlGuardError"
+      }
+    }
+  ]
+}

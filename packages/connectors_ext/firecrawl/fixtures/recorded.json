@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "firecrawl_list_scrapes_success",
+      "tool": "firecrawl_list_scrapes",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.firecrawl.example.com/v1/scrapes",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Firecrawl"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "firecrawl_list_scrapes_unauthorized",
+      "tool": "firecrawl_list_scrapes",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.firecrawl.example.com/v1/scrapes",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

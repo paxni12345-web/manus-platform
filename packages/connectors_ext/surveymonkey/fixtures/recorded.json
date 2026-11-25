@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "surveymonkey_list_surveys_success",
+      "tool": "surveymonkey_list_surveys",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.surveymonkey.example.com/v1/surveys",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "SurveyMonkey"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "surveymonkey_list_surveys_unauthorized",
+      "tool": "surveymonkey_list_surveys",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.surveymonkey.example.com/v1/surveys",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

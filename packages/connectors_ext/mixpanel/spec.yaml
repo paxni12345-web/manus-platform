@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: mixpanel
+name: Mixpanel
+description: Mixpanel spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - mixpanel:read
+errors:
+  status_codes:
+    401: Mixpanel credentials expired or invalid
+    403: Mixpanel scope insufficient
+    429: Mixpanel rate limit exceeded
+tools:
+- name: mixpanel_list_events
+  description: 'Mixpanel: mixpanel list events'
+  method: GET
+  path: /events
+  risk: low
+  required_scopes: &id001
+  - mixpanel:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mixpanel_get_events
+  description: 'Mixpanel: mixpanel get events'
+  method: GET
+  path: /events/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: mixpanel_list_funnels
+  description: 'Mixpanel: mixpanel list funnels'
+  method: GET
+  path: /funnels
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mixpanel_get_funnels
+  description: 'Mixpanel: mixpanel get funnels'
+  method: GET
+  path: /funnels/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: mixpanel_list_cohorts
+  description: 'Mixpanel: mixpanel list cohorts'
+  method: GET
+  path: /cohorts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mixpanel_get_cohorts
+  description: 'Mixpanel: mixpanel get cohorts'
+  method: GET
+  path: /cohorts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.mixpanel.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /events
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: semantic_scholar
+name: Semantic Scholar
+description: Semantic Scholar spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - semantic_scholar:read
+errors:
+  status_codes:
+    401: Semantic Scholar credentials expired or invalid
+    403: Semantic Scholar scope insufficient
+    429: Semantic Scholar rate limit exceeded
+tools:
+- name: semantic_scholar_list_papers
+  description: 'Semantic Scholar: semantic scholar list papers'
+  method: GET
+  path: /papers
+  risk: low
+  required_scopes: &id001
+  - semantic_scholar:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: semantic_scholar_get_papers
+  description: 'Semantic Scholar: semantic scholar get papers'
+  method: GET
+  path: /papers/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: semantic_scholar_list_authors
+  description: 'Semantic Scholar: semantic scholar list authors'
+  method: GET
+  path: /authors
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: semantic_scholar_get_authors
+  description: 'Semantic Scholar: semantic scholar get authors'
+  method: GET
+  path: /authors/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.semantic-scholar.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /papers
+  expected_status:
+  - 200
+  required_scopes: *id001

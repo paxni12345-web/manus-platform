@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: lemlist
+name: lemlist
+description: lemlist spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - lemlist:read
+  - lemlist:write
+errors:
+  status_codes:
+    401: lemlist credentials expired or invalid
+    403: lemlist scope insufficient
+    429: lemlist rate limit exceeded
+tools:
+- name: lemlist_list_campaigns
+  description: 'lemlist: lemlist list campaigns'
+  method: GET
+  path: /campaigns
+  risk: low
+  required_scopes: &id001
+  - lemlist:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: lemlist_get_campaigns
+  description: 'lemlist: lemlist get campaigns'
+  method: GET
+  path: /campaigns/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: lemlist_create_campaigns
+  description: 'lemlist: lemlist create campaigns'
+  method: POST
+  path: /campaigns
+  risk: medium
+  required_scopes: &id002
+  - lemlist:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: lemlist_update_campaigns
+  description: 'lemlist: lemlist update campaigns'
+  method: PATCH
+  path: /campaigns/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: lemlist_list_leads
+  description: 'lemlist: lemlist list leads'
+  method: GET
+  path: /leads
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: lemlist_get_leads
+  description: 'lemlist: lemlist get leads'
+  method: GET
+  path: /leads/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.lemlist.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /campaigns
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "gohighlevel_list_contacts_success",
+      "tool": "gohighlevel_list_contacts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.gohighlevel.example.com/v1/contacts",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "GoHighLevel"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "gohighlevel_list_contacts_unauthorized",
+      "tool": "gohighlevel_list_contacts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.gohighlevel.example.com/v1/contacts",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

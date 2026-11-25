@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: binance
+name: Binance (read-only)
+description: Binance (read-only) spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - binance:read
+errors:
+  status_codes:
+    401: Binance (read-only) credentials expired or invalid
+    403: Binance (read-only) scope insufficient
+    429: Binance (read-only) rate limit exceeded
+tools:
+- name: binance_list_tickers
+  description: 'Binance (read-only): binance list tickers'
+  method: GET
+  path: /tickers
+  risk: low
+  required_scopes: &id001
+  - binance:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: binance_get_tickers
+  description: 'Binance (read-only): binance get tickers'
+  method: GET
+  path: /tickers/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: binance_list_klines
+  description: 'Binance (read-only): binance list klines'
+  method: GET
+  path: /klines
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: binance_get_klines
+  description: 'Binance (read-only): binance get klines'
+  method: GET
+  path: /klines/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.binance.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /tickers
+  expected_status:
+  - 200
+  required_scopes: *id001

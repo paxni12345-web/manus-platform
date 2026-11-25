@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "pagerduty_list_incidents_success",
+      "tool": "pagerduty_list_incidents",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.pagerduty.example.com/v1/incidents",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "PagerDuty"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "pagerduty_list_incidents_unauthorized",
+      "tool": "pagerduty_list_incidents",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.pagerduty.example.com/v1/incidents",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

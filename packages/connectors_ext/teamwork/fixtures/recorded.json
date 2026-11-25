@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "teamwork_list_tasks_success",
+      "tool": "teamwork_list_tasks",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.teamwork.example.com/v1/tasks",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Teamwork"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "teamwork_list_tasks_unauthorized",
+      "tool": "teamwork_list_tasks",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.teamwork.example.com/v1/tasks",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

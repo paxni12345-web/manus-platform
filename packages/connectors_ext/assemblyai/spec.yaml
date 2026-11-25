@@ -1,0 +1,97 @@
+spec_version: '1.0'
+id: assemblyai
+name: AssemblyAI
+description: AssemblyAI spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - assemblyai:read
+  - assemblyai:write
+errors:
+  status_codes:
+    401: AssemblyAI credentials expired or invalid
+    403: AssemblyAI scope insufficient
+    429: AssemblyAI rate limit exceeded
+tools:
+- name: assemblyai_list_transcripts
+  description: 'AssemblyAI: assemblyai list transcripts'
+  method: GET
+  path: /transcripts
+  risk: low
+  required_scopes: &id001
+  - assemblyai:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: assemblyai_get_transcripts
+  description: 'AssemblyAI: assemblyai get transcripts'
+  method: GET
+  path: /transcripts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: assemblyai_create_transcripts
+  description: 'AssemblyAI: assemblyai create transcripts'
+  method: POST
+  path: /transcripts
+  risk: medium
+  required_scopes: &id002
+  - assemblyai:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: assemblyai_update_transcripts
+  description: 'AssemblyAI: assemblyai update transcripts'
+  method: PATCH
+  path: /transcripts/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+base_url: https://api.assemblyai.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /transcripts
+  expected_status:
+  - 200
+  required_scopes: *id001

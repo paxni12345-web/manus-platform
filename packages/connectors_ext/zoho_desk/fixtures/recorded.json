@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "zoho_desk_list_tickets_success",
+      "tool": "zoho_desk_list_tickets",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zoho-desk.example.com/v1/tickets",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Zoho Desk"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "zoho_desk_list_tickets_unauthorized",
+      "tool": "zoho_desk_list_tickets",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zoho-desk.example.com/v1/tickets",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

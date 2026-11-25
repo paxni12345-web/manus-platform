@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: zoho_books
+name: Zoho Books
+description: Zoho Books spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.zoho-books.example.com/oauth/authorize
+  token_url: https://api.zoho-books.example.com/oauth/token
+  pkce: true
+  scopes:
+  - zoho_books:read
+  - zoho_books:write
+errors:
+  status_codes:
+    401: Zoho Books credentials expired or invalid
+    403: Zoho Books scope insufficient
+    429: Zoho Books rate limit exceeded
+tools:
+- name: zoho_books_list_invoices
+  description: 'Zoho Books: zoho books list invoices'
+  method: GET
+  path: /invoices
+  risk: low
+  required_scopes: &id001
+  - zoho_books:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: zoho_books_get_invoices
+  description: 'Zoho Books: zoho books get invoices'
+  method: GET
+  path: /invoices/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: zoho_books_create_invoices
+  description: 'Zoho Books: zoho books create invoices'
+  method: POST
+  path: /invoices
+  risk: medium
+  required_scopes: &id002
+  - zoho_books:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: zoho_books_update_invoices
+  description: 'Zoho Books: zoho books update invoices'
+  method: PATCH
+  path: /invoices/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: zoho_books_list_contacts
+  description: 'Zoho Books: zoho books list contacts'
+  method: GET
+  path: /contacts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: zoho_books_get_contacts
+  description: 'Zoho Books: zoho books get contacts'
+  method: GET
+  path: /contacts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: zoho_books_list_bills
+  description: 'Zoho Books: zoho books list bills'
+  method: GET
+  path: /bills
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: zoho_books_get_bills
+  description: 'Zoho Books: zoho books get bills'
+  method: GET
+  path: /bills/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.zoho-books.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /invoices
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,138 @@
+spec_version: '1.0'
+id: mailgun
+name: Mailgun
+description: Mailgun spec-driven connector (send).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - mailgun:read
+  - mailgun:write
+errors:
+  status_codes:
+    401: Mailgun credentials expired or invalid
+    403: Mailgun scope insufficient
+    429: Mailgun rate limit exceeded
+tools:
+- name: mailgun_list_domains
+  description: 'Mailgun: mailgun list domains'
+  method: GET
+  path: /domains
+  risk: low
+  required_scopes: &id001
+  - mailgun:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mailgun_get_domains
+  description: 'Mailgun: mailgun get domains'
+  method: GET
+  path: /domains/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: mailgun_send_domains
+  description: 'Mailgun: mailgun send domains'
+  method: POST
+  path: /domains/send
+  risk: high
+  required_scopes:
+  - mailgun:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: mailgun_list_messages
+  description: 'Mailgun: mailgun list messages'
+  method: GET
+  path: /messages
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mailgun_get_messages
+  description: 'Mailgun: mailgun get messages'
+  method: GET
+  path: /messages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: mailgun_list_events
+  description: 'Mailgun: mailgun list events'
+  method: GET
+  path: /events
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mailgun_get_events
+  description: 'Mailgun: mailgun get events'
+  method: GET
+  path: /events/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.mailgun.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /domains
+  expected_status:
+  - 200
+  required_scopes: *id001

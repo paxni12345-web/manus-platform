@@ -1,0 +1,85 @@
+spec_version: '1.0'
+id: openalex
+name: OpenAlex
+description: OpenAlex spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: none
+  scopes: []
+errors:
+  status_codes:
+    401: OpenAlex credentials expired or invalid
+    403: OpenAlex scope insufficient
+    429: OpenAlex rate limit exceeded
+tools:
+- name: openalex_list_works
+  description: 'OpenAlex: openalex list works'
+  method: GET
+  path: /works
+  risk: low
+  required_scopes: &id001 []
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: openalex_get_works
+  description: 'OpenAlex: openalex get works'
+  method: GET
+  path: /works/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: openalex_list_authors
+  description: 'OpenAlex: openalex list authors'
+  method: GET
+  path: /authors
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: openalex_get_authors
+  description: 'OpenAlex: openalex get authors'
+  method: GET
+  path: /authors/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.openalex.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /works
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "ringcentral_list_call_logs_success",
+      "tool": "ringcentral_list_call_logs",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.ringcentral.example.com/v1/call_logs",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "RingCentral"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "ringcentral_list_call_logs_unauthorized",
+      "tool": "ringcentral_list_call_logs",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.ringcentral.example.com/v1/call_logs",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

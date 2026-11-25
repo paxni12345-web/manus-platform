@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: front
+name: Front
+description: Front spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.front.example.com/oauth/authorize
+  token_url: https://api.front.example.com/oauth/token
+  pkce: true
+  scopes:
+  - front:read
+  - front:write
+errors:
+  status_codes:
+    401: Front credentials expired or invalid
+    403: Front scope insufficient
+    429: Front rate limit exceeded
+tools:
+- name: front_list_conversations
+  description: 'Front: front list conversations'
+  method: GET
+  path: /conversations
+  risk: low
+  required_scopes: &id001
+  - front:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: front_get_conversations
+  description: 'Front: front get conversations'
+  method: GET
+  path: /conversations/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: front_create_conversations
+  description: 'Front: front create conversations'
+  method: POST
+  path: /conversations
+  risk: medium
+  required_scopes: &id002
+  - front:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: front_update_conversations
+  description: 'Front: front update conversations'
+  method: PATCH
+  path: /conversations/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: front_list_contacts
+  description: 'Front: front list contacts'
+  method: GET
+  path: /contacts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: front_get_contacts
+  description: 'Front: front get contacts'
+  method: GET
+  path: /contacts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: front_list_inboxes
+  description: 'Front: front list inboxes'
+  method: GET
+  path: /inboxes
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: front_get_inboxes
+  description: 'Front: front get inboxes'
+  method: GET
+  path: /inboxes/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.front.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /conversations
+  expected_status:
+  - 200
+  required_scopes: *id001

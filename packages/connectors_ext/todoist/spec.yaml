@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: todoist
+name: Todoist
+description: Todoist spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.todoist.example.com/oauth/authorize
+  token_url: https://api.todoist.example.com/oauth/token
+  pkce: true
+  scopes:
+  - todoist:read
+  - todoist:write
+errors:
+  status_codes:
+    401: Todoist credentials expired or invalid
+    403: Todoist scope insufficient
+    429: Todoist rate limit exceeded
+tools:
+- name: todoist_list_tasks
+  description: 'Todoist: todoist list tasks'
+  method: GET
+  path: /tasks
+  risk: low
+  required_scopes: &id001
+  - todoist:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: todoist_get_tasks
+  description: 'Todoist: todoist get tasks'
+  method: GET
+  path: /tasks/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: todoist_create_tasks
+  description: 'Todoist: todoist create tasks'
+  method: POST
+  path: /tasks
+  risk: medium
+  required_scopes: &id002
+  - todoist:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: todoist_update_tasks
+  description: 'Todoist: todoist update tasks'
+  method: PATCH
+  path: /tasks/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: todoist_list_projects
+  description: 'Todoist: todoist list projects'
+  method: GET
+  path: /projects
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: todoist_get_projects
+  description: 'Todoist: todoist get projects'
+  method: GET
+  path: /projects/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: todoist_list_labels
+  description: 'Todoist: todoist list labels'
+  method: GET
+  path: /labels
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: todoist_get_labels
+  description: 'Todoist: todoist get labels'
+  method: GET
+  path: /labels/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.todoist.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /tasks
+  expected_status:
+  - 200
+  required_scopes: *id001

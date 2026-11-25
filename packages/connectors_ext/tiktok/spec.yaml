@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: tiktok
+name: TikTok
+description: TikTok spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.tiktok.example.com/oauth/authorize
+  token_url: https://api.tiktok.example.com/oauth/token
+  pkce: true
+  scopes:
+  - tiktok:read
+  - tiktok:write
+errors:
+  status_codes:
+    401: TikTok credentials expired or invalid
+    403: TikTok scope insufficient
+    429: TikTok rate limit exceeded
+tools:
+- name: tiktok_list_videos
+  description: 'TikTok: tiktok list videos'
+  method: GET
+  path: /videos
+  risk: low
+  required_scopes: &id001
+  - tiktok:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: tiktok_get_videos
+  description: 'TikTok: tiktok get videos'
+  method: GET
+  path: /videos/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: tiktok_create_videos
+  description: 'TikTok: tiktok create videos'
+  method: POST
+  path: /videos
+  risk: medium
+  required_scopes: &id002
+  - tiktok:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: tiktok_update_videos
+  description: 'TikTok: tiktok update videos'
+  method: PATCH
+  path: /videos/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: tiktok_list_user_info
+  description: 'TikTok: tiktok list user info'
+  method: GET
+  path: /user_info
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: tiktok_get_user_info
+  description: 'TikTok: tiktok get user info'
+  method: GET
+  path: /user_info/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.tiktok.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /videos
+  expected_status:
+  - 200
+  required_scopes: *id001

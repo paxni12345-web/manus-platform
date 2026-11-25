@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "assemblyai_list_transcripts_success",
+      "tool": "assemblyai_list_transcripts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.assemblyai.example.com/v1/transcripts",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "AssemblyAI"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "assemblyai_list_transcripts_unauthorized",
+      "tool": "assemblyai_list_transcripts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.assemblyai.example.com/v1/transcripts",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

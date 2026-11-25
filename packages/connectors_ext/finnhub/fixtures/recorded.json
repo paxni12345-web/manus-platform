@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "finnhub_list_quotes_success",
+      "tool": "finnhub_list_quotes",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.finnhub.example.com/v1/quotes",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Finnhub"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "finnhub_list_quotes_unauthorized",
+      "tool": "finnhub_list_quotes",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.finnhub.example.com/v1/quotes",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

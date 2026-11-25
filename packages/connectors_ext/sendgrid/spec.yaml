@@ -1,0 +1,138 @@
+spec_version: '1.0'
+id: sendgrid
+name: SendGrid
+description: SendGrid spec-driven connector (send).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - sendgrid:read
+  - sendgrid:write
+errors:
+  status_codes:
+    401: SendGrid credentials expired or invalid
+    403: SendGrid scope insufficient
+    429: SendGrid rate limit exceeded
+tools:
+- name: sendgrid_list_templates
+  description: 'SendGrid: sendgrid list templates'
+  method: GET
+  path: /templates
+  risk: low
+  required_scopes: &id001
+  - sendgrid:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sendgrid_get_templates
+  description: 'SendGrid: sendgrid get templates'
+  method: GET
+  path: /templates/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sendgrid_send_templates
+  description: 'SendGrid: sendgrid send templates'
+  method: POST
+  path: /templates/send
+  risk: high
+  required_scopes:
+  - sendgrid:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: sendgrid_list_contacts
+  description: 'SendGrid: sendgrid list contacts'
+  method: GET
+  path: /contacts
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sendgrid_get_contacts
+  description: 'SendGrid: sendgrid get contacts'
+  method: GET
+  path: /contacts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sendgrid_list_messages
+  description: 'SendGrid: sendgrid list messages'
+  method: GET
+  path: /messages
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sendgrid_get_messages
+  description: 'SendGrid: sendgrid get messages'
+  method: GET
+  path: /messages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.sendgrid.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /templates
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "statuspage_list_incidents_success",
+      "tool": "statuspage_list_incidents",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.statuspage.example.com/v1/incidents",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Statuspage"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "statuspage_list_incidents_unauthorized",
+      "tool": "statuspage_list_incidents",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.statuspage.example.com/v1/incidents",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

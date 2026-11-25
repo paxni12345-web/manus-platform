@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: bluesky
+name: Bluesky
+description: Bluesky spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - bluesky:read
+  - bluesky:write
+errors:
+  status_codes:
+    401: Bluesky credentials expired or invalid
+    403: Bluesky scope insufficient
+    429: Bluesky rate limit exceeded
+tools:
+- name: bluesky_list_posts
+  description: 'Bluesky: bluesky list posts'
+  method: GET
+  path: /posts
+  risk: low
+  required_scopes: &id001
+  - bluesky:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: bluesky_get_posts
+  description: 'Bluesky: bluesky get posts'
+  method: GET
+  path: /posts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: bluesky_create_posts
+  description: 'Bluesky: bluesky create posts'
+  method: POST
+  path: /posts
+  risk: medium
+  required_scopes: &id002
+  - bluesky:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: bluesky_update_posts
+  description: 'Bluesky: bluesky update posts'
+  method: PATCH
+  path: /posts/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: bluesky_list_profiles
+  description: 'Bluesky: bluesky list profiles'
+  method: GET
+  path: /profiles
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: bluesky_get_profiles
+  description: 'Bluesky: bluesky get profiles'
+  method: GET
+  path: /profiles/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: bluesky_list_feeds
+  description: 'Bluesky: bluesky list feeds'
+  method: GET
+  path: /feeds
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: bluesky_get_feeds
+  description: 'Bluesky: bluesky get feeds'
+  method: GET
+  path: /feeds/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.bluesky.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /posts
+  expected_status:
+  - 200
+  required_scopes: *id001

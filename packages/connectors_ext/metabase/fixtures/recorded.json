@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "metabase_list_dashboards_success",
+      "tool": "metabase_list_dashboards",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.metabase.example.com/v1/dashboards",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Metabase"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "metabase_list_dashboards_unauthorized",
+      "tool": "metabase_list_dashboards",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.metabase.example.com/v1/dashboards",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

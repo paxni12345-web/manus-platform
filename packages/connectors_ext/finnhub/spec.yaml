@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: finnhub
+name: Finnhub
+description: Finnhub spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - finnhub:read
+errors:
+  status_codes:
+    401: Finnhub credentials expired or invalid
+    403: Finnhub scope insufficient
+    429: Finnhub rate limit exceeded
+tools:
+- name: finnhub_list_quotes
+  description: 'Finnhub: finnhub list quotes'
+  method: GET
+  path: /quotes
+  risk: low
+  required_scopes: &id001
+  - finnhub:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: finnhub_get_quotes
+  description: 'Finnhub: finnhub get quotes'
+  method: GET
+  path: /quotes/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: finnhub_list_news
+  description: 'Finnhub: finnhub list news'
+  method: GET
+  path: /news
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: finnhub_get_news
+  description: 'Finnhub: finnhub get news'
+  method: GET
+  path: /news/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: finnhub_list_filings
+  description: 'Finnhub: finnhub list filings'
+  method: GET
+  path: /filings
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: finnhub_get_filings
+  description: 'Finnhub: finnhub get filings'
+  method: GET
+  path: /filings/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.finnhub.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /quotes
+  expected_status:
+  - 200
+  required_scopes: *id001

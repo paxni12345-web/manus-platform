@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "smartsheet_list_sheets_success",
+      "tool": "smartsheet_list_sheets",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.smartsheet.example.com/v1/sheets",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Smartsheet"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "smartsheet_list_sheets_unauthorized",
+      "tool": "smartsheet_list_sheets",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.smartsheet.example.com/v1/sheets",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

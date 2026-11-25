@@ -1,0 +1,60 @@
+spec_version: '1.0'
+id: giphy
+name: GIPHY
+description: GIPHY spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - giphy:read
+errors:
+  status_codes:
+    401: GIPHY credentials expired or invalid
+    403: GIPHY scope insufficient
+    429: GIPHY rate limit exceeded
+tools:
+- name: giphy_list_gifs
+  description: 'GIPHY: giphy list gifs'
+  method: GET
+  path: /gifs
+  risk: low
+  required_scopes: &id001
+  - giphy:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: giphy_get_gifs
+  description: 'GIPHY: giphy get gifs'
+  method: GET
+  path: /gifs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.giphy.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /gifs
+  expected_status:
+  - 200
+  required_scopes: *id001

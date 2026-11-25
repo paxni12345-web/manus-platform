@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว ยืนยันขยายแผนครบทุก pack (`E0`–`E16` + `E17`–`E39` รวม `9,393` ไฟล์) — ลำดับ `A (เสร็จแล้ว) → B → C → Ext1 → D → E`
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 9393 (`written`: 5621, `planned`: 3772, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 9393 (`written`: 5773, `planned`: 3620, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -189,9 +189,9 @@
 | `B551` | E34 Browser Patterns Group 1 (`20` patterns × 4 files) | 80 | 0 | 80 | 0 | 0 | complete |
 | `B557` | E34 Browser Patterns Group 2 (`20` patterns × 4 files) | 80 | 0 | 80 | 0 | 0 | complete |
 | `B131` | E17 Connectors `spec_engine`, `sql_guard`, `spec_lint` & Scripts | 46 | 4 | 42 | 0 | 0 | in_progress |
-| `B133` | E17 Connectors Group 1 — Thai Commerce/Pay/Gov (`10` × 4 files) | 76 | 36 | 40 | 0 | 0 | in_progress |
-| `B138` | E17 Connectors Group 2 — Productivity/Design (`10` × 4 files) | 72 | 32 | 40 | 0 | 0 | in_progress |
-| `B143` | E17 Connectors Group 3 — Commerce/CRM/DB/Dev (`10` × 4 files) | 81 | 41 | 40 | 0 | 0 | in_progress |
+| `B133` | E17 Connectors Group 1 — Thai Commerce/Pay/Gov (`10` × 4 files) | 76 | 24 | 52 | 0 | 0 | in_progress |
+| `B138` | E17 Connectors Group 2 — Productivity/Design (`10` × 4 files) | 72 | 24 | 48 | 0 | 0 | in_progress |
+| `B143` | E17 Connectors Group 3 — Commerce/CRM/DB/Dev (`10` × 4 files) | 81 | 37 | 44 | 0 | 0 | in_progress |
 | `B259` | E28 LLM Router Ext (`cascade`, `cache`, `key_pool`, `price_book`) | 64 | 12 | 52 | 0 | 0 | in_progress |
 | `B263` | E28 Selected Providers (`groq`, `fireworks`, `freemodel_gateway`, `openrouter`) | 21 | 4 | 17 | 0 | 0 | in_progress |
 | `B239` | E25 `contracts/channels.py` & Gateway Core (`gateway`, `dedupe`, `approval_ui`, `privacy`) | 40 | 0 | 40 | 0 | 0 | complete |
@@ -245,29 +245,29 @@
 | `B123` | E13 Full-Scope Batch `B123` | 20 | 20 | 0 | 0 | 0 | planned |
 | `B124` | E13 Full-Scope Batch `B124` | 9 | 9 | 0 | 0 | 0 | planned |
 | `B125` | E13 Full-Scope Batch `B125` | 26 | 26 | 0 | 0 | 0 | planned |
-| `B134` | E17 Full-Scope Batch `B134` | 40 | 40 | 0 | 0 | 0 | planned |
+| `B134` | E17 Full-Scope Batch `B134` | 40 | 28 | 12 | 0 | 0 | in_progress |
 | `B135` | E17 Full-Scope Batch `B135` | 44 | 44 | 0 | 0 | 0 | planned |
-| `B136` | E17 Full-Scope Batch `B136` | 28 | 28 | 0 | 0 | 0 | planned |
-| `B137` | E17 Full-Scope Batch `B137` | 40 | 40 | 0 | 0 | 0 | planned |
-| `B139` | E17 Full-Scope Batch `B139` | 40 | 40 | 0 | 0 | 0 | planned |
-| `B140` | E17 Full-Scope Batch `B140` | 40 | 40 | 0 | 0 | 0 | planned |
-| `B141` | E17 Full-Scope Batch `B141` | 40 | 40 | 0 | 0 | 0 | planned |
+| `B136` | E17 Full-Scope Batch `B136` | 28 | 24 | 4 | 0 | 0 | in_progress |
+| `B137` | E17 Full-Scope Batch `B137` | 40 | 32 | 8 | 0 | 0 | in_progress |
+| `B139` | E17 Full-Scope Batch `B139` | 40 | 36 | 4 | 0 | 0 | in_progress |
+| `B140` | E17 Full-Scope Batch `B140` | 40 | 28 | 12 | 0 | 0 | in_progress |
+| `B141` | E17 Full-Scope Batch `B141` | 40 | 36 | 4 | 0 | 0 | in_progress |
 | `B142` | E17 Full-Scope Batch `B142` | 32 | 32 | 0 | 0 | 0 | planned |
-| `B144` | E17 Full-Scope Batch `B144` | 44 | 44 | 0 | 0 | 0 | planned |
-| `B145` | E17 Full-Scope Batch `B145` | 40 | 40 | 0 | 0 | 0 | planned |
+| `B144` | E17 Full-Scope Batch `B144` | 44 | 40 | 4 | 0 | 0 | in_progress |
+| `B145` | E17 Full-Scope Batch `B145` | 40 | 32 | 8 | 0 | 0 | in_progress |
 | `B146` | E17 Full-Scope Batch `B146` | 28 | 28 | 0 | 0 | 0 | planned |
-| `B147` | E17 Full-Scope Batch `B147` | 36 | 36 | 0 | 0 | 0 | planned |
-| `B148` | E17 Full-Scope Batch `B148` | 24 | 24 | 0 | 0 | 0 | planned |
-| `B149` | E17 Full-Scope Batch `B149` | 32 | 32 | 0 | 0 | 0 | planned |
-| `B150` | E17, E29 Full-Scope Batch `B150` | 45 | 45 | 0 | 0 | 0 | planned |
-| `B151` | E17 Full-Scope Batch `B151` | 36 | 36 | 0 | 0 | 0 | planned |
-| `B152` | E17 Full-Scope Batch `B152` | 36 | 36 | 0 | 0 | 0 | planned |
-| `B153` | E17 Full-Scope Batch `B153` | 40 | 40 | 0 | 0 | 0 | planned |
-| `B154` | E17 Full-Scope Batch `B154` | 36 | 36 | 0 | 0 | 0 | planned |
+| `B147` | E17 Full-Scope Batch `B147` | 36 | 28 | 8 | 0 | 0 | in_progress |
+| `B148` | E17 Full-Scope Batch `B148` | 24 | 20 | 4 | 0 | 0 | in_progress |
+| `B149` | E17 Full-Scope Batch `B149` | 32 | 28 | 4 | 0 | 0 | in_progress |
+| `B150` | E17, E29 Full-Scope Batch `B150` | 45 | 33 | 12 | 0 | 0 | in_progress |
+| `B151` | E17 Full-Scope Batch `B151` | 36 | 32 | 4 | 0 | 0 | in_progress |
+| `B152` | E17 Full-Scope Batch `B152` | 36 | 24 | 12 | 0 | 0 | in_progress |
+| `B153` | E17 Full-Scope Batch `B153` | 40 | 36 | 4 | 0 | 0 | in_progress |
+| `B154` | E17 Full-Scope Batch `B154` | 36 | 32 | 4 | 0 | 0 | in_progress |
 | `B155` | E17 Full-Scope Batch `B155` | 40 | 40 | 0 | 0 | 0 | planned |
-| `B156` | E17 Full-Scope Batch `B156` | 36 | 36 | 0 | 0 | 0 | planned |
-| `B157` | E17 Full-Scope Batch `B157` | 36 | 36 | 0 | 0 | 0 | planned |
-| `B158` | E17 Full-Scope Batch `B158` | 36 | 36 | 0 | 0 | 0 | planned |
+| `B156` | E17 Full-Scope Batch `B156` | 36 | 28 | 8 | 0 | 0 | in_progress |
+| `B157` | E17 Full-Scope Batch `B157` | 36 | 32 | 4 | 0 | 0 | in_progress |
+| `B158` | E17 Full-Scope Batch `B158` | 36 | 28 | 8 | 0 | 0 | in_progress |
 | `B160` | E18 Full-Scope Batch `B160` | 12 | 0 | 12 | 0 | 0 | complete |
 | `B161` | E18 Full-Scope Batch `B161` | 12 | 0 | 12 | 0 | 0 | complete |
 | `B162` | E18 Full-Scope Batch `B162` | 36 | 0 | 36 | 0 | 0 | complete |

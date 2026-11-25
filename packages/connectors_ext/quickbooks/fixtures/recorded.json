@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "quickbooks_list_invoices_success",
+      "tool": "quickbooks_list_invoices",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.quickbooks.example.com/v1/invoices",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "QuickBooks Online"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "quickbooks_list_invoices_unauthorized",
+      "tool": "quickbooks_list_invoices",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.quickbooks.example.com/v1/invoices",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

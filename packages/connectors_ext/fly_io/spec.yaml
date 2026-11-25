@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: fly_io
+name: Fly.io
+description: Fly.io spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - fly_io:read
+errors:
+  status_codes:
+    401: Fly.io credentials expired or invalid
+    403: Fly.io scope insufficient
+    429: Fly.io rate limit exceeded
+tools:
+- name: fly_io_list_apps
+  description: 'Fly.io: fly io list apps'
+  method: GET
+  path: /apps
+  risk: low
+  required_scopes: &id001
+  - fly_io:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: fly_io_get_apps
+  description: 'Fly.io: fly io get apps'
+  method: GET
+  path: /apps/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: fly_io_list_machines
+  description: 'Fly.io: fly io list machines'
+  method: GET
+  path: /machines
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: fly_io_get_machines
+  description: 'Fly.io: fly io get machines'
+  method: GET
+  path: /machines/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: fly_io_list_volumes
+  description: 'Fly.io: fly io list volumes'
+  method: GET
+  path: /volumes
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: fly_io_get_volumes
+  description: 'Fly.io: fly io get volumes'
+  method: GET
+  path: /volumes/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.fly-io.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /apps
+  expected_status:
+  - 200
+  required_scopes: *id001

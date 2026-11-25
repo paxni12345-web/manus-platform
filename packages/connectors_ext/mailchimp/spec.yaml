@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: mailchimp
+name: Mailchimp
+description: Mailchimp spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.mailchimp.example.com/oauth/authorize
+  token_url: https://api.mailchimp.example.com/oauth/token
+  pkce: true
+  scopes:
+  - mailchimp:read
+  - mailchimp:write
+errors:
+  status_codes:
+    401: Mailchimp credentials expired or invalid
+    403: Mailchimp scope insufficient
+    429: Mailchimp rate limit exceeded
+tools:
+- name: mailchimp_list_audiences
+  description: 'Mailchimp: mailchimp list audiences'
+  method: GET
+  path: /audiences
+  risk: low
+  required_scopes: &id001
+  - mailchimp:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mailchimp_get_audiences
+  description: 'Mailchimp: mailchimp get audiences'
+  method: GET
+  path: /audiences/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: mailchimp_create_audiences
+  description: 'Mailchimp: mailchimp create audiences'
+  method: POST
+  path: /audiences
+  risk: medium
+  required_scopes: &id002
+  - mailchimp:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: mailchimp_update_audiences
+  description: 'Mailchimp: mailchimp update audiences'
+  method: PATCH
+  path: /audiences/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: mailchimp_list_campaigns
+  description: 'Mailchimp: mailchimp list campaigns'
+  method: GET
+  path: /campaigns
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mailchimp_get_campaigns
+  description: 'Mailchimp: mailchimp get campaigns'
+  method: GET
+  path: /campaigns/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: mailchimp_list_members
+  description: 'Mailchimp: mailchimp list members'
+  method: GET
+  path: /members
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: mailchimp_get_members
+  description: 'Mailchimp: mailchimp get members'
+  method: GET
+  path: /members/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.mailchimp.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /audiences
+  expected_status:
+  - 200
+  required_scopes: *id001

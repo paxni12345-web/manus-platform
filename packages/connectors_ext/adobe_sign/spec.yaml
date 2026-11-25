@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: adobe_sign
+name: Adobe Acrobat Sign
+description: Adobe Acrobat Sign spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.adobe-sign.example.com/oauth/authorize
+  token_url: https://api.adobe-sign.example.com/oauth/token
+  pkce: true
+  scopes:
+  - adobe_sign:read
+  - adobe_sign:write
+errors:
+  status_codes:
+    401: Adobe Acrobat Sign credentials expired or invalid
+    403: Adobe Acrobat Sign scope insufficient
+    429: Adobe Acrobat Sign rate limit exceeded
+tools:
+- name: adobe_sign_list_agreements
+  description: 'Adobe Acrobat Sign: adobe sign list agreements'
+  method: GET
+  path: /agreements
+  risk: low
+  required_scopes: &id001
+  - adobe_sign:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: adobe_sign_get_agreements
+  description: 'Adobe Acrobat Sign: adobe sign get agreements'
+  method: GET
+  path: /agreements/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: adobe_sign_create_agreements
+  description: 'Adobe Acrobat Sign: adobe sign create agreements'
+  method: POST
+  path: /agreements
+  risk: medium
+  required_scopes: &id002
+  - adobe_sign:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: adobe_sign_update_agreements
+  description: 'Adobe Acrobat Sign: adobe sign update agreements'
+  method: PATCH
+  path: /agreements/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: adobe_sign_list_templates
+  description: 'Adobe Acrobat Sign: adobe sign list templates'
+  method: GET
+  path: /templates
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: adobe_sign_get_templates
+  description: 'Adobe Acrobat Sign: adobe sign get templates'
+  method: GET
+  path: /templates/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.adobe-sign.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /agreements
+  expected_status:
+  - 200
+  required_scopes: *id001

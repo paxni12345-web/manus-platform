@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: apify
+name: Apify
+description: Apify spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - apify:read
+  - apify:write
+errors:
+  status_codes:
+    401: Apify credentials expired or invalid
+    403: Apify scope insufficient
+    429: Apify rate limit exceeded
+tools:
+- name: apify_list_actors
+  description: 'Apify: apify list actors'
+  method: GET
+  path: /actors
+  risk: low
+  required_scopes: &id001
+  - apify:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: apify_get_actors
+  description: 'Apify: apify get actors'
+  method: GET
+  path: /actors/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: apify_create_actors
+  description: 'Apify: apify create actors'
+  method: POST
+  path: /actors
+  risk: medium
+  required_scopes: &id002
+  - apify:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: apify_update_actors
+  description: 'Apify: apify update actors'
+  method: PATCH
+  path: /actors/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: apify_list_runs
+  description: 'Apify: apify list runs'
+  method: GET
+  path: /runs
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: apify_get_runs
+  description: 'Apify: apify get runs'
+  method: GET
+  path: /runs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: apify_list_datasets
+  description: 'Apify: apify list datasets'
+  method: GET
+  path: /datasets
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: apify_get_datasets
+  description: 'Apify: apify get datasets'
+  method: GET
+  path: /datasets/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.apify.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /actors
+  expected_status:
+  - 200
+  required_scopes: *id001

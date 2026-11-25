@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: search_console
+name: Google Search Console
+description: Google Search Console spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.search-console.example.com/oauth/authorize
+  token_url: https://api.search-console.example.com/oauth/token
+  pkce: true
+  scopes:
+  - search_console:read
+errors:
+  status_codes:
+    401: Google Search Console credentials expired or invalid
+    403: Google Search Console scope insufficient
+    429: Google Search Console rate limit exceeded
+tools:
+- name: search_console_list_sites
+  description: 'Google Search Console: search console list sites'
+  method: GET
+  path: /sites
+  risk: low
+  required_scopes: &id001
+  - search_console:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: search_console_get_sites
+  description: 'Google Search Console: search console get sites'
+  method: GET
+  path: /sites/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: search_console_list_queries
+  description: 'Google Search Console: search console list queries'
+  method: GET
+  path: /queries
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: search_console_get_queries
+  description: 'Google Search Console: search console get queries'
+  method: GET
+  path: /queries/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: search_console_list_sitemaps
+  description: 'Google Search Console: search console list sitemaps'
+  method: GET
+  path: /sitemaps
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: search_console_get_sitemaps
+  description: 'Google Search Console: search console get sitemaps'
+  method: GET
+  path: /sitemaps/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.search-console.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /sites
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: google_translate
+name: Google Cloud Translation
+description: Google Cloud Translation spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.google-translate.example.com/oauth/authorize
+  token_url: https://api.google-translate.example.com/oauth/token
+  pkce: true
+  scopes:
+  - google_translate:read
+  - google_translate:write
+errors:
+  status_codes:
+    401: Google Cloud Translation credentials expired or invalid
+    403: Google Cloud Translation scope insufficient
+    429: Google Cloud Translation rate limit exceeded
+tools:
+- name: google_translate_list_translations
+  description: 'Google Cloud Translation: google translate list translations'
+  method: GET
+  path: /translations
+  risk: low
+  required_scopes: &id001
+  - google_translate:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: google_translate_get_translations
+  description: 'Google Cloud Translation: google translate get translations'
+  method: GET
+  path: /translations/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: google_translate_create_translations
+  description: 'Google Cloud Translation: google translate create translations'
+  method: POST
+  path: /translations
+  risk: medium
+  required_scopes: &id002
+  - google_translate:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: google_translate_update_translations
+  description: 'Google Cloud Translation: google translate update translations'
+  method: PATCH
+  path: /translations/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: google_translate_list_languages
+  description: 'Google Cloud Translation: google translate list languages'
+  method: GET
+  path: /languages
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: google_translate_get_languages
+  description: 'Google Cloud Translation: google translate get languages'
+  method: GET
+  path: /languages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.google-translate.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /translations
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,150 @@
+spec_version: '1.0'
+id: gcp
+name: Google Cloud
+description: Google Cloud spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.gcp.example.com/oauth/authorize
+  token_url: https://api.gcp.example.com/oauth/token
+  pkce: true
+  scopes:
+  - gcp:read
+errors:
+  status_codes:
+    401: Google Cloud credentials expired or invalid
+    403: Google Cloud scope insufficient
+    429: Google Cloud rate limit exceeded
+tools:
+- name: gcp_list_compute_instances
+  description: 'Google Cloud: gcp list compute instances'
+  method: GET
+  path: /compute_instances
+  risk: low
+  required_scopes: &id001
+  - gcp:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: gcp_get_compute_instances
+  description: 'Google Cloud: gcp get compute instances'
+  method: GET
+  path: /compute_instances/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: gcp_list_storage_buckets
+  description: 'Google Cloud: gcp list storage buckets'
+  method: GET
+  path: /storage_buckets
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: gcp_get_storage_buckets
+  description: 'Google Cloud: gcp get storage buckets'
+  method: GET
+  path: /storage_buckets/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: gcp_list_cloud_run_services
+  description: 'Google Cloud: gcp list cloud run services'
+  method: GET
+  path: /cloud_run_services
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: gcp_get_cloud_run_services
+  description: 'Google Cloud: gcp get cloud run services'
+  method: GET
+  path: /cloud_run_services/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: gcp_list_billing_reports
+  description: 'Google Cloud: gcp list billing reports'
+  method: GET
+  path: /billing_reports
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: gcp_get_billing_reports
+  description: 'Google Cloud: gcp get billing reports'
+  method: GET
+  path: /billing_reports/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.gcp.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /compute_instances
+  expected_status:
+  - 200
+  required_scopes: *id001

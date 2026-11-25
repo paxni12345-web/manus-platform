@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "adobe_sign_list_agreements_success",
+      "tool": "adobe_sign_list_agreements",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.adobe-sign.example.com/v1/agreements",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Adobe Acrobat Sign"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "adobe_sign_list_agreements_unauthorized",
+      "tool": "adobe_sign_list_agreements",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.adobe-sign.example.com/v1/agreements",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

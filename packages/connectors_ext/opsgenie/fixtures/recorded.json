@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "opsgenie_list_alerts_success",
+      "tool": "opsgenie_list_alerts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.opsgenie.example.com/v1/alerts",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Opsgenie"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "opsgenie_list_alerts_unauthorized",
+      "tool": "opsgenie_list_alerts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.opsgenie.example.com/v1/alerts",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

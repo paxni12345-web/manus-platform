@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "opensearch_list_schemas_ok",
+      "tool": "opensearch_list_schemas",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.tables"
+      }
+    },
+    {
+      "name": "opensearch_describe_table_ok",
+      "tool": "opensearch_describe_table",
+      "args": {},
+      "expect": {
+        "contains": "information_schema.columns"
+      }
+    },
+    {
+      "name": "opensearch_run_query_select_ok",
+      "tool": "opensearch_run_query",
+      "args": {
+        "sql": "SELECT id, name FROM records"
+      },
+      "expect": {
+        "contains": "LIMIT 200"
+      }
+    },
+    {
+      "name": "opensearch_run_query_block_drop",
+      "tool": "opensearch_run_query",
+      "args": {
+        "sql": "DROP TABLE records"
+      },
+      "expect": {
+        "error": "SqlGuardError"
+      }
+    }
+  ]
+}

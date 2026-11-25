@@ -1,0 +1,108 @@
+spec_version: '1.0'
+id: whatsapp_business
+name: WhatsApp Business Cloud API
+description: WhatsApp Business Cloud API spec-driven connector (send).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.whatsapp-business.example.com/oauth/authorize
+  token_url: https://api.whatsapp-business.example.com/oauth/token
+  pkce: true
+  scopes:
+  - whatsapp_business:read
+  - whatsapp_business:write
+errors:
+  status_codes:
+    401: WhatsApp Business Cloud API credentials expired or invalid
+    403: WhatsApp Business Cloud API scope insufficient
+    429: WhatsApp Business Cloud API rate limit exceeded
+tools:
+- name: whatsapp_business_list_messages
+  description: 'WhatsApp Business Cloud API: whatsapp business list messages'
+  method: GET
+  path: /messages
+  risk: low
+  required_scopes: &id001
+  - whatsapp_business:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: whatsapp_business_get_messages
+  description: 'WhatsApp Business Cloud API: whatsapp business get messages'
+  method: GET
+  path: /messages/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: whatsapp_business_send_messages
+  description: 'WhatsApp Business Cloud API: whatsapp business send messages'
+  method: POST
+  path: /messages/send
+  risk: high
+  required_scopes:
+  - whatsapp_business:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: whatsapp_business_list_templates
+  description: 'WhatsApp Business Cloud API: whatsapp business list templates'
+  method: GET
+  path: /templates
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: whatsapp_business_get_templates
+  description: 'WhatsApp Business Cloud API: whatsapp business get templates'
+  method: GET
+  path: /templates/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.whatsapp-business.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /messages
+  expected_status:
+  - 200
+  required_scopes: *id001

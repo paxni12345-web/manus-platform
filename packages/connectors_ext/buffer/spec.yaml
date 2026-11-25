@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: buffer
+name: Buffer
+description: Buffer spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.buffer.example.com/oauth/authorize
+  token_url: https://api.buffer.example.com/oauth/token
+  pkce: true
+  scopes:
+  - buffer:read
+  - buffer:write
+errors:
+  status_codes:
+    401: Buffer credentials expired or invalid
+    403: Buffer scope insufficient
+    429: Buffer rate limit exceeded
+tools:
+- name: buffer_list_posts
+  description: 'Buffer: buffer list posts'
+  method: GET
+  path: /posts
+  risk: low
+  required_scopes: &id001
+  - buffer:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: buffer_get_posts
+  description: 'Buffer: buffer get posts'
+  method: GET
+  path: /posts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: buffer_create_posts
+  description: 'Buffer: buffer create posts'
+  method: POST
+  path: /posts
+  risk: medium
+  required_scopes: &id002
+  - buffer:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: buffer_update_posts
+  description: 'Buffer: buffer update posts'
+  method: PATCH
+  path: /posts/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: buffer_list_profiles
+  description: 'Buffer: buffer list profiles'
+  method: GET
+  path: /profiles
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: buffer_get_profiles
+  description: 'Buffer: buffer get profiles'
+  method: GET
+  path: /profiles/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.buffer.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /posts
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: jotform
+name: Jotform
+description: Jotform spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - jotform:read
+errors:
+  status_codes:
+    401: Jotform credentials expired or invalid
+    403: Jotform scope insufficient
+    429: Jotform rate limit exceeded
+tools:
+- name: jotform_list_forms
+  description: 'Jotform: jotform list forms'
+  method: GET
+  path: /forms
+  risk: low
+  required_scopes: &id001
+  - jotform:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: jotform_get_forms
+  description: 'Jotform: jotform get forms'
+  method: GET
+  path: /forms/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: jotform_list_submissions
+  description: 'Jotform: jotform list submissions'
+  method: GET
+  path: /submissions
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: jotform_get_submissions
+  description: 'Jotform: jotform get submissions'
+  method: GET
+  path: /submissions/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.jotform.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /forms
+  expected_status:
+  - 200
+  required_scopes: *id001

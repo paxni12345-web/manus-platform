@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "cloudflare_list_zones_success",
+      "tool": "cloudflare_list_zones",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.cloudflare.example.com/v1/zones",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Cloudflare"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "cloudflare_list_zones_unauthorized",
+      "tool": "cloudflare_list_zones",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.cloudflare.example.com/v1/zones",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "openstreetmap_list_places_success",
+      "tool": "openstreetmap_list_places",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.openstreetmap.example.com/v1/places",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "OpenStreetMap Nominatim"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "openstreetmap_list_places_unauthorized",
+      "tool": "openstreetmap_list_places",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.openstreetmap.example.com/v1/places",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

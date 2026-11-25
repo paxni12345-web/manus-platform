@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "convertkit_list_subscribers_success",
+      "tool": "convertkit_list_subscribers",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.convertkit.example.com/v1/subscribers",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "ConvertKit (Kit)"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "convertkit_list_subscribers_unauthorized",
+      "tool": "convertkit_list_subscribers",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.convertkit.example.com/v1/subscribers",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

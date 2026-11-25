@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "microsoft_teams_list_teams_success",
+      "tool": "microsoft_teams_list_teams",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.microsoft-teams.example.com/v1/teams",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Microsoft Teams"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "microsoft_teams_list_teams_unauthorized",
+      "tool": "microsoft_teams_list_teams",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.microsoft-teams.example.com/v1/teams",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

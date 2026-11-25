@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "greenhouse_list_candidates_success",
+      "tool": "greenhouse_list_candidates",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.greenhouse.example.com/v1/candidates",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Greenhouse"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "greenhouse_list_candidates_unauthorized",
+      "tool": "greenhouse_list_candidates",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.greenhouse.example.com/v1/candidates",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

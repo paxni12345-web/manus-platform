@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: capsule_crm
+name: Capsule CRM
+description: Capsule CRM spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.capsule-crm.example.com/oauth/authorize
+  token_url: https://api.capsule-crm.example.com/oauth/token
+  pkce: true
+  scopes:
+  - capsule_crm:read
+  - capsule_crm:write
+errors:
+  status_codes:
+    401: Capsule CRM credentials expired or invalid
+    403: Capsule CRM scope insufficient
+    429: Capsule CRM rate limit exceeded
+tools:
+- name: capsule_crm_list_parties
+  description: 'Capsule CRM: capsule crm list parties'
+  method: GET
+  path: /parties
+  risk: low
+  required_scopes: &id001
+  - capsule_crm:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: capsule_crm_get_parties
+  description: 'Capsule CRM: capsule crm get parties'
+  method: GET
+  path: /parties/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: capsule_crm_create_parties
+  description: 'Capsule CRM: capsule crm create parties'
+  method: POST
+  path: /parties
+  risk: medium
+  required_scopes: &id002
+  - capsule_crm:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: capsule_crm_update_parties
+  description: 'Capsule CRM: capsule crm update parties'
+  method: PATCH
+  path: /parties/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: capsule_crm_list_opportunities
+  description: 'Capsule CRM: capsule crm list opportunities'
+  method: GET
+  path: /opportunities
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: capsule_crm_get_opportunities
+  description: 'Capsule CRM: capsule crm get opportunities'
+  method: GET
+  path: /opportunities/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: capsule_crm_list_tasks
+  description: 'Capsule CRM: capsule crm list tasks'
+  method: GET
+  path: /tasks
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: capsule_crm_get_tasks
+  description: 'Capsule CRM: capsule crm get tasks'
+  method: GET
+  path: /tasks/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.capsule-crm.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /parties
+  expected_status:
+  - 200
+  required_scopes: *id001

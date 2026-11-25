@@ -1,0 +1,90 @@
+spec_version: '1.0'
+id: plaid
+name: Plaid
+description: Plaid spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - plaid:read
+errors:
+  status_codes:
+    401: Plaid credentials expired or invalid
+    403: Plaid scope insufficient
+    429: Plaid rate limit exceeded
+tools:
+- name: plaid_list_accounts
+  description: 'Plaid: plaid list accounts'
+  method: GET
+  path: /accounts
+  risk: low
+  required_scopes: &id001
+  - plaid:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: plaid_get_accounts
+  description: 'Plaid: plaid get accounts'
+  method: GET
+  path: /accounts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: plaid_list_transactions
+  description: 'Plaid: plaid list transactions'
+  method: GET
+  path: /transactions
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: plaid_get_transactions
+  description: 'Plaid: plaid get transactions'
+  method: GET
+  path: /transactions/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.plaid.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /accounts
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "google_meet_list_spaces_success",
+      "tool": "google_meet_list_spaces",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.google-meet.example.com/v1/spaces",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Google Meet"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "google_meet_list_spaces_unauthorized",
+      "tool": "google_meet_list_spaces",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.google-meet.example.com/v1/spaces",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: datadog
+name: Datadog
+description: Datadog spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - datadog:read
+errors:
+  status_codes:
+    401: Datadog credentials expired or invalid
+    403: Datadog scope insufficient
+    429: Datadog rate limit exceeded
+tools:
+- name: datadog_list_monitors
+  description: 'Datadog: datadog list monitors'
+  method: GET
+  path: /monitors
+  risk: low
+  required_scopes: &id001
+  - datadog:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: datadog_get_monitors
+  description: 'Datadog: datadog get monitors'
+  method: GET
+  path: /monitors/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: datadog_list_logs
+  description: 'Datadog: datadog list logs'
+  method: GET
+  path: /logs
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: datadog_get_logs
+  description: 'Datadog: datadog get logs'
+  method: GET
+  path: /logs/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: datadog_list_dashboards
+  description: 'Datadog: datadog list dashboards'
+  method: GET
+  path: /dashboards
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: datadog_get_dashboards
+  description: 'Datadog: datadog get dashboards'
+  method: GET
+  path: /dashboards/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.datadog.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /monitors
+  expected_status:
+  - 200
+  required_scopes: *id001

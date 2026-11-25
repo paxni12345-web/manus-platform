@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "google_ads_list_campaigns_success",
+      "tool": "google_ads_list_campaigns",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.google-ads.example.com/v1/campaigns",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Google Ads"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "google_ads_list_campaigns_unauthorized",
+      "tool": "google_ads_list_campaigns",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.google-ads.example.com/v1/campaigns",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

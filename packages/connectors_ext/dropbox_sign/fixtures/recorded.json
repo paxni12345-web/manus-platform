@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "dropbox_sign_list_signature_requests_success",
+      "tool": "dropbox_sign_list_signature_requests",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.dropbox-sign.example.com/v1/signature_requests",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "Dropbox Sign"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "dropbox_sign_list_signature_requests_unauthorized",
+      "tool": "dropbox_sign_list_signature_requests",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.dropbox-sign.example.com/v1/signature_requests",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

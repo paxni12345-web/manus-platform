@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: threads
+name: Threads
+description: Threads spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.threads.example.com/oauth/authorize
+  token_url: https://api.threads.example.com/oauth/token
+  pkce: true
+  scopes:
+  - threads:read
+  - threads:write
+errors:
+  status_codes:
+    401: Threads credentials expired or invalid
+    403: Threads scope insufficient
+    429: Threads rate limit exceeded
+tools:
+- name: threads_list_posts
+  description: 'Threads: threads list posts'
+  method: GET
+  path: /posts
+  risk: low
+  required_scopes: &id001
+  - threads:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: threads_get_posts
+  description: 'Threads: threads get posts'
+  method: GET
+  path: /posts/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: threads_create_posts
+  description: 'Threads: threads create posts'
+  method: POST
+  path: /posts
+  risk: medium
+  required_scopes: &id002
+  - threads:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: threads_update_posts
+  description: 'Threads: threads update posts'
+  method: PATCH
+  path: /posts/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: threads_list_insights
+  description: 'Threads: threads list insights'
+  method: GET
+  path: /insights
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: threads_get_insights
+  description: 'Threads: threads get insights'
+  method: GET
+  path: /insights/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.threads.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /posts
+  expected_status:
+  - 200
+  required_scopes: *id001

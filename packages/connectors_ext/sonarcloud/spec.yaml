@@ -1,0 +1,120 @@
+spec_version: '1.0'
+id: sonarcloud
+name: SonarCloud
+description: SonarCloud spec-driven connector (ro).
+category: ext2
+mode: http
+auth:
+  type: api_key
+  placement: header
+  header_name: Authorization
+  prefix: Bearer
+  scopes:
+  - sonarcloud:read
+errors:
+  status_codes:
+    401: SonarCloud credentials expired or invalid
+    403: SonarCloud scope insufficient
+    429: SonarCloud rate limit exceeded
+tools:
+- name: sonarcloud_list_projects
+  description: 'SonarCloud: sonarcloud list projects'
+  method: GET
+  path: /projects
+  risk: low
+  required_scopes: &id001
+  - sonarcloud:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sonarcloud_get_projects
+  description: 'SonarCloud: sonarcloud get projects'
+  method: GET
+  path: /projects/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sonarcloud_list_issues
+  description: 'SonarCloud: sonarcloud list issues'
+  method: GET
+  path: /issues
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sonarcloud_get_issues
+  description: 'SonarCloud: sonarcloud get issues'
+  method: GET
+  path: /issues/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: sonarcloud_list_measures
+  description: 'SonarCloud: sonarcloud list measures'
+  method: GET
+  path: /measures
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: sonarcloud_get_measures
+  description: 'SonarCloud: sonarcloud get measures'
+  method: GET
+  path: /measures/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.sonarcloud.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /projects
+  expected_status:
+  - 200
+  required_scopes: *id001

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "pandadoc_list_documents_success",
+      "tool": "pandadoc_list_documents",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.pandadoc.example.com/v1/documents",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "PandaDoc"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "pandadoc_list_documents_unauthorized",
+      "tool": "pandadoc_list_documents",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.pandadoc.example.com/v1/documents",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}

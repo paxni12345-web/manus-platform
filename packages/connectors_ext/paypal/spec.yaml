@@ -1,0 +1,157 @@
+spec_version: '1.0'
+id: paypal
+name: PayPal
+description: PayPal spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.paypal.example.com/oauth/authorize
+  token_url: https://api.paypal.example.com/oauth/token
+  pkce: true
+  scopes:
+  - paypal:read
+  - paypal:write
+errors:
+  status_codes:
+    401: PayPal credentials expired or invalid
+    403: PayPal scope insufficient
+    429: PayPal rate limit exceeded
+tools:
+- name: paypal_list_orders
+  description: 'PayPal: paypal list orders'
+  method: GET
+  path: /orders
+  risk: low
+  required_scopes: &id001
+  - paypal:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: paypal_get_orders
+  description: 'PayPal: paypal get orders'
+  method: GET
+  path: /orders/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: paypal_create_orders
+  description: 'PayPal: paypal create orders'
+  method: POST
+  path: /orders
+  risk: medium
+  required_scopes: &id002
+  - paypal:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: paypal_update_orders
+  description: 'PayPal: paypal update orders'
+  method: PATCH
+  path: /orders/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: paypal_list_transactions
+  description: 'PayPal: paypal list transactions'
+  method: GET
+  path: /transactions
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: paypal_get_transactions
+  description: 'PayPal: paypal get transactions'
+  method: GET
+  path: /transactions/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: paypal_list_invoices
+  description: 'PayPal: paypal list invoices'
+  method: GET
+  path: /invoices
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: paypal_get_invoices
+  description: 'PayPal: paypal get invoices'
+  method: GET
+  path: /invoices/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.paypal.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /orders
+  expected_status:
+  - 200
+  required_scopes: *id001

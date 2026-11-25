@@ -1,0 +1,127 @@
+spec_version: '1.0'
+id: lever
+name: Lever
+description: Lever spec-driven connector (rw).
+category: ext2
+mode: http
+auth:
+  type: oauth2
+  authorize_url: https://auth.lever.example.com/oauth/authorize
+  token_url: https://api.lever.example.com/oauth/token
+  pkce: true
+  scopes:
+  - lever:read
+  - lever:write
+errors:
+  status_codes:
+    401: Lever credentials expired or invalid
+    403: Lever scope insufficient
+    429: Lever rate limit exceeded
+tools:
+- name: lever_list_opportunities
+  description: 'Lever: lever list opportunities'
+  method: GET
+  path: /opportunities
+  risk: low
+  required_scopes: &id001
+  - lever:read
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: lever_get_opportunities
+  description: 'Lever: lever get opportunities'
+  method: GET
+  path: /opportunities/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+- name: lever_create_opportunities
+  description: 'Lever: lever create opportunities'
+  method: POST
+  path: /opportunities
+  risk: medium
+  required_scopes: &id002
+  - lever:write
+  input_schema:
+    type: object
+    properties:
+      payload:
+        type: object
+    required:
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: lever_update_opportunities
+  description: 'Lever: lever update opportunities'
+  method: PATCH
+  path: /opportunities/{item_id}
+  risk: medium
+  required_scopes: *id002
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+      payload:
+        type: object
+    required:
+    - item_id
+    - payload
+  requires_approval: true
+  body_template:
+    payload: '{payload}'
+- name: lever_list_postings
+  description: 'Lever: lever list postings'
+  method: GET
+  path: /postings
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      limit:
+        type: integer
+        default: 20
+  query_params:
+    limit: '{limit}'
+  response:
+    extract: items
+    max_chars: 16000
+- name: lever_get_postings
+  description: 'Lever: lever get postings'
+  method: GET
+  path: /postings/{item_id}
+  risk: low
+  required_scopes: *id001
+  input_schema:
+    type: object
+    properties:
+      item_id:
+        type: string
+    required:
+    - item_id
+base_url: https://api.lever.example.com/v1
+rate_limit:
+  requests_per_second: 5.0
+  burst: 10
+healthcheck:
+  method: GET
+  path: /opportunities
+  expected_status:
+  - 200
+  required_scopes: *id001

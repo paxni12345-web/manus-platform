@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "zoominfo_list_contacts_success",
+      "tool": "zoominfo_list_contacts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zoominfo.example.com/v1/contacts",
+          "status_code": 200,
+          "json": {
+            "items": [
+              {
+                "id": "rec_1",
+                "name": "ZoomInfo"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "contains": "rec_1"
+      }
+    },
+    {
+      "name": "zoominfo_list_contacts_unauthorized",
+      "tool": "zoominfo_list_contacts",
+      "args": {
+        "limit": 5
+      },
+      "http_mocks": [
+        {
+          "method": "GET",
+          "url": "https://api.zoominfo.example.com/v1/contacts",
+          "status_code": 401,
+          "json": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "expect": {
+        "error": "ConnectorAuthError"
+      }
+    }
+  ]
+}
