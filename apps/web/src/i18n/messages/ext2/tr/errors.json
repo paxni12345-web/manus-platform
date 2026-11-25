@@ -1,0 +1,8 @@
+{
+  "AUTH_UNAUTHORIZED": "[tr] Authentication required.",
+  "AUTH_FORBIDDEN": "[tr] Permission denied for {resource}.",
+  "RATE_LIMITED": "[tr] Too many requests; retry later.",
+  "QUOTA_EXCEEDED": "[tr] Monthly quota exceeded.",
+  "TOOL_NEEDS_APPROVAL": "[tr] Explicit approval required.",
+  "INTERNAL_ERROR": "[tr] Unexpected internal error."
+}

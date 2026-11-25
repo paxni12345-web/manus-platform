@@ -1,0 +1,7 @@
+maintenance_active: '[hi] System is currently in maintenance mode (read-only).'
+kill_switch_tasks: '[hi] New task creation is temporarily disabled.'
+rate_limit_exceeded: '[hi] Rate limit exceeded. Please wait before retrying.'
+connector_auth_required: '[hi] Please connect your {connector} account before continuing.'
+pdpa_export_ready: '[hi] Your personal data export archive is ready for download.'
+pdpa_delete_scheduled: '[hi] Your personal data deletion request has been scheduled.'
+org_invite_subject: '[hi] You have been invited to join {org_name}'

@@ -1,0 +1,15 @@
+id: nps-analysis
+title: Nps Analysis / วิเคราะห์ NPS
+description: วิเคราะห์ NPS
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `nps-analysis` for {{subject}}: วิเคราะห์ NPS.'

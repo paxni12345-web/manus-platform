@@ -1,0 +1,15 @@
+id: lead-enrichment
+title: Lead Enrichment / เติมข้อมูล lead จากแหล่งสาธารณะ
+description: เติมข้อมูล lead จากแหล่งสาธารณะ
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `lead-enrichment` for {{subject}}: เติมข้อมูล lead จากแหล่งสาธารณะ.'

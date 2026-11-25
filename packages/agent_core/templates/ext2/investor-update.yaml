@@ -1,0 +1,15 @@
+id: investor-update
+title: Investor Update / อัปเดตนักลงทุน
+description: อัปเดตนักลงทุน
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `investor-update` for {{subject}}: อัปเดตนักลงทุน.'

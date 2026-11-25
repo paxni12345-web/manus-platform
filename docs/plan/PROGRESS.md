@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว ยืนยันขยายแผนครบทุก pack (`E0`–`E16` + `E17`–`E39` รวม `9,393` ไฟล์) — ลำดับ `A (เสร็จแล้ว) → B → C → Ext1 → D → E`
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 9393 (`written`: 6958, `planned`: 2435, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 9393 (`written`: 7229, `planned`: 2164, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -203,9 +203,9 @@
 | `B660` | E38 Thai Form Templates Pt2 (`15` templates × 4 files) | 60 | 0 | 60 | 0 | 0 | complete |
 | `B665` | E38 Thai Eval Bank Pt1 (`60` tasks) | 60 | 0 | 60 | 0 | 0 | complete |
 | `B669` | E38 Thai Eval Bank Pt2 (`60` tasks) | 60 | 0 | 60 | 0 | 0 | complete |
-| `B433` | E27 Scoped `th`/`en` Formatters, Plural, Coverage & Translation Workflow | 31 | 18 | 13 | 0 | 0 | in_progress |
-| `B441` | E27 Scoped Docs (`36` pages) & Task Templates (`40` YAMLs) | 94 | 18 | 76 | 0 | 0 | in_progress |
-| `B447` | E27 Scoped Runnable Examples (`12` examples × 2 files) | 38 | 14 | 24 | 0 | 0 | in_progress |
+| `B433` | E27 Scoped `th`/`en` Formatters, Plural, Coverage & Translation Workflow | 31 | 0 | 31 | 0 | 0 | complete |
+| `B441` | E27 Scoped Docs (`36` pages) & Task Templates (`40` YAMLs) | 94 | 1 | 93 | 0 | 0 | in_progress |
+| `B447` | E27 Scoped Runnable Examples (`12` examples × 2 files) | 38 | 0 | 38 | 0 | 0 | complete |
 | `B459` | E29 Scoped Graders, Suites, `38` Eval YAMLs, License & LOC Scripts | 57 | 8 | 49 | 0 | 0 | in_progress |
 | `B463` | E29 Scoped Integration, Security, Chaos, Load, E2E & 4 CI Workflows | 34 | 15 | 19 | 0 | 0 | in_progress |
 
@@ -534,23 +534,23 @@
 | `B430` | E24 Full-Scope Batch `B430` | 3 | 3 | 0 | 0 | 0 | planned |
 | `B431` | E24 Full-Scope Batch `B431` | 4 | 4 | 0 | 0 | 0 | planned |
 | `B432` | E24 Full-Scope Batch `B432` | 3 | 3 | 0 | 0 | 0 | planned |
-| `B434` | E27, E29 Full-Scope Batch `B434` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B435` | E27 Full-Scope Batch `B435` | 14 | 14 | 0 | 0 | 0 | planned |
-| `B436` | E27 Full-Scope Batch `B436` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B437` | E27 Full-Scope Batch `B437` | 14 | 14 | 0 | 0 | 0 | planned |
-| `B438` | E27 Full-Scope Batch `B438` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B439` | E27 Full-Scope Batch `B439` | 14 | 14 | 0 | 0 | 0 | planned |
-| `B440` | E27 Full-Scope Batch `B440` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B442` | E27 Full-Scope Batch `B442` | 16 | 16 | 0 | 0 | 0 | planned |
-| `B443` | E27 Full-Scope Batch `B443` | 14 | 14 | 0 | 0 | 0 | planned |
-| `B444` | E27 Full-Scope Batch `B444` | 16 | 16 | 0 | 0 | 0 | planned |
-| `B445` | E27 Full-Scope Batch `B445` | 20 | 20 | 0 | 0 | 0 | planned |
-| `B446` | E27 Full-Scope Batch `B446` | 22 | 22 | 0 | 0 | 0 | planned |
-| `B448` | E27 Full-Scope Batch `B448` | 11 | 11 | 0 | 0 | 0 | planned |
-| `B449` | E27 Full-Scope Batch `B449` | 14 | 14 | 0 | 0 | 0 | planned |
-| `B450` | E27 Full-Scope Batch `B450` | 14 | 14 | 0 | 0 | 0 | planned |
-| `B451` | E27 Full-Scope Batch `B451` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B452` | E27 Full-Scope Batch `B452` | 13 | 13 | 0 | 0 | 0 | planned |
+| `B434` | E27, E29 Full-Scope Batch `B434` | 10 | 1 | 9 | 0 | 0 | in_progress |
+| `B435` | E27 Full-Scope Batch `B435` | 14 | 0 | 14 | 0 | 0 | complete |
+| `B436` | E27 Full-Scope Batch `B436` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B437` | E27 Full-Scope Batch `B437` | 14 | 0 | 14 | 0 | 0 | complete |
+| `B438` | E27 Full-Scope Batch `B438` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B439` | E27 Full-Scope Batch `B439` | 14 | 0 | 14 | 0 | 0 | complete |
+| `B440` | E27 Full-Scope Batch `B440` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B442` | E27 Full-Scope Batch `B442` | 16 | 0 | 16 | 0 | 0 | complete |
+| `B443` | E27 Full-Scope Batch `B443` | 14 | 0 | 14 | 0 | 0 | complete |
+| `B444` | E27 Full-Scope Batch `B444` | 16 | 0 | 16 | 0 | 0 | complete |
+| `B445` | E27 Full-Scope Batch `B445` | 20 | 0 | 20 | 0 | 0 | complete |
+| `B446` | E27 Full-Scope Batch `B446` | 22 | 0 | 22 | 0 | 0 | complete |
+| `B448` | E27 Full-Scope Batch `B448` | 11 | 0 | 11 | 0 | 0 | complete |
+| `B449` | E27 Full-Scope Batch `B449` | 14 | 0 | 14 | 0 | 0 | complete |
+| `B450` | E27 Full-Scope Batch `B450` | 14 | 0 | 14 | 0 | 0 | complete |
+| `B451` | E27 Full-Scope Batch `B451` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B452` | E27 Full-Scope Batch `B452` | 13 | 0 | 13 | 0 | 0 | complete |
 | `B453` | E29 Full-Scope Batch `B453` | 15 | 15 | 0 | 0 | 0 | planned |
 | `B454` | E29 Full-Scope Batch `B454` | 12 | 12 | 0 | 0 | 0 | planned |
 | `B455` | E29 Full-Scope Batch `B455` | 11 | 11 | 0 | 0 | 0 | planned |

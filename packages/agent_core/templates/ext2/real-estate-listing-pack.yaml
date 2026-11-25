@@ -1,0 +1,15 @@
+id: real-estate-listing-pack
+title: Real Estate Listing Pack / ชุดประกาศอสังหา
+description: ชุดประกาศอสังหา
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `real-estate-listing-pack` for {{subject}}: ชุดประกาศอสังหา.'

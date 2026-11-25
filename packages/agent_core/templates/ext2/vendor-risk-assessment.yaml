@@ -1,0 +1,15 @@
+id: vendor-risk-assessment
+title: Vendor Risk Assessment / ประเมินความเสี่ยงผู้ขาย
+description: ประเมินความเสี่ยงผู้ขาย
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `vendor-risk-assessment` for {{subject}}: ประเมินความเสี่ยงผู้ขาย.'

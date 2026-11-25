@@ -1,0 +1,16 @@
+id: android-app-smoke-test
+title: Android App Smoke Test / ทดสอบแอป Android แบบ smoke
+description: ทดสอบแอป Android แบบ smoke
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `android-app-smoke-test` for {{subject}}: ทดสอบแอป Android
+  แบบ smoke.'

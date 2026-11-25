@@ -1,0 +1,12 @@
+{
+  "appName": "Iris Platform",
+  "localeName": "Türkçe",
+  "direction": "ltr",
+  "confirm": "Onayla",
+  "cancel": "İptal",
+  "save": "Onayla",
+  "loading": "[tr] Loading...",
+  "retry": "[tr] Retry",
+  "search": "[tr] Search",
+  "welcomeUser": "[tr] Welcome, {name}"
+}

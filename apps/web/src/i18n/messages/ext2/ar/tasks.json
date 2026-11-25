@@ -1,0 +1,8 @@
+{
+  "title": "[ar] Tasks",
+  "newTask": "[ar] New task",
+  "statusQueued": "[ar] Queued",
+  "statusRunning": "[ar] Running step {done} of {total}",
+  "statusDone": "[ar] Completed",
+  "approvalPrompt": "[ar] Approval required for {tool}"
+}

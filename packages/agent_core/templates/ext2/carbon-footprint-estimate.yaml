@@ -1,0 +1,15 @@
+id: carbon-footprint-estimate
+title: Carbon Footprint Estimate / ประมาณคาร์บอนเบื้องต้น
+description: ประมาณคาร์บอนเบื้องต้น
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `carbon-footprint-estimate` for {{subject}}: ประมาณคาร์บอนเบื้องต้น.'

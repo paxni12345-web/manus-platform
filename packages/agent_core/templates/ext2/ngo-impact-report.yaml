@@ -1,0 +1,15 @@
+id: ngo-impact-report
+title: Ngo Impact Report / รายงานผลกระทบองค์กรไม่แสวงหากำไร
+description: รายงานผลกระทบองค์กรไม่แสวงหากำไร
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `ngo-impact-report` for {{subject}}: รายงานผลกระทบองค์กรไม่แสวงหากำไร.'

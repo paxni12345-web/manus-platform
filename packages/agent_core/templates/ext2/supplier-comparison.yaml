@@ -1,0 +1,15 @@
+id: supplier-comparison
+title: Supplier Comparison / เทียบซัพพลายเออร์
+description: เทียบซัพพลายเออร์
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `supplier-comparison` for {{subject}}: เทียบซัพพลายเออร์.'

@@ -1,0 +1,15 @@
+id: restaurant-menu-engineering
+title: Restaurant Menu Engineering / วิเคราะห์เมนูร้านอาหาร
+description: วิเคราะห์เมนูร้านอาหาร
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `restaurant-menu-engineering` for {{subject}}: วิเคราะห์เมนูร้านอาหาร.'

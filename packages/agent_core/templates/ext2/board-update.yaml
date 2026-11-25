@@ -1,0 +1,15 @@
+id: board-update
+title: Board Update / เอกสารอัปเดตบอร์ด
+description: เอกสารอัปเดตบอร์ด
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `board-update` for {{subject}}: เอกสารอัปเดตบอร์ด.'

@@ -1,0 +1,12 @@
+{
+  "appName": "Iris Platform",
+  "localeName": "العربية",
+  "direction": "rtl",
+  "confirm": "تأكيد",
+  "cancel": "إلغاء",
+  "save": "تأكيد",
+  "loading": "[ar] Loading...",
+  "retry": "[ar] Retry",
+  "search": "[ar] Search",
+  "welcomeUser": "[ar] Welcome, {name}"
+}

@@ -1,0 +1,8 @@
+{
+  "AUTH_UNAUTHORIZED": "[zh-TW] Authentication required.",
+  "AUTH_FORBIDDEN": "[zh-TW] Permission denied for {resource}.",
+  "RATE_LIMITED": "[zh-TW] Too many requests; retry later.",
+  "QUOTA_EXCEEDED": "[zh-TW] Monthly quota exceeded.",
+  "TOOL_NEEDS_APPROVAL": "[zh-TW] Explicit approval required.",
+  "INTERNAL_ERROR": "[zh-TW] Unexpected internal error."
+}

@@ -1,0 +1,15 @@
+id: hiring-pipeline-report
+title: Hiring Pipeline Report / รายงานกระบวนการสรรหา
+description: รายงานกระบวนการสรรหา
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `hiring-pipeline-report` for {{subject}}: รายงานกระบวนการสรรหา.'

@@ -1,0 +1,12 @@
+{
+  "appName": "Iris Platform",
+  "localeName": "Русский",
+  "direction": "ltr",
+  "confirm": "Подтвердить",
+  "cancel": "Отмена",
+  "save": "Подтвердить",
+  "loading": "[ru] Loading...",
+  "retry": "[ru] Retry",
+  "search": "[ru] Search",
+  "welcomeUser": "[ru] Welcome, {name}"
+}

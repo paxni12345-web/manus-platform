@@ -1,0 +1,16 @@
+id: skill-authoring-session
+title: Skill Authoring Session / ช่วยเขียน skill ใหม่
+description: ช่วยเขียน skill ใหม่
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `skill-authoring-session` for {{subject}}: ช่วยเขียน skill
+  ใหม่.'

@@ -1,0 +1,19 @@
+id: tender-checklist
+title: Tender Checklist / เช็กลิสต์ประมูล/จัดซื้อภาครัฐ (ข้อมูลทั่วไป)
+description: เช็กลิสต์ประมูล/จัดซื้อภาครัฐ (ข้อมูลทั่วไป)
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `tender-checklist` for {{subject}}: เช็กลิสต์ประมูล/จัดซื้อภาครัฐ
+  (ข้อมูลทั่วไป).
+
+  Disclaimer: General informational preparation only, not professional legal, tax,
+  medical, or financial advice.'

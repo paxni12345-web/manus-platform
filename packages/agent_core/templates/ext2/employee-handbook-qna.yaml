@@ -1,0 +1,15 @@
+id: employee-handbook-qna
+title: Employee Handbook Qna / ตอบคำถามจากคู่มือพนักงาน
+description: ตอบคำถามจากคู่มือพนักงาน
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `employee-handbook-qna` for {{subject}}: ตอบคำถามจากคู่มือพนักงาน.'

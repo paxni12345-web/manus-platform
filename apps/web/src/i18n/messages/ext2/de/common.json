@@ -1,0 +1,12 @@
+{
+  "appName": "Iris Platform",
+  "localeName": "Deutsch",
+  "direction": "ltr",
+  "confirm": "Bestätigen",
+  "cancel": "Abbrechen",
+  "save": "Bestätigen",
+  "loading": "[de] Loading...",
+  "retry": "[de] Retry",
+  "search": "[de] Search",
+  "welcomeUser": "[de] Welcome, {name}"
+}

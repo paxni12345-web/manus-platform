@@ -1,0 +1,8 @@
+{
+  "title": "[hi] Billing & Credits",
+  "currentPlan": "[hi] Current plan: {plan}",
+  "creditsRemaining": "[hi] Remaining balance: {amount}",
+  "topUp": "[hi] Top up credits",
+  "invoices": "[hi] Invoices",
+  "budgetSpent": "[hi] Spent {spent} of {limit}"
+}

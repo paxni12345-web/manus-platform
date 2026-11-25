@@ -1,0 +1,8 @@
+{
+  "title": "[zh-TW] Tasks",
+  "newTask": "[zh-TW] New task",
+  "statusQueued": "[zh-TW] Queued",
+  "statusRunning": "[zh-TW] Running step {done} of {total}",
+  "statusDone": "[zh-TW] Completed",
+  "approvalPrompt": "[zh-TW] Approval required for {tool}"
+}

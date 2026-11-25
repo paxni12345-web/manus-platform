@@ -1,0 +1,15 @@
+id: podcast-episode-pack
+title: Podcast Episode Pack / ชุดงานตอนพอดแคสต์
+description: ชุดงานตอนพอดแคสต์
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `podcast-episode-pack` for {{subject}}: ชุดงานตอนพอดแคสต์.'

@@ -1,0 +1,15 @@
+id: gui-legacy-app-entry
+title: Gui Legacy App Entry / คีย์ข้อมูลเข้าโปรแกรมรุ่นเก่า
+description: คีย์ข้อมูลเข้าโปรแกรมรุ่นเก่า
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `gui-legacy-app-entry` for {{subject}}: คีย์ข้อมูลเข้าโปรแกรมรุ่นเก่า.'

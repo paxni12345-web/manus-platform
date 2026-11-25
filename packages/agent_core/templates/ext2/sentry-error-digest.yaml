@@ -1,0 +1,16 @@
+id: sentry-error-digest
+title: Sentry Error Digest / สรุปข้อผิดพลาดจาก Sentry
+description: สรุปข้อผิดพลาดจาก Sentry
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `sentry-error-digest` for {{subject}}: สรุปข้อผิดพลาดจาก
+  Sentry.'

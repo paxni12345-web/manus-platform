@@ -1,0 +1,15 @@
+id: meal-prep-week
+title: Meal Prep Week / แผนมื้ออาหารสัปดาห์
+description: แผนมื้ออาหารสัปดาห์
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `meal-prep-week` for {{subject}}: แผนมื้ออาหารสัปดาห์.'

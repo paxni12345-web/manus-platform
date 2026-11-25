@@ -1,0 +1,15 @@
+id: home-renovation-plan
+title: Home Renovation Plan / แผนปรับปรุงบ้าน
+description: แผนปรับปรุงบ้าน
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `home-renovation-plan` for {{subject}}: แผนปรับปรุงบ้าน.'

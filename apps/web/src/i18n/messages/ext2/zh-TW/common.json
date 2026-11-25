@@ -1,0 +1,12 @@
+{
+  "appName": "Iris Platform",
+  "localeName": "繁體中文",
+  "direction": "ltr",
+  "confirm": "確認",
+  "cancel": "取消",
+  "save": "確認",
+  "loading": "[zh-TW] Loading...",
+  "retry": "[zh-TW] Retry",
+  "search": "[zh-TW] Search",
+  "welcomeUser": "[zh-TW] Welcome, {name}"
+}

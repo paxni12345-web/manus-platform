@@ -1,0 +1,18 @@
+id: dlp-policy-draft
+title: Dlp Policy Draft / ร่างนโยบาย DLP จากตัวอย่างข้อมูลสังเคราะห์
+description: ร่างนโยบาย DLP จากตัวอย่างข้อมูลสังเคราะห์
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `dlp-policy-draft` for {{subject}}: ร่างนโยบาย DLP จากตัวอย่างข้อมูลสังเคราะห์.
+
+  Disclaimer: General informational preparation only, not professional legal, tax,
+  medical, or financial advice.'

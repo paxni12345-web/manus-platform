@@ -1,0 +1,17 @@
+id: pr-media-list
+title: Pr Media List / รายชื่อสื่อ/ร่างข่าว
+description: รายชื่อสื่อ/ร่างข่าว
+category: ext2
+mode: deep
+requires_approval: true
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `pr-media-list` for {{subject}}: รายชื่อสื่อ/ร่างข่าว.
+
+  Approval gate: Require explicit human confirmation before sending or calling externally.'

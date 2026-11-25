@@ -1,0 +1,18 @@
+id: esg-report-draft
+title: Esg Report Draft / ร่างรายงาน ESG
+description: ร่างรายงาน ESG
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `esg-report-draft` for {{subject}}: ร่างรายงาน ESG.
+
+  Disclaimer: General informational preparation only, not professional legal, tax,
+  medical, or financial advice.'

@@ -1,0 +1,17 @@
+id: phone-survey-outbound
+title: Phone Survey Outbound / โทรสำรวจ (ต้องผ่านการอนุมัติแคมเปญและกฎโทรออก)
+description: โทรสำรวจ (ต้องผ่านการอนุมัติแคมเปญและกฎโทรออก)
+category: ext2
+mode: deep
+requires_approval: true
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `phone-survey-outbound` for {{subject}}: โทรสำรวจ (ต้องผ่านการอนุมัติแคมเปญและกฎโทรออก).
+
+  Approval gate: Require explicit human confirmation before sending or calling externally.'

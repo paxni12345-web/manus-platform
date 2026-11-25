@@ -1,0 +1,15 @@
+id: churn-risk-report
+title: Churn Risk Report / รายงานลูกค้าเสี่ยงเลิกใช้
+description: รายงานลูกค้าเสี่ยงเลิกใช้
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `churn-risk-report` for {{subject}}: รายงานลูกค้าเสี่ยงเลิกใช้.'

@@ -1,0 +1,15 @@
+id: video-script-to-storyboard
+title: Video Script To Storyboard / สคริปต์เป็นสตอรีบอร์ด
+description: สคริปต์เป็นสตอรีบอร์ด
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `video-script-to-storyboard` for {{subject}}: สคริปต์เป็นสตอรีบอร์ด.'

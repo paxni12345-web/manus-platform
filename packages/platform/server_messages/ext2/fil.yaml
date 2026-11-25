@@ -1,0 +1,7 @@
+maintenance_active: '[fil] System is currently in maintenance mode (read-only).'
+kill_switch_tasks: '[fil] New task creation is temporarily disabled.'
+rate_limit_exceeded: '[fil] Rate limit exceeded. Please wait before retrying.'
+connector_auth_required: '[fil] Please connect your {connector} account before continuing.'
+pdpa_export_ready: '[fil] Your personal data export archive is ready for download.'
+pdpa_delete_scheduled: '[fil] Your personal data deletion request has been scheduled.'
+org_invite_subject: '[fil] You have been invited to join {org_name}'

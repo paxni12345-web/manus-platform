@@ -1,0 +1,15 @@
+id: manufacturing-downtime-analysis
+title: Manufacturing Downtime Analysis / วิเคราะห์เวลาหยุดสายการผลิต
+description: วิเคราะห์เวลาหยุดสายการผลิต
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `manufacturing-downtime-analysis` for {{subject}}: วิเคราะห์เวลาหยุดสายการผลิต.'

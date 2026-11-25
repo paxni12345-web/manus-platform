@@ -1,0 +1,12 @@
+{
+  "appName": "Iris Platform",
+  "localeName": "Filipino",
+  "direction": "ltr",
+  "confirm": "Kumpirmahin",
+  "cancel": "Kanselahin",
+  "save": "Kumpirmahin",
+  "loading": "[fil] Loading...",
+  "retry": "[fil] Retry",
+  "search": "[fil] Search",
+  "welcomeUser": "[fil] Welcome, {name}"
+}

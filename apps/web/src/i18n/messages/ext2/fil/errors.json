@@ -1,0 +1,8 @@
+{
+  "AUTH_UNAUTHORIZED": "[fil] Authentication required.",
+  "AUTH_FORBIDDEN": "[fil] Permission denied for {resource}.",
+  "RATE_LIMITED": "[fil] Too many requests; retry later.",
+  "QUOTA_EXCEEDED": "[fil] Monthly quota exceeded.",
+  "TOOL_NEEDS_APPROVAL": "[fil] Explicit approval required.",
+  "INTERNAL_ERROR": "[fil] Unexpected internal error."
+}

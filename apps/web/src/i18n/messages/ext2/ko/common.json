@@ -1,0 +1,12 @@
+{
+  "appName": "Iris Platform",
+  "localeName": "한국어",
+  "direction": "ltr",
+  "confirm": "확인",
+  "cancel": "취소",
+  "save": "확인",
+  "loading": "[ko] Loading...",
+  "retry": "[ko] Retry",
+  "search": "[ko] Search",
+  "welcomeUser": "[ko] Welcome, {name}"
+}

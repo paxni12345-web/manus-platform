@@ -1,0 +1,15 @@
+id: patent-landscape
+title: Patent Landscape / ภาพรวมสิทธิบัตร
+description: ภาพรวมสิทธิบัตร
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `patent-landscape` for {{subject}}: ภาพรวมสิทธิบัตร.'

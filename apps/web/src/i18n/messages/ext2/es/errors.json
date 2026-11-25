@@ -1,0 +1,8 @@
+{
+  "AUTH_UNAUTHORIZED": "[es] Authentication required.",
+  "AUTH_FORBIDDEN": "[es] Permission denied for {resource}.",
+  "RATE_LIMITED": "[es] Too many requests; retry later.",
+  "QUOTA_EXCEEDED": "[es] Monthly quota exceeded.",
+  "TOOL_NEEDS_APPROVAL": "[es] Explicit approval required.",
+  "INTERNAL_ERROR": "[es] Unexpected internal error."
+}

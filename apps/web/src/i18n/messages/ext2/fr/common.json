@@ -1,0 +1,12 @@
+{
+  "appName": "Iris Platform",
+  "localeName": "Français",
+  "direction": "ltr",
+  "confirm": "Confirmer",
+  "cancel": "Annuler",
+  "save": "Confirmer",
+  "loading": "[fr] Loading...",
+  "retry": "[fr] Retry",
+  "search": "[fr] Search",
+  "welcomeUser": "[fr] Welcome, {name}"
+}

@@ -1,0 +1,15 @@
+id: db-schema-doc
+title: Db Schema Doc / เอกสาร schema ฐานข้อมูล
+description: เอกสาร schema ฐานข้อมูล
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `db-schema-doc` for {{subject}}: เอกสาร schema ฐานข้อมูล.'

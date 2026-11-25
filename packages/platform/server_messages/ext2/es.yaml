@@ -1,0 +1,7 @@
+maintenance_active: '[es] System is currently in maintenance mode (read-only).'
+kill_switch_tasks: '[es] New task creation is temporarily disabled.'
+rate_limit_exceeded: '[es] Rate limit exceeded. Please wait before retrying.'
+connector_auth_required: '[es] Please connect your {connector} account before continuing.'
+pdpa_export_ready: '[es] Your personal data export archive is ready for download.'
+pdpa_delete_scheduled: '[es] Your personal data deletion request has been scheduled.'
+org_invite_subject: '[es] You have been invited to join {org_name}'

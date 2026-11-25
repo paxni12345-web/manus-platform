@@ -1,0 +1,15 @@
+id: macro-data-digest
+title: Macro Data Digest / สรุปข้อมูลเศรษฐกิจมหภาค
+description: สรุปข้อมูลเศรษฐกิจมหภาค
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `macro-data-digest` for {{subject}}: สรุปข้อมูลเศรษฐกิจมหภาค.'

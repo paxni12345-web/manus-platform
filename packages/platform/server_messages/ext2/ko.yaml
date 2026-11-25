@@ -1,0 +1,7 @@
+maintenance_active: '[ko] System is currently in maintenance mode (read-only).'
+kill_switch_tasks: '[ko] New task creation is temporarily disabled.'
+rate_limit_exceeded: '[ko] Rate limit exceeded. Please wait before retrying.'
+connector_auth_required: '[ko] Please connect your {connector} account before continuing.'
+pdpa_export_ready: '[ko] Your personal data export archive is ready for download.'
+pdpa_delete_scheduled: '[ko] Your personal data deletion request has been scheduled.'
+org_invite_subject: '[ko] You have been invited to join {org_name}'

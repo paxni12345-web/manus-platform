@@ -1,0 +1,15 @@
+id: school-lesson-pack
+title: School Lesson Pack / ชุดบทเรียน
+description: ชุดบทเรียน
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `school-lesson-pack` for {{subject}}: ชุดบทเรียน.'

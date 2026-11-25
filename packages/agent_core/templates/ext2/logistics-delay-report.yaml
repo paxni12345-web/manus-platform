@@ -1,0 +1,15 @@
+id: logistics-delay-report
+title: Logistics Delay Report / รายงานความล่าช้าขนส่ง
+description: รายงานความล่าช้าขนส่ง
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `logistics-delay-report` for {{subject}}: รายงานความล่าช้าขนส่ง.'

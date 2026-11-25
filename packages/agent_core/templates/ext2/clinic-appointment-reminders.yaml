@@ -1,0 +1,19 @@
+id: clinic-appointment-reminders
+title: Clinic Appointment Reminders / ร่างข้อความนัดหมาย (ไม่ใช่คำแนะนำทางการแพทย์)
+description: ร่างข้อความนัดหมาย (ไม่ใช่คำแนะนำทางการแพทย์)
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `clinic-appointment-reminders` for {{subject}}: ร่างข้อความนัดหมาย
+  (ไม่ใช่คำแนะนำทางการแพทย์).
+
+  Disclaimer: General informational preparation only, not professional legal, tax,
+  medical, or financial advice.'

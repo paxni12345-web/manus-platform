@@ -1,0 +1,8 @@
+{
+  "title": "[fil] Tasks",
+  "newTask": "[fil] New task",
+  "statusQueued": "[fil] Queued",
+  "statusRunning": "[fil] Running step {done} of {total}",
+  "statusDone": "[fil] Completed",
+  "approvalPrompt": "[fil] Approval required for {tool}"
+}

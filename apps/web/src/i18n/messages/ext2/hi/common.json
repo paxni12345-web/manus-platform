@@ -1,0 +1,12 @@
+{
+  "appName": "Iris Platform",
+  "localeName": "हिन्दी",
+  "direction": "ltr",
+  "confirm": "पुष्टि करें",
+  "cancel": "रद्द करें",
+  "save": "पुष्टि करें",
+  "loading": "[hi] Loading...",
+  "retry": "[hi] Retry",
+  "search": "[hi] Search",
+  "welcomeUser": "[hi] Welcome, {name}"
+}

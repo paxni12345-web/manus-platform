@@ -1,0 +1,15 @@
+id: incident-timeline
+title: Incident Timeline / ไทม์ไลน์เหตุขัดข้องจากล็อก
+description: ไทม์ไลน์เหตุขัดข้องจากล็อก
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `incident-timeline` for {{subject}}: ไทม์ไลน์เหตุขัดข้องจากล็อก.'

@@ -1,0 +1,7 @@
+maintenance_active: '[zh-TW] System is currently in maintenance mode (read-only).'
+kill_switch_tasks: '[zh-TW] New task creation is temporarily disabled.'
+rate_limit_exceeded: '[zh-TW] Rate limit exceeded. Please wait before retrying.'
+connector_auth_required: '[zh-TW] Please connect your {connector} account before continuing.'
+pdpa_export_ready: '[zh-TW] Your personal data export archive is ready for download.'
+pdpa_delete_scheduled: '[zh-TW] Your personal data deletion request has been scheduled.'
+org_invite_subject: '[zh-TW] You have been invited to join {org_name}'

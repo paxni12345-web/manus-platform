@@ -1,0 +1,15 @@
+id: gui-office-automation
+title: Gui Office Automation / ทำงานออฟฟิศผ่านโปรแกรมบนเดสก์ท็อป
+description: ทำงานออฟฟิศผ่านโปรแกรมบนเดสก์ท็อป
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `gui-office-automation` for {{subject}}: ทำงานออฟฟิศผ่านโปรแกรมบนเดสก์ท็อป.'

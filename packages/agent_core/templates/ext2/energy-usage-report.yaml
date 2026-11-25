@@ -1,0 +1,15 @@
+id: energy-usage-report
+title: Energy Usage Report / รายงานการใช้พลังงาน
+description: รายงานการใช้พลังงาน
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `energy-usage-report` for {{subject}}: รายงานการใช้พลังงาน.'

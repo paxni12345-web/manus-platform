@@ -1,0 +1,15 @@
+id: support-backlog-triage
+title: Support Backlog Triage / คัดแยกตั๋วซัพพอร์ตที่ค้าง
+description: คัดแยกตั๋วซัพพอร์ตที่ค้าง
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `support-backlog-triage` for {{subject}}: คัดแยกตั๋วซัพพอร์ตที่ค้าง.'

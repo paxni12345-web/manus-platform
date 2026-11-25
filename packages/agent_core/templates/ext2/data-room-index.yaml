@@ -1,0 +1,15 @@
+id: data-room-index
+title: Data Room Index / ทำดัชนี data room
+description: ทำดัชนี data room
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `data-room-index` for {{subject}}: ทำดัชนี data room.'

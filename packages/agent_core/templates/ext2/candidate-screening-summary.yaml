@@ -1,0 +1,16 @@
+id: candidate-screening-summary
+title: Candidate Screening Summary / สรุปผู้สมัคร (ไม่ตัดสินแทนคน)
+description: สรุปผู้สมัคร (ไม่ตัดสินแทนคน)
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `candidate-screening-summary` for {{subject}}: สรุปผู้สมัคร
+  (ไม่ตัดสินแทนคน).'

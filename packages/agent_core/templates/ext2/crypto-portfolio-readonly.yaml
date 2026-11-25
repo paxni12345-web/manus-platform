@@ -1,0 +1,19 @@
+id: crypto-portfolio-readonly
+title: Crypto Portfolio Readonly / สรุปพอร์ตแบบอ่านอย่างเดียว (ไม่ใช่คำแนะนำลงทุน)
+description: สรุปพอร์ตแบบอ่านอย่างเดียว (ไม่ใช่คำแนะนำลงทุน)
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `crypto-portfolio-readonly` for {{subject}}: สรุปพอร์ตแบบอ่านอย่างเดียว
+  (ไม่ใช่คำแนะนำลงทุน).
+
+  Disclaimer: General informational preparation only, not professional legal, tax,
+  medical, or financial advice.'

@@ -1,0 +1,15 @@
+id: webinar-recap-pack
+title: Webinar Recap Pack / สรุปเว็บินาร์พร้อมโพสต์โซเชียล
+description: สรุปเว็บินาร์พร้อมโพสต์โซเชียล
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `webinar-recap-pack` for {{subject}}: สรุปเว็บินาร์พร้อมโพสต์โซเชียล.'

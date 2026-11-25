@@ -1,0 +1,15 @@
+id: social-listening-brief
+title: Social Listening Brief / สรุปสิ่งที่พูดถึงแบรนด์
+description: สรุปสิ่งที่พูดถึงแบรนด์
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `social-listening-brief` for {{subject}}: สรุปสิ่งที่พูดถึงแบรนด์.'

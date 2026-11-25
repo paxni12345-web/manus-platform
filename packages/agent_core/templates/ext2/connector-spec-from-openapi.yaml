@@ -1,0 +1,16 @@
+id: connector-spec-from-openapi
+title: Connector Spec From Openapi / สร้างร่าง connector จาก OpenAPI
+description: สร้างร่าง connector จาก OpenAPI
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `connector-spec-from-openapi` for {{subject}}: สร้างร่าง
+  connector จาก OpenAPI.'

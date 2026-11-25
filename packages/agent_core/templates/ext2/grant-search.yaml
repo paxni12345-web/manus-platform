@@ -1,0 +1,15 @@
+id: grant-search
+title: Grant Search / ค้นทุนที่เหมาะสม
+description: ค้นทุนที่เหมาะสม
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `grant-search` for {{subject}}: ค้นทุนที่เหมาะสม.'

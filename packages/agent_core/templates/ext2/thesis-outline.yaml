@@ -1,0 +1,15 @@
+id: thesis-outline
+title: Thesis Outline / โครงวิทยานิพนธ์
+description: โครงวิทยานิพนธ์
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `thesis-outline` for {{subject}}: โครงวิทยานิพนธ์.'

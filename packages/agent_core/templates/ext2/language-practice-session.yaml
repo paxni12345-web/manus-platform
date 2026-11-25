@@ -1,0 +1,15 @@
+id: language-practice-session
+title: Language Practice Session / ฝึกภาษาแบบสนทนา
+description: ฝึกภาษาแบบสนทนา
+category: ext2
+mode: deep
+requires_approval: false
+recommended_tools:
+- file_read
+- data_profile
+variables:
+- key: subject
+  label: Subject / Target
+  type: string
+  required: true
+prompt: 'Execute workflow `language-practice-session` for {{subject}}: ฝึกภาษาแบบสนทนา.'
