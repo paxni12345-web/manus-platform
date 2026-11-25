@@ -11,6 +11,7 @@ from packages.db.models.api_key import ApiKeyModel
 from packages.db.models.approval import ApprovalModel
 from packages.db.models.audit_log import AuditLogModel
 from packages.db.models.browser_profile import BrowserProfileModel
+from packages.db.models.call_record import CallRecordModel
 from packages.db.models.channel_config import ChannelConfigModel
 from packages.db.models.channel_message_log import ChannelMessageLogModel
 from packages.db.models.checkpoint import CheckpointModel
@@ -40,6 +41,7 @@ from packages.db.models.notification_pref import NotificationPrefModel
 from packages.db.models.org_policy import OrgPolicyModel
 from packages.db.models.organization import OrganizationModel
 from packages.db.models.policy_doc import CanaryEventModel, OrgPolicyDocModel
+from packages.db.models.render_job import RenderJobModel
 from packages.db.models.retention_job import RetentionJobModel
 from packages.db.models.sandbox import SandboxModel
 from packages.db.models.sandbox_branch import SandboxBranchModel, SandboxSnapshotModel
@@ -51,10 +53,12 @@ from packages.db.models.subscription import PlanModel, SubscriptionModel
 from packages.db.models.takeover_session import TakeoverSessionModel
 from packages.db.models.task import TaskModel
 from packages.db.models.task_template import TaskTemplateModel
+from packages.db.models.transcript import TranscriptModel
 from packages.db.models.trigger import TriggerModel
 from packages.db.models.usage_ledger import UsageLedgerModel
 from packages.db.models.user import UserModel
 from packages.db.models.verification_run import VerificationRunModel
+from packages.db.models.voice_session import VoiceSessionModel
 from packages.db.models.webhook_delivery import WebhookDeliveryModel
 from packages.db.models.webhook_endpoint import WebhookEndpointModel
 
@@ -66,6 +70,7 @@ __all__ = [
     "Base",
     "BlackboardEntryModel",
     "BrowserProfileModel",
+    "CallRecordModel",
     "CanaryEventModel",
     "ChannelConfigModel",
     "ChannelMessageLogModel",
@@ -95,6 +100,7 @@ __all__ = [
     "OrgPolicyModel",
     "OrganizationModel",
     "PlanModel",
+    "RenderJobModel",
     "RetentionJobModel",
     "SandboxBranchModel",
     "SandboxModel",
@@ -107,10 +113,12 @@ __all__ = [
     "TakeoverSessionModel",
     "TaskModel",
     "TaskTemplateModel",
+    "TranscriptModel",
     "TriggerModel",
     "UsageLedgerModel",
     "UserModel",
     "VerificationRunModel",
+    "VoiceSessionModel",
     "WebhookDeliveryModel",
     "WebhookEndpointModel",
 ]

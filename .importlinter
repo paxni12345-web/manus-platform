@@ -12,7 +12,7 @@ layers =
     packages.agent_core
     packages.skills
     packages.tools | packages.context | packages.billing | packages.connectors_ext
-    packages.docgen | packages.connectors | packages.memory | packages.sandbox | packages.llm | packages.channels
+    packages.docgen | packages.connectors | packages.memory | packages.sandbox | packages.llm | packages.channels | packages.realtime
     packages.notifications
     packages.orgs | packages.platform | packages.scheduler
     packages.security | packages.db | packages.observability | packages.thai
@@ -129,4 +129,14 @@ forbidden_modules =
     packages.connectors
     packages.connectors_ext
     packages.channels
+    apps
+
+[importlinter:contract:realtime-no-agent-core]
+name = Realtime voice/video package never imports agent_core, tools, or apps
+type = forbidden
+source_modules =
+    packages.realtime
+forbidden_modules =
+    packages.agent_core
+    packages.tools
     apps

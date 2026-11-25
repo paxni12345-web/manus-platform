@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว ยืนยันขยายแผนครบทุก pack (`E0`–`E16` + `E17`–`E39` รวม `9,393` ไฟล์) — ลำดับ `A (เสร็จแล้ว) → B → C → Ext1 → D → E`
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 9393 (`written`: 6812, `planned`: 2581, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 9393 (`written`: 6958, `planned`: 2435, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -330,23 +330,23 @@
 | `B219` | E20 Full-Scope Batch `B219` | 6 | 6 | 0 | 0 | 0 | planned |
 | `B220` | E20 Full-Scope Batch `B220` | 6 | 6 | 0 | 0 | 0 | planned |
 | `B221` | E20, E29 Full-Scope Batch `B221` | 26 | 26 | 0 | 0 | 0 | planned |
-| `B222` | E26 Full-Scope Batch `B222` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B223` | E26 Full-Scope Batch `B223` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B224` | E26 Full-Scope Batch `B224` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B225` | E26 Full-Scope Batch `B225` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B226` | E26 Full-Scope Batch `B226` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B227` | E26, E29 Full-Scope Batch `B227` | 11 | 11 | 0 | 0 | 0 | planned |
-| `B228` | E26 Full-Scope Batch `B228` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B229` | E26 Full-Scope Batch `B229` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B230` | E26 Full-Scope Batch `B230` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B231` | E26 Full-Scope Batch `B231` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B232` | E26 Full-Scope Batch `B232` | 10 | 10 | 0 | 0 | 0 | planned |
-| `B233` | E26 Full-Scope Batch `B233` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B234` | E26, E29 Full-Scope Batch `B234` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B235` | E26 Full-Scope Batch `B235` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B236` | E26 Full-Scope Batch `B236` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B237` | E26 Full-Scope Batch `B237` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B238` | E26 Full-Scope Batch `B238` | 6 | 6 | 0 | 0 | 0 | planned |
+| `B222` | E26 Full-Scope Batch `B222` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B223` | E26 Full-Scope Batch `B223` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B224` | E26 Full-Scope Batch `B224` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B225` | E26 Full-Scope Batch `B225` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B226` | E26 Full-Scope Batch `B226` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B227` | E26, E29 Full-Scope Batch `B227` | 11 | 1 | 10 | 0 | 0 | in_progress |
+| `B228` | E26 Full-Scope Batch `B228` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B229` | E26 Full-Scope Batch `B229` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B230` | E26 Full-Scope Batch `B230` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B231` | E26 Full-Scope Batch `B231` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B232` | E26 Full-Scope Batch `B232` | 10 | 0 | 10 | 0 | 0 | complete |
+| `B233` | E26 Full-Scope Batch `B233` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B234` | E26, E29 Full-Scope Batch `B234` | 7 | 1 | 6 | 0 | 0 | in_progress |
+| `B235` | E26 Full-Scope Batch `B235` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B236` | E26 Full-Scope Batch `B236` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B237` | E26 Full-Scope Batch `B237` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B238` | E26 Full-Scope Batch `B238` | 6 | 0 | 6 | 0 | 0 | complete |
 | `B240` | E25, E29 Full-Scope Batch `B240` | 8 | 1 | 7 | 0 | 0 | in_progress |
 | `B241` | E25 Full-Scope Batch `B241` | 7 | 0 | 7 | 0 | 0 | complete |
 | `B242` | E25 Full-Scope Batch `B242` | 7 | 0 | 7 | 0 | 0 | complete |
