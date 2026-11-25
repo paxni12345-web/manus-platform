@@ -52,6 +52,12 @@ _BUILTIN_FLAGS: Final[frozenset[str]] = frozenset(
         "ext_notifications",
         "ext_pdpa",
         "ext_orgs",
+        "ext_sso",
+        "ext_billing",
+        "ext_sandbox_prod",
+        "ext_admin",
+        "ext_mobile",
+        "ext_sdks",
         "ext2_verify",
         "ext2_security_taint",
         "ext2_policy_lang",
@@ -64,6 +70,22 @@ _BUILTIN_FLAGS: Final[frozenset[str]] = frozenset(
         "ext2_thai",
         "ext2_line_ext",
         "ext2_templates",
+        "ext2_skills_lib",
+        "ext2_tools_ext2",
+        "ext2_sandbox_ext2",
+        "ext2_multi_agent",
+        "ext2_learning",
+        "ext2_realtime",
+        "ext2_enterprise",
+        "ext2_dlp",
+        "ext2_legal_hold",
+        "ext2_byok",
+        "ext2_siem",
+        "ext2_marketplace",
+        "ext2_partners",
+        "ext2_sdks",
+        "ext2_gui_agent",
+        "ext2_mlops",
     }
 )
 _TRUE_VALUES: Final[frozenset[str]] = frozenset({"1", "true", "yes", "on"})
@@ -114,6 +136,12 @@ class FeatureFlags(BaseModel):
     ext_notifications: bool = False
     ext_pdpa: bool = False
     ext_orgs: bool = False
+    ext_sso: bool = False
+    ext_billing: bool = False
+    ext_sandbox_prod: bool = False
+    ext_admin: bool = False
+    ext_mobile: bool = False
+    ext_sdks: bool = False
     ext2_verify: bool = False
     ext2_security_taint: bool = False
     ext2_policy_lang: bool = False
@@ -126,6 +154,22 @@ class FeatureFlags(BaseModel):
     ext2_thai: bool = False
     ext2_line_ext: bool = False
     ext2_templates: bool = False
+    ext2_skills_lib: bool = False
+    ext2_tools_ext2: bool = False
+    ext2_sandbox_ext2: bool = False
+    ext2_multi_agent: bool = False
+    ext2_learning: bool = False
+    ext2_realtime: bool = False
+    ext2_enterprise: bool = False
+    ext2_dlp: bool = False
+    ext2_legal_hold: bool = False
+    ext2_byok: bool = False
+    ext2_siem: bool = False
+    ext2_marketplace: bool = False
+    ext2_partners: bool = False
+    ext2_sdks: bool = False
+    ext2_gui_agent: bool = False
+    ext2_mlops: bool = False
     overrides: dict[str, bool] = Field(default_factory=dict)
 
     def is_enabled(self, flag_name: str, *, mode: TaskMode | None = None) -> bool:

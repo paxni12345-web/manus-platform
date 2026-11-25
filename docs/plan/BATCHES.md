@@ -503,3 +503,12 @@
 10. `E38` (`B635`–`B669`): 120 Thai evals + 30 forms with disclaimer + PromptPay EMVCo CRC16 + `line_ext` (`ext2_thai_enabled`, `ext2_line_ext_enabled`)
 11. `E27` (`B433`–`B447`): `th`/`en` coverage + BE calendar formatting + 36 docs + 40 templates + 12 examples (`ext2_templates_enabled`)
 12. `E29-qa` (`B459`–`B463`): Scoped CI workflows, license audit, security/integration/Playwright E2E green (combined `4,226` files)
+
+## Full-Scope Expansion Roadmap (`A → B → C → Ext1 → D → E`, `9,393` files)
+- **Layer A (`4,226` baseline incl. Layer A + Wave 2/3 12-pack core)**: COMPLETE (`4162748`), verified `4,226/4,226`.
+- **Layer B Remaining (`1,397` files)**: `E35` (`B563`–`B588`, 155), `E19` (`B181`–`B198`, 322), `E18` (`B160`–`B180`, 654), `E36` (`B589`–`B610`, 154), `E33` (`B523`–`B538`, 112) + `E30`/`E37` admin (`4`).
+- **Layer C Remaining (`1,608` files)**: `E17` remaining 239 connectors (`B132`–`B158`, 956), `E28` remaining 22 LLM providers (`B264`–`B268`, 88), `E25` remaining 21 channels (`B249`–`B258`, 149 incl. admin), `E26` Realtime (`B222`–`B238`, 146), `E27` remaining 12 locales/docs/templates/examples (`B433`–`B452`, 271).
+- **Ext1 Previously Skipped Packs (`607` files, built BEFORE Layer D)**: `E8` (`24`), `E9` (`69`), `E1` 9 connectors (`45`), `E11` (`28`), `E12-admin` (`48`) + `E12-web` (`6`), `E13` mobile (`55`), `E14` py/ts SDK/cli/examples/docs (`70`), `E15` TF/Helm/Ops (`156`), `E0/E10/E16` rest (`106`).
+- **Layer D (`756` files)**: `E23` Enterprise/DLP/LegalHold/BYOK/SIEM (`B333`–`B376`, 248), `E24` Marketplace/Partners/Billing/Support (`B377`–`B432`, 163), `E21` 8-Language SDKs & Conformance (`B269`–`B292`, 345).
+- **Layer E (`793` files)**: `E20` GUI Agent (`B199`–`B221`, 319), `E22` MLOps (`B293`–`B332`, 268), `E29` Remaining TF/Helm/82 Evals/CI/Tests (`206`).
+- All Ext1 & Ext2 feature flags start `False`; `stripe` ext2 stays read-only (`GET` only); every write/send/payment tool requires human approval.

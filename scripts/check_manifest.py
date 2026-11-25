@@ -16,7 +16,6 @@ from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 from packages.contracts.version import CONTRACT_VERSION
 
@@ -26,27 +25,29 @@ IGNORED_DIRS = frozenset(
 IGNORED_FILES = frozenset("pnpm-lock.yaml uv.lock .env .coverage .DS_Store".split())
 IGNORED_SUFFIXES = (".pyc", ".pyo", ".tsbuildinfo")
 _LAYERS = (
-    "contracts root docs ui|config contracts-ts|"
+    "contracts root docs ui sdks|config contracts-ts|"
     "security db observability infra thai|sandbox llm docgen|"
-    "orgs connectors memory billing|"
-    "notifications platform scheduler tools connectors_ext channels|"
-    "skills context scripts|agent_core web|"
-    "api worker cli evals web-e2e|eval-tasks tests"
+    "orgs connectors memory billing enterprise support_tools mlops|"
+    "notifications platform scheduler tools connectors_ext channels "
+    "realtime gui_agent marketplace partners|skills context scripts|"
+    "agent_core web admin mobile|api worker cli evals web-e2e|eval-tasks tests"
 )
 LAYER_RANK: dict[str, int] = {
-    name: rank for rank, grp in enumerate(_LAYERS.split("|")) for name in grp.split()
+    n: r for r, grp in enumerate(_LAYERS.split("|")) for n in grp.split()
 }
+_FORB = (
+    "api:agent_core tools llm context sandbox gui_agent|"
+    "tools:agent_core api worker cli connectors memory scheduler|"
+    "security:db|llm:db|context:agent_core api worker cli|"
+    "thai:db agent_core api worker cli tools connectors channels|"
+    "connectors_ext:agent_core tools db api worker cli|"
+    "channels:agent_core tools llm sandbox|realtime:agent_core tools llm sandbox|"
+    "gui_agent:agent_core api worker cli|mlops:db agent_core api worker cli|"
+    "enterprise:agent_core tools api worker cli"
+)
 FORBIDDEN_DEPS: dict[str, frozenset[str]] = {
-    "contracts": frozenset(k for k in LAYER_RANK if k != "contracts"),
-    "ui": frozenset(k for k in LAYER_RANK if k != "ui"),
-    "api": frozenset("agent_core tools llm context sandbox".split()),
-    "tools": frozenset("agent_core api worker cli connectors memory scheduler".split()),
-    "security": frozenset({"db"}),
-    "llm": frozenset({"db"}),
-    "context": frozenset("agent_core api worker cli".split()),
-    "thai": frozenset("db agent_core api worker cli tools connectors channels".split()),
-    "connectors_ext": frozenset("agent_core tools db api worker cli".split()),
-    "channels": frozenset("agent_core tools llm sandbox".split()),
+    **{k: frozenset(v.split()) for k, v in (r.split(":") for r in _FORB.split("|"))},
+    **{k: frozenset(LAYER_RANK) - {k} for k in ("contracts", "ui", "sdks")},
 }
 _BATCH_ROW_RE = re.compile(
     r"^(\|\s*`(B\d{2,3})`\s*\|\s*[^|]+\|\s*)\d+(\s*\|\s*)\d+(\s*\|\s*)\d+"
@@ -86,14 +87,14 @@ class ManifestReport:
 
     def has_errors(self, *, allow_planned: bool = False) -> bool:
         """Return True if any blocking validation issue was detected."""
-        structural = bool(
+        bad = bool(
             self.duplicate_paths
             or self.broken_depends
             or self.cycles
             or self.layer_violations
             or self.extra_repo_files
         )
-        return structural if allow_planned else (structural or bool(self.missing_files))
+        return bad if allow_planned else (bad or bool(self.missing_files))
 
 
 def _lazy_runtime_info() -> tuple[str, bool]:
@@ -105,9 +106,7 @@ def _lazy_runtime_info() -> tuple[str, bool]:
 
 
 def _skip_dir(d: str) -> bool:
-    return (
-        d in IGNORED_DIRS or d.endswith(".egg-info") or (d[:1] == "." and "cache" in d)
-    )
+    return d in IGNORED_DIRS or d.endswith(".egg-info") or d[:1] == "." and "cache" in d
 
 
 def _skip_file(f: str) -> bool:
@@ -127,15 +126,11 @@ def scan_repo_files(root: Path) -> set[str]:
 
 def load_manifest_entries(manifest_path: Path) -> list[ManifestEntry]:
     """Load manifest.json and optional sibling manifest-ext/ext2 JSON entries."""
-    names = (manifest_path.name, "manifest-ext.json", "manifest-ext2.json")
-    paths = [
-        p
-        for n in names
-        if (p := manifest_path.with_name(n)) == manifest_path or p.is_file()
-    ]
-    items: list[dict[str, Any]] = [
+    items = [
         x
-        for r in (json.loads(p.read_text("utf-8")) for p in paths)
+        for n in (manifest_path.name, "manifest-ext.json", "manifest-ext2.json")
+        if (p := manifest_path.with_name(n)) == manifest_path or p.is_file()
+        for r in (json.loads(p.read_text("utf-8")),)
         for x in (r["files"] if isinstance(r, dict) else r)
     ]
     return [
@@ -151,52 +146,45 @@ def load_manifest_entries(manifest_path: Path) -> list[ManifestEntry]:
     ]
 
 
-def _find_cycles(graph: dict[str, tuple[str, ...]]) -> list[list[str]]:
-    state: dict[str, int] = {}
-    stack: list[str] = []
-    cycles: list[list[str]] = []
+def _find_cycles(g: dict[str, tuple[str, ...]]) -> list[list[str]]:
+    st: dict[str, int] = {}
+    stk: list[str] = []
+    cyc: list[list[str]] = []
 
-    def dfs(node: str) -> None:
-        state[node] = 1
-        stack.append(node)
-        for dep in graph.get(node, ()):
-            if dep in graph and (st := state.get(dep, 0)) != 2:
-                if st == 1:
-                    cycles.append([*stack[stack.index(dep) :], dep])
-                else:
-                    dfs(dep)
-        stack.pop()
-        state[node] = 2
+    def dfs(u: str) -> None:
+        st[u] = 1
+        stk.append(u)
+        for v in g.get(u, ()):
+            if v in g and (sv := st.get(v, 0)) != 2:
+                cyc.append([*stk[stk.index(v) :], v]) if sv == 1 else dfs(v)
+        stk.pop()
+        st[u] = 2
 
-    for path in graph:
-        if state.get(path, 0) == 0:
-            dfs(path)
-    return cycles
+    for node in g:
+        if st.get(node, 0) == 0:
+            dfs(node)
+    return cyc
 
 
 def _check_layer_violations(
     entries: Sequence[ManifestEntry], by_path: dict[str, ManifestEntry]
 ) -> list[str]:
-    violations: list[str] = []
+    bad: list[str] = []
     for entry in entries:
-        if entry.kind != "source" or (src_rank := LAYER_RANK.get(entry.layer)) is None:
+        if entry.kind != "source" or (sr := LAYER_RANK.get(entry.layer)) is None:
             continue
-        forbidden = FORBIDDEN_DEPS.get(entry.layer, frozenset())
-        is_ts = entry.path.startswith("packages/sandbox/toolserver/")
-        for dep_path in entry.depends_on:
-            if (dep := by_path.get(dep_path)) is None:
+        forb = FORBIDDEN_DEPS.get(entry.layer, frozenset())
+        ts = entry.path.startswith("packages/sandbox/toolserver/")
+        for dp in entry.depends_on:
+            if (dep := by_path.get(dp)) is None:
                 continue
-            dst_rank = LAYER_RANK.get(dep.layer) or 0
-            ts_bad = is_ts and (
-                dep.layer == "db" or dep_path == "packages/config/secrets.py"
-            )
+            dr = LAYER_RANK.get(dep.layer) or 0
+            ts_bad = ts and (dep.layer == "db" or dp == "packages/config/secrets.py")
             if dep.layer == "tests" or dep.kind == "test":
-                violations.append(f"{entry.path} ({entry.layer}) -> test {dep_path}")
-            elif dep.layer in forbidden or ts_bad or dst_rank > src_rank:
-                violations.append(
-                    f"{entry.path} ({entry.layer}) -> {dep_path} ({dep.layer})"
-                )
-    return violations
+                bad.append(f"{entry.path} ({entry.layer}) -> test {dp}")
+            elif dep.layer in forb or ts_bad or dr > sr:
+                bad.append(f"{entry.path} ({entry.layer}) -> {dp} ({dep.layer})")
+    return bad
 
 
 def validate_manifest(root: Path, manifest_path: Path) -> ManifestReport:
@@ -215,9 +203,16 @@ def validate_manifest(root: Path, manifest_path: Path) -> ManifestReport:
     layer_err = _check_layer_violations(entries, by_path)
     extra = sorted(scan_repo_files(root) - by_path.keys())
     missing = [e.path for e in entries if not (root / e.path).is_file()]
-    miss, total = len(missing), len(entries)
     return ManifestReport(
-        dups, broken, cycles, layer_err, extra, missing, total - miss, miss, total
+        dups,
+        broken,
+        cycles,
+        layer_err,
+        extra,
+        missing,
+        len(entries) - len(missing),
+        len(missing),
+        len(entries),
     )
 
 
@@ -228,31 +223,33 @@ def update_progress_markdown(
     empty = dict.fromkeys(("total", "written", "planned", "tested", "reviewed"), 0)
     stats: dict[str, dict[str, int]] = defaultdict(empty.copy)
     totals = empty.copy()
-    for e in entries:
-        on_disk = (root / e.path).is_file()
-        for bucket in (totals, stats[e.batch]):
+    for entry in entries:
+        on_disk = (root / entry.path).is_file()
+        for bucket in (totals, stats[entry.batch]):
             bucket["total"] += 1
             bucket["written" if on_disk else "planned"] += 1
-            bucket["tested"] += int(on_disk and e.status in {"tested", "reviewed"})
-            bucket["reviewed"] += int(on_disk and e.status == "reviewed")
+            bucket["tested"] += int(on_disk and entry.status in {"tested", "reviewed"})
+            bucket["reviewed"] += int(on_disk and entry.status == "reviewed")
 
+    t = totals
     lines: list[str] = []
     for line in progress_path.read_text(encoding="utf-8").splitlines():
         if tm := _TOTAL_LINE_RE.match(line):
             line = (
-                f"{tm.group(1)}{totals['total']} (`written`: {totals['written']}, "
-                f"`planned`: {totals['planned']}, `tested`: {totals['tested']}, "
-                f"`reviewed`: {totals['reviewed']})"
+                f"{tm.group(1)}{t['total']} (`written`: {t['written']}, "
+                f"`planned`: {t['planned']}, `tested`: {t['tested']}, "
+                f"`reviewed`: {t['reviewed']})"
             )
         elif (rm := _BATCH_ROW_RE.match(line)) and rm.group(2) in stats:
-            s = stats[rm.group(2)]
-            st = "in_progress" if s["written"] > 0 else "planned"
-            if s["planned"] == 0 and s["total"] > 0:
-                st = "complete"
+            s, g = stats[rm.group(2)], rm.groups()
+            st = (
+                "complete"
+                if s["planned"] == 0 and s["total"] > 0
+                else ("in_progress" if s["written"] > 0 else "planned")
+            )
             line = (
-                f"{rm.group(1)}{s['total']}{rm.group(3)}{s['planned']}{rm.group(4)}"
-                f"{s['written']}{rm.group(5)}{s['tested']}{rm.group(6)}{s['reviewed']}"
-                f"{rm.group(7)}{st}{rm.group(8)}"
+                f"{g[0]}{s['total']}{g[2]}{s['planned']}{g[3]}{s['written']}"
+                f"{g[4]}{s['tested']}{g[5]}{s['reviewed']}{g[6]}{st}{g[7]}"
             )
         lines.append(line)
     out = "\n".join(lines) + "\n"
@@ -283,13 +280,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"dups={len(rep.duplicate_paths)} broken={len(rep.broken_depends)} "
         f"cycles={len(rep.cycles)} layer_err={len(rep.layer_violations)}"
     )
-    for tag, vals in (
+    errs = (
         ("DUP", rep.duplicate_paths),
         ("BROKEN", rep.broken_depends),
         ("CYCLE", [" -> ".join(x) for x in rep.cycles]),
         ("LAYER", rep.layer_violations),
         ("EXTRA", rep.extra_repo_files),
-    ):
+    )
+    for tag, vals in errs:
         for err in vals:
             print(f"{tag}: {err}", file=sys.stderr)
     return 1 if rep.has_errors(allow_planned=args.allow_planned) else 0

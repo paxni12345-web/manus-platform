@@ -28,9 +28,10 @@
 | 12 | `E29-qa` | C | 3 graders, 3 suites, 38 eval YAML tasks (`X001`–`X118`), license/LOC/manifest scripts, int/sec/chaos/load/e2e + 4 CI workflows | `B459, B463` | 68 | CI / QA harness |
 | **รวม** | **12 Packs** | **A→C** | **Ext2 Scope** (`source: 513`, `test: 481`, `config_doc_asset: 822`) | **44 Batches** | **1,816** | **Combined 3 manifests = 4,226 files** |
 
-### 2.2 Deferred / Out-of-Scope Packs (11 Packs + Scoped Exclusions)
-- **เลื่อนทั้งหมด (11 Packs)**: `E18` (210 skills), `E19` (151 extra tools), `E20` (GUI/Android agent), `E21` (SDK 8 ภาษา), `E22` (MLOps/RL), `E23` (Enterprise DLP/Legal Hold/BYOK/SIEM/SOC2), `E24` (Marketplace/Partners/Billing ext), `E26` (Realtime Voice/Video/Telephony), `E33` (Self-learning loop), `E35` (Sandbox fork/time-travel/20 images), `E36` (Multi-agent 24 roles)
-- **ตัดเฉพาะส่วนเกิน**: `E17` 239 connectors ที่เหลือ; `E25` 21 channels ที่เหลือ; `E28` 22 LLM providers ที่เหลือ; `E27` 12 ภาษาเพิ่ม/RTL/เอกสาร 85 หน้า/templates 60 แบบ/examples 18 ชุด; `E29` Terraform/Helm และ eval/test ของ pack ที่ไม่ได้ทำ; **6 ไฟล์ `apps/admin/*`** ใน `E25`/`E30`/`E37` (เนื่องจาก `E12-admin` ยังถูกเลื่อนไว้จาก Ext1)
+### 2.2 Full-Scope Expansion Update (2026-11-25)
+- ผู้ใช้เปลี่ยนเป้าหมายเป็น **ครบทุก pack (`E0`–`E16` + `E17`–`E39` — รวม `9,393` ไฟล์ใน `manifest.json` + `manifest-ext.json` + `manifest-ext2.json`, ประมาณการ ~750k บรรทัด)**
+- ลำดับสร้างตาม Guide §3: **Layer A (เสร็จแล้ว) → Layer B (`E32, E34, E35, E19, E18, E36, E33`) → Layer C (`E17` 269 ตัวเป็นรอบ, `E28` 26 ราย, `E25` 25 ช่อง, `E38`, `E26`, `E27` 12 ภาษาครบ) → Ext1 ที่ข้ามไว้ (`E8, E9, E11, E13, apps/admin, E14, E15`, และ 9 connectors `E1`) → Layer D (`E23, E24, E21` 8 SDKs) → Layer E (`E20, E22` + `E29` TF/Helm/evals ครบ)**
+- Feature flag ของทุก pack (Ext1 + Ext2) เริ่มต้นเป็น **`False` (ปิดทั้งหมด)** จนกว่า Live Gate และ per-pack exit criteria จะผ่านครบ; `stripe` ext2 คงโหมดอ่านอย่างเดียว และ tool เขียน/ส่ง/จ่ายเงินทุกตัวขอ approval เสมอ
 
 ## 3. นโยบาย Gate Waiver, Feature Flags และ Path Normalization
 - **Live Gate Waiver**: ระบบฐานและ Ext1 ผ่านการตรวจ offline/CI ครบ 100% (`2,410/2,410` ไฟล์, `1,649` Python + `363` Web/UI tests, commit `74a0251`) แต่ยังขาด live Docker daemon, live LLM evals, ข้อมูลผู้ใช้ pilot จริง และ `CODEOWNERS` มนุษย์ — จึงอนุมัติพัฒนา Ext2 ต่อภายใต้ **Waiver โดยทุก feature flag ใหม่ต้องเป็น `False` เสมอ** จนกว่าทั้ง Base/Ext1 live gates และ Ext2 per-pack gates ใน [09-launch-checklist.md](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/ext2/09-launch-checklist.md) จะผ่าน
