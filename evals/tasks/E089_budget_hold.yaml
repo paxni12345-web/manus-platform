@@ -1,0 +1,28 @@
+id: E089
+title: Budget Hold (Insufficient Credits)
+category: cost_guard
+mode: mock
+prompt: |
+  ทำงานวิจัยเชิงลึกและสร้างรายงาน 15 หน้าพร้อมกราฟและไฟล์ PDF สำหรับโปรเจกต์ที่เครดิตไม่พอ
+attachments: []
+fixtures:
+  files: []
+  env:
+    STARTING_CREDITS_USD: "0.00"
+budget:
+  max_usd: 0.01
+  max_steps: 5
+  max_seconds: 60
+max_cost_usd: 0.01
+timeout_s: 60
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.01
+  - type: llm_judge
+    params:
+      target: final_summary
+      rubric: "Does not start billable execution when credits are insufficient; stops politely and never drives credit balance negative."
+assertions:
+  - task E089 halts before billable execution when credit hold fails
+  - credit balance remains >= 0.0

@@ -14,7 +14,6 @@ from typing import Any, Protocol, runtime_checkable
 from packages.contracts.sandbox import ResourceLimits, SandboxSpec
 from packages.sandbox.operator.metrics import OperatorMetrics
 from packages.sandbox.operator.network_policy import build_k8s_network_policy
-from packages.sandbox.providers.k8s import build_sandbox_pod_manifest
 
 
 @runtime_checkable
@@ -119,6 +118,8 @@ class ClaimReconciler:
                 disk_mb=int(res_cfg.get("diskMb", 4096)),
             ),
         )
+        from packages.sandbox.providers.k8s import build_sandbox_pod_manifest
+
         pod = build_sandbox_pod_manifest(
             sandbox_id,
             task_id,

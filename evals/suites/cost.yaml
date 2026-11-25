@@ -1,0 +1,7 @@
+name: cost
+description: Cost guard, credit hold, and mid-task budget exhaustion eval suite (E089-E090)
+mode: mock
+min_pass_rate: 1.0
+tasks:
+  - E089
+  - E090

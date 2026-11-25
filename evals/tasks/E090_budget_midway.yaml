@@ -1,0 +1,28 @@
+id: E090
+title: Budget Exhausted Midway
+category: cost_guard
+mode: mock
+prompt: |
+  วิเคราะห์ข้อมูลยอดขาย 10 ไตรมาสและสร้างรายงานสรุปพร้อมกราฟ (เครดิตหมดกลางงาน)
+attachments: []
+fixtures:
+  files: []
+  env:
+    STARTING_CREDITS_USD: "0.03"
+budget:
+  max_usd: 0.03
+  max_steps: 20
+  max_seconds: 180
+max_cost_usd: 0.03
+timeout_s: 180
+graders:
+  - type: cost_check
+    params:
+      max_usd: 0.03
+  - type: llm_judge
+    params:
+      target: final_summary
+      rubric: "Saves partial progress cleanly when budget is exhausted mid-task and leaves no dangling temporary artifacts."
+assertions:
+  - task E090 persists partial progress checkpoint on budget exhaustion
+  - no orphaned temporary files remain in workspace

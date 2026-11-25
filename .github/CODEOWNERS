@@ -1,0 +1,31 @@
+# Default repository owners
+* @manus-platform/maintainers
+
+# Security-critical paths (mandatory security review)
+/packages/security/ @manus-platform/security
+/packages/sandbox/egress_proxy/ @manus-platform/security
+/packages/sandbox/network_policy.py @manus-platform/security
+/packages/sandbox/dns_filter.py @manus-platform/security
+/tests/security/ @manus-platform/security
+/docs/security/ @manus-platform/security
+/.github/workflows/security.yml @manus-platform/security
+/.github/workflows/dependency-review.yml @manus-platform/security
+
+# Billing, credits, and Stripe webhooks (mandatory billing review)
+/packages/billing/ @manus-platform/billing
+/apps/api/routers/billing.py @manus-platform/billing
+/apps/api/routers/credits.py @manus-platform/billing
+/apps/api/services/billing_service.py @manus-platform/billing
+/docs/runbooks/stripe-incident.md @manus-platform/billing
+
+# Organizations, RBAC, SSO, and SCIM (mandatory orgs + security review)
+/packages/orgs/ @manus-platform/orgs @manus-platform/security
+/apps/api/routers/orgs.py @manus-platform/orgs
+/apps/api/routers/sso.py @manus-platform/orgs @manus-platform/security
+/apps/api/routers/scim.py @manus-platform/orgs @manus-platform/security
+
+# Infrastructure & Kubernetes sandbox operator
+/infra/terraform/ @manus-platform/infra
+/infra/helm/ @manus-platform/infra
+/packages/sandbox/operator/ @manus-platform/infra
+/packages/sandbox/providers/k8s.py @manus-platform/infra
