@@ -1,0 +1,17 @@
+variant: "media_ffmpeg"
+base_image: "debian:bookworm-slim"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 540
+target_boot_s: 1.7
+resources:
+  cpu_cores: 4.0
+  memory_mb: 4096
+smoke_cmd: "ffmpeg -version"
+packages:
+  - "ffmpeg=7:5.1.6-0"
+  - "imagemagick=8:6.9.11"
+  - "sox=14.4.2"
+licenses:
+  - "LGPL-2.1"
+  - "Apache-2.0"

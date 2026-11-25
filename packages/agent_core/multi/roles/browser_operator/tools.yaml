@@ -1,0 +1,9 @@
+role: browser_operator
+allowed_tools:
+- browser_navigate
+- browser_view
+- browser_click
+- request_takeover
+budget_cap_usd: '0.500000'
+trust_tier: restricted
+can_write_blackboard: false

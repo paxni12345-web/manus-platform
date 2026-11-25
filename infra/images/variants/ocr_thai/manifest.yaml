@@ -1,0 +1,19 @@
+variant: "ocr_thai"
+base_image: "python:3.12.7-slim-bookworm"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 610
+target_boot_s: 1.9
+resources:
+  cpu_cores: 2.0
+  memory_mb: 2048
+smoke_cmd: "tesseract --list-langs"
+packages:
+  - "tesseract-ocr-tha=4.1.0"
+  - "tesseract-ocr=5.3.0"
+  - "fonts-thsarabunnew=0.1"
+  - "pillow==10.4.0"
+licenses:
+  - "Apache-2.0"
+  - "OFL-1.1"
+  - "HPND"

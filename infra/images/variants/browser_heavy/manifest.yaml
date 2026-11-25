@@ -1,0 +1,17 @@
+variant: "browser_heavy"
+base_image: "mcr.microsoft.com/playwright/python:v1.48.0-noble"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 1380
+target_boot_s: 2.8
+resources:
+  cpu_cores: 2.0
+  memory_mb: 4096
+smoke_cmd: "playwright --version"
+packages:
+  - "playwright==1.48.0"
+  - "beautifulsoup4==4.12.3"
+  - "lxml==5.3.0"
+licenses:
+  - "Apache-2.0"
+  - "MIT"

@@ -1,0 +1,7 @@
+role: debugger
+allowed_tools:
+- read_file
+- run_shell
+budget_cap_usd: '0.500000'
+trust_tier: restricted
+can_write_blackboard: true

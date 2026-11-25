@@ -1,0 +1,8 @@
+role: fact_checker
+allowed_tools:
+- read_file
+- search_web
+- fetch_url
+budget_cap_usd: '0.350000'
+trust_tier: trusted
+can_write_blackboard: true

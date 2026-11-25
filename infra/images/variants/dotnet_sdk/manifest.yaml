@@ -1,0 +1,14 @@
+variant: "dotnet_sdk"
+base_image: "mcr.microsoft.com/dotnet/sdk:8.0.403-bookworm-slim"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 890
+target_boot_s: 2.1
+resources:
+  cpu_cores: 2.0
+  memory_mb: 3072
+smoke_cmd: "dotnet --info"
+packages:
+  - "dotnet-sdk=8.0.403"
+licenses:
+  - "MIT"

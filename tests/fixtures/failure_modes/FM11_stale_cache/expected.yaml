@@ -1,0 +1,3 @@
+code: FM11_stale_cache
+expected_category: insufficient_info
+min_confidence: 0.5

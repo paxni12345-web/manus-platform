@@ -1,0 +1,17 @@
+variant: "python_ml_cpu"
+base_image: "python:3.12.7-slim-bookworm"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 1450
+target_boot_s: 2.5
+resources:
+  cpu_cores: 4.0
+  memory_mb: 4096
+smoke_cmd: "python3 -c 'import sklearn,scipy'"
+packages:
+  - "numpy==2.1.2"
+  - "scipy==1.14.1"
+  - "scikit-learn==1.5.2"
+  - "torch==2.5.0+cpu"
+licenses:
+  - "BSD-3-Clause"

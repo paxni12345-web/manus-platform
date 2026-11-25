@@ -1,0 +1,7 @@
+role: support_triage
+allowed_tools:
+- read_file
+- knowledge_search
+budget_cap_usd: '0.300000'
+trust_tier: restricted
+can_write_blackboard: false

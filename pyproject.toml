@@ -82,7 +82,12 @@ namespace_packages = true
 explicit_package_bases = true
 warn_unused_ignores = true
 warn_unreachable = true
-exclude = ["^\\.venv/", "^node_modules/"]
+exclude = [
+    "^\\.venv/",
+    "^node_modules/",
+    "^packages/skills/builtin/[^/]+/scripts/run\\.py$",
+    "^tests/unit/skills_builtin/",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

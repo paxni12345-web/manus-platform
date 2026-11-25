@@ -1,0 +1,29 @@
+"""Unit tests for ext2 tool `http_head`."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from packages.tools.base import ToolContext
+from packages.tools.ext2.web.http_head import HttpHeadArgs, HttpHeadTool
+
+
+async def test_http_head_spec_and_execute(tmp_path: Path) -> None:
+    """Verify ToolSpec metadata and deterministic execution."""
+    tool = HttpHeadTool()
+    spec = tool.spec()
+    assert spec.name == "http_head"
+    assert spec.description
+
+    ctx = ToolContext(task_id="task_test", workspace_dir=tmp_path)
+    args_cls = HttpHeadArgs
+    res = await tool.run(
+        args_cls(
+            url="https://example.com",
+            html_content='<html><title>Ok</title><a href="/a">a</a></html>',
+        ),
+        ctx,
+    )
+    assert res.ok is True
+    blocked = await tool.run(args_cls(url="http://127.0.0.1/admin"), ctx)
+    assert blocked.ok is False

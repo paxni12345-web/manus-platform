@@ -1,0 +1,17 @@
+variant: "rust_toolchain"
+base_image: "rust:1.82.0-slim-bookworm"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 1150
+target_boot_s: 2.3
+resources:
+  cpu_cores: 4.0
+  memory_mb: 4096
+smoke_cmd: "rustc --version"
+packages:
+  - "rustc=1.82.0"
+  - "cargo=1.82.0"
+  - "clippy=1.82.0"
+licenses:
+  - "MIT"
+  - "Apache-2.0"

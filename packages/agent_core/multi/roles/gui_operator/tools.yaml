@@ -1,0 +1,6 @@
+role: gui_operator
+allowed_tools:
+- request_takeover
+budget_cap_usd: '0.500000'
+trust_tier: untrusted
+can_write_blackboard: false

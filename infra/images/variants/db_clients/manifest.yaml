@@ -1,0 +1,19 @@
+variant: "db_clients"
+base_image: "debian:bookworm-slim"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 290
+target_boot_s: 1.2
+resources:
+  cpu_cores: 1.0
+  memory_mb: 1024
+smoke_cmd: "psql --version && sqlite3 --version"
+packages:
+  - "postgresql-client=15+248"
+  - "default-mysql-client=1.1.0"
+  - "sqlite3=3.40.1"
+  - "redis-tools=5:7.0.15"
+licenses:
+  - "PostgreSQL"
+  - "Public-Domain"
+  - "BSD-3-Clause"

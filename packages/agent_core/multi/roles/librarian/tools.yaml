@@ -1,0 +1,8 @@
+role: librarian
+allowed_tools:
+- read_file
+- memory_search
+- memory_save
+budget_cap_usd: '0.300000'
+trust_tier: trusted
+can_write_blackboard: true

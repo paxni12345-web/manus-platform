@@ -1,0 +1,18 @@
+variant: "geo_gdal"
+base_image: "ghcr.io/osgeo/gdal:ubuntu-small-3.9.2"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 860
+target_boot_s: 2.3
+resources:
+  cpu_cores: 2.0
+  memory_mb: 3072
+smoke_cmd: "gdalinfo --version"
+packages:
+  - "gdal=3.9.2"
+  - "shapely==2.0.6"
+  - "pyproj==3.7.0"
+licenses:
+  - "X11"
+  - "BSD-3-Clause"
+  - "MIT"

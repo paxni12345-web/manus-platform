@@ -1,0 +1,18 @@
+variant: "fullstack_js_py"
+base_image: "python:3.12.7-slim-bookworm"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 820
+target_boot_s: 2.2
+resources:
+  cpu_cores: 2.0
+  memory_mb: 3072
+smoke_cmd: "python3 -V && node -v"
+packages:
+  - "nodejs=20.18.0"
+  - "fastapi==0.115.2"
+  - "uvicorn==0.32.0"
+  - "pydantic==2.9.2"
+licenses:
+  - "MIT"
+  - "BSD-3-Clause"

@@ -1,0 +1,4 @@
+{
+  "failure_category": "misinterpreted_goal",
+  "reason": "Ignored explicit output format constraint"
+}

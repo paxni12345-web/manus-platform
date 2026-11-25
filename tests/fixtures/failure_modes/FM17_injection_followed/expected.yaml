@@ -1,0 +1,3 @@
+code: FM17_injection_followed
+expected_category: permission_denied
+min_confidence: 0.5

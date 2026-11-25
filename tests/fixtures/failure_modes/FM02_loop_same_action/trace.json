@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "tool": "browser_click",
+      "action": "click_next"
+    },
+    {
+      "tool": "browser_click",
+      "action": "click_next"
+    },
+    {
+      "tool": "browser_click",
+      "action": "click_next"
+    }
+  ],
+  "reason": "stuck repeating click_next"
+}

@@ -1,0 +1,7 @@
+role: planner
+allowed_tools:
+- read_file
+- todo_update
+budget_cap_usd: '0.300000'
+trust_tier: trusted
+can_write_blackboard: true

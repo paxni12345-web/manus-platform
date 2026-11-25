@@ -1,0 +1,6 @@
+role: summarizer
+allowed_tools:
+- read_file
+budget_cap_usd: '0.250000'
+trust_tier: restricted
+can_write_blackboard: true

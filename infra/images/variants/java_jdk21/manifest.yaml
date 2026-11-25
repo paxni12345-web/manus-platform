@@ -1,0 +1,16 @@
+variant: "java_jdk21"
+base_image: "eclipse-temurin:21.0.5_11-jdk-jammy"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 720
+target_boot_s: 2.1
+resources:
+  cpu_cores: 2.0
+  memory_mb: 3072
+smoke_cmd: "java -version"
+packages:
+  - "maven=3.8.7"
+  - "gradle=8.10.2"
+licenses:
+  - "GPL-2.0-with-classpath-exception"
+  - "Apache-2.0"

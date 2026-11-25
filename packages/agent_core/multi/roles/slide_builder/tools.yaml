@@ -1,0 +1,7 @@
+role: slide_builder
+allowed_tools:
+- read_file
+- pptx_create
+budget_cap_usd: '0.450000'
+trust_tier: restricted
+can_write_blackboard: false

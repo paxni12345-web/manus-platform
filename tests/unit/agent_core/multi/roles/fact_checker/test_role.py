@@ -1,0 +1,35 @@
+"""Unit tests for multi-agent role `fact_checker`."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+from packages.agent_core.multi.role_registry import RoleRegistry
+from packages.agent_core.multi.roles.fact_checker.role import ROLE_SPEC, build_role_spec
+
+
+def test_fact_checker_role_spec_and_tools_manifest() -> None:
+    """Role files load cleanly and match tools.yaml allowlist."""
+    spec = build_role_spec()
+    assert spec == ROLE_SPEC
+    assert spec.name == "fact_checker"
+
+    role_dir = Path(spec.name)
+    _ = role_dir
+    tools_path = (
+        Path(__file__).resolve().parents[6]
+        / "packages"
+        / "agent_core"
+        / "multi"
+        / "roles"
+        / "fact_checker"
+        / "tools.yaml"
+    )
+    cfg = yaml.safe_load(tools_path.read_text(encoding="utf-8"))
+    assert cfg["role"] == "fact_checker"
+    assert cfg["allowed_tools"] == spec.allowed_tools
+
+    registry = RoleRegistry([spec])
+    assert registry.has("fact_checker")

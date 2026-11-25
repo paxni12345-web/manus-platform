@@ -1,0 +1,15 @@
+variant: "go_toolchain"
+base_image: "golang:1.23.2-bookworm"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 650
+target_boot_s: 1.6
+resources:
+  cpu_cores: 2.0
+  memory_mb: 2048
+smoke_cmd: "go version"
+packages:
+  - "golang=1.23.2"
+  - "golangci-lint=1.61.0"
+licenses:
+  - "BSD-3-Clause"

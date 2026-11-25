@@ -1,0 +1,4 @@
+{
+  "failure_category": "misinterpreted_goal",
+  "reason": "Scheduled in UTC instead of Asia/Bangkok"
+}

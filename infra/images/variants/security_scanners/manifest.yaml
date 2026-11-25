@@ -1,0 +1,19 @@
+variant: "security_scanners"
+base_image: "python:3.12.7-slim-bookworm"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 520
+target_boot_s: 1.8
+resources:
+  cpu_cores: 2.0
+  memory_mb: 2048
+smoke_cmd: "ruff --version && bandit --version"
+packages:
+  - "ruff==0.7.1"
+  - "bandit==1.7.10"
+  - "semgrep==1.92.0"
+  - "pip-audit==2.7.3"
+licenses:
+  - "MIT"
+  - "Apache-2.0"
+  - "LGPL-2.1"

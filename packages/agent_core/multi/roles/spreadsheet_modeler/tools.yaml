@@ -1,0 +1,7 @@
+role: spreadsheet_modeler
+allowed_tools:
+- read_file
+- xlsx_create
+budget_cap_usd: '0.450000'
+trust_tier: restricted
+can_write_blackboard: false

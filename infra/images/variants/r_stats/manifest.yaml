@@ -1,0 +1,17 @@
+variant: "r_stats"
+base_image: "rocker/r-ver:4.4.1"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 980
+target_boot_s: 2.4
+resources:
+  cpu_cores: 2.0
+  memory_mb: 3072
+smoke_cmd: "Rscript -e 'sessionInfo()'"
+packages:
+  - "r-base=4.4.1"
+  - "tidyverse=2.0.0"
+  - "data.table=1.16.2"
+licenses:
+  - "GPL-2.0-only"
+  - "MIT"

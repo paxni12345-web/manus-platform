@@ -1,0 +1,3 @@
+code: FM04_wrong_tool
+expected_category: wrong_tool_selected
+min_confidence: 0.5

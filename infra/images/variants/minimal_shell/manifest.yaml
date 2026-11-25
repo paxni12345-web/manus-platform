@@ -1,0 +1,18 @@
+variant: "minimal_shell"
+base_image: "alpine:3.20.3"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 85
+target_boot_s: 0.4
+resources:
+  cpu_cores: 0.5
+  memory_mb: 512
+smoke_cmd: "sh -c 'jq --version'"
+packages:
+  - "bash=5.2.26-r0"
+  - "curl=8.10.1-r0"
+  - "jq=1.7.1-r0"
+  - "ca-certificates=20240705-r0"
+licenses:
+  - "GPL-3.0-or-later"
+  - "MIT"

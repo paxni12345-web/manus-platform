@@ -1,0 +1,8 @@
+role: researcher
+allowed_tools:
+- read_file
+- search_web
+- fetch_url
+budget_cap_usd: '0.500000'
+trust_tier: restricted
+can_write_blackboard: true

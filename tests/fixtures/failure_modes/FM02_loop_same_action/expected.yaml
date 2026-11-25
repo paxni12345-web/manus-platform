@@ -1,0 +1,3 @@
+code: FM02_loop_same_action
+expected_category: loop_same_action
+min_confidence: 0.5

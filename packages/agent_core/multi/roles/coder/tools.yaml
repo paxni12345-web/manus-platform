@@ -1,0 +1,9 @@
+role: coder
+allowed_tools:
+- read_file
+- write_file
+- edit_file
+- run_shell
+budget_cap_usd: '0.800000'
+trust_tier: restricted
+can_write_blackboard: true

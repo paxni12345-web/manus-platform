@@ -1,0 +1,17 @@
+variant: "latex_publishing"
+base_image: "debian:bookworm-slim"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 1290
+target_boot_s: 2.7
+resources:
+  cpu_cores: 2.0
+  memory_mb: 2048
+smoke_cmd: "xelatex --version"
+packages:
+  - "texlive-xetex=2022.20230122"
+  - "texlive-lang-other=2022.20230122"
+  - "fonts-thsarabunnew=0.1"
+licenses:
+  - "LPPL-1.3c"
+  - "OFL-1.1"

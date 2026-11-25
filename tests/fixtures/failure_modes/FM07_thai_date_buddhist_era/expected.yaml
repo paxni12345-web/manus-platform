@@ -1,0 +1,3 @@
+code: FM07_thai_date_buddhist_era
+expected_category: schema_validation
+min_confidence: 0.5

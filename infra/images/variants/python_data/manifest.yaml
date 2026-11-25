@@ -1,0 +1,18 @@
+variant: "python_data"
+base_image: "python:3.12.7-slim-bookworm"
+non_root_user: sandbox
+network_default: restricted
+target_size_mb: 680
+target_boot_s: 1.8
+resources:
+  cpu_cores: 2.0
+  memory_mb: 2048
+smoke_cmd: "python3 -c 'import pandas,polars,duckdb'"
+packages:
+  - "pandas==2.2.3"
+  - "polars==1.9.0"
+  - "duckdb==1.1.2"
+  - "matplotlib==3.9.2"
+licenses:
+  - "BSD-3-Clause"
+  - "MIT"

@@ -1,0 +1,3 @@
+code: FM18_formatting_drift
+expected_category: schema_validation
+min_confidence: 0.5

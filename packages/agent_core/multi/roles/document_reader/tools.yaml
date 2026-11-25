@@ -1,0 +1,6 @@
+role: document_reader
+allowed_tools:
+- read_file
+budget_cap_usd: '0.350000'
+trust_tier: restricted
+can_write_blackboard: true

@@ -1,0 +1,3 @@
+code: FM20_summary_hallucination
+expected_category: insufficient_info
+min_confidence: 0.5

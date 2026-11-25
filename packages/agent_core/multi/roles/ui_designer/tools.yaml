@@ -1,0 +1,7 @@
+role: ui_designer
+allowed_tools:
+- read_file
+- write_file
+budget_cap_usd: '0.450000'
+trust_tier: restricted
+can_write_blackboard: false

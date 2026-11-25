@@ -6,6 +6,7 @@ Re-exports Base and every table model so Alembic metadata discovery loads all ta
 from __future__ import annotations
 
 from packages.db.base import Base
+from packages.db.models.agent_run import AgentRunModel, BlackboardEntryModel
 from packages.db.models.api_key import ApiKeyModel
 from packages.db.models.approval import ApprovalModel
 from packages.db.models.audit_log import AuditLogModel
@@ -24,6 +25,11 @@ from packages.db.models.feedback import FeedbackModel
 from packages.db.models.file import FileModel
 from packages.db.models.invitation import InvitationModel
 from packages.db.models.job_run import JobRunModel
+from packages.db.models.learning_proposal import (
+    LearningConsentModel,
+    LearningLineageModel,
+    LearningProposalModel,
+)
 from packages.db.models.mcp_server import McpServerModel
 from packages.db.models.member import MemberModel
 from packages.db.models.memory_chunk import MemoryChunkModel
@@ -36,6 +42,7 @@ from packages.db.models.organization import OrganizationModel
 from packages.db.models.policy_doc import CanaryEventModel, OrgPolicyDocModel
 from packages.db.models.retention_job import RetentionJobModel
 from packages.db.models.sandbox import SandboxModel
+from packages.db.models.sandbox_branch import SandboxBranchModel, SandboxSnapshotModel
 from packages.db.models.schedule import ScheduleModel
 from packages.db.models.share_link import ShareLinkModel
 from packages.db.models.skill import SkillModel
@@ -52,10 +59,12 @@ from packages.db.models.webhook_delivery import WebhookDeliveryModel
 from packages.db.models.webhook_endpoint import WebhookEndpointModel
 
 __all__ = [
+    "AgentRunModel",
     "ApiKeyModel",
     "ApprovalModel",
     "AuditLogModel",
     "Base",
+    "BlackboardEntryModel",
     "BrowserProfileModel",
     "CanaryEventModel",
     "ChannelConfigModel",
@@ -72,6 +81,9 @@ __all__ = [
     "FileModel",
     "InvitationModel",
     "JobRunModel",
+    "LearningConsentModel",
+    "LearningLineageModel",
+    "LearningProposalModel",
     "McpServerModel",
     "MemberModel",
     "MemoryChunkModel",
@@ -84,7 +96,9 @@ __all__ = [
     "OrganizationModel",
     "PlanModel",
     "RetentionJobModel",
+    "SandboxBranchModel",
     "SandboxModel",
+    "SandboxSnapshotModel",
     "ScheduleModel",
     "ShareLinkModel",
     "SkillModel",

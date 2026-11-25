@@ -1,0 +1,3 @@
+code: FM10_partial_download
+expected_category: network_transient
+min_confidence: 0.5

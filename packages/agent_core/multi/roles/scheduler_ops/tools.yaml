@@ -1,0 +1,7 @@
+role: scheduler_ops
+allowed_tools:
+- schedule_list
+- schedule_create
+budget_cap_usd: '0.300000'
+trust_tier: restricted
+can_write_blackboard: false
