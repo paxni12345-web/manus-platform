@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว ยืนยันขยายแผนครบทุก pack (`E0`–`E16` + `E17`–`E39` รวม `9,393` ไฟล์) — ลำดับ `A (เสร็จแล้ว) → B → C → Ext1 → D → E`
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 9393 (`written`: 7535, `planned`: 1858, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 9393 (`written`: 7761, `planned`: 1632, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -236,12 +236,12 @@
 | `B109` | E12-admin Full-Scope Batch `B109` | 13 | 0 | 13 | 0 | 0 | complete |
 | `B110` | E12-admin Full-Scope Batch `B110` | 22 | 0 | 22 | 0 | 0 | complete |
 | `B111` | E12-admin Full-Scope Batch `B111` | 13 | 0 | 13 | 0 | 0 | complete |
-| `B113` | E11, E15 Full-Scope Batch `B113` | 16 | 15 | 1 | 0 | 0 | in_progress |
-| `B114` | E11, E15 Full-Scope Batch `B114` | 62 | 58 | 4 | 0 | 0 | in_progress |
+| `B113` | E11, E15 Full-Scope Batch `B113` | 16 | 0 | 16 | 0 | 0 | complete |
+| `B114` | E11, E15 Full-Scope Batch `B114` | 62 | 0 | 62 | 0 | 0 | complete |
 | `B115` | E11 Full-Scope Batch `B115` | 22 | 0 | 22 | 0 | 0 | complete |
-| `B116` | E15 Full-Scope Batch `B116` | 31 | 31 | 0 | 0 | 0 | planned |
-| `B120` | E14 Full-Scope Batch `B120` | 31 | 31 | 0 | 0 | 0 | planned |
-| `B121` | E14 Full-Scope Batch `B121` | 35 | 35 | 0 | 0 | 0 | planned |
+| `B116` | E15 Full-Scope Batch `B116` | 31 | 0 | 31 | 0 | 0 | complete |
+| `B120` | E14 Full-Scope Batch `B120` | 31 | 0 | 31 | 0 | 0 | complete |
+| `B121` | E14 Full-Scope Batch `B121` | 35 | 0 | 35 | 0 | 0 | complete |
 | `B123` | E13 Full-Scope Batch `B123` | 20 | 0 | 20 | 0 | 0 | complete |
 | `B124` | E13 Full-Scope Batch `B124` | 9 | 0 | 9 | 0 | 0 | complete |
 | `B125` | E13 Full-Scope Batch `B125` | 26 | 0 | 26 | 0 | 0 | complete |

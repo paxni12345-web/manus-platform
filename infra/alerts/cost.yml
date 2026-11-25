@@ -1,0 +1,10 @@
+groups:
+  - name: iris-cost
+    rules:
+      - alert: IrisHighErrorRate_cost
+        expr: rate(iris_http_errors_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ต้นทุนผิดปกติ/ต่อผู้ใช้เกินเพดาน"

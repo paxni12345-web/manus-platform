@@ -1,0 +1,10 @@
+groups:
+  - name: iris-slo
+    rules:
+      - alert: IrisHighErrorRate_slo
+        expr: rate(iris_http_errors_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "SLO: task success rate, latency เริ่มงาน, SSE gap"

@@ -1,0 +1,11 @@
+{
+  "title": "Iris Memory Dashboard",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "title": "ingest/retrieval latency, \u0e02\u0e19\u0e32\u0e14\u0e14\u0e31\u0e0a\u0e19\u0e35",
+      "type": "timeseries"
+    }
+  ]
+}

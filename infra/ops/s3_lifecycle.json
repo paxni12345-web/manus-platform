@@ -1,0 +1,14 @@
+{
+  "Rules": [
+    {
+      "ID": "expire-snapshots-30d",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "snapshots/"
+      },
+      "Expiration": {
+        "Days": 30
+      }
+    }
+  ]
+}

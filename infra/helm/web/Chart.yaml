@@ -1,0 +1,6 @@
+apiVersion: v2
+name: web
+description: Iris web chart (metadata/เวอร์ชันของ chart web)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

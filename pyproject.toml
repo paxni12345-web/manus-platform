@@ -90,7 +90,7 @@ exclude = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = [".", "packages/sdk-python"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 addopts = "--import-mode=importlib"

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-sdk"
+version = "0.1.0"
+description = "Official Python SDK for the Manus / Iris autonomous agent platform."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28",
+    "pydantic>=2.10",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_sdk*"]

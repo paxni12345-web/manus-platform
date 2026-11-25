@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: iris-web
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/iris-platform/manus-platform.git
+    targetRevision: HEAD
+    path: infra/helm/web
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: iris

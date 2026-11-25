@@ -1,0 +1,6 @@
+apiVersion: v2
+name: agent-platform
+description: Iris agent-platform chart (umbrella chart รวมทุก service + dependency)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

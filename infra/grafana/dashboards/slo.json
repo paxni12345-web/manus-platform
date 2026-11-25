@@ -1,0 +1,11 @@
+{
+  "title": "Iris Slo Dashboard",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "title": "\u0e41\u0e14\u0e0a\u0e1a\u0e2d\u0e23\u0e4c\u0e14 SLO",
+      "type": "timeseries"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: iris-chaos-kill-sandbox
+spec:
+  action: pod-failure
+  mode: one
+  selector:
+    namespaces: ["iris-staging"]
+  duration: "30s"
