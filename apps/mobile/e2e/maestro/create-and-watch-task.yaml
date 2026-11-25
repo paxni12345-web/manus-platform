@@ -1,0 +1,18 @@
+appId: ai.manus.platform
+---
+- launchApp
+- assertVisible:
+    id: "home-screen"
+- tapOn:
+    id: "start-new-task-btn"
+- assertVisible:
+    id: "new-task-screen"
+- tapOn:
+    id: "new-task-prompt"
+- inputText: "Summarize Q4 metrics"
+- tapOn:
+    id: "create-task-submit"
+- assertVisible:
+    id: "task-stream-list"
+- assertVisible:
+    id: "composer-input"

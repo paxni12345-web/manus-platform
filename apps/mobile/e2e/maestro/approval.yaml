@@ -1,0 +1,11 @@
+appId: ai.manus.platform
+---
+- openLink: "manus://approval/apr_demo?taskId=task_demo"
+- assertVisible:
+    id: "approval-screen"
+- assertVisible:
+    id: "approval-sheet"
+- tapOn:
+    id: "approval-approve"
+- assertVisible:
+    id: "task-stream-list"

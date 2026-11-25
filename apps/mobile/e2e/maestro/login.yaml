@@ -1,0 +1,12 @@
+appId: ai.manus.platform
+---
+- launchApp
+- assertVisible:
+    id: "login-screen"
+- tapOn:
+    id: "lang-option-en"
+- assertVisible: "Continue with Google"
+- tapOn:
+    id: "login-google"
+- assertVisible:
+    id: "home-screen"
