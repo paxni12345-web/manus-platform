@@ -1,0 +1,7 @@
+family: env_api_integration_sim
+synthetic_only: true
+tasks:
+- id: env_api_integration_sim_01
+  prompt: เรียก API จำลองหลายตัวต่อกัน
+  expected_status: passed
+  max_steps: 12

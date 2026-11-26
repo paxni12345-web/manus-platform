@@ -1,0 +1,7 @@
+family: env_math_word_problems
+synthetic_only: true
+tasks:
+- id: env_math_word_problems_01
+  prompt: โจทย์เลข/การเงินพื้นฐาน
+  expected_status: passed
+  max_steps: 12

@@ -1,0 +1,7 @@
+family: env_calendar_sim
+synthetic_only: true
+tasks:
+- id: env_calendar_sim_01
+  prompt: จัดตารางนัดจำลอง
+  expected_status: passed
+  max_steps: 12

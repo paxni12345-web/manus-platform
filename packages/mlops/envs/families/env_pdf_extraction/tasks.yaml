@@ -1,0 +1,7 @@
+family: env_pdf_extraction
+synthetic_only: true
+tasks:
+- id: env_pdf_extraction_01
+  prompt: ดึงข้อมูลจาก PDF
+  expected_status: passed
+  max_steps: 12

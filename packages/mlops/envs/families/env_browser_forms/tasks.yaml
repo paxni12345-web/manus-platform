@@ -1,0 +1,7 @@
+family: env_browser_forms
+synthetic_only: true
+tasks:
+- id: env_browser_forms_01
+  prompt: กรอกฟอร์มหลายหน้า
+  expected_status: passed
+  max_steps: 12

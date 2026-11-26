@@ -1,0 +1,7 @@
+family: env_thai_qa
+synthetic_only: true
+tasks:
+- id: env_thai_qa_01
+  prompt: ตอบคำถามจากเอกสารไทย
+  expected_status: passed
+  max_steps: 12

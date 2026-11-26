@@ -1,0 +1,7 @@
+family: env_email_triage_sim
+synthetic_only: true
+tasks:
+- id: env_email_triage_sim_01
+  prompt: คัดแยกอีเมลจำลอง
+  expected_status: passed
+  max_steps: 12

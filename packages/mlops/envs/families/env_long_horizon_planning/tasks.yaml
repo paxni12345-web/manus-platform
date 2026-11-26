@@ -1,0 +1,7 @@
+family: env_long_horizon_planning
+synthetic_only: true
+tasks:
+- id: env_long_horizon_planning_01
+  prompt: งานยาวหลายขั้นต้องวางแผน/แก้แผน
+  expected_status: passed
+  max_steps: 12

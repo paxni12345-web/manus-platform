@@ -21,9 +21,11 @@ from packages.db.models.connector_account import ConnectorAccountModel
 from packages.db.models.connector_token import ConnectorTokenModel
 from packages.db.models.cost_estimate import CostEstimateModel
 from packages.db.models.credit_ledger import CreditLedgerModel
+from packages.db.models.dataset import DatasetMemberModel, DatasetModel
 from packages.db.models.dlp_policy import DlpFindingModel, DlpPolicyModel
 from packages.db.models.document import DocumentModel
 from packages.db.models.event import EventModel
+from packages.db.models.experiment_run import ExperimentRunModel
 from packages.db.models.external_identity import ExternalIdentityModel
 from packages.db.models.feature_flag import FeatureFlagModel
 from packages.db.models.feedback import FeedbackModel
@@ -56,10 +58,12 @@ from packages.db.models.partner import (
 )
 from packages.db.models.payout import CreatorBalanceModel, PayoutModel
 from packages.db.models.policy_doc import CanaryEventModel, OrgPolicyDocModel
+from packages.db.models.prompt_version import PromptVersionModel
 from packages.db.models.quote import ContractModel, QuoteModel
 from packages.db.models.render_job import RenderJobModel
 from packages.db.models.retention_job import RetentionJobModel
 from packages.db.models.review_rating import ListingReviewModel
+from packages.db.models.rollout import RolloutModel
 from packages.db.models.sandbox import SandboxModel
 from packages.db.models.sandbox_branch import SandboxBranchModel, SandboxSnapshotModel
 from packages.db.models.schedule import ScheduleModel
@@ -77,6 +81,8 @@ from packages.db.models.support_case import ImpersonationSessionModel, SupportCa
 from packages.db.models.takeover_session import TakeoverSessionModel
 from packages.db.models.task import TaskModel
 from packages.db.models.task_template import TaskTemplateModel
+from packages.db.models.training_run import TrainingRunModel
+from packages.db.models.trajectory_index import TrajectoryIndexModel
 from packages.db.models.transcript import TranscriptModel
 from packages.db.models.trigger import TriggerModel
 from packages.db.models.usage_ledger import UsageLedgerModel
@@ -175,4 +181,11 @@ __all__ = [
     "WhiteLabelThemeModel",
     "GuiSessionModel",
     "GuiStepModel",
+    "DatasetMemberModel",
+    "DatasetModel",
+    "ExperimentRunModel",
+    "PromptVersionModel",
+    "RolloutModel",
+    "TrainingRunModel",
+    "TrajectoryIndexModel",
 ]

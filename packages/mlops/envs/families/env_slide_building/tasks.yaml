@@ -1,0 +1,7 @@
+family: env_slide_building
+synthetic_only: true
+tasks:
+- id: env_slide_building_01
+  prompt: สร้างสไลด์ตามโครง
+  expected_status: passed
+  max_steps: 12

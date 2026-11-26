@@ -1,0 +1,7 @@
+family: env_file_organization
+synthetic_only: true
+tasks:
+- id: env_file_organization_01
+  prompt: จัดโครงสร้างไฟล์ตามกฎ
+  expected_status: passed
+  max_steps: 12

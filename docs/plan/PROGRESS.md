@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว ยืนยันขยายแผนครบทุก pack (`E0`–`E16` + `E17`–`E39` รวม `9,393` ไฟล์) — ลำดับ `A (เสร็จแล้ว) → B → C → Ext1 → D → E`
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 9393 (`written`: 8919, `planned`: 474, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 9393 (`written`: 9187, `planned`: 206, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -394,46 +394,46 @@
 | `B290` | E21 Full-Scope Batch `B290` | 12 | 0 | 12 | 0 | 0 | complete |
 | `B291` | E21 Full-Scope Batch `B291` | 12 | 0 | 12 | 0 | 0 | complete |
 | `B292` | E21, E29 Full-Scope Batch `B292` | 12 | 1 | 11 | 0 | 0 | in_progress |
-| `B293` | E22 Full-Scope Batch `B293` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B294` | E22 Full-Scope Batch `B294` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B295` | E22 Full-Scope Batch `B295` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B296` | E22 Full-Scope Batch `B296` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B297` | E22 Full-Scope Batch `B297` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B298` | E22 Full-Scope Batch `B298` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B299` | E22, E29 Full-Scope Batch `B299` | 8 | 8 | 0 | 0 | 0 | planned |
-| `B300` | E22 Full-Scope Batch `B300` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B301` | E22 Full-Scope Batch `B301` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B302` | E22 Full-Scope Batch `B302` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B303` | E22 Full-Scope Batch `B303` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B304` | E22 Full-Scope Batch `B304` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B305` | E22, E29 Full-Scope Batch `B305` | 8 | 8 | 0 | 0 | 0 | planned |
-| `B306` | E22 Full-Scope Batch `B306` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B307` | E22 Full-Scope Batch `B307` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B308` | E22 Full-Scope Batch `B308` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B309` | E22 Full-Scope Batch `B309` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B310` | E22 Full-Scope Batch `B310` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B311` | E22 Full-Scope Batch `B311` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B312` | E22 Full-Scope Batch `B312` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B313` | E22 Full-Scope Batch `B313` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B314` | E22 Full-Scope Batch `B314` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B315` | E22 Full-Scope Batch `B315` | 7 | 7 | 0 | 0 | 0 | planned |
-| `B316` | E22 Full-Scope Batch `B316` | 6 | 6 | 0 | 0 | 0 | planned |
-| `B317` | E22 Full-Scope Batch `B317` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B318` | E22 Full-Scope Batch `B318` | 8 | 8 | 0 | 0 | 0 | planned |
-| `B319` | E22 Full-Scope Batch `B319` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B320` | E22 Full-Scope Batch `B320` | 8 | 8 | 0 | 0 | 0 | planned |
-| `B321` | E22 Full-Scope Batch `B321` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B322` | E22 Full-Scope Batch `B322` | 8 | 8 | 0 | 0 | 0 | planned |
-| `B323` | E22 Full-Scope Batch `B323` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B324` | E22, E29 Full-Scope Batch `B324` | 9 | 9 | 0 | 0 | 0 | planned |
-| `B325` | E22 Full-Scope Batch `B325` | 4 | 4 | 0 | 0 | 0 | planned |
-| `B326` | E22 Full-Scope Batch `B326` | 4 | 4 | 0 | 0 | 0 | planned |
-| `B327` | E22 Full-Scope Batch `B327` | 3 | 3 | 0 | 0 | 0 | planned |
-| `B328` | E22 Full-Scope Batch `B328` | 4 | 4 | 0 | 0 | 0 | planned |
-| `B329` | E22 Full-Scope Batch `B329` | 4 | 4 | 0 | 0 | 0 | planned |
-| `B330` | E22 Full-Scope Batch `B330` | 3 | 3 | 0 | 0 | 0 | planned |
-| `B331` | E22, E29 Full-Scope Batch `B331` | 5 | 5 | 0 | 0 | 0 | planned |
-| `B332` | E22 Full-Scope Batch `B332` | 3 | 3 | 0 | 0 | 0 | planned |
+| `B293` | E22 Full-Scope Batch `B293` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B294` | E22 Full-Scope Batch `B294` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B295` | E22 Full-Scope Batch `B295` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B296` | E22 Full-Scope Batch `B296` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B297` | E22 Full-Scope Batch `B297` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B298` | E22 Full-Scope Batch `B298` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B299` | E22, E29 Full-Scope Batch `B299` | 8 | 1 | 7 | 0 | 0 | in_progress |
+| `B300` | E22 Full-Scope Batch `B300` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B301` | E22 Full-Scope Batch `B301` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B302` | E22 Full-Scope Batch `B302` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B303` | E22 Full-Scope Batch `B303` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B304` | E22 Full-Scope Batch `B304` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B305` | E22, E29 Full-Scope Batch `B305` | 8 | 1 | 7 | 0 | 0 | in_progress |
+| `B306` | E22 Full-Scope Batch `B306` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B307` | E22 Full-Scope Batch `B307` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B308` | E22 Full-Scope Batch `B308` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B309` | E22 Full-Scope Batch `B309` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B310` | E22 Full-Scope Batch `B310` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B311` | E22 Full-Scope Batch `B311` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B312` | E22 Full-Scope Batch `B312` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B313` | E22 Full-Scope Batch `B313` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B314` | E22 Full-Scope Batch `B314` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B315` | E22 Full-Scope Batch `B315` | 7 | 0 | 7 | 0 | 0 | complete |
+| `B316` | E22 Full-Scope Batch `B316` | 6 | 0 | 6 | 0 | 0 | complete |
+| `B317` | E22 Full-Scope Batch `B317` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B318` | E22 Full-Scope Batch `B318` | 8 | 0 | 8 | 0 | 0 | complete |
+| `B319` | E22 Full-Scope Batch `B319` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B320` | E22 Full-Scope Batch `B320` | 8 | 0 | 8 | 0 | 0 | complete |
+| `B321` | E22 Full-Scope Batch `B321` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B322` | E22 Full-Scope Batch `B322` | 8 | 0 | 8 | 0 | 0 | complete |
+| `B323` | E22 Full-Scope Batch `B323` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B324` | E22, E29 Full-Scope Batch `B324` | 9 | 1 | 8 | 0 | 0 | in_progress |
+| `B325` | E22 Full-Scope Batch `B325` | 4 | 0 | 4 | 0 | 0 | complete |
+| `B326` | E22 Full-Scope Batch `B326` | 4 | 0 | 4 | 0 | 0 | complete |
+| `B327` | E22 Full-Scope Batch `B327` | 3 | 0 | 3 | 0 | 0 | complete |
+| `B328` | E22 Full-Scope Batch `B328` | 4 | 0 | 4 | 0 | 0 | complete |
+| `B329` | E22 Full-Scope Batch `B329` | 4 | 0 | 4 | 0 | 0 | complete |
+| `B330` | E22 Full-Scope Batch `B330` | 3 | 0 | 3 | 0 | 0 | complete |
+| `B331` | E22, E29 Full-Scope Batch `B331` | 5 | 1 | 4 | 0 | 0 | in_progress |
+| `B332` | E22 Full-Scope Batch `B332` | 3 | 0 | 3 | 0 | 0 | complete |
 | `B333` | E23 Full-Scope Batch `B333` | 6 | 0 | 6 | 0 | 0 | complete |
 | `B334` | E23 Full-Scope Batch `B334` | 5 | 0 | 5 | 0 | 0 | complete |
 | `B335` | E23 Full-Scope Batch `B335` | 5 | 0 | 5 | 0 | 0 | complete |

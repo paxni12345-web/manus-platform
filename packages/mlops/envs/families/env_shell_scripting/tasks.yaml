@@ -1,0 +1,7 @@
+family: env_shell_scripting
+synthetic_only: true
+tasks:
+- id: env_shell_scripting_01
+  prompt: เขียนสคริปต์เชลล์แก้โจทย์
+  expected_status: passed
+  max_steps: 12

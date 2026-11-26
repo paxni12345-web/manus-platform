@@ -1,0 +1,7 @@
+family: env_tool_selection
+synthetic_only: true
+tasks:
+- id: env_tool_selection_01
+  prompt: เลือกเครื่องมือที่เหมาะสมจากรายการ
+  expected_status: passed
+  max_steps: 12

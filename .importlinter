@@ -171,3 +171,13 @@ source_modules =
 forbidden_modules =
     packages.agent_core
     apps
+
+[importlinter:contract:mlops-isolated]
+name = MLOps package never imports db, agent_core, or apps
+type = forbidden
+source_modules =
+    packages.mlops
+forbidden_modules =
+    packages.db
+    packages.agent_core
+    apps

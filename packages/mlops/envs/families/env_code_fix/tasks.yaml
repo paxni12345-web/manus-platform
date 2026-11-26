@@ -1,0 +1,7 @@
+family: env_code_fix
+synthetic_only: true
+tasks:
+- id: env_code_fix_01
+  prompt: แก้บั๊กในรีโปเล็กให้เทสต์ผ่าน
+  expected_status: passed
+  max_steps: 12

@@ -1,0 +1,7 @@
+family: env_web_research
+synthetic_only: true
+tasks:
+- id: env_web_research_01
+  prompt: ค้นคว้าบนเว็บจำลองแล้วตอบพร้อมอ้างอิง
+  expected_status: passed
+  max_steps: 12

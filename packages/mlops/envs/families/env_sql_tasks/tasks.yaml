@@ -1,0 +1,7 @@
+family: env_sql_tasks
+synthetic_only: true
+tasks:
+- id: env_sql_tasks_01
+  prompt: เขียน SQL ตอบโจทย์
+  expected_status: passed
+  max_steps: 12

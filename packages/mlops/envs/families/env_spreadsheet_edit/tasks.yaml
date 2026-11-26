@@ -1,0 +1,7 @@
+family: env_spreadsheet_edit
+synthetic_only: true
+tasks:
+- id: env_spreadsheet_edit_01
+  prompt: แก้/คำนวณในสเปรดชีตตามคำสั่ง
+  expected_status: passed
+  max_steps: 12

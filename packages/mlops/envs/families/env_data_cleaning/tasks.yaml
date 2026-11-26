@@ -1,0 +1,7 @@
+family: env_data_cleaning
+synthetic_only: true
+tasks:
+- id: env_data_cleaning_01
+  prompt: ล้างข้อมูลสกปรกให้ตรงสเปก
+  expected_status: passed
+  max_steps: 12
