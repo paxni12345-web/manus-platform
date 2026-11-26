@@ -150,3 +150,15 @@ forbidden_modules =
     packages.agent_core
     packages.tools
     apps
+
+[importlinter:contract:marketplace-partners-support-isolated]
+name = Marketplace, partners, and support_tools never import agent_core, tools, or apps
+type = forbidden
+source_modules =
+    packages.marketplace
+    packages.partners
+    packages.support_tools
+forbidden_modules =
+    packages.agent_core
+    packages.tools
+    apps

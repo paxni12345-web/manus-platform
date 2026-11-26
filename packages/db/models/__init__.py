@@ -38,6 +38,7 @@ from packages.db.models.learning_proposal import (
     LearningProposalModel,
 )
 from packages.db.models.legal_hold import HoldCustodianModel, LegalHoldModel
+from packages.db.models.listing import ListingModel, ListingVersionModel
 from packages.db.models.mcp_server import McpServerModel
 from packages.db.models.member import MemberModel
 from packages.db.models.memory_chunk import MemoryChunkModel
@@ -47,9 +48,17 @@ from packages.db.models.notification import NotificationModel
 from packages.db.models.notification_pref import NotificationPrefModel
 from packages.db.models.org_policy import OrgPolicyModel
 from packages.db.models.organization import OrganizationModel
+from packages.db.models.partner import (
+    PartnerModel,
+    PartnerOrgModel,
+    WhiteLabelThemeModel,
+)
+from packages.db.models.payout import CreatorBalanceModel, PayoutModel
 from packages.db.models.policy_doc import CanaryEventModel, OrgPolicyDocModel
+from packages.db.models.quote import ContractModel, QuoteModel
 from packages.db.models.render_job import RenderJobModel
 from packages.db.models.retention_job import RetentionJobModel
+from packages.db.models.review_rating import ListingReviewModel
 from packages.db.models.sandbox import SandboxModel
 from packages.db.models.sandbox_branch import SandboxBranchModel, SandboxSnapshotModel
 from packages.db.models.schedule import ScheduleModel
@@ -61,7 +70,9 @@ from packages.db.models.skill import SkillModel
 from packages.db.models.sso_connection import SsoConnectionModel
 from packages.db.models.step import StepModel
 from packages.db.models.stripe_event import StripeEventModel
+from packages.db.models.submission import SubmissionModel
 from packages.db.models.subscription import PlanModel, SubscriptionModel
+from packages.db.models.support_case import ImpersonationSessionModel, SupportCaseModel
 from packages.db.models.takeover_session import TakeoverSessionModel
 from packages.db.models.task import TaskModel
 from packages.db.models.task_template import TaskTemplateModel
@@ -148,4 +159,17 @@ __all__ = [
     "OrgKeyConfigModel",
     "OrgSessionPolicyModel",
     "SiemConfigModel",
+    "ContractModel",
+    "CreatorBalanceModel",
+    "ImpersonationSessionModel",
+    "ListingModel",
+    "ListingReviewModel",
+    "ListingVersionModel",
+    "PartnerModel",
+    "PartnerOrgModel",
+    "PayoutModel",
+    "QuoteModel",
+    "SubmissionModel",
+    "SupportCaseModel",
+    "WhiteLabelThemeModel",
 ]
