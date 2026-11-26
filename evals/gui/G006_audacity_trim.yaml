@@ -1,0 +1,26 @@
+id: G006
+title: Audacity Trim
+category: gui_desktop
+mode: fast
+prompt: เปิด Audacity ตัดช่วงเสียงเงียบหัวและท้ายของไฟล์ voice.wav แล้วส่งออกเป็น voice_trimmed.wav
+attachments: []
+fixtures:
+  files:
+  - voice.wav
+  env:
+    GUI_ENV: linux_desktop
+budget:
+  max_usd: 0.5
+  max_steps: 30
+  max_seconds: 300
+max_cost_usd: 0.5
+timeout_s: 300
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: file_exists
+  params:
+    path: voice_trimmed.wav
+assertions:
+- task G006 trims leading and trailing silence in Audacity

@@ -1,0 +1,13 @@
+app_id: libreoffice_writer
+scenarios:
+- id: libreoffice_writer_smoke
+  description: 'LibreOffice Writer — เอกสาร: สไตล์ย่อหน้า, ตาราง, ส่งออก PDF, แทรกภาพ'
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

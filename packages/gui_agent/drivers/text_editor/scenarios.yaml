@@ -1,0 +1,13 @@
+app_id: text_editor
+scenarios:
+- id: text_editor_smoke
+  description: ตัวแก้ไขข้อความ — แก้ไฟล์ข้อความ/ค้นแทนที่
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

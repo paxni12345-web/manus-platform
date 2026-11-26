@@ -1,0 +1,13 @@
+app_id: line_app_android
+scenarios:
+- id: line_app_android_smoke
+  description: LINE บน Android (ทดสอบ) — ทดสอบ LINE OA/แชตบอตของผู้ใช้ในบัญชีทดสอบเท่านั้น
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

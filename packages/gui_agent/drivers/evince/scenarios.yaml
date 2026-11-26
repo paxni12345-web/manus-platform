@@ -1,0 +1,13 @@
+app_id: evince
+scenarios:
+- id: evince_smoke
+  description: Evince — อ่าน PDF/ค้นข้อความ
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

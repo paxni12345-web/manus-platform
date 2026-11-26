@@ -1,0 +1,13 @@
+app_id: blender_basic
+scenarios:
+- id: blender_basic_smoke
+  description: Blender (พื้นฐาน) — เรนเดอร์ฉากสำเร็จรูป/แปลงโมเดล
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

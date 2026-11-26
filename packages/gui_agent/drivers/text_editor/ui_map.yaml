@@ -1,0 +1,11 @@
+app_id: text_editor
+platform: linux
+allowlisted: true
+requires_approval_on_send: false
+landmarks:
+  primary_window:
+    role: window
+    name_hint: text_editor
+  main_action:
+    role: button
+    name_hint: Execute

@@ -1,0 +1,13 @@
+app_id: vlc
+scenarios:
+- id: vlc_smoke
+  description: VLC — เล่น/แปลงสื่อ ดูข้อมูลไฟล์
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

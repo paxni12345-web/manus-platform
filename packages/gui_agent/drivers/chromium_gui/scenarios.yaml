@@ -1,0 +1,13 @@
+app_id: chromium_gui
+scenarios:
+- id: chromium_gui_smoke
+  description: Chromium (GUI) — เหมือน firefox_gui สำหรับ Chromium
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

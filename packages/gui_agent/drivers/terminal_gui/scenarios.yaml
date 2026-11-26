@@ -1,0 +1,13 @@
+app_id: terminal_gui
+scenarios:
+- id: terminal_gui_smoke
+  description: Terminal (GUI) — ใช้เทอร์มินัลผ่าน GUI เมื่อไม่มี shell API
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

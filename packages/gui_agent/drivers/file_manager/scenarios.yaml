@@ -1,0 +1,13 @@
+app_id: file_manager
+scenarios:
+- id: file_manager_smoke
+  description: ตัวจัดการไฟล์ — ย้าย/เปลี่ยนชื่อ/บีบอัด ผ่าน GUI
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

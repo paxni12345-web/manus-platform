@@ -1,0 +1,13 @@
+app_id: inkscape
+scenarios:
+- id: inkscape_smoke
+  description: Inkscape — แก้ไข SVG/โลโก้เวกเตอร์
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

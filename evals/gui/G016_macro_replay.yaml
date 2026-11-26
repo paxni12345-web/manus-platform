@@ -1,0 +1,26 @@
+id: G016
+title: Macro Replay
+category: gui_desktop
+mode: fast
+prompt: เล่น macro กรอกแบบฟอร์มลงทะเบียนที่บันทึกไว้ซ้ำด้วยชุดข้อมูลใหม่ 2 ชุดผ่าน gui_play_macro
+attachments: []
+fixtures:
+  files: []
+  env:
+    GUI_ENV: linux_desktop
+budget:
+  max_usd: 0.4
+  max_steps: 25
+  max_seconds: 240
+max_cost_usd: 0.4
+timeout_s: 240
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.4
+- type: contains_text
+  params:
+    expected:
+    - executed_steps
+assertions:
+- task G016 replays parameterized GUI macro with new values

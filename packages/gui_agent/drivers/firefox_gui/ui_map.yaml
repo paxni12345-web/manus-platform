@@ -1,0 +1,11 @@
+app_id: firefox_gui
+platform: linux
+allowlisted: true
+requires_approval_on_send: true
+landmarks:
+  primary_window:
+    role: window
+    name_hint: firefox_gui
+  main_action:
+    role: button
+    name_hint: Execute

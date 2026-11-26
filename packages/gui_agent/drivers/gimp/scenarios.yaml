@@ -1,0 +1,13 @@
+app_id: gimp
+scenarios:
+- id: gimp_smoke
+  description: GIMP — ครอป/ปรับสี/ส่งออกภาพ
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

@@ -28,6 +28,7 @@ from packages.db.models.external_identity import ExternalIdentityModel
 from packages.db.models.feature_flag import FeatureFlagModel
 from packages.db.models.feedback import FeedbackModel
 from packages.db.models.file import FileModel
+from packages.db.models.gui_session import GuiSessionModel, GuiStepModel
 from packages.db.models.invitation import InvitationModel
 from packages.db.models.invoice import InvoiceModel
 from packages.db.models.job_run import JobRunModel
@@ -172,4 +173,6 @@ __all__ = [
     "SubmissionModel",
     "SupportCaseModel",
     "WhiteLabelThemeModel",
+    "GuiSessionModel",
+    "GuiStepModel",
 ]

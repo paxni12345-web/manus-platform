@@ -1,0 +1,13 @@
+app_id: libreoffice_impress
+scenarios:
+- id: libreoffice_impress_smoke
+  description: 'LibreOffice Impress — สไลด์: เลย์เอาต์, ภาพ, ส่งออก PDF'
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

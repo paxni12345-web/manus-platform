@@ -1,0 +1,26 @@
+id: G004
+title: GIMP Crop
+category: gui_desktop
+mode: fast
+prompt: เปิด GIMP เพื่อครอปภาพ photo.png เป็นอัตราส่วน 1:1 และย่อขนาดเป็น 1080x1080 พิกเซล แล้วส่งออกเป็น photo_1080.png
+attachments: []
+fixtures:
+  files:
+  - photo.png
+  env:
+    GUI_ENV: linux_desktop
+budget:
+  max_usd: 0.5
+  max_steps: 30
+  max_seconds: 300
+max_cost_usd: 0.5
+timeout_s: 300
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: file_exists
+  params:
+    path: photo_1080.png
+assertions:
+- task G004 crops and resizes image in GIMP to 1080x1080

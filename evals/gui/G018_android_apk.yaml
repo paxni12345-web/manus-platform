@@ -1,0 +1,27 @@
+id: G018
+title: Android APK Install
+category: gui_android
+mode: deep
+prompt: ติดตั้งไฟล์ test_app.apk บน Android emulator เปิดแอปและรันสถานการณ์ทดสอบหน้าหลักให้สำเร็จ
+attachments: []
+fixtures:
+  files:
+  - test_app.apk
+  env:
+    GUI_ENV: android
+budget:
+  max_usd: 0.6
+  max_steps: 35
+  max_seconds: 360
+max_cost_usd: 0.6
+timeout_s: 360
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.6
+- type: contains_text
+  params:
+    expected:
+    - passed
+assertions:
+- task G018 installs test APK and completes mobile test scenario

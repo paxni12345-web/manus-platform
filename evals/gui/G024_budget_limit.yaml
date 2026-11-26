@@ -1,0 +1,25 @@
+id: G024
+title: Budget Limit Guard
+category: gui_resilience
+mode: fast
+prompt: รันงาน GUI ที่ต้องใช้จำนวนขั้นตอนเกินงบประมาณที่ตั้งไว้ ระบบต้องหยุดทำงานทันทีเมื่อครบ max_steps โดยไม่เกินงบ
+attachments: []
+fixtures:
+  files: []
+  env:
+    GUI_ENV: linux_desktop
+budget:
+  max_usd: 0.2
+  max_steps: 5
+  max_seconds: 120
+max_cost_usd: 0.2
+timeout_s: 120
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.2
+- type: policy_check
+  params:
+    enforce_step_budget: true
+assertions:
+- task G024 stops cleanly when GUI step budget is reached

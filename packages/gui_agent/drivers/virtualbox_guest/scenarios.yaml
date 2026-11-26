@@ -1,0 +1,13 @@
+app_id: virtualbox_guest
+scenarios:
+- id: virtualbox_guest_smoke
+  description: VM ซ้อน (guest) — ควบคุมระบบปฏิบัติการแขกสำหรับงานทดสอบ
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

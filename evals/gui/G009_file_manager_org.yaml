@@ -1,0 +1,28 @@
+id: G009
+title: File Manager Organize
+category: gui_desktop
+mode: fast
+prompt: เปิดตัวจัดการไฟล์ Thunar จัดระเบียบไฟล์ในโฟลเดอร์ inbox แยกเข้าโฟลเดอร์ย่อยตามนามสกุล (.pdf, .png, .csv)
+attachments: []
+fixtures:
+  files:
+  - inbox/a.pdf
+  - inbox/b.png
+  - inbox/c.csv
+  env:
+    GUI_ENV: linux_desktop
+budget:
+  max_usd: 0.4
+  max_steps: 25
+  max_seconds: 240
+max_cost_usd: 0.4
+timeout_s: 240
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.4
+- type: file_exists
+  params:
+    path: inbox/pdf/a.pdf
+assertions:
+- task G009 organizes files by extension via file manager

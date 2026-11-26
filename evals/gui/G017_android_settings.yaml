@@ -1,0 +1,26 @@
+id: G017
+title: Android Settings Language
+category: gui_android
+mode: fast
+prompt: เปิด Android Settings บนเครื่องจำลองทดสอบ แล้วเปลี่ยนภาษาของระบบเป็นภาษาไทย
+attachments: []
+fixtures:
+  files: []
+  env:
+    GUI_ENV: android
+budget:
+  max_usd: 0.5
+  max_steps: 30
+  max_seconds: 300
+max_cost_usd: 0.5
+timeout_s: 300
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: thai_check
+  params:
+    min_thai_chars: 5
+    check_buddhist_era: false
+assertions:
+- task G017 switches Android emulator locale to Thai

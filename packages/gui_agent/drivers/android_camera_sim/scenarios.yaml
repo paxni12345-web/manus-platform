@@ -1,0 +1,13 @@
+app_id: android_camera_sim
+scenarios:
+- id: android_camera_sim_smoke
+  description: Android กล้องจำลอง — ทดสอบแอปที่ใช้กล้องด้วยภาพจำลอง
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

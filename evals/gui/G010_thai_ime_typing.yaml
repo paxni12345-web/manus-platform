@@ -1,0 +1,29 @@
+id: G010
+title: Thai IME Typing
+category: gui_desktop
+mode: fast
+prompt: เปิดโปรแกรมแก้ไขข้อความ พิมพ์ข้อความภาษาไทยความยาวอย่างน้อย 3 ย่อหน้าพร้อมสระบนล่างและวรรณยุกต์ให้ถูกต้อง แล้วบันทึกเป็น thai_notes.txt
+attachments: []
+fixtures:
+  files: []
+  env:
+    GUI_ENV: linux_desktop
+budget:
+  max_usd: 0.4
+  max_steps: 20
+  max_seconds: 240
+max_cost_usd: 0.4
+timeout_s: 240
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.4
+- type: thai_check
+  params:
+    min_thai_chars: 100
+    check_buddhist_era: false
+- type: file_exists
+  params:
+    path: thai_notes.txt
+assertions:
+- task G010 types long Thai text accurately via IME

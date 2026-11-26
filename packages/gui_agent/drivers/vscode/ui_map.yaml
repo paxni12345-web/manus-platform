@@ -1,0 +1,11 @@
+app_id: vscode
+platform: linux
+allowlisted: true
+requires_approval_on_send: true
+landmarks:
+  primary_window:
+    role: window
+    name_hint: vscode
+  main_action:
+    role: button
+    name_hint: Execute

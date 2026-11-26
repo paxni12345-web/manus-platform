@@ -1,0 +1,13 @@
+app_id: libreoffice_calc
+scenarios:
+- id: libreoffice_calc_smoke
+  description: 'LibreOffice Calc — ชีต: สูตร, รูปแบบเซลล์, pivot, ส่งออก CSV'
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

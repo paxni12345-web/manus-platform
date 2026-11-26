@@ -1,0 +1,13 @@
+app_id: legacy_windows_app
+scenarios:
+- id: legacy_windows_app_smoke
+  description: แอป Windows เดิม — ควบคุมแอปธุรกิจรุ่นเก่าที่ไม่มี API (ผ่าน windows_vm)
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

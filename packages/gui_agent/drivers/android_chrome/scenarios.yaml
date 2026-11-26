@@ -1,0 +1,13 @@
+app_id: android_chrome
+scenarios:
+- id: android_chrome_smoke
+  description: Android Chrome — ทดสอบเว็บบนมือถือจริงใน emulator
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

@@ -1,0 +1,14 @@
+app_id: firefox_gui
+scenarios:
+- id: firefox_gui_smoke
+  description: 'Firefox (GUI) — งานที่เบราว์เซอร์ headless ทำไม่ได้: ติดตั้งส่วนขยายที่ผู้ใช้อนุมัติ,
+    ตั้งค่าโปรไฟล์'
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

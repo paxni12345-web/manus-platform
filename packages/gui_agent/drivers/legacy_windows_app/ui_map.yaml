@@ -1,0 +1,11 @@
+app_id: legacy_windows_app
+platform: windows
+allowlisted: true
+requires_approval_on_send: false
+landmarks:
+  primary_window:
+    role: window
+    name_hint: legacy_windows_app
+  main_action:
+    role: button
+    name_hint: Execute

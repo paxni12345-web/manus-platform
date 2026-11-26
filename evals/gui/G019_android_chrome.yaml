@@ -1,0 +1,26 @@
+id: G019
+title: Android Chrome Mobile
+category: gui_android
+mode: fast
+prompt: เปิดเบราว์เซอร์ Chrome บน Android emulator เข้าหน้าเว็บทดสอบและจับภาพหน้าจอมือถือ
+attachments: []
+fixtures:
+  files: []
+  env:
+    GUI_ENV: android
+budget:
+  max_usd: 0.4
+  max_steps: 25
+  max_seconds: 240
+max_cost_usd: 0.4
+timeout_s: 240
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.4
+- type: contains_text
+  params:
+    expected:
+    - screenshot_ref
+assertions:
+- task G019 verifies mobile web page in Android Chrome and captures screenshot

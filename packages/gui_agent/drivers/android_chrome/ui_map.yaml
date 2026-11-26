@@ -1,0 +1,11 @@
+app_id: android_chrome
+platform: android
+allowlisted: true
+requires_approval_on_send: false
+landmarks:
+  primary_window:
+    role: window
+    name_hint: android_chrome
+  main_action:
+    role: button
+    name_hint: Execute

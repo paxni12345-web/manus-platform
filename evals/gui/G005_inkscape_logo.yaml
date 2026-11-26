@@ -1,0 +1,26 @@
+id: G005
+title: Inkscape Logo
+category: gui_desktop
+mode: fast
+prompt: เปิด Inkscape แก้ไขสีหลักของโลโก้ logo.svg เป็น #0F4C81 แล้วบันทึกเป็น logo_recolored.svg
+attachments: []
+fixtures:
+  files:
+  - logo.svg
+  env:
+    GUI_ENV: linux_desktop
+budget:
+  max_usd: 0.5
+  max_steps: 30
+  max_seconds: 300
+max_cost_usd: 0.5
+timeout_s: 300
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: file_exists
+  params:
+    path: logo_recolored.svg
+assertions:
+- task G005 recolors SVG logo in Inkscape within budget

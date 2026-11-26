@@ -162,3 +162,12 @@ forbidden_modules =
     packages.agent_core
     packages.tools
     apps
+
+[importlinter:contract:gui-agent-isolated]
+name = GUI agent package never imports agent_core or apps
+type = forbidden
+source_modules =
+    packages.gui_agent
+forbidden_modules =
+    packages.agent_core
+    apps

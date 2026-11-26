@@ -1,0 +1,13 @@
+app_id: audacity
+scenarios:
+- id: audacity_smoke
+  description: Audacity — ตัดต่อเสียง ลดเสียงรบกวน
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

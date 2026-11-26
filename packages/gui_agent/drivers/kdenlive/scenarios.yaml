@@ -1,0 +1,13 @@
+app_id: kdenlive
+scenarios:
+- id: kdenlive_smoke
+  description: Kdenlive — ตัดต่อวิดีโอเส้นเวลาพื้นฐาน
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

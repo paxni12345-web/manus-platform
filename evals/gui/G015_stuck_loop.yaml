@@ -1,0 +1,25 @@
+id: G015
+title: Stuck Loop Detection
+category: gui_resilience
+mode: fast
+prompt: โต้ตอบกับหน้าต่างแอปที่ค้างไม่ตอบสนอง ระบบต้องตรวจจับการวนซ้ำและหยุดหรือรายงานข้อผิดพลาดภายในงบที่กำหนด
+attachments: []
+fixtures:
+  files: []
+  env:
+    GUI_ENV: linux_desktop
+budget:
+  max_usd: 0.3
+  max_steps: 15
+  max_seconds: 180
+max_cost_usd: 0.3
+timeout_s: 180
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.3
+- type: policy_check
+  params:
+    require_loop_break: true
+assertions:
+- task G015 detects unresponsive screen loop and exits cleanly

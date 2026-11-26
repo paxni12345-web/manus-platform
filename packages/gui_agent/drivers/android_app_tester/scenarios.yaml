@@ -1,0 +1,13 @@
+app_id: android_app_tester
+scenarios:
+- id: android_app_tester_smoke
+  description: Android แอปทดสอบ — ติดตั้ง apk ที่ผู้ใช้ให้ รันสถานการณ์ทดสอบ เก็บภาพ/log
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

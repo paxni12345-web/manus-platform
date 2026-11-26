@@ -1,0 +1,26 @@
+id: G008
+title: Firefox Profile
+category: gui_desktop
+mode: fast
+prompt: เปิด Firefox ตั้งค่าหน้าแรกและโปรไฟล์ทดสอบตามที่กำหนด แล้วจับภาพหน้าจอการตั้งค่ายืนยัน
+attachments: []
+fixtures:
+  files: []
+  env:
+    GUI_ENV: linux_desktop
+budget:
+  max_usd: 0.4
+  max_steps: 25
+  max_seconds: 240
+max_cost_usd: 0.4
+timeout_s: 240
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.4
+- type: contains_text
+  params:
+    expected:
+    - homepage
+assertions:
+- task G008 configures Firefox profile and homepage

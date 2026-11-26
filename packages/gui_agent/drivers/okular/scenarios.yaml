@@ -1,0 +1,13 @@
+app_id: okular
+scenarios:
+- id: okular_smoke
+  description: Okular — อ่าน/ใส่หมายเหตุ PDF
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

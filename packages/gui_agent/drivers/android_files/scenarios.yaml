@@ -1,0 +1,13 @@
+app_id: android_files
+scenarios:
+- id: android_files_smoke
+  description: Android Files — จัดการไฟล์ใน emulator
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

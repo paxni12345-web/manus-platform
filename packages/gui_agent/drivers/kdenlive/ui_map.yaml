@@ -1,0 +1,11 @@
+app_id: kdenlive
+platform: linux
+allowlisted: true
+requires_approval_on_send: false
+landmarks:
+  primary_window:
+    role: window
+    name_hint: kdenlive
+  main_action:
+    role: button
+    name_hint: Execute

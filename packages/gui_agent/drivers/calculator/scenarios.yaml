@@ -1,0 +1,13 @@
+app_id: calculator
+scenarios:
+- id: calculator_smoke
+  description: เครื่องคิดเลข — คำนวณและอ่านผล
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

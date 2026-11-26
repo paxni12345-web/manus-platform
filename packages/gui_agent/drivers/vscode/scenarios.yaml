@@ -1,0 +1,13 @@
+app_id: vscode
+scenarios:
+- id: vscode_smoke
+  description: VS Code — เปิดโปรเจกต์/รันงาน/ติดตั้งส่วนขยายที่ผู้ใช้อนุมัติ
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

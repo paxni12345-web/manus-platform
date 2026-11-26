@@ -1,0 +1,13 @@
+app_id: shotcut
+scenarios:
+- id: shotcut_smoke
+  description: Shotcut — ตัดต่อวิดีโอ/ใส่ซับ
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment

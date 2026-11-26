@@ -1,0 +1,13 @@
+app_id: thunderbird
+scenarios:
+- id: thunderbird_smoke
+  description: Thunderbird — อ่าน/ร่างอีเมล (ส่งต้อง approval)
+  steps:
+  - open_app
+  - locate_primary_window
+  - verify_state
+  requires_human_takeover_on:
+  - login
+  - captcha
+  - otp
+  - payment
