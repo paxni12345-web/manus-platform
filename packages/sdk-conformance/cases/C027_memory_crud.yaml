@@ -1,0 +1,16 @@
+id: C027
+name: C027_memory_crud
+description: 'SDK conformance case C027_memory_crud: เพิ่ม/ค้น/ลบความจำ'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

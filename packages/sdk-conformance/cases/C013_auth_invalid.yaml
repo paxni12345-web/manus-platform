@@ -1,0 +1,16 @@
+id: C013
+name: C013_auth_invalid
+description: 'SDK conformance case C013_auth_invalid: key ผิด→AuthError'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 401
+  retries: 0
+expect:
+  status: 401
+  retry: false
+  timeout: false
+  never_log_key: true

@@ -1,0 +1,16 @@
+id: C019
+name: C019_server_error_retry
+description: 'SDK conformance case C019_server_error_retry: 503 ×2 แล้วสำเร็จ'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 503
+  retries: 2
+expect:
+  status: 200
+  retry: true
+  timeout: false
+  never_log_key: true

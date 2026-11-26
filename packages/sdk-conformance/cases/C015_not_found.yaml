@@ -1,0 +1,16 @@
+id: C015
+name: C015_not_found
+description: 'SDK conformance case C015_not_found: ไม่พบ→NotFound'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 404
+  retries: 0
+expect:
+  status: 404
+  retry: false
+  timeout: false
+  never_log_key: true

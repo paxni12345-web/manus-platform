@@ -1,0 +1,16 @@
+id: C005
+name: C005_send_message
+description: 'SDK conformance case C005_send_message: ส่งข้อความต่อ'
+request:
+  method: POST
+  path: /v1/tasks
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

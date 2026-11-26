@@ -1,0 +1,16 @@
+id: C028
+name: C028_schedules_crud
+description: 'SDK conformance case C028_schedules_crud: สร้าง/หยุด/ลบ schedule'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

@@ -1,0 +1,17 @@
+id: C033
+name: C033_idempotency_header
+description: 'SDK conformance case C033_idempotency_header: ส่ง Idempotency-Key ถูกต้อง'
+request:
+  method: GET
+  path: /v1/events
+  headers:
+    Idempotency-Key: idem-C033
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

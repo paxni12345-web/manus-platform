@@ -1,0 +1,16 @@
+id: C002
+name: C002_get_task
+description: 'SDK conformance case C002_get_task: ดึงงานที่มีอยู่'
+request:
+  method: GET
+  path: /v1/tasks
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

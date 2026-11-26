@@ -1,0 +1,16 @@
+id: C025
+name: C025_connectors_list
+description: 'SDK conformance case C025_connectors_list: รายการ connectors'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

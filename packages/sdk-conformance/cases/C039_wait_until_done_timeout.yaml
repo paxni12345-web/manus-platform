@@ -1,0 +1,16 @@
+id: C039
+name: C039_wait_until_done_timeout
+description: 'SDK conformance case C039_wait_until_done_timeout: รอผลเกินเวลา→TimeoutError'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: true
+  never_log_key: true

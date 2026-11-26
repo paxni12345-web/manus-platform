@@ -1,0 +1,16 @@
+id: C017
+name: C017_conflict
+description: 'SDK conformance case C017_conflict: 409 (idempotency key ซ้ำ)'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 409
+  retries: 0
+expect:
+  status: 409
+  retry: false
+  timeout: false
+  never_log_key: true

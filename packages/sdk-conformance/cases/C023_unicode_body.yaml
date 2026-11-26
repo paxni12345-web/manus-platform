@@ -1,0 +1,17 @@
+id: C023
+name: C023_unicode_body
+description: 'SDK conformance case C023_unicode_body: ข้อความไทย+emoji ครบถ้วน'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body:
+    prompt: สรุปเอกสารภาษาไทย 🚀
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

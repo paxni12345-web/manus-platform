@@ -1,0 +1,16 @@
+id: C021
+name: C021_timeout
+description: 'SDK conformance case C021_timeout: timeout ตามที่ตั้ง'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: true
+  never_log_key: true

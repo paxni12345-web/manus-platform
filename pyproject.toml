@@ -87,6 +87,7 @@ exclude = [
     "^node_modules/",
     "^packages/skills/builtin/[^/]+/scripts/run\\.py$",
     "^tests/unit/skills_builtin/",
+    "^packages/sdk-conformance/",
 ]
 
 [tool.pytest.ini_options]

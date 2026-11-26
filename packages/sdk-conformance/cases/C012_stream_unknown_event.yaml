@@ -1,0 +1,16 @@
+id: C012
+name: C012_stream_unknown_event
+description: 'SDK conformance case C012_stream_unknown_event: event ชนิดใหม่ไม่ทำให้พัง'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

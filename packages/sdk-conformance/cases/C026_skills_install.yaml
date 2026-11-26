@@ -1,0 +1,16 @@
+id: C026
+name: C026_skills_install
+description: 'SDK conformance case C026_skills_install: ติดตั้ง skill'
+request:
+  method: POST
+  path: /v1/tasks
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

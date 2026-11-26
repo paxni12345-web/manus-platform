@@ -1,0 +1,16 @@
+id: C035
+name: C035_key_not_logged
+description: 'SDK conformance case C035_key_not_logged: key ไม่ปรากฏใน log/exception'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

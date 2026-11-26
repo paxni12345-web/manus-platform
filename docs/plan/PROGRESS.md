@@ -5,7 +5,7 @@
 ## สถานะปัจจุบัน (Current Pointer)
 - **Current Stage**: Phase 1 (`B01`–`B50`, `961` ไฟล์, `94e4bc4`), Phase 2 Ext1 (`B51`–`B130`, `1,449` ไฟล์, `74a0251`) และ **Phase 3 Ext2 Stage 1 (`B466`, `13` ไฟล์, `6a0c5df`)** เสร็จสมบูรณ์ — ยืนยันขอบเขตทั้งหมดแล้ว ยืนยันขยายแผนครบทุก pack (`E0`–`E16` + `E17`–`E39` รวม `9,393` ไฟล์) — ลำดับ `A (เสร็จแล้ว) → B → C → Ext1 → D → E`
 - **Next Batch**: `B467` (`E30` Blind Verifier Core & `contracts/verify.py`, `45` files) — กำลังเขียนโค้ด
-- **Total Tracked Files**: 9393 (`written`: 8255, `planned`: 1138, `tested`: 0, `reviewed`: 0)
+- **Total Tracked Files**: 9393 (`written`: 8600, `planned`: 793, `tested`: 0, `reviewed`: 0)
 - **Blockers / Open Questions**: ยืนยัน Stage 1 ครบ (`E17` 30 connectors โดย `stripe` เป็น read-only + approval ทุก write/send/pay, `E25` `web_widget`/`line_oa`/`telegram`/`discord`, `E27` 113 ไฟล์) · **Live Gate Waiver (`ADR-015`)**: คง feature flags ของ Ext1 และ Ext2 (`ext2_*`) ปิด (`False`) ทั้งหมดจนกว่า live Docker/LLM/pilot gates และ per-pack checklists จะผ่านครบ
 
 ## ความคืบหน้าตาม Batch (B01–B50)
@@ -370,30 +370,30 @@
 | `B266` | E28, E29 Full-Scope Batch `B266` | 9 | 1 | 8 | 0 | 0 | in_progress |
 | `B267` | E28 Full-Scope Batch `B267` | 12 | 0 | 12 | 0 | 0 | complete |
 | `B268` | E28 Full-Scope Batch `B268` | 4 | 0 | 4 | 0 | 0 | complete |
-| `B269` | E21 Full-Scope Batch `B269` | 18 | 18 | 0 | 0 | 0 | planned |
-| `B270` | E21 Full-Scope Batch `B270` | 17 | 17 | 0 | 0 | 0 | planned |
-| `B271` | E21 Full-Scope Batch `B271` | 18 | 18 | 0 | 0 | 0 | planned |
-| `B272` | E21 Full-Scope Batch `B272` | 17 | 17 | 0 | 0 | 0 | planned |
-| `B273` | E21 Full-Scope Batch `B273` | 51 | 51 | 0 | 0 | 0 | planned |
-| `B274` | E21 Full-Scope Batch `B274` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B275` | E21 Full-Scope Batch `B275` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B276` | E21 Full-Scope Batch `B276` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B277` | E21 Full-Scope Batch `B277` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B278` | E21 Full-Scope Batch `B278` | 11 | 11 | 0 | 0 | 0 | planned |
-| `B279` | E21 Full-Scope Batch `B279` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B280` | E21 Full-Scope Batch `B280` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B281` | E21 Full-Scope Batch `B281` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B282` | E21 Full-Scope Batch `B282` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B283` | E21 Full-Scope Batch `B283` | 11 | 11 | 0 | 0 | 0 | planned |
-| `B284` | E21 Full-Scope Batch `B284` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B285` | E21 Full-Scope Batch `B285` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B286` | E21, E29 Full-Scope Batch `B286` | 13 | 13 | 0 | 0 | 0 | planned |
-| `B287` | E21 Full-Scope Batch `B287` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B288` | E21 Full-Scope Batch `B288` | 11 | 11 | 0 | 0 | 0 | planned |
-| `B289` | E21 Full-Scope Batch `B289` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B290` | E21 Full-Scope Batch `B290` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B291` | E21 Full-Scope Batch `B291` | 12 | 12 | 0 | 0 | 0 | planned |
-| `B292` | E21, E29 Full-Scope Batch `B292` | 12 | 12 | 0 | 0 | 0 | planned |
+| `B269` | E21 Full-Scope Batch `B269` | 18 | 0 | 18 | 0 | 0 | complete |
+| `B270` | E21 Full-Scope Batch `B270` | 17 | 0 | 17 | 0 | 0 | complete |
+| `B271` | E21 Full-Scope Batch `B271` | 18 | 0 | 18 | 0 | 0 | complete |
+| `B272` | E21 Full-Scope Batch `B272` | 17 | 0 | 17 | 0 | 0 | complete |
+| `B273` | E21 Full-Scope Batch `B273` | 51 | 0 | 51 | 0 | 0 | complete |
+| `B274` | E21 Full-Scope Batch `B274` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B275` | E21 Full-Scope Batch `B275` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B276` | E21 Full-Scope Batch `B276` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B277` | E21 Full-Scope Batch `B277` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B278` | E21 Full-Scope Batch `B278` | 11 | 0 | 11 | 0 | 0 | complete |
+| `B279` | E21 Full-Scope Batch `B279` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B280` | E21 Full-Scope Batch `B280` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B281` | E21 Full-Scope Batch `B281` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B282` | E21 Full-Scope Batch `B282` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B283` | E21 Full-Scope Batch `B283` | 11 | 0 | 11 | 0 | 0 | complete |
+| `B284` | E21 Full-Scope Batch `B284` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B285` | E21 Full-Scope Batch `B285` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B286` | E21, E29 Full-Scope Batch `B286` | 13 | 1 | 12 | 0 | 0 | in_progress |
+| `B287` | E21 Full-Scope Batch `B287` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B288` | E21 Full-Scope Batch `B288` | 11 | 0 | 11 | 0 | 0 | complete |
+| `B289` | E21 Full-Scope Batch `B289` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B290` | E21 Full-Scope Batch `B290` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B291` | E21 Full-Scope Batch `B291` | 12 | 0 | 12 | 0 | 0 | complete |
+| `B292` | E21, E29 Full-Scope Batch `B292` | 12 | 1 | 11 | 0 | 0 | in_progress |
 | `B293` | E22 Full-Scope Batch `B293` | 7 | 7 | 0 | 0 | 0 | planned |
 | `B294` | E22 Full-Scope Batch `B294` | 7 | 7 | 0 | 0 | 0 | planned |
 | `B295` | E22 Full-Scope Batch `B295` | 6 | 6 | 0 | 0 | 0 | planned |

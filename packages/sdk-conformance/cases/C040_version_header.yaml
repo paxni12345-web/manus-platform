@@ -1,0 +1,16 @@
+id: C040
+name: C040_version_header
+description: 'SDK conformance case C040_version_header: ส่งเวอร์ชัน API ที่ตั้งใจใช้'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

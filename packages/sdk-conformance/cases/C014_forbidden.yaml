@@ -1,0 +1,16 @@
+id: C014
+name: C014_forbidden
+description: 'SDK conformance case C014_forbidden: สิทธิ์ไม่พอ→PermissionError'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 403
+  retries: 0
+expect:
+  status: 403
+  retry: false
+  timeout: false
+  never_log_key: true

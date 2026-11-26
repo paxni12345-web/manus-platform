@@ -1,0 +1,16 @@
+id: C016
+name: C016_validation
+description: 'SDK conformance case C016_validation: 422 พร้อมรายละเอียดฟิลด์'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 422
+  retries: 0
+expect:
+  status: 422
+  retry: false
+  timeout: false
+  never_log_key: true

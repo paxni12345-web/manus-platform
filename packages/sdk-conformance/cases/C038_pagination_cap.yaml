@@ -1,0 +1,16 @@
+id: C038
+name: C038_pagination_cap
+description: 'SDK conformance case C038_pagination_cap: เพดานจำนวนทำงาน'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

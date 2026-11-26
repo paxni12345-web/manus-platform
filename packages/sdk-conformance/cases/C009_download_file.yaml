@@ -1,0 +1,16 @@
+id: C009
+name: C009_download_file
+description: 'SDK conformance case C009_download_file: ดาวน์โหลดไฟล์ผลลัพธ์'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

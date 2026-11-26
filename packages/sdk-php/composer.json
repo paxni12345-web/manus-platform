@@ -1,0 +1,1 @@
+{"name": "agent/sdk", "version": "0.1.0", "require": {"php": ">=8.2"}, "autoload": {"psr-4": {"Agent\\Sdk\\": "src/"}}}

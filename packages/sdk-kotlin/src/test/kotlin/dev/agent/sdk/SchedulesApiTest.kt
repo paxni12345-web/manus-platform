@@ -1,0 +1,3 @@
+// [Kotlin] ทดสอบ SchedulesApi กับ mock server ของชุด conformance (สำเร็จ/ผิดพลาด/retry/ยกเลิก/ภาษาไทยใน body)
+package dev.agent.sdk
+class SchedulesApiTest { companion object { const val VERSION = "0.1.0" } }

@@ -1,0 +1,16 @@
+id: C010
+name: C010_stream_events
+description: 'SDK conformance case C010_stream_events: สตรีม event จนจบ'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

@@ -1,0 +1,16 @@
+id: C034
+name: C034_user_agent
+description: 'SDK conformance case C034_user_agent: User-Agent มีชื่อ/เวอร์ชัน SDK'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

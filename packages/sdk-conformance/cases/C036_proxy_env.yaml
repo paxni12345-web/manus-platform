@@ -1,0 +1,16 @@
+id: C036
+name: C036_proxy_env
+description: 'SDK conformance case C036_proxy_env: เคารพ proxy จากสภาพแวดล้อม'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

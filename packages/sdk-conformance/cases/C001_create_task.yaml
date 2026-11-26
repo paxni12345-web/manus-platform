@@ -1,0 +1,17 @@
+id: C001
+name: C001_create_task
+description: 'SDK conformance case C001_create_task: สร้างงานข้อความไทย'
+request:
+  method: POST
+  path: /v1/tasks
+  headers: {}
+  body:
+    prompt: สรุปเอกสารภาษาไทย 🚀
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

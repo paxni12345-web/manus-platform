@@ -1,0 +1,16 @@
+id: C031
+name: C031_billing_balance
+description: 'SDK conformance case C031_billing_balance: ยอดเครดิต'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

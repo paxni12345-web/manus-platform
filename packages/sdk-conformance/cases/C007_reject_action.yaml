@@ -1,0 +1,16 @@
+id: C007
+name: C007_reject_action
+description: 'SDK conformance case C007_reject_action: ปฏิเสธ action'
+request:
+  method: POST
+  path: /v1/tasks
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

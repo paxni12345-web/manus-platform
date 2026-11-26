@@ -1,0 +1,16 @@
+id: C030
+name: C030_org_members
+description: 'SDK conformance case C030_org_members: สมาชิกองค์กร'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

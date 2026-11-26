@@ -1,0 +1,16 @@
+id: C008
+name: C008_upload_file
+description: 'SDK conformance case C008_upload_file: อัปโหลดไฟล์ 5MB แบบสตรีม'
+request:
+  method: POST
+  path: /v1/tasks
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

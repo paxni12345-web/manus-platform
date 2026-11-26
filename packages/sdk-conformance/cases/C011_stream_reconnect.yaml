@@ -1,0 +1,17 @@
+id: C011
+name: C011_stream_reconnect
+description: 'SDK conformance case C011_stream_reconnect: ตัดสายกลางสตรีมแล้วต่อด้วย
+  Last-Event-ID'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

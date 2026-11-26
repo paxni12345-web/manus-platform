@@ -1,0 +1,16 @@
+id: C018
+name: C018_rate_limit_retry
+description: 'SDK conformance case C018_rate_limit_retry: 429 พร้อม Retry-After แล้วสำเร็จ'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 429
+  retries: 2
+expect:
+  status: 200
+  retry: true
+  timeout: false
+  never_log_key: true

@@ -1,0 +1,16 @@
+id: C022
+name: C022_cancel_inflight
+description: 'SDK conformance case C022_cancel_inflight: ยกเลิกคำขอที่กำลังรอ'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

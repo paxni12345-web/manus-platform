@@ -1,0 +1,16 @@
+id: C004
+name: C004_cancel_task
+description: 'SDK conformance case C004_cancel_task: ยกเลิกงานที่กำลังรัน'
+request:
+  method: GET
+  path: /v1/tasks
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

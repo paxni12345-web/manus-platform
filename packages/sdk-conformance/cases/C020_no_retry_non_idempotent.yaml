@@ -1,0 +1,17 @@
+id: C020
+name: C020_no_retry_non_idempotent
+description: 'SDK conformance case C020_no_retry_non_idempotent: POST ไม่มี idempotency
+  key ไม่ retry'
+request:
+  method: POST
+  path: /v1/tasks
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

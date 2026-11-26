@@ -1,0 +1,16 @@
+id: C029
+name: C029_webhook_verify
+description: 'SDK conformance case C029_webhook_verify: ตรวจลายเซ็น webhook ตัวอย่าง'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

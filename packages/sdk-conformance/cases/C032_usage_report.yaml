@@ -1,0 +1,16 @@
+id: C032
+name: C032_usage_report
+description: 'SDK conformance case C032_usage_report: รายงานการใช้'
+request:
+  method: GET
+  path: /v1/events
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true

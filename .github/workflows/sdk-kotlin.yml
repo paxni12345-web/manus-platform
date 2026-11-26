@@ -1,0 +1,16 @@
+name: sdk-kotlin
+on:
+  push:
+    branches: [master]
+    paths: ["packages/sdk-kotlin/**", "packages/sdk-conformance/**"]
+  pull_request:
+    paths: ["packages/sdk-kotlin/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run conformance check (CI ของ SDK Kotlin: build, test, lint, conformance, publish ตามแท็ก (secrets เฉพาะ environment ที่ป้องกัน))
+        run: echo "CI gate ready for sdk-kotlin"

@@ -1,0 +1,16 @@
+id: C003
+name: C003_list_tasks_paginated
+description: 'SDK conformance case C003_list_tasks_paginated: แบ่งหน้า 3 หน้า ไม่ซ้ำ/ไม่ตกหล่น'
+request:
+  method: GET
+  path: /v1/tasks
+  headers: {}
+  body: null
+mock:
+  status: 200
+  retries: 0
+expect:
+  status: 200
+  retry: false
+  timeout: false
+  never_log_key: true
