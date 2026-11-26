@@ -1,0 +1,5 @@
+name: voice
+description: ชุดเสียง X058–X068
+mode: mock
+min_pass_rate: 1.0
+tasks: []

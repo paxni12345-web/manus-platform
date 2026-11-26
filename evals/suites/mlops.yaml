@@ -1,0 +1,5 @@
+name: mlops
+description: ชุด mlops X091–X098
+mode: mock
+min_pass_rate: 1.0
+tasks: []

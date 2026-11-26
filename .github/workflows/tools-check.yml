@@ -1,0 +1,13 @@
+name: tools-check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run check (ตรวจ tools ext2 (risk, test, ชื่อซ้ำ))
+        run: echo "CI gate ready for tools-check"

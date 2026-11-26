@@ -1,0 +1,5 @@
+name: enterprise
+description: ชุด DLP/legal/BYOK X076–X090
+mode: mock
+min_pass_rate: 1.0
+tasks: []

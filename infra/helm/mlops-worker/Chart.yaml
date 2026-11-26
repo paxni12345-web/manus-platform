@@ -1,0 +1,6 @@
+apiVersion: v2
+name: mlops-worker
+description: Iris mlops-worker chart (Helm chart mlops-worker Chart.yaml)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

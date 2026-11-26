@@ -1,0 +1,6 @@
+apiVersion: v2
+name: gui-worker
+description: Iris gui-worker chart (Helm chart gui-worker Chart.yaml)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: voice-worker
+description: Iris voice-worker chart (Helm chart voice-worker Chart.yaml)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

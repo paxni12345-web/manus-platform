@@ -1,0 +1,5 @@
+name: marketplace
+description: ชุดตลาดกลาง X069–X075
+mode: mock
+min_pass_rate: 1.0
+tasks: []

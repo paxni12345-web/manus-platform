@@ -1,0 +1,6 @@
+apiVersion: v2
+name: channels-gateway
+description: Iris channels-gateway chart (Helm chart channels-gateway Chart.yaml)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,5 @@
+name: billing_support_partner_i18n
+description: ชุด X111–X120
+mode: mock
+min_pass_rate: 1.0
+tasks: []

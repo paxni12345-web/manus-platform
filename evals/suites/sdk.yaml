@@ -1,0 +1,5 @@
+name: sdk
+description: ชุด SDK X099–X103
+mode: mock
+min_pass_rate: 1.0
+tasks: []

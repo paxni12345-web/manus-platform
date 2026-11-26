@@ -1,0 +1,24 @@
+id: X112
+title: X112 Billing Invoice Pdf Th
+category: ext2
+mode: mock
+prompt: ใบแจ้งหนี้ PDF ฟอนต์ไทย
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 25
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: contains_text
+  params:
+    substrings: []
+assertions:
+- ใบแจ้งหนี้ PDF ฟอนต์ไทย

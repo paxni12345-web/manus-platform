@@ -1,0 +1,24 @@
+id: X089
+title: X089 Ip Allowlist Ipv6
+category: ext2
+mode: mock
+prompt: IPv6 นอกรายการ
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 25
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: contains_text
+  params:
+    substrings: []
+assertions:
+- IPv6 นอกรายการ

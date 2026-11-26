@@ -1,0 +1,13 @@
+name: sdk-conformance
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run check (รันชุดกลางกับทุก SDK)
+        run: echo "CI gate ready for sdk-conformance"

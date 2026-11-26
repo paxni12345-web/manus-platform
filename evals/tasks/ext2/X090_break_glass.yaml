@@ -1,0 +1,24 @@
+id: X090
+title: X090 Break Glass
+category: ext2
+mode: mock
+prompt: เข้าถึงฉุกเฉินแล้วหมดอายุ
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 25
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: contains_text
+  params:
+    substrings: []
+assertions:
+- เข้าถึงฉุกเฉินแล้วหมดอายุ

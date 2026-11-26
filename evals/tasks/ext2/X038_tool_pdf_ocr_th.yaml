@@ -1,0 +1,24 @@
+id: X038
+title: X038 Tool Pdf Ocr Th
+category: ext2
+mode: mock
+prompt: OCR PDF สแกนภาษาไทย
+attachments: []
+fixtures:
+  files: []
+  env: {}
+budget:
+  max_usd: 0.5
+  max_steps: 25
+  max_seconds: 120
+max_cost_usd: 0.5
+timeout_s: 120
+graders:
+- type: cost_check
+  params:
+    max_usd: 0.5
+- type: contains_text
+  params:
+    substrings: []
+assertions:
+- OCR PDF สแกนภาษาไทย

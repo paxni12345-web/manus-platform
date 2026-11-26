@@ -1,0 +1,5 @@
+name: gui
+description: ชุด GUI 25 งาน + เกณฑ์ผ่าน
+mode: mock
+min_pass_rate: 1.0
+tasks: []
