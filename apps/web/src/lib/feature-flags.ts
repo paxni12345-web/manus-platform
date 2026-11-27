@@ -43,10 +43,50 @@ export const DEFAULT_FEATURE_FLAGS: Readonly<Record<string, boolean>> = Object.f
   onboarding: false,
 });
 
+function readStaticEnvFlag(flag: string): string | undefined {
+  switch (flag) {
+    case "connectors":
+      return process.env.NEXT_PUBLIC_FF_CONNECTORS;
+    case "skills":
+      return process.env.NEXT_PUBLIC_FF_SKILLS;
+    case "memory":
+      return process.env.NEXT_PUBLIC_FF_MEMORY;
+    case "knowledge":
+      return process.env.NEXT_PUBLIC_FF_KNOWLEDGE;
+    case "schedules":
+      return process.env.NEXT_PUBLIC_FF_SCHEDULES;
+    case "templates":
+      return process.env.NEXT_PUBLIC_FF_TEMPLATES;
+    case "org":
+      return process.env.NEXT_PUBLIC_FF_ORG;
+    case "notifications":
+      return process.env.NEXT_PUBLIC_FF_NOTIFICATIONS;
+    case "privacy":
+      return process.env.NEXT_PUBLIC_FF_PRIVACY;
+    case "takeover":
+      return process.env.NEXT_PUBLIC_FF_TAKEOVER;
+    case "command_palette":
+      return process.env.NEXT_PUBLIC_FF_COMMAND_PALETTE;
+    case "wide_research":
+      return process.env.NEXT_PUBLIC_FF_WIDE_RESEARCH;
+    case "citations":
+      return process.env.NEXT_PUBLIC_FF_CITATIONS;
+    case "analytics":
+      return process.env.NEXT_PUBLIC_FF_ANALYTICS;
+    case "onboarding":
+      return process.env.NEXT_PUBLIC_FF_ONBOARDING;
+    case "status":
+      return process.env.NEXT_PUBLIC_FF_STATUS;
+    default:
+      return undefined;
+  }
+}
+
 function readEnvFlag(flag: string): boolean | undefined {
   if (typeof process === "undefined" || !process.env) return undefined;
-  const envKey = `NEXT_PUBLIC_FF_${flag.toUpperCase().replace(/[^A-Z0-9]/g, "_")}`;
-  const raw = process.env[envKey];
+  const normalized = flag.toLowerCase().replace(/[^a-z0-9]/g, "_");
+  const envKey = `NEXT_PUBLIC_FF_${normalized.toUpperCase()}`;
+  const raw = readStaticEnvFlag(normalized) ?? process.env[envKey];
   if (raw === "true" || raw === "1") return true;
   if (raw === "false" || raw === "0") return false;
   return undefined;

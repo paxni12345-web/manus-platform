@@ -1,3 +1,5 @@
+"use client";
+
 import { Search, X } from "lucide-react";
 import { forwardRef, useEffect, useRef, type InputHTMLAttributes } from "react";
 import { mergeAriaIds, useStableId } from "../../utils/a11y";

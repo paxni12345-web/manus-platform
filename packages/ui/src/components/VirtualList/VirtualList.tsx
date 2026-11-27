@@ -1,3 +1,5 @@
+"use client";
+
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useRef, type ReactNode } from "react";
 import { cn } from "../../utils/cn";

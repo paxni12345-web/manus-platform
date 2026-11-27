@@ -9,9 +9,20 @@ import { expect, test, type Route } from "@playwright/test";
 
 interface MockMemoryItem {
   id: string;
-  scope: "user" | "org" | "task";
-  kind: "fact" | "preference" | "document";
   content: string;
+  category?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+interface MockKnowledgeDoc {
+  id: string;
+  title: string;
+  filename: string;
+  mime: string;
+  size_bytes: number;
+  chunk_count: number;
+  status: "ready";
   created_at: string;
 }
 
@@ -46,38 +57,45 @@ test.describe("Memory & Knowledge Management", () => {
     context,
   }, testInfo) => {
     const baseUrl = testInfo.project.use.baseURL ?? "http://127.0.0.1:3000";
-    await context.addCookies([{ name: "manus_session", value: "e2e-session", url: baseUrl }]);
+    await context.addCookies([
+      { name: "manus_session", value: "e2e-session", url: baseUrl },
+      { name: "manus_locale", value: "th", url: baseUrl },
+    ]);
 
     let memories: MockMemoryItem[] = [
       {
         id: "mem-1",
-        scope: "user",
-        kind: "preference",
+        category: "preference",
         content: "Respond in concise Thai bullet points",
         created_at: "2026-11-20T08:00:00Z",
+        updated_at: "2026-11-20T08:00:00Z",
       },
     ];
-    const documents: Array<{ id: string; title: string; status: string }> = [];
+    let documents: MockKnowledgeDoc[] = [];
 
-    await page.route(/\/(?:api\/)?v1\/memory\/items(?:\?.*)?$/, async (route) => {
+    await page.route(/\/(?:api\/)?v1\/memories(?:\?.*)?$/, async (route) => {
       if (route.request().method() === "POST") {
-        const body = route.request().postDataJSON() as { content?: string; kind?: "fact" | "preference" };
+        const body = (route.request().postDataJSON() ?? {}) as { content?: string; category?: string };
         const created: MockMemoryItem = {
           id: `mem-${memories.length + 1}`,
-          scope: "user",
-          kind: body.kind ?? "fact",
+          category: body.category ?? "fact",
           content: body.content ?? "New memory entry",
           created_at: "2026-11-20T09:00:00Z",
+          updated_at: "2026-11-20T09:00:00Z",
         };
         memories = [created, ...memories];
         await replyJson(route, baseUrl, created, 201);
         return;
       }
-      await replyJson(route, baseUrl, { items: memories, next_cursor: null, has_more: false });
+      await replyJson(route, baseUrl, memories);
     });
 
-    await page.route(/\/(?:api\/)?v1\/memory\/items\/[^/]+$/, async (route) => {
-      const id = route.request().url().split("/").pop() ?? "";
+    await page.route(/\/(?:api\/)?v1\/memories\/settings(?:\?.*)?$/, async (route) => {
+      await replyJson(route, baseUrl, { enabled: true });
+    });
+
+    await page.route(/\/(?:api\/)?v1\/memories\/[^/]+$/, async (route) => {
+      const id = decodeURIComponent(route.request().url().split("/").pop() ?? "");
       if (route.request().method() === "DELETE") {
         memories = memories.filter((item) => item.id !== id);
         await replyJson(route, baseUrl, { deleted: true });
@@ -86,35 +104,44 @@ test.describe("Memory & Knowledge Management", () => {
       await replyJson(route, baseUrl, { id });
     });
 
-    await page.route(/\/(?:api\/)?v1\/memory$/, async (route) => {
-      if (route.request().method() === "DELETE") {
-        memories = [];
-        await replyJson(route, baseUrl, { cleared: true });
-        return;
-      }
-      await replyJson(route, baseUrl, { enabled: true });
-    });
-
-    await page.route(/\/(?:api\/)?v1\/knowledge\/documents(?:\?.*)?$/, async (route) => {
+    await page.route(/\/(?:api\/)?v1\/knowledge\/docs(?:\?.*)?$/, async (route) => {
       if (route.request().method() === "POST") {
-        const created = { id: `doc-${documents.length + 1}`, title: "q4-policy.md", status: "indexed" };
-        documents.push(created);
+        const body = (route.request().postDataJSON() ?? {}) as {
+          title?: string;
+          filename?: string;
+          mime?: string;
+          content?: string;
+        };
+        const created: MockKnowledgeDoc = {
+          id: `doc-${documents.length + 1}`,
+          title: body.title ?? "q4-policy",
+          filename: body.filename ?? "q4-policy.md",
+          mime: body.mime ?? "text/markdown",
+          size_bytes: (body.content ?? "").length || 34,
+          chunk_count: 1,
+          status: "ready",
+          created_at: "2026-11-20T09:00:00Z",
+        };
+        documents = [...documents, created];
         await replyJson(route, baseUrl, created, 201);
         return;
       }
-      await replyJson(route, baseUrl, { items: documents });
+      await replyJson(route, baseUrl, documents);
     });
 
     await page.goto("/memory");
     await expect(page.getByText("Respond in concise Thai bullet points")).toBeVisible();
 
-    const input = page.getByRole("textbox").first();
-    await input.fill("Use ISO-8601 dates in reports");
-    await page.getByRole("button", { name: /add|save|เพิ่ม|บันทึก/i }).first().click();
+    await page.getByRole("button", { name: /เพิ่มความจำ|Add memory/i }).click();
+    const addDialog = page.getByRole("dialog");
+    await addDialog.getByRole("textbox").first().fill("Use ISO-8601 dates in reports");
+    await addDialog.getByRole("button", { name: /บันทึก|Save/i }).click();
     await expect(page.getByText("Use ISO-8601 dates in reports")).toBeVisible();
 
-    const clearBtn = page.getByRole("button", { name: /clear all|ล้างทั้งหมด/i }).first();
-    await clearBtn.click();
+    await page.getByRole("button", { name: /ลบทั้งหมด|Forget All/i }).click();
+    const forgetDialog = page.getByRole("dialog");
+    await forgetDialog.getByRole("textbox").fill("DELETE");
+    await forgetDialog.getByRole("button", { name: /ลบทั้งหมด|Forget All/i }).click();
     await expect(page.getByText("Use ISO-8601 dates in reports")).toHaveCount(0);
 
     await page.goto("/memory/knowledge");
@@ -124,6 +151,7 @@ test.describe("Memory & Knowledge Management", () => {
       mimeType: "text/markdown",
       buffer: Buffer.from("# Q4 Policy\nAlways cite sources.\n"),
     });
+    await page.getByRole("button", { name: /อัปโหลดเอกสาร|Upload document/i }).click();
     await expect(page.getByText("q4-policy.md")).toBeVisible();
   });
 });

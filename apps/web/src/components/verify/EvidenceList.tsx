@@ -40,7 +40,7 @@ export function EvidenceList({
       <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         {title}
       </h4>
-      <ul className="space-y-2" role="list" aria-label={title}>
+      <ul className="space-y-2" aria-label={title}>
         {evidence.map((item) => (
           <li
             key={item.id}

@@ -5,6 +5,8 @@
  * Constraints: Zero `any`, accessible labels/roles, <= 200 LOC.
  */
 
+"use client";
+
 import React, { useState } from "react";
 
 export interface CriteriaItem {
@@ -67,7 +69,7 @@ export function CriteriaEditor({
 
   return (
     <section aria-label="Acceptance criteria editor" className="space-y-3">
-      <ul className="space-y-2" role="list" aria-label="Acceptance criteria">
+      <ul className="space-y-2" aria-label="Acceptance criteria">
         {items.map((item, idx) => (
           <li
             key={item.id}

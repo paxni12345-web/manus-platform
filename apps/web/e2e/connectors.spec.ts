@@ -41,51 +41,57 @@ test.describe("Connectors OAuth Flow", () => {
     await context.addCookies([{ name: "manus_session", value: "e2e-session", url: baseUrl }]);
 
     let connected = false;
+    let connectedLabel = "user@example.com";
     const connectorSpec = {
       id: "google_drive",
       name: "Google Drive",
+      provider: "google",
       auth_type: "oauth2",
       scopes: ["drive.readonly", "drive.file"],
       description: "Read and export files from Google Drive",
     };
 
-    await page.route(/\/(?:api\/)?v1\/connectors(?:\?.*)?$/, async (route) => {
-      await replyJson(route, baseUrl, { items: [connectorSpec] });
+    await page.route(/\/(?:api\/)?v1\/connectors\/catalog(?:\?.*)?$/, async (route) => {
+      await replyJson(route, baseUrl, [connectorSpec]);
     });
 
     await page.route(/\/(?:api\/)?v1\/connectors\/accounts(?:\?.*)?$/, async (route) => {
+      if (route.request().method() === "POST") {
+        const body = (route.request().postDataJSON() ?? {}) as { label?: string };
+        connected = true;
+        connectedLabel = body.label?.trim() || "user@example.com";
+        await replyJson(
+          route,
+          baseUrl,
+          {
+            id: "acc-gdrive-1",
+            connector_id: "google_drive",
+            provider: "google",
+            status: "connected",
+            label: connectedLabel,
+            connected_at: "2026-11-20T08:00:00Z",
+          },
+          201,
+        );
+        return;
+      }
       const items = connected
         ? [
             {
               id: "acc-gdrive-1",
               connector_id: "google_drive",
-              status: "active",
-              account_label: "user@example.com",
-              scopes: ["drive.readonly"],
-              created_at: "2026-11-20T08:00:00Z",
+              provider: "google",
+              status: "connected",
+              label: connectedLabel,
+              connected_at: "2026-11-20T08:00:00Z",
             },
           ]
         : [];
-      await replyJson(route, baseUrl, { items });
+      await replyJson(route, baseUrl, items);
     });
 
-    await page.route(/\/(?:api\/)?v1\/connectors\/google_drive\/connect(?:\?.*)?$/, async (route) => {
-      const callbackUrl = new URL("/v1/connectors/oauth/callback", baseUrl);
-      callbackUrl.searchParams.set("code", "mock-connector-code");
-      callbackUrl.searchParams.set("state", "mock-state-123");
-      await replyJson(route, baseUrl, {
-        authorize_url: callbackUrl.toString(),
-        state: "mock-state-123",
-      });
-    });
-
-    await page.route(/\/(?:api\/)?v1\/connectors\/oauth\/callback(?:\?.*)?$/, async (route) => {
-      connected = true;
-      await route.fulfill({
-        status: 200,
-        contentType: "text/html",
-        body: '<!doctype html><html><body><script>window.location.replace("/connectors");</script></body></html>',
-      });
+    await page.route(/\/(?:api\/)?v1\/mcp\/servers(?:\?.*)?$/, async (route) => {
+      await replyJson(route, baseUrl, []);
     });
 
     await page.route(/\/(?:api\/)?v1\/connectors\/accounts\/acc-gdrive-1$/, async (route) => {
@@ -94,20 +100,22 @@ test.describe("Connectors OAuth Flow", () => {
         await replyJson(route, baseUrl, { deleted: true });
         return;
       }
-      await replyJson(route, baseUrl, { id: "acc-gdrive-1", status: "active" });
+      await replyJson(route, baseUrl, { id: "acc-gdrive-1", status: "connected" });
     });
 
     await page.goto("/connectors");
     await expect(page.getByText("Google Drive").first()).toBeVisible();
 
-    const connectBtn = page.getByRole("button", { name: /connect|เชื่อมต่อ/i }).first();
-    await connectBtn.click();
+    await page.getByRole("button", { name: /^Connect$/i }).first().click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await dialog.getByLabel(/Account label/i).fill("user@example.com");
+    await dialog.getByRole("button", { name: /Authorize & Connect/i }).click();
 
-    await page.waitForURL(/\/connectors/);
-    await expect(page.getByText("user@example.com")).toBeVisible();
+    await expect(page.locator("article").getByText("user@example.com")).toBeVisible();
 
-    const disconnectBtn = page.getByRole("button", { name: /disconnect|revoke|ยกเลิกการเชื่อมต่อ/i }).first();
-    await disconnectBtn.click();
-    await expect(page.getByText("user@example.com")).toHaveCount(0);
+    await page.getByRole("button", { name: /^Disconnect$/i }).first().click();
+    await expect(page.locator("article").getByText("user@example.com")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Connect$/i }).first()).toBeVisible();
   });
 });

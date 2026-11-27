@@ -45,6 +45,9 @@ export function PolicyEditor({
   const [error, setError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
 
+  const allowExternalId = useId();
+  const allowPublicShareId = useId();
+  const requireSsoId = useId();
   const retentionId = useId();
   const canEdit = hasPermission(actorRole, "policies:write");
 
@@ -136,47 +139,50 @@ export function PolicyEditor({
       )}
 
       <div className="space-y-3">
-        <label className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
-          <div>
-            <div className="text-sm font-medium text-text">Allow external connectors</div>
-            <div className="text-xs text-text-muted">Permit members to connect third-party MCP tools.</div>
-          </div>
+        <div className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
+          <label htmlFor={allowExternalId} className="cursor-pointer">
+            <span className="block text-sm font-medium text-text">Allow external connectors</span>
+            <span className="block text-xs text-text-muted">Permit members to connect third-party MCP tools.</span>
+          </label>
           <input
+            id={allowExternalId}
             type="checkbox"
             checked={allowExternal}
             disabled={!canEdit || saving}
             onChange={(e) => setAllowExternal(e.target.checked)}
             className="h-4 w-4 accent-primary"
           />
-        </label>
+        </div>
 
-        <label className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
-          <div>
-            <div className="text-sm font-medium text-text">Allow public share links</div>
-            <div className="text-xs text-text-muted">Allow task replays to be shared via public URLs.</div>
-          </div>
+        <div className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
+          <label htmlFor={allowPublicShareId} className="cursor-pointer">
+            <span className="block text-sm font-medium text-text">Allow public share links</span>
+            <span className="block text-xs text-text-muted">Allow task replays to be shared via public URLs.</span>
+          </label>
           <input
+            id={allowPublicShareId}
             type="checkbox"
             checked={allowPublicShare}
             disabled={!canEdit || saving}
             onChange={(e) => setAllowPublicShare(e.target.checked)}
             className="h-4 w-4 accent-primary"
           />
-        </label>
+        </div>
 
-        <label className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
-          <div>
-            <div className="text-sm font-medium text-text">Require SSO</div>
-            <div className="text-xs text-text-muted">Enforce enterprise single sign-on for all members.</div>
-          </div>
+        <div className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
+          <label htmlFor={requireSsoId} className="cursor-pointer">
+            <span className="block text-sm font-medium text-text">Require SSO</span>
+            <span className="block text-xs text-text-muted">Enforce enterprise single sign-on for all members.</span>
+          </label>
           <input
+            id={requireSsoId}
             type="checkbox"
             checked={requireSso}
             disabled={!canEdit || saving}
             onChange={(e) => setRequireSso(e.target.checked)}
             className="h-4 w-4 accent-primary"
           />
-        </label>
+        </div>
 
         <div className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
           <label htmlFor={retentionId} className="text-sm font-medium text-text">

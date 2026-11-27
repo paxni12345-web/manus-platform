@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, type InputHTMLAttributes, type ReactNode } from "react";
 import { Check, Minus } from "lucide-react";
 import { mergeAriaIds, useStableId } from "../../utils/a11y";

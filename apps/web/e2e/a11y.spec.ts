@@ -67,11 +67,15 @@ test.describe("Accessibility Audit (th/en, light/dark)", () => {
         context,
       }, testInfo) => {
         const baseUrl = testInfo.project.use.baseURL ?? "http://127.0.0.1:3000";
-        await context.addCookies([{ name: "manus_session", value: "e2e-session", url: baseUrl }]);
+        const langPrefix = locale.startsWith("th") ? "th" : "en";
+        await context.addCookies([
+          { name: "manus_session", value: "e2e-session", url: baseUrl },
+          { name: "manus_locale", value: langPrefix, url: baseUrl },
+        ]);
+        await page.setExtraHTTPHeaders({ "Accept-Language": locale });
         await page.emulateMedia({ colorScheme });
         await mockBaseApis(page, baseUrl);
 
-        const langPrefix = locale.startsWith("th") ? "th" : "en";
         for (const path of TARGET_ROUTES) {
           await page.goto(path);
           await assertBasicA11y(page, langPrefix);

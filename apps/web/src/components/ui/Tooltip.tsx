@@ -5,7 +5,7 @@
 "use client";
 
 import { Tooltip as UiTooltip, type TooltipPlacement, type TooltipProps as UiTooltipProps } from "@agent/ui";
-import { isValidElement, type ReactElement, type ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 
 export type TooltipSide = TooltipPlacement;
 

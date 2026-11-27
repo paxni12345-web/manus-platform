@@ -14,6 +14,7 @@ const config = tseslint.config(
   {
     ignores: [
       ".next/**",
+      "next-env.d.ts",
       "node_modules/**",
       "dist/**",
       "coverage/**",

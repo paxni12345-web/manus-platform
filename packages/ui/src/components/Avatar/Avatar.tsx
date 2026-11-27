@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState, type HTMLAttributes } from "react";
 import { User } from "lucide-react";
 import { cn } from "../../utils/cn";

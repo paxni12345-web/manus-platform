@@ -102,10 +102,12 @@ export function VncViewer({
         )}
       </div>
 
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- VNC viewport intentionally captures pointer/keyboard input under role="application". */}
       <div
         role="application"
         aria-label={readOnly ? "Remote browser viewport (read-only)" : "Remote browser viewport"}
-        aria-readonly={readOnly}
+        aria-disabled={readOnly}
+        data-readonly={readOnly ? "true" : "false"}
         tabIndex={readOnly ? -1 : 0}
         data-testid="vnc-viewport"
         onMouseMove={handleMouseMove}

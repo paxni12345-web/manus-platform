@@ -6,7 +6,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import type {
   NotificationPreferences,
@@ -56,6 +56,7 @@ export function PreferenceMatrix({
 }: PreferenceMatrixProps) {
   const [updatingKey, setUpdatingKey] = useState<keyof NotificationPreferences | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const idPrefix = useId();
 
   if (loading || !preferences) {
     return (
@@ -88,24 +89,28 @@ export function PreferenceMatrix({
         </div>
       )}
 
-      {PREFERENCE_ROWS.map((row) => (
-        <label
-          key={row.key}
-          className="flex items-center justify-between gap-4 rounded-md border border-border p-3"
-        >
-          <div>
-            <div className="text-sm font-medium text-text">{row.label}</div>
-            <div className="text-xs text-text-muted">{row.description}</div>
+      {PREFERENCE_ROWS.map((row) => {
+        const inputId = `${idPrefix}-${row.key}`;
+        return (
+          <div
+            key={row.key}
+            className="flex items-center justify-between gap-4 rounded-md border border-border p-3"
+          >
+            <label htmlFor={inputId} className="cursor-pointer">
+              <span className="block text-sm font-medium text-text">{row.label}</span>
+              <span className="block text-xs text-text-muted">{row.description}</span>
+            </label>
+            <input
+              id={inputId}
+              type="checkbox"
+              checked={preferences[row.key]}
+              disabled={updatingKey === row.key}
+              onChange={(e) => void handleToggle(row.key, e.target.checked)}
+              className="h-4 w-4 accent-primary"
+            />
           </div>
-          <input
-            type="checkbox"
-            checked={preferences[row.key]}
-            disabled={updatingKey === row.key}
-            onChange={(e) => void handleToggle(row.key, e.target.checked)}
-            className="h-4 w-4 accent-primary"
-          />
-        </label>
-      ))}
+        );
+      })}
     </div>
   );
 }

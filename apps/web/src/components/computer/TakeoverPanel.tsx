@@ -52,6 +52,7 @@ export function TakeoverPanel({
   className,
 }: TakeoverPanelProps) {
   const [controlling, setControlling] = useState(initialControlling);
+  const [released, setReleased] = useState(false);
   const [remainingSeconds, setRemainingSeconds] = useState(durationSeconds);
   const [busy, setBusy] = useState(false);
 
@@ -78,6 +79,7 @@ export function TakeoverPanel({
     setBusy(true);
     try {
       await onTakeControl?.();
+      setReleased(false);
       setRemainingSeconds(durationSeconds);
       setControlling(true);
     } finally {
@@ -91,6 +93,7 @@ export function TakeoverPanel({
     try {
       await onReleaseControl?.();
       setControlling(false);
+      setReleased(true);
     } finally {
       setBusy(false);
     }
@@ -154,6 +157,12 @@ export function TakeoverPanel({
           )}
         </div>
       </div>
+
+      {released && !controlling && (
+        <p role="status" className="text-xs font-medium text-success">
+          Control released — agent resumed.
+        </p>
+      )}
 
       <VncViewer
         frame={frame}

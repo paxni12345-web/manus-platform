@@ -13,6 +13,7 @@ import { useParams } from "next/navigation";
 
 import { TakeoverPanel } from "@/components/computer/TakeoverPanel";
 import { Button } from "@/components/ui/Button";
+import { useTakeover } from "@/hooks/use-takeover";
 import { isFeatureEnabled } from "@/lib/feature-flags";
 
 /** Live browser takeover route (`/tasks/[id]/takeover`), gated by `takeover` flag. */
@@ -20,6 +21,8 @@ export default function TaskTakeoverPage() {
   const params = useParams<{ id: string }>();
   const taskId = typeof params?.id === "string" ? params.id : "";
   const enabled = isFeatureEnabled("takeover");
+  const { connected, frame, error, startTakeover, releaseTakeover, sendInput } =
+    useTakeover(taskId);
 
   if (!enabled) {
     return (
@@ -51,9 +54,27 @@ export default function TaskTakeoverPage() {
         <span className="font-mono text-xs text-text-muted">Task: {taskId}</span>
       </div>
 
+      {error && (
+        <div
+          role="alert"
+          className="rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
+        >
+          {error.message}
+        </div>
+      )}
+
       <TakeoverPanel
         taskId={taskId}
         reason="Take control to complete authentication, CAPTCHA, or manual browser steps."
+        connected={connected}
+        frame={frame}
+        onTakeControl={async () => {
+          await startTakeover();
+        }}
+        onReleaseControl={releaseTakeover}
+        onInput={(ev) => {
+          sendInput(ev);
+        }}
       />
     </main>
   );

@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";

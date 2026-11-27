@@ -1,3 +1,5 @@
+"use client";
+
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useStableId } from "../../utils/a11y";

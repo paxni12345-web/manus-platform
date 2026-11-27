@@ -24,6 +24,7 @@ export function DataRequestPanel({ onExport, onDeleteAccount }: DataRequestPanel
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [reauthPassword, setReauthPassword] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [deleteStatus, setDeleteStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const passwordId = useId();
@@ -31,6 +32,7 @@ export function DataRequestPanel({ onExport, onDeleteAccount }: DataRequestPanel
   const handleExport = async () => {
     setExporting(true);
     setExportStatus(null);
+    setDeleteStatus(null);
     setError(null);
     try {
       await onExport();
@@ -49,11 +51,13 @@ export function DataRequestPanel({ onExport, onDeleteAccount }: DataRequestPanel
       return;
     }
     setDeleting(true);
+    setDeleteStatus(null);
     setError(null);
     try {
       await onDeleteAccount(trimmed);
       setDeleteOpen(false);
       setReauthPassword("");
+      setDeleteStatus("Account deletion requested. Pending verification.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Account deletion failed.");
     } finally {
@@ -69,6 +73,15 @@ export function DataRequestPanel({ onExport, onDeleteAccount }: DataRequestPanel
           className="rounded-md border border-emerald-500/40 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300"
         >
           {exportStatus}
+        </div>
+      )}
+
+      {deleteStatus && (
+        <div
+          role="status"
+          className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-700 dark:text-amber-300"
+        >
+          {deleteStatus}
         </div>
       )}
 

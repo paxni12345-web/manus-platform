@@ -72,12 +72,21 @@ test.describe("Browser Takeover Flow", () => {
       });
     });
 
-    await page.route(new RegExp(`/(?:api/)?v1/tasks/${taskId}/takeover/activate$`), async (route) => {
+    await page.routeWebSocket(
+      new RegExp(`/v1/tasks/${taskId}/takeover/ws`),
+      async (ws) => {
+        ws.onMessage(() => undefined);
+      },
+    );
+
+    await page.route(new RegExp(`/(?:api/)?v1/tasks/${taskId}/takeover/start$`), async (route) => {
       takeoverState = "active";
       await replyJson(route, baseUrl, {
+        session_id: "takeover-1",
         task_id: taskId,
         state: takeoverState,
         ws_url: `ws://127.0.0.1:3000/v1/tasks/${taskId}/takeover/ws?token=signed-takeover-tok`,
+        expires_at: "2026-11-20T08:15:00Z",
       });
     });
 
@@ -91,14 +100,14 @@ test.describe("Browser Takeover Flow", () => {
 
     await page.goto(`/tasks/${taskId}/takeover`);
 
-    const takeControlBtn = page.getByRole("button", { name: /take control|activate|รับควบคุม/i }).first();
+    const takeControlBtn = page.getByRole("button", { name: /Take Control/i });
     await expect(takeControlBtn).toBeVisible();
     await takeControlBtn.click();
 
-    const releaseBtn = page.getByRole("button", { name: /release|hand back|ปล่อยควบคุม|ส่งคืน/i }).first();
+    const releaseBtn = page.getByRole("button", { name: /Release Control/i });
     await expect(releaseBtn).toBeVisible();
     await releaseBtn.click();
 
-    await expect(page.getByText(/released|agent resumed|ส่งคืนแล้ว/i).first()).toBeVisible();
+    await expect(page.getByText(/Control released — agent resumed/i)).toBeVisible();
   });
 });

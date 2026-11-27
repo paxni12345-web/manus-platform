@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronRight, File, Folder, FolderOpen } from "lucide-react";
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../../utils/cn";

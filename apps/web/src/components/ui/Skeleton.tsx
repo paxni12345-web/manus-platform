@@ -2,6 +2,8 @@
  * Accessible Skeleton loading placeholder re-exported and adapted from @agent/ui.
  */
 
+"use client";
+
 import {
   Skeleton as UiSkeleton,
   type SkeletonProps as UiSkeletonProps,

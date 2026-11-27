@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * @agent/ui public entry point.
  * Re-exports design tokens, accessibility/focus utilities, and all 41 UI components.

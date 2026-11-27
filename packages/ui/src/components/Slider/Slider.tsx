@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, type KeyboardEvent, type MouseEvent } from "react";
 import { useStableId } from "../../utils/a11y";
 import { cn } from "../../utils/cn";

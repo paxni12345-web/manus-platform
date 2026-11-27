@@ -6,7 +6,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import {
   DEFAULT_CONSENTS,
@@ -52,6 +52,7 @@ export function ConsentToggles({
 }: ConsentTogglesProps) {
   const [updatingKey, setUpdatingKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const idPrefix = useId();
 
   if (loading) {
     return (
@@ -84,24 +85,28 @@ export function ConsentToggles({
         </div>
       )}
 
-      {CONSENT_OPTIONS.map((option) => (
-        <label
-          key={option.key}
-          className="flex items-center justify-between gap-4 rounded-md border border-border p-3"
-        >
-          <div>
-            <div className="text-sm font-medium text-text">{option.label}</div>
-            <div className="text-xs text-text-muted">{option.description}</div>
+      {CONSENT_OPTIONS.map((option) => {
+        const inputId = `${idPrefix}-${option.key}`;
+        return (
+          <div
+            key={option.key}
+            className="flex items-center justify-between gap-4 rounded-md border border-border p-3"
+          >
+            <label htmlFor={inputId} className="cursor-pointer">
+              <span className="block text-sm font-medium text-text">{option.label}</span>
+              <span className="block text-xs text-text-muted">{option.description}</span>
+            </label>
+            <input
+              id={inputId}
+              type="checkbox"
+              checked={Boolean(consents[option.key])}
+              disabled={updatingKey === option.key}
+              onChange={(e) => void handleChange(option.key, e.target.checked)}
+              className="h-4 w-4 accent-primary"
+            />
           </div>
-          <input
-            type="checkbox"
-            checked={Boolean(consents[option.key])}
-            disabled={updatingKey === option.key}
-            onChange={(e) => void handleChange(option.key, e.target.checked)}
-            className="h-4 w-4 accent-primary"
-          />
-        </label>
-      ))}
+        );
+      })}
     </div>
   );
 }

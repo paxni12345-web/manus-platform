@@ -40,10 +40,8 @@ test.describe("PDPA Privacy Export & Deletion", () => {
     const baseUrl = testInfo.project.use.baseURL ?? "http://127.0.0.1:3000";
     await context.addCookies([{ name: "manus_session", value: "e2e-session", url: baseUrl }]);
 
-    const requests: Array<{ id: string; kind: string; status: string; created_at: string }> = [];
-
-    await page.route(/\/(?:api\/)?v1\/privacy\/requests(?:\?.*)?$/, async (route) => {
-      await replyJson(route, baseUrl, { items: requests });
+    await page.route(/\/(?:api\/)?v1\/privacy\/consents(?:\?.*)?$/, async (route) => {
+      await replyJson(route, baseUrl, { analytics: false, telemetry: false, marketing: false });
     });
 
     await page.route(/\/(?:api\/)?v1\/privacy\/export$/, async (route) => {
@@ -53,7 +51,6 @@ test.describe("PDPA Privacy Export & Deletion", () => {
         status: "queued",
         created_at: "2026-11-20T08:00:00Z",
       };
-      requests.unshift(created);
       await replyJson(route, baseUrl, created, 202);
     });
 
@@ -64,20 +61,21 @@ test.describe("PDPA Privacy Export & Deletion", () => {
         status: "pending_verification",
         created_at: "2026-11-20T08:05:00Z",
       };
-      requests.unshift(created);
       await replyJson(route, baseUrl, created, 202);
     });
 
     await page.goto("/settings/privacy");
 
-    const exportBtn = page.getByRole("button", { name: /export|ส่งออกข้อมูล/i }).first();
+    const exportBtn = page.getByRole("button", { name: /Request export/i });
     await expect(exportBtn).toBeVisible();
     await exportBtn.click();
-    await expect(page.getByText(/priv-exp-1|queued|export/i).first()).toBeVisible();
+    await expect(page.getByText(/Data export requested/i)).toBeVisible();
 
-    const deleteBtn = page.getByRole("button", { name: /delete|ลบข้อมูล/i }).first();
-    await expect(deleteBtn).toBeVisible();
-    await deleteBtn.click();
-    await expect(page.getByText(/priv-del-1|pending|delete/i).first()).toBeVisible();
+    await page.getByRole("button", { name: /Delete account/i }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await dialog.getByLabel(/Re-authentication password/i).fill("e2e-test-pass");
+    await dialog.getByRole("button", { name: /Confirm deletion/i }).click();
+    await expect(page.getByText(/Account deletion requested/i)).toBeVisible();
   });
 });

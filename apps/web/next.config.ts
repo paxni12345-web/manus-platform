@@ -17,9 +17,13 @@ const apiBaseUrl = (
 ).replace(/\/+$/, "");
 
 function buildContentSecurityPolicy(apiOrigin: string): string {
+  const scriptSrc =
+    process.env.NODE_ENV === "production"
+      ? "script-src 'self' 'unsafe-inline'"
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
   const directives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
+    scriptSrc,
     "style-src 'self' 'unsafe-inline'",
     `connect-src 'self' ${apiOrigin} ws: wss:`,
     "img-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:*",
@@ -34,6 +38,7 @@ function buildContentSecurityPolicy(apiOrigin: string): string {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  transpilePackages: ["@agent/ui", "@agent/contracts"],
   env: {
     NEXT_PUBLIC_DEFAULT_LOCALE: process.env.NEXT_PUBLIC_DEFAULT_LOCALE ?? DEFAULT_LOCALE,
   },

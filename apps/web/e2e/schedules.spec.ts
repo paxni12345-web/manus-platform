@@ -38,57 +38,47 @@ test.describe("Schedules & Next 5 Runs", () => {
     context,
   }, testInfo) => {
     const baseUrl = testInfo.project.use.baseURL ?? "http://127.0.0.1:3000";
-    await context.addCookies([{ name: "manus_session", value: "e2e-session", url: baseUrl }]);
+    await context.addCookies([
+      { name: "manus_session", value: "e2e-session", url: baseUrl },
+      { name: "manus_locale", value: "th", url: baseUrl },
+    ]);
 
-    const nextFiveRuns = [
-      "2026-11-23T09:00:00+07:00",
-      "2026-11-24T09:00:00+07:00",
-      "2026-11-25T09:00:00+07:00",
-      "2026-11-26T09:00:00+07:00",
-      "2026-11-27T09:00:00+07:00",
-    ];
     const schedules: Array<Record<string, unknown>> = [];
 
     await page.route(/\/(?:api\/)?v1\/schedules(?:\?.*)?$/, async (route) => {
       if (route.request().method() === "POST") {
-        const body = route.request().postDataJSON() as Record<string, unknown>;
+        const body = (route.request().postDataJSON() ?? {}) as Record<string, unknown>;
         const created = {
           id: "sched-e2e-1",
           name: body.name ?? "Daily Digest",
-          kind: "cron",
-          cron_expr: body.cron_expr ?? "0 9 * * 1-5",
+          cron: body.cron ?? "0 9 * * 1-5",
           timezone: body.timezone ?? "Asia/Bangkok",
-          misfire_policy: body.misfire_policy ?? "skip",
           prompt: body.prompt ?? "Summarize daily tasks",
-          enabled: true,
-          next_runs: nextFiveRuns,
+          status: "active",
         };
         schedules.push(created);
         await replyJson(route, baseUrl, created, 201);
         return;
       }
-      await replyJson(route, baseUrl, { items: schedules });
+      await replyJson(route, baseUrl, schedules);
     });
 
-    await page.route(/\/(?:api\/)?v1\/schedules\/sched-e2e-1(?:\?.*)?$/, async (route) => {
-      await replyJson(route, baseUrl, schedules[0] ?? { id: "sched-e2e-1", next_runs: nextFiveRuns });
-    });
-
-    await page.route(/\/(?:api\/)?v1\/schedules\/sched-e2e-1\/runs(?:\?.*)?$/, async (route) => {
-      await replyJson(route, baseUrl, { items: [] });
+    await page.route(/\/(?:api\/)?v1\/schedules\/triggers(?:\?.*)?$/, async (route) => {
+      await replyJson(route, baseUrl, []);
     });
 
     await page.goto("/schedules/new");
-    const inputs = page.getByRole("textbox");
-    await inputs.nth(0).fill("Daily Digest");
-    await inputs.nth(1).fill("0 9 * * 1-5");
+    await page.getByLabel(/ชื่อตารางเวลา|Schedule name/i).fill("Daily Digest");
+    await page.getByLabel(/นิพจน์ Cron|Cron expression/i).fill("0 9 * * 1-5");
+    await page.getByLabel(/คำสั่ง Prompt|Task prompt/i).fill("Summarize daily tasks");
 
-    await page.getByRole("button", { name: /create|save|สร้าง|บันทึก/i }).first().click();
+    const nextRunsHeading = page.getByText(/5 รอบถัดไป|Next 5 runs/i);
+    await expect(nextRunsHeading).toBeVisible();
+    await expect(nextRunsHeading.locator("..").locator("li")).toHaveCount(5);
 
-    await page.waitForURL(/\/schedules/);
+    await page.getByRole("button", { name: /บันทึกตารางเวลา|Save schedule/i }).click();
+
+    await page.waitForURL(/\/schedules$/);
     await expect(page.getByText("Daily Digest")).toBeVisible();
-    for (const runTs of nextFiveRuns) {
-      await expect(page.getByText(new RegExp(runTs.slice(0, 10)))).toBeVisible();
-    }
   });
 });

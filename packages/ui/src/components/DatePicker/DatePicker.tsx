@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { mergeAriaIds, useStableId } from "../../utils/a11y";

@@ -55,6 +55,7 @@ export function AppShell({
   const setLocale = useUiStore((state) => state.setLocale);
   const syncFromSession = useAuthStore((state) => state.syncFromSession);
 
+  const [localeSynced, setLocaleSynced] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [mobilePane, setMobilePane] = useState<MobilePane>("chat");
   const [queryClient] = useState(
@@ -70,8 +71,11 @@ export function AppShell({
       }),
   );
 
+  const effectiveLocale = localeSynced ? locale : initialLocale;
+
   useEffect(() => {
     setLocale(initialLocale);
+    setLocaleSynced(true);
   }, [initialLocale, setLocale]);
 
   useEffect(() => {
@@ -80,25 +84,25 @@ export function AppShell({
 
   useEffect(() => {
     if (typeof document !== "undefined") {
-      document.documentElement.lang = locale;
+      document.documentElement.lang = effectiveLocale;
     }
-  }, [locale]);
+  }, [effectiveLocale]);
 
   const isChromeless =
     hideChromeProp ?? CHROMELESS_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
-  const messages = getMessages(locale);
+  const messages = getMessages(effectiveLocale);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <NextIntlClientProvider locale={locale} messages={messages}>
+      <NextIntlClientProvider locale={effectiveLocale} messages={messages}>
         <ToastProvider>
           <MobilePaneContext.Provider value={{ mobilePane, setMobilePane }}>
             <a
               href="#main-content"
               className="sr-only z-50 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:outline-none focus:ring-2 focus:ring-accent"
             >
-              {t("nav.skipToContent", locale)}
+              {t("nav.skipToContent", effectiveLocale)}
             </a>
 
             {isChromeless ? (
@@ -108,14 +112,14 @@ export function AppShell({
             ) : (
               <div className="flex h-screen w-full overflow-hidden bg-bg text-text">
                 <Sidebar
-                  locale={locale}
+                  locale={effectiveLocale}
                   mobileOpen={mobileDrawerOpen}
                   onMobileClose={() => setMobileDrawerOpen(false)}
                 />
 
                 <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
                   <TopBar
-                    locale={locale}
+                    locale={effectiveLocale}
                     onOpenMobileMenu={() => setMobileDrawerOpen(true)}
                   />
 
@@ -130,7 +134,7 @@ export function AppShell({
                 </div>
 
                 <MobileNav
-                  locale={locale}
+                  locale={effectiveLocale}
                   activeTab={mobilePane}
                   onTabChange={setMobilePane}
                 />

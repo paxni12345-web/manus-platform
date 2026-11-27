@@ -79,7 +79,7 @@ export function VerdictPanel({
         </span>
       </header>
 
-      <ul className="space-y-2" role="list" aria-label="Criterion results">
+      <ul className="space-y-2" aria-label="Criterion results">
         {verdict.per_item.map((item) => {
           const badge = OUTCOME_BADGE[item.outcome];
           const label = criteriaById.get(item.criterion_id) ?? item.criterion_id;

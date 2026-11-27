@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { mergeAriaIds, useStableId } from "../../utils/a11y";
 import { cn } from "../../utils/cn";
