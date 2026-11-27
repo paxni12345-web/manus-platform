@@ -35,10 +35,10 @@ def test_pty_session_incremental_read_and_capacity_limit(tmp_path: Path) -> None
     mgr = PtySessionManager(workspace_root=tmp_path, max_sessions=2)
     try:
         sess = mgr.open_session(cwd="/workspace")
-        mgr.write(sess.session_id, "echo PTY_ONE\n")
+        mgr.write(sess.session_id, "printf 'PTY_%s\\n' ONE\n")
         collected = ""
         cursor = 0
-        for _ in range(25):
+        for _ in range(100):
             chunk, cursor, _, _ = mgr.read(sess.session_id, cursor=cursor)
             collected += chunk
             if "PTY_ONE" in collected:
@@ -46,9 +46,9 @@ def test_pty_session_incremental_read_and_capacity_limit(tmp_path: Path) -> None
             time.sleep(0.02)
         assert "PTY_ONE" in collected
 
-        mgr.write(sess.session_id, "echo PTY_TWO\n")
+        mgr.write(sess.session_id, "printf 'PTY_%s\\n' TWO\n")
         tail = ""
-        for _ in range(25):
+        for _ in range(100):
             chunk, cursor, _, _ = mgr.read(sess.session_id, cursor=cursor)
             tail += chunk
             if "PTY_TWO" in tail:
