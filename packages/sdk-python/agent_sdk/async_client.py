@@ -8,19 +8,10 @@ from typing import Any
 
 import httpx
 
+from agent_sdk import models as m
 from agent_sdk.client import _redact_key, _safe_json
 from agent_sdk.errors import error_from_response
 from agent_sdk.files import AsyncFilesResource
-from agent_sdk.models import (
-    ApiKey,
-    CreateApiKeyResult,
-    OkResponse,
-    Schedule,
-    Task,
-    TaskDetail,
-    TaskEvent,
-    TaskPage,
-)
 from agent_sdk.retries import RetryPolicy, retry_async
 from agent_sdk.sse import stream_sse_async
 
@@ -36,17 +27,16 @@ class _AsyncTasksResource:
         mode: str = "fast",
         idempotency_key: str | None = None,
         extra: dict[str, Any] | None = None,
-    ) -> Task:
+    ) -> m.Task:
         """Create a new autonomous agent task."""
         body: dict[str, Any] = {"prompt": prompt, "mode": mode, **(extra or {})}
-        headers = {"Idempotency-Key": idempotency_key} if idempotency_key else None
-        return Task.model_validate(
-            await self._client._request("POST", "/v1/tasks", json=body, headers=headers)
-        )
+        hdrs = {"Idempotency-Key": idempotency_key} if idempotency_key else None
+        raw = await self._client._request("POST", "/v1/tasks", json=body, headers=hdrs)
+        return m.Task.model_validate(raw)
 
-    async def get(self, task_id: str) -> TaskDetail:
+    async def get(self, task_id: str) -> m.TaskDetail:
         """Fetch task details, messages, and deliverable files."""
-        return TaskDetail.model_validate(
+        return m.TaskDetail.model_validate(
             await self._client._request("GET", f"/v1/tasks/{task_id}")
         )
 
@@ -56,26 +46,21 @@ class _AsyncTasksResource:
         status: str | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-    ) -> TaskPage:
+    ) -> m.TaskPage:
         """List tasks using keyset pagination."""
-        params = {
-            k: v
-            for k, v in (("status", status), ("cursor", cursor), ("limit", limit))
-            if v is not None
-        }
-        return TaskPage.model_validate(
-            await self._client._request("GET", "/v1/tasks", params=params or None)
-        )
+        pairs = (("status", status), ("cursor", cursor), ("limit", limit))
+        params = {k: v for k, v in pairs if v is not None}
+        raw = await self._client._request("GET", "/v1/tasks", params=params or None)
+        return m.TaskPage.model_validate(raw)
 
     async def cancel(
         self, task_id: str, *, idempotency_key: str | None = None
-    ) -> OkResponse:
+    ) -> m.OkResponse:
         """Cancel a running or queued task."""
-        headers = {"Idempotency-Key": idempotency_key} if idempotency_key else None
-        return OkResponse.model_validate(
-            await self._client._request(
-                "POST", f"/v1/tasks/{task_id}/cancel", headers=headers
-            )
+        hdrs = {"Idempotency-Key": idempotency_key} if idempotency_key else None
+        path = f"/v1/tasks/{task_id}/cancel"
+        return m.OkResponse.model_validate(
+            await self._client._request("POST", path, headers=hdrs)
         )
 
 
@@ -90,28 +75,26 @@ class _AsyncMessagesResource:
         content: str,
         attachments: list[str] | None = None,
         idempotency_key: str | None = None,
-    ) -> OkResponse:
+    ) -> m.OkResponse:
         """Send a follow-up user message to a task."""
         body: dict[str, Any] = {"content": content}
         if attachments:
             body["attachments"] = attachments
-        headers = {"Idempotency-Key": idempotency_key} if idempotency_key else None
-        return OkResponse.model_validate(
-            await self._client._request(
-                "POST", f"/v1/tasks/{task_id}/messages", json=body, headers=headers
-            )
-        )
+        hdrs = {"Idempotency-Key": idempotency_key} if idempotency_key else None
+        path = f"/v1/tasks/{task_id}/messages"
+        raw = await self._client._request("POST", path, json=body, headers=hdrs)
+        return m.OkResponse.model_validate(raw)
 
 
 class _AsyncSchedulesResource:
     def __init__(self, client: AsyncClient) -> None:
         self._client = client
 
-    async def list(self) -> list[Schedule]:
+    async def list(self) -> list[m.Schedule]:
         """List schedules owned by the caller."""
         data = await self._client._request("GET", "/v1/schedules")
         rows = data.get("schedules", []) if isinstance(data, dict) else []
-        return [Schedule.model_validate(r) for r in rows]
+        return [m.Schedule.model_validate(r) for r in rows]
 
     async def create(
         self,
@@ -120,15 +103,12 @@ class _AsyncSchedulesResource:
         cron_expr: str,
         prompt: str,
         timezone: str = "Asia/Bangkok",
-    ) -> Schedule:
+    ) -> m.Schedule:
         """Create a new cron schedule."""
         payload = {
-            "name": name,
-            "cron_expr": cron_expr,
-            "prompt": prompt,
-            "timezone": timezone,
+            "name": name, "cron_expr": cron_expr, "prompt": prompt, "timezone": timezone
         }
-        return Schedule.model_validate(
+        return m.Schedule.model_validate(
             await self._client._request("POST", "/v1/schedules", json=payload)
         )
 
@@ -142,28 +122,63 @@ class _AsyncKeysResource:
     def __init__(self, client: AsyncClient) -> None:
         self._client = client
 
-    async def list(self) -> list[ApiKey]:
+    async def list(self) -> list[m.ApiKey]:
         """List non-secret API key metadata."""
         data = await self._client._request("GET", "/v1/api-keys")
         rows = data if isinstance(data, list) else []
-        return [ApiKey.model_validate(r) for r in rows]
+        return [m.ApiKey.model_validate(r) for r in rows]
 
     async def create(
         self, *, name: str, scopes: Sequence[str] | None = None
-    ) -> CreateApiKeyResult:
+    ) -> m.CreateApiKeyResult:
         """Create a new API key."""
         body: dict[str, Any] = {"name": name}
         if scopes is not None:
             body["scopes"] = list(scopes)
-        return CreateApiKeyResult.model_validate(
+        return m.CreateApiKeyResult.model_validate(
             await self._client._request("POST", "/v1/api-keys", json=body)
         )
 
-    async def revoke(self, key_id: str) -> OkResponse:
+    async def revoke(self, key_id: str) -> m.OkResponse:
         """Revoke an API key by ID."""
-        return OkResponse.model_validate(
-            await self._client._request("DELETE", f"/v1/api-keys/{key_id}")
-        )
+        res = await self._client._request("DELETE", f"/v1/api-keys/{key_id}")
+        return m.OkResponse.model_validate(res)
+
+
+class _AsyncOrgResource:
+    def __init__(self, client: AsyncClient) -> None:
+        self._client = client
+
+    async def list(self) -> list[dict[str, Any]]:
+        """List accessible organizations."""
+        data = await self._client._request("GET", "/v1/orgs")
+        return list(data.get("orgs", [])) if isinstance(data, dict) else []
+
+    async def create(self, *, name: str, slug: str) -> dict[str, Any]:
+        """Create an organization."""
+        body = {"name": name, "slug": slug}
+        res = await self._client._request("POST", "/v1/orgs", json=body)
+        return dict(res) if isinstance(res, dict) else {}
+
+    async def get(self, slug: str) -> dict[str, Any]:
+        """Fetch an organization by slug."""
+        res = await self._client._request("GET", f"/v1/orgs/{slug}")
+        return dict(res) if isinstance(res, dict) else {}
+
+
+class _AsyncExtensionsResource:
+    def __init__(self, client: AsyncClient) -> None:
+        self._client = client
+
+    async def list_skills(self) -> list[dict[str, Any]]:
+        """List installed skills."""
+        data = await self._client._request("GET", "/v1/skills")
+        return list(data.get("skills", [])) if isinstance(data, dict) else []
+
+    async def list_connectors(self) -> list[dict[str, Any]]:
+        """List connected extension accounts."""
+        data = await self._client._request("GET", "/v1/connectors")
+        return list(data.get("accounts", [])) if isinstance(data, dict) else []
 
 
 class AsyncClient:
@@ -182,14 +197,15 @@ class AsyncClient:
         self._api_key = api_key
         self._retry_policy = retry_policy or RetryPolicy()
         self._owns_client = http_client is None
-        self._http = http_client or httpx.AsyncClient(
-            base_url=self.base_url, timeout=timeout
-        )
+        url = self.base_url
+        self._http = http_client or httpx.AsyncClient(base_url=url, timeout=timeout)
         self.tasks = _AsyncTasksResource(self)
         self.messages = _AsyncMessagesResource(self)
         self.files = AsyncFilesResource(self)
         self.schedules = _AsyncSchedulesResource(self)
         self.keys = _AsyncKeysResource(self)
+        self.org = _AsyncOrgResource(self)
+        self.extensions = _AsyncExtensionsResource(self)
 
     def __repr__(self) -> str:
         key = _redact_key(self._api_key)
@@ -264,7 +280,7 @@ class AsyncClient:
         *,
         last_event_id: str | None = None,
         max_reconnects: int = 5,
-    ) -> AsyncIterator[TaskEvent]:
+    ) -> AsyncIterator[m.TaskEvent]:
         """Stream real-time SSE events for ``task_id``."""
         url = f"{self.base_url}/v1/tasks/{task_id}/events"
         async for ev in stream_sse_async(

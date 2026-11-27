@@ -70,7 +70,9 @@ export function VoiceScreen({ taskId }: VoiceScreenProps) {
         <input
           type="checkbox"
           checked={backgroundEnabled}
-          onChange={(e) => setBackgroundEnabled(e.target.checked)}
+          onChange={(e) =>
+            setBackgroundEnabled(Boolean((e.target as { checked?: boolean }).checked))
+          }
         />
         Keep audio active in background
       </label>

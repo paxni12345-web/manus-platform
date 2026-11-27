@@ -67,6 +67,15 @@ test("AgentClient exercises tasks, messages, files, schedules, keys", async () =
     if (method === "DELETE" && url.endsWith("/v1/api-keys/k2")) {
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     }
+    if (method === "GET" && url.endsWith("/v1/orgs")) {
+      return new Response(JSON.stringify({ orgs: [{ id: "org-1", slug: "acme" }] }), { status: 200 });
+    }
+    if (method === "GET" && url.endsWith("/v1/skills")) {
+      return new Response(JSON.stringify({ skills: [{ id: "sk-1", name: "csv" }] }), { status: 200 });
+    }
+    if (method === "GET" && url.endsWith("/v1/connectors")) {
+      return new Response(JSON.stringify({ accounts: [{ id: "conn-1" }] }), { status: 200 });
+    }
     return new Response("Not Found", { status: 404 });
   };
 
@@ -95,5 +104,9 @@ test("AgentClient exercises tasks, messages, files, schedules, keys", async () =
   await client.keys.create({ name: "new" });
   await client.keys.revoke("k2");
 
-  assert.equal(calls.length, 16);
+  assert.equal((await client.org.list()).length, 1);
+  assert.equal((await client.extensions.listSkills()).length, 1);
+  assert.equal((await client.extensions.listConnectors()).length, 1);
+
+  assert.equal(calls.length, 19);
 });

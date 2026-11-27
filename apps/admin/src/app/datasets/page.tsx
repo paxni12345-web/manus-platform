@@ -29,7 +29,7 @@ const INITIAL_DATASETS: DatasetSummary[] = [
 /** Admin console for listing, creating, and inspecting versioned datasets and cards. */
 export default function AdminDatasetsPage() {
   const [datasets, setDatasets] = useState<DatasetSummary[]>(INITIAL_DATASETS);
-  const [selectedId, setSelectedId] = useState<string>(INITIAL_DATASETS[0].id);
+  const [selectedId, setSelectedId] = useState<string>(INITIAL_DATASETS[0]?.id ?? "");
   const [name, setName] = useState("");
   const [version, setVersion] = useState("v1.0.0");
   const [consentScope, setConsentScope] = useState("training_redacted");

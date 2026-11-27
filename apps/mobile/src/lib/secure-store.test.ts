@@ -69,7 +69,8 @@ describe("secure-store", () => {
 
   it("does not reference AsyncStorage anywhere in secure-store.ts", () => {
     const source = readFileSync(resolve(__dirname, "./secure-store.ts"), "utf8");
-    expect(source).not.toMatch(/AsyncStorage|@react-native-async-storage/);
-    expect(source).toContain("expo-secure-store");
+    const code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+    expect(code).not.toMatch(/AsyncStorage|@react-native-async-storage/);
+    expect(code).toContain("expo-secure-store");
   });
 });

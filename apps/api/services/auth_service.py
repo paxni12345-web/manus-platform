@@ -7,6 +7,7 @@ import time
 from collections.abc import Callable
 from contextlib import suppress
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Any, Literal, Protocol
 
 from apps.api.middleware.auth import get_jwt_secret
@@ -111,8 +112,20 @@ class InMemoryRefreshTokenStore(RedisRefreshTokenStore):
 def user_to_profile(u: Any) -> c_api.UserProfileResponse:
     """Map UserModel record to public UserProfileResponse DTO."""
     loc: c_api.Locale = "en" if getattr(u, "locale", "th") == "en" else "th"
-    d = {"id": str(u.id), "email": str(u.email), "name": str(u.name), "locale": loc}
-    d["plan"], d["created_at"] = str(getattr(u, "plan_id", "free")), u.created_at
+    raw_ts = getattr(u, "created_at", None) or datetime.now(UTC)
+    created_at = (
+        raw_ts.replace(tzinfo=UTC)
+        if isinstance(raw_ts, datetime) and raw_ts.tzinfo is None
+        else raw_ts
+    )
+    d: dict[str, Any] = {
+        "id": str(u.id),
+        "email": str(u.email),
+        "name": str(u.name),
+        "locale": loc,
+        "plan": str(getattr(u, "plan_id", "free")),
+        "created_at": created_at,
+    }
     return c_api.UserProfileResponse.model_validate(d)
 
 

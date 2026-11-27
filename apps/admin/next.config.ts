@@ -20,9 +20,13 @@ const normalizedBasePath =
     : undefined;
 
 function buildContentSecurityPolicy(apiOrigin: string): string {
+  const scriptSrc =
+    process.env.NODE_ENV === "production"
+      ? "script-src 'self' 'unsafe-inline'"
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
   return [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
+    scriptSrc,
     "style-src 'self' 'unsafe-inline'",
     `connect-src 'self' ${apiOrigin}`,
     "img-src 'self' data: blob:",
@@ -36,6 +40,7 @@ function buildContentSecurityPolicy(apiOrigin: string): string {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  transpilePackages: ["@agent/ui", "@agent/contracts"],
   ...(normalizedBasePath ? { basePath: normalizedBasePath } : {}),
   async headers() {
     return [

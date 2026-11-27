@@ -53,25 +53,25 @@ export default function UsagePage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-lg border border-border bg-surface p-4">
           <p className="text-xs text-text-muted">{t("settings.usage.plan", locale)}</p>
-          <p className="mt-1 text-lg font-semibold capitalize text-text">
+          <div className="mt-1 text-lg font-semibold capitalize text-text">
             {isLoading && !quota ? <Skeleton variant="text" width="50%" /> : (quota?.plan_name ?? "-")}
-          </p>
+          </div>
         </div>
 
         <div className="rounded-lg border border-border bg-surface p-4">
           <p className="text-xs text-text-muted">{t("settings.usage.monthlyQuota", locale)}</p>
-          <p className="mt-1 font-mono text-lg font-semibold text-text">
+          <div className="mt-1 font-mono text-lg font-semibold text-text">
             {isLoading && !quota ? (
               <Skeleton variant="text" width="70%" />
             ) : (
               `${formatMoney(quota?.monthly_used_usd ?? "0", locale)} / ${formatMoney(quota?.monthly_limit_usd ?? "0", locale)}`
             )}
-          </p>
+          </div>
         </div>
 
         <div className="rounded-lg border border-border bg-surface p-4">
           <p className="text-xs text-text-muted">{t("settings.usage.concurrentTasks", locale)}</p>
-          <p className="mt-1 font-mono text-lg font-semibold text-text">
+          <div className="mt-1 font-mono text-lg font-semibold text-text">
             {isLoading && !quota ? (
               <Skeleton variant="text" width="40%" />
             ) : quota ? (
@@ -79,7 +79,7 @@ export default function UsagePage() {
             ) : (
               "-"
             )}
-          </p>
+          </div>
         </div>
       </div>
 

@@ -38,7 +38,7 @@ export function useOfflineQueue({
   const [pending, setPending] = useState<QueuedMessage[]>([]);
   const [flushing, setFlushing] = useState(false);
   const queueRef = useRef<QueuedMessage[]>([]);
-  const flushingRef = useRef(false);
+  const flushPromiseRef = useRef<Promise<number> | null>(null);
   const sentIdsRef = useRef<Set<string>>(new Set());
   const seqRef = useRef(0);
 
@@ -55,38 +55,43 @@ export function useOfflineQueue({
   }, []);
 
   const flush = useCallback(async (): Promise<number> => {
-    if (!isOnline || flushingRef.current || queueRef.current.length === 0) return 0;
-    flushingRef.current = true;
-    setFlushing(true);
-    let sentCount = 0;
+    if (flushPromiseRef.current) return flushPromiseRef.current;
+    if (!isOnline || queueRef.current.length === 0) return 0;
+    const run = (async () => {
+      flushPromiseRef.current = null; // overwritten synchronously below before await
+      setFlushing(true);
+      let sentCount = 0;
 
-    try {
-      while (queueRef.current.length > 0) {
-        const next = queueRef.current[0]!;
-        if (sentIdsRef.current.has(next.clientMessageId)) {
-          queueRef.current = queueRef.current.slice(1);
-          setPending(queueRef.current);
-          continue;
+      try {
+        while (queueRef.current.length > 0) {
+          const next = queueRef.current[0]!;
+          if (sentIdsRef.current.has(next.clientMessageId)) {
+            queueRef.current = queueRef.current.slice(1);
+            setPending(queueRef.current);
+            continue;
+          }
+          try {
+            await sendMessage(next.taskId, {
+              content: next.content,
+              attachments: next.attachments ? [...next.attachments] : undefined,
+            });
+            sentIdsRef.current.add(next.clientMessageId);
+            queueRef.current = queueRef.current.slice(1);
+            setPending(queueRef.current);
+            sentCount += 1;
+          } catch {
+            // Stop flushing on transient error; keep remaining items in FIFO order.
+            break;
+          }
         }
-        try {
-          await sendMessage(next.taskId, {
-            content: next.content,
-            attachments: next.attachments ? [...next.attachments] : undefined,
-          });
-          sentIdsRef.current.add(next.clientMessageId);
-          queueRef.current = queueRef.current.slice(1);
-          setPending(queueRef.current);
-          sentCount += 1;
-        } catch {
-          // Stop flushing on transient error; keep remaining items in FIFO order.
-          break;
-        }
+        return sentCount;
+      } finally {
+        flushPromiseRef.current = null;
+        setFlushing(false);
       }
-      return sentCount;
-    } finally {
-      flushingRef.current = false;
-      setFlushing(false);
-    }
+    })();
+    flushPromiseRef.current = run;
+    return run;
   }, [isOnline, sendMessage]);
 
   useEffect(() => {

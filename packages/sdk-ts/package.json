@@ -24,6 +24,9 @@
     "test": "tsc -p tsconfig.json && node --test dist/*.test.js",
     "clean": "rm -rf dist tsconfig.tsbuildinfo"
   },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
   "engines": {
     "node": ">=20.0.0"
   }

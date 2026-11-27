@@ -127,9 +127,15 @@ export class AdminApiClient {
   private readonly baseUrl: string;
   private readonly fetchImpl: typeof fetch;
 
-  constructor(baseUrl = "", fetchImpl: typeof fetch = globalThis.fetch) {
+  constructor(
+    baseUrl = "",
+    fetchImpl: typeof fetch = (input, init) => globalThis.fetch(input, init),
+  ) {
     this.baseUrl = baseUrl.replace(/\/+$/, "");
-    this.fetchImpl = fetchImpl;
+    this.fetchImpl =
+      fetchImpl === globalThis.fetch
+        ? (input, init) => globalThis.fetch(input, init)
+        : fetchImpl;
   }
 
   private async request<T>(path: string, init?: RequestInit): Promise<T> {

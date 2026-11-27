@@ -41,7 +41,7 @@ export default function AdminTasksPage() {
   const filtered = useMemo(() => {
     const threshold = Number(minCost);
     if (!minCost || Number.isNaN(threshold)) return tasks;
-    return tasks.filter((t) => Number(t.cost_usd) >= threshold);
+    return tasks.filter((t) => Number(t.spent_usd) >= threshold);
   }, [tasks, minCost]);
 
   return (
@@ -95,7 +95,7 @@ export default function AdminTasksPage() {
           },
           { key: "title", header: "Title", accessor: (r) => r.title ?? "Untitled" },
           { key: "status", header: "Status", accessor: (r) => <Badge size="sm">{r.status}</Badge> },
-          { key: "cost", header: "Cost", align: "right", accessor: (r) => formatUsd(r.cost_usd) },
+          { key: "cost", header: "Cost", align: "right", accessor: (r) => formatUsd(r.spent_usd) },
           { key: "created", header: "Created", accessor: (r) => formatDateTime(r.created_at) },
         ]}
       />

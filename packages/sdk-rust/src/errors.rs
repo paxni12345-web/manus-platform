@@ -1,2 +1,2 @@
 // [Rust] ลำดับชั้น error ตรงกับรหัส error ของ API (AUTH, QUOTA, NOT_FOUND, VALIDATION, RATE_LIMIT, SERVER) พร้อม request_id · ตาม idiom ของภาษา (ไม่แปลตรงจากภาษาอื่น)
-pub const MODULE_ID: &str = 'errors';
+pub const MODULE_ID: &str = "errors";

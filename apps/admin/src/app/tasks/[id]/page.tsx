@@ -39,10 +39,10 @@ export default function AdminTaskDetailPage({
     return task.steps.map((step) => ({
       id: step.id,
       kind: "step",
-      title: step.title,
+      title: step.tool || `Step ${step.seq}`,
       status: step.status,
-      timestamp: step.started_at ?? task.created_at,
-      summary: step.detail ?? undefined,
+      timestamp: task.created_at,
+      summary: step.result_ref ?? undefined,
     }));
   }, [task]);
 
@@ -51,12 +51,12 @@ export default function AdminTaskDetailPage({
     if (!found) return null;
     return {
       id: found.id,
-      title: found.title,
+      title: found.tool || `Step ${found.seq}`,
       status: found.status,
-      durationMs: 0,
-      costUsd: "0.00",
-      args: { index: found.index, detail: found.detail ?? null },
-      result: { status: found.status },
+      durationMs: found.duration_ms ?? 0,
+      costUsd: found.cost_usd,
+      args: found.args,
+      result: { status: found.status, result_ref: found.result_ref ?? null },
     };
   }, [task, selectedId]);
 
@@ -78,7 +78,7 @@ export default function AdminTaskDetailPage({
           {task ? (
             <div className="mt-1 flex items-center gap-2 text-xs text-text-muted">
               <Badge size="sm">{task.status}</Badge>
-              <span>Total Cost: {formatUsd(task.cost_usd)}</span>
+              <span>Total Cost: {formatUsd(task.spent_usd)}</span>
             </div>
           ) : null}
         </div>

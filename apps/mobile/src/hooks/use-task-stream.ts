@@ -67,6 +67,10 @@ export function useTaskStream({
   const lastSeqRef = useRef<number>(initialLastSeq);
   const attemptRef = useRef<number>(0);
   const terminalRef = useRef<boolean>(false);
+  const getTokenRef = useRef(getToken);
+  const createEventSourceRef = useRef(createEventSource);
+  getTokenRef.current = getToken;
+  createEventSourceRef.current = createEventSource;
 
   const reconnect = useCallback(() => {
     attemptRef.current = 0;
@@ -92,11 +96,11 @@ export function useTaskStream({
       const resolvedBase = (baseUrl ?? getApiBaseUrl()).replace(/\/+$/, "");
       const url = `${resolvedBase}/v1/tasks/${encodeURIComponent(taskId)}/events`;
       const headers: Record<string, string> = { Accept: "text/event-stream" };
-      const token = getToken();
+      const token = getTokenRef.current();
       if (token) headers.Authorization = `Bearer ${token}`;
       if (lastSeqRef.current > 0) headers["Last-Event-ID"] = String(lastSeqRef.current);
 
-      source = createEventSource(url, { headers });
+      source = createEventSourceRef.current(url, { headers });
 
       source.addEventListener("open", () => {
         if (disposed) return;
@@ -148,7 +152,7 @@ export function useTaskStream({
       if (retryTimer) clearTimeout(retryTimer);
       source?.close();
     };
-  }, [taskId, enabled, baseUrl, getToken, reconnectBaseMs, maxReconnectMs, createEventSource, nonce]);
+  }, [taskId, enabled, baseUrl, reconnectBaseMs, maxReconnectMs, nonce]);
 
   return { state, connectionStatus, error, reconnect };
 }

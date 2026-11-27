@@ -153,6 +153,15 @@ async def test_jwt_api_key_admin_and_resource_dependencies(
     assert resolved_jwt.id == alice.id
     assert resolved_jwt.auth_method == "jwt"
 
+    resolved_cookie_jwt = await get_current_user(
+        authorization=None,
+        access_token=None,
+        manus_access_token=access_jwt,
+        uow=cast(Any, uow),
+        settings=cfg,
+    )
+    assert resolved_cookie_jwt.id == alice.id
+
     # API key authentication with prefix lookup, hash verification, and touch().
     generated = generate_api_key(pepper=cfg.auth.jwt_secret)
     raw_api_key = generated.raw_key.get_secret_value()

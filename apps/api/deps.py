@@ -194,12 +194,13 @@ async def _authenticate_api_key(
 async def get_current_user(
     authorization: Annotated[str | None, Header()] = None,
     access_token: Annotated[str | None, Cookie()] = None,
+    manus_access_token: Annotated[str | None, Cookie()] = None,
     uow: Annotated[Any, Depends(get_uow)] = None,
     settings: Annotated[Settings | None, Depends(get_app_settings)] = None,
 ) -> AuthenticatedUser:
     """Resolve authenticated user via JWT, API key, or non-prod dev bypass."""
     cfg = settings if isinstance(settings, Settings) else get_app_settings()
-    token = extract_bearer_token(authorization, access_token)
+    token = extract_bearer_token(authorization, access_token or manus_access_token)
     uow_ok = uow if hasattr(uow, "users") else None
 
     if token is None:

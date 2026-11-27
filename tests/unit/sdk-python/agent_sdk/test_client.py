@@ -59,6 +59,18 @@ def test_sync_client_all_methods_with_respx() -> None:
     respx.delete(f"{base}/v1/api-keys/k1").mock(
         return_value=httpx.Response(200, json={"ok": True})
     )
+    respx.get(f"{base}/v1/orgs").mock(
+        return_value=httpx.Response(200, json={"orgs": [{"id": "o1", "slug": "acme"}]})
+    )
+    respx.post(f"{base}/v1/orgs").mock(
+        return_value=httpx.Response(200, json={"id": "o1", "slug": "acme"})
+    )
+    respx.get(f"{base}/v1/skills").mock(
+        return_value=httpx.Response(200, json={"skills": [{"id": "s1"}]})
+    )
+    respx.get(f"{base}/v1/connectors").mock(
+        return_value=httpx.Response(200, json={"accounts": [{"id": "c1"}]})
+    )
     respx.get(f"{base}/v1/tasks/t1/events").mock(
         return_value=httpx.Response(
             200,
@@ -87,6 +99,10 @@ def test_sync_client_all_methods_with_respx() -> None:
         assert client.keys.list()[0].id == "k1"
         assert client.keys.create(name="ci", scopes=["tasks:read"]).key == "sk-secret"
         assert client.keys.revoke("k1").ok is True
+        assert client.org.list()[0]["slug"] == "acme"
+        assert client.org.create(name="Acme", slug="acme")["id"] == "o1"
+        assert client.extensions.list_skills()[0]["id"] == "s1"
+        assert client.extensions.list_connectors()[0]["id"] == "c1"
         events = list(client.stream_events("t1"))
         assert len(events) == 1
         assert events[0].event == "task.completed"

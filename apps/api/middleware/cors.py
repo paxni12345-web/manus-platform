@@ -14,8 +14,10 @@ from packages.config.settings import Settings, get_settings
 DEFAULT_ALLOW_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
 DEFAULT_ALLOW_HEADERS = (
     "Authorization",
+    "Cache-Control",
     "Content-Type",
     "Accept",
+    "Idempotency-Key",
     "Last-Event-ID",
     "X-Request-ID",
 )

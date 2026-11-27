@@ -148,6 +148,28 @@ export class AgentClient implements FileTransport {
     revoke: (keyId: string) => this.requestJson<OkResponse>("DELETE", `/v1/api-keys/${keyId}`),
   };
 
+  readonly org = {
+    list: async () =>
+      (await this.requestJson<{ orgs?: Array<Record<string, unknown>> }>("GET", "/v1/orgs")).orgs ??
+      [],
+    create: (input: { name: string; slug: string }) =>
+      this.requestJson<Record<string, unknown>>("POST", "/v1/orgs", { json: input }),
+    get: (slug: string) => this.requestJson<Record<string, unknown>>("GET", `/v1/orgs/${slug}`),
+  };
+
+  readonly extensions = {
+    listSkills: async () =>
+      (await this.requestJson<{ skills?: Array<Record<string, unknown>> }>("GET", "/v1/skills"))
+        .skills ?? [],
+    listConnectors: async () =>
+      (
+        await this.requestJson<{ accounts?: Array<Record<string, unknown>> }>(
+          "GET",
+          "/v1/connectors",
+        )
+      ).accounts ?? [],
+  };
+
   constructor(options: AgentClientOptions = {}) {
     this.baseUrl = (options.baseUrl ?? "https://api.iris.example.com").replace(/\/+$/, "");
     this.apiKey = options.apiKey ?? "";
