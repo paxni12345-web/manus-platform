@@ -22,7 +22,7 @@ from packages.security.api_key_hashing import extract_api_key_prefix, verify_api
 from packages.security.jwt_tokens import JwtTokenManager
 
 DEV_USER_ID = "01ARZ3NDEKTSV4RRFFQ69G5FAV"
-DEV_USER_EMAIL = "dev@manus.local"
+DEV_USER_EMAIL = "dev@manus.example"
 _FORBIDDEN_BYPASS_ENVS = frozenset({"production", "staging"})
 _NO_REQUEST: Any = None
 

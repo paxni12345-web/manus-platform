@@ -21,7 +21,7 @@ from packages.db.seeds.plans_seed import seed_plans
 from packages.db.unit_of_work import UnitOfWork
 
 DEV_USER_ID: Final[str] = "01ARZ3NDEKTSV4RRFFQ69G5FAV"
-DEV_USER_EMAIL: Final[str] = "dev@manus.local"
+DEV_USER_EMAIL: Final[str] = "dev@manus.example"
 DEV_SAMPLE_TASK_ID: Final[str] = "01ARZ3NDEKTSV4RRFFQ69G5FBW"
 DEV_API_KEY_PREFIX: Final[str] = "dev_local"
 

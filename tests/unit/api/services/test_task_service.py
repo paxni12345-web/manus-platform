@@ -90,6 +90,37 @@ async def test_create_task_commits_task_message_and_stream_outbox(
     assert str(created.id) in entries[0][1]["envelope"]
 
 
+async def test_create_task_commits_before_enqueue(
+    uow_factory: async_sessionmaker[Any],
+    fake_redis: Any,
+) -> None:
+    """Task row must be visible to an independent DB session during enqueue."""
+    seen_in_db: list[bool] = []
+
+    class _SpyPublisher(TaskQueuePublisher):
+        async def enqueue_task_run(
+            self, task_id: Any, *args: Any, **kwargs: Any
+        ) -> Any:
+            async with UnitOfWork(
+                session_factory=uow_factory, autocommit=False
+            ) as other_uow:
+                seen_in_db.append(
+                    await other_uow.tasks.get(str(task_id)) is not None
+                )
+            return await super().enqueue_task_run(task_id, *args, **kwargs)
+
+    service = TaskService(quota_service=QuotaService(redis_client=fake_redis))
+    async with UnitOfWork(session_factory=uow_factory) as uow:
+        await service.create_task(
+            uow,
+            _SpyPublisher(fake_redis),
+            user_id="usr_01OWNER0000000000000001",
+            request=CreateTaskRequest(prompt="Visible before enqueue"),
+            plan_id="free",
+        )
+    assert seen_in_db == [True]
+
+
 async def test_create_task_rolls_back_db_when_enqueue_fails(
     uow_factory: async_sessionmaker[Any],
     fake_redis: Any,

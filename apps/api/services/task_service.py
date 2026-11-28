@@ -9,7 +9,8 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
-from apps.api.routers.share import file_to_ref, task_to_summary
+from sqlalchemy import delete
+
 from apps.api.services.quota_service import QuotaService
 from apps.api.services.task_queue_publisher import TaskQueuePublisher
 from packages.contracts import api as _api
@@ -18,6 +19,8 @@ from packages.contracts import message as _msg
 from packages.contracts import task as _task
 from packages.contracts.errors import AppError, ErrorCode
 from packages.contracts.events.base import EventType
+from packages.db.models.message import MessageModel
+from packages.db.models.task import TaskModel
 
 
 def _utc(dt: datetime) -> datetime:
@@ -152,6 +155,8 @@ class TaskService:
             attachments=await resolve_attachment_refs(uow, request.attachments),
         )
         await uow.flush()
+        # Commit before enqueuing so fast workers never hit NOT_FOUND_TASK.
+        await uow.commit()
         try:
             await publisher.enqueue_task_run(
                 _c.TaskId(str(row.id)),
@@ -164,7 +169,14 @@ class TaskService:
                 },
             )
         except Exception:
-            await uow.rollback()
+            task_id = str(row.id)
+            await uow.session.execute(
+                delete(MessageModel).where(MessageModel.task_id == task_id)
+            )
+            await uow.session.execute(
+                delete(TaskModel).where(TaskModel.id == task_id)
+            )
+            await uow.commit()
             raise
         return task_to_response(row)
 
@@ -178,6 +190,8 @@ class TaskService:
         limit: int = 20,
     ) -> _api.Page[_api.TaskSummary]:
         """List tasks belonging to ``user_id`` with optional status filter."""
+        from apps.api.routers.share import task_to_summary
+
         p = await uow.tasks.list_by_user(
             user_id, status=status, cursor=cursor, limit=limit
         )
@@ -191,6 +205,8 @@ class TaskService:
         self, uow: Any, *, task_id: str, user_id: str
     ) -> _api.TaskDetailResponse:
         """Fetch full task detail, messages, and deliverables for ``user_id``."""
+        from apps.api.routers.share import file_to_ref
+
         task = await _require_owned_task(uow, task_id, user_id)
         msgs = await uow.messages.list_for_task(str(task.id))
         files = await uow.files.list_deliverables(str(task.id))
@@ -230,6 +246,7 @@ class TaskService:
             task_id=str(tid), event_type=EventType.task_cancelled, payload=pl
         )
         await uow.flush()
+        await uow.commit()
         await publisher.enqueue_task_cancel(
             tid, reason=reason, idempotency_key=idempotency_key, trace_id=trace_id
         )
