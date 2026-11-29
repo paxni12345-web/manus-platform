@@ -71,9 +71,9 @@ jobs:
           docker run --rm --entrypoint /bin/bash manus-sandbox:ci -lc '
             set -euo pipefail
             [ "$(id -u)" -ne 0 ]
-            python3 --version | grep -q "3.12"
-            node --version | grep -q "v20"
-            fc-list :lang=th | grep -q .
+            python3 --version | grep "3.12" >/dev/null
+            node --version | grep "v20" >/dev/null
+            fc-list :lang=th | grep . >/dev/null
           '
 
       - name: Scan sandbox image with Trivy
