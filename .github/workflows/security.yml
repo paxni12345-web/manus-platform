@@ -146,9 +146,6 @@ jobs:
           - name: sandbox
             context: packages/sandbox/image
             dockerfile: packages/sandbox/image/Dockerfile
-            # npm/corepack vendor their own dependency tree inside the Node
-            # distribution; those advisories are upstream's, not ours.
-            skip-dirs: usr/lib/node_modules,usr/local/lib/node_modules
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -163,12 +160,16 @@ jobs:
           tags: manus-scan/${{ matrix.name }}:ci
 
       - name: Run Trivy vulnerability scan
+        # Scope: OS packages only. Language dependencies are audited by
+        # `pip-audit` / `pnpm audit` (dependency-audit job) and Dependabot, and
+        # Trivy's secret scanner duplicates the dedicated detect-secrets job
+        # while matching sample keys shipped inside vendor SDKs.
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: manus-scan/${{ matrix.name }}:ci
-          skip-dirs: ${{ matrix.skip-dirs }}
           format: table
           exit-code: "1"
           ignore-unfixed: true
-          vuln-type: os,library
+          scanners: vuln
+          vuln-type: os
           severity: CRITICAL,HIGH

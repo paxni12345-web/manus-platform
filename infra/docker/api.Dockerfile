@@ -35,7 +35,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     SERVICE_ROLE="api"
 
 RUN apt-get update -qq && \
-    apt-get install -y --no-install-recommends curl libpq5 passwd && \
+    apt-get install -y --no-install-recommends curl libpq5 passwd libzstd1 && \
     rm -rf /var/lib/apt/lists/* && \
     /usr/sbin/groupadd --gid 10001 appuser && \
     /usr/sbin/useradd --uid 10001 --gid 10001 --create-home --shell /bin/bash appuser
