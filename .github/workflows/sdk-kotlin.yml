@@ -2,9 +2,9 @@ name: sdk-kotlin
 on:
   push:
     branches: [master]
-    paths: ["packages/sdk-kotlin/**", "packages/sdk-conformance/**"]
+    paths: ["packages/sdk-kotlin/**", "packages/sdk-conformance/**", ".github/workflows/sdk-kotlin.yml"]
   pull_request:
-    paths: ["packages/sdk-kotlin/**"]
+    paths: ["packages/sdk-kotlin/**", ".github/workflows/sdk-kotlin.yml"]
 permissions:
   contents: read
 jobs:
