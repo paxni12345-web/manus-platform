@@ -166,8 +166,8 @@ jobs:
 
       - name: Check manifest integrity & LOC report
         run: |
-          python3 scripts/check_manifest.py
-          python3 scripts/loc_report.py
+          .venv/bin/python scripts/check_manifest.py
+          .venv/bin/python scripts/loc_report.py --max-loc 300 --strict
 
   build:
     name: Build Workspace Packages
