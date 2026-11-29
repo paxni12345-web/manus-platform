@@ -3,7 +3,7 @@
 # ==============================================================================
 # Multi-stage pnpm workspace build -> standalone Next.js server as non-root user.
 
-FROM node:22-alpine AS base
+FROM node:26-alpine AS base
 
 ENV PNPM_HOME="/pnpm" \
     PATH="/pnpm:$PATH" \
@@ -43,7 +43,7 @@ RUN pnpm --filter @agent/contracts run build && \
     pnpm --filter @agent/web run build && \
     mkdir -p /app/apps/web/public
 
-FROM node:22-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production \
