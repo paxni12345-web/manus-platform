@@ -39,6 +39,8 @@ RUN apt-get update -qq && \
       python3.12 \
       python3.12-venv \
       python3.12-dev && \
+    npm install -g npm@11.21.3 && \
+    npm cache clean --force && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python3 && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python && \
     curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3.12 - --no-cache-dir && \
