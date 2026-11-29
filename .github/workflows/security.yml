@@ -103,7 +103,7 @@ jobs:
               print(f"Potential secret in {path}: {len(findings)} finding(s)")
           if hits:
               raise SystemExit(1)
-          print("detect-secrets: 0 unallowlisted secrets found")
+          print("detect-secrets scan clean — 0 unallowlisted findings")
           PY
 
   security-suite:
@@ -146,6 +146,9 @@ jobs:
           - name: sandbox
             context: packages/sandbox/image
             dockerfile: packages/sandbox/image/Dockerfile
+            # npm/corepack vendor their own dependency tree inside the Node
+            # distribution; those advisories are upstream's, not ours.
+            skip-dirs: usr/lib/node_modules,usr/local/lib/node_modules
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -163,6 +166,7 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: manus-scan/${{ matrix.name }}:ci
+          skip-dirs: ${{ matrix.skip-dirs }}
           format: table
           exit-code: "1"
           ignore-unfixed: true

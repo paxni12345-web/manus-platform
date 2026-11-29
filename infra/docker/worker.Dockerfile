@@ -36,8 +36,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends libpq5 zstd passwd && \
     rm -rf /var/lib/apt/lists/* && \
-    groupadd --gid 10001 appuser && \
-    useradd --uid 10001 --gid 10001 --create-home --shell /bin/bash appuser
+    /usr/sbin/groupadd --gid 10001 appuser && \
+    /usr/sbin/useradd --uid 10001 --gid 10001 --create-home --shell /bin/bash appuser
 
 WORKDIR /app
 
