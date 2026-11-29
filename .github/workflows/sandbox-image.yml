@@ -76,6 +76,14 @@ jobs:
             fc-list :lang=th | grep . >/dev/null
           '
 
+      - name: TEMP debug - locate setuptools copies
+        run: |
+          docker run --rm --user 0 --entrypoint /bin/bash manus-sandbox:ci -c '
+            echo "== files named *70.3.0*"; find / -xdev -name "*70.3.0*" 2>/dev/null | head -40
+            echo "== setuptools dirs (depth<=7)"; find / -xdev -maxdepth 7 -type d -name "setuptools*" 2>/dev/null | grep -v "^/proc" | head -40
+            echo "== pip list"; python3 -m pip list 2>/dev/null | grep -i -E "^(setuptools|pip|wheel) "
+          ' || true
+
       - name: Scan sandbox image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
