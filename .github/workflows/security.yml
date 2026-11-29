@@ -31,10 +31,9 @@ jobs:
 
       - name: Audit Python dependencies
         run: |
-          uv venv .venv
-          uv pip install --python .venv/bin/python -e ".[dev]" || uv pip install --python .venv/bin/python pip-audit
+          uv sync --frozen --no-install-project --extra dev
           uv pip install --python .venv/bin/python pip-audit
-          .venv/bin/pip-audit --strict --skip-editable --progress-spinner off
+          .venv/bin/pip-audit --strict --progress-spinner off
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -71,7 +70,7 @@ jobs:
       - name: Install uv & detect-secrets
         uses: astral-sh/setup-uv@v5
 
-      - name: Scan repository for hardcoded secrets
+      - name: Scan repository for hardcoded credentials
         run: |
           uv venv .venv
           uv pip install --python .venv/bin/python detect-secrets

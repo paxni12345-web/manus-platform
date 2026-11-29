@@ -35,7 +35,18 @@ download_font() {
     echo "[fonts] WARN: Failed to download ${filename} from ${url}; relying on system Thai fonts." >&2
     return 0
   fi
-  mv "${dest}.tmp" "${dest}"
+  # Reject empty payloads and HTML error pages: a corrupt font makes
+  # `fc-cache` drop the whole cache, which then hides packaged fonts too.
+  local magic
+  magic=$(od -An -tx1 -N4 "${dest}.tmp" | tr -d ' \n')
+  case "${magic}" in
+    00010000|4f54544f|74727565|74746366) mv "${dest}.tmp" "${dest}" ;;
+    *)
+      rm -f "${dest}.tmp"
+      echo "[fonts] WARN: ${filename} is not a valid font (magic=${magic}); skipping." >&2
+      return 0
+      ;;
+  esac
 }
 
 # Sarabun (OFL) — primary Thai document/report typeface
@@ -52,8 +63,15 @@ chmod 0755 "${FONT_DIR}"
 find "${FONT_DIR}" -type f -name "*.ttf" -exec chmod 0644 {} +
 
 fc-cache -f
-if ! fc-list :lang=th | grep -q .; then
-  echo "[fonts] ERROR: No Thai fonts registered in fontconfig!" >&2
-  exit 1
+thai_faces=$(fc-list :lang=th | wc -l)
+if [ "${thai_faces}" -eq 0 ]; then
+  # Some fontconfig builds do not tag the tlwg packages with a `th` lang, so
+  # fall back to checking that Thai font files are actually installed.
+  if ! find /usr/share/fonts "${FONT_DIR}" -type f \
+      \( -iname '*thai*' -o -iname '*tlwg*' -o -iname '*sarabun*' \) | grep -q .; then
+    echo "[fonts] ERROR: No Thai fonts installed!" >&2
+    exit 1
+  fi
+  echo "[fonts] WARN: fc-list reported no :lang=th faces; Thai font files are present." >&2
 fi
-echo "[fonts] Thai font installation verified ($(fc-list :lang=th | wc -l) faces)."
+echo "[fonts] Thai font installation verified (fc-list :lang=th -> ${thai_faces} faces)."
