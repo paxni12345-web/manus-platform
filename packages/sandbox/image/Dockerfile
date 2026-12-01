@@ -44,6 +44,7 @@ RUN apt-get update -qq && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python3 && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python && \
     curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3.12 - --no-cache-dir --no-setuptools --no-wheel && \
+    find /usr /opt /root -xdev \( -name 'setuptools-*.whl' -o -name 'setuptools-*.egg' \) -print -delete && \
     rm -rf /var/lib/apt/lists/*
 
 # Thai & Unicode fonts (Noto Sans Thai, Sarabun, fonts-thai-tlwg)
