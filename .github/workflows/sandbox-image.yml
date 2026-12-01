@@ -86,11 +86,6 @@ jobs:
           vuln-type: os,library
           severity: CRITICAL,HIGH
 
-      - name: TEMP debug - locate setuptools 70.3.0
-        if: always()
-        run: |
-          docker run --rm --user 0 --entrypoint /bin/bash manus-sandbox:ci -c 'grep -rIlE "setuptools(@|==|-| )70\.3\.0|pkg:pypi/setuptools@70" / --exclude-dir=proc --exclude-dir=sys --exclude-dir=dev 2>/dev/null | head -30; echo ---; find / -xdev -type f \( -name "*.spdx*" -o -name "*bom*.json" -o -name "*sbom*" -o -name "uv.lock" -o -name "requirements*.txt" -o -name "Pipfile.lock" -o -name "poetry.lock" \) 2>/dev/null | head -40' || true
-
       - name: Publish versioned sandbox image
         if: github.event_name != 'pull_request'
         uses: docker/build-push-action@v6
