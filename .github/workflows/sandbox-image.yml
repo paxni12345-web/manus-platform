@@ -89,11 +89,14 @@ jobs:
       - name: TEMP debug - locate setuptools 70.3.0
         if: always()
         run: |
-          export PATH="$HOME/.local/bin/trivy-bin:$PATH"
-          trivy image --quiet --format json --scanners vuln --pkg-types library --list-all-pkgs --severity HIGH,CRITICAL manus-sandbox:ci \
-            | jq -r '.Results[]? | .Packages[]? | select(.Name=="setuptools") | ["PKG", .Version, (.FilePath // "NO-PATH"), (.Layer.DiffID // "-"), (.Identifier.PURL // "-")] | @tsv' || true
-          docker run --rm --user 0 --entrypoint /bin/bash manus-sandbox:ci -c 'find / -xdev \( -iname "setuptools*70*" -o -iname "*setuptools*.whl" -o -iname "*setuptools*.egg*" -o -iname "*setuptools*.dist-info" \) 2>/dev/null | head -40; grep -rl "70.3.0" --include=METADATA --include=PKG-INFO --include=RECORD / 2>/dev/null | head -20' || true
-          docker history --no-trunc manus-sandbox:ci | cut -c1-200 || true
+          mkdir -p /tmp/img && docker save manus-sandbox:ci | tar -xC /tmp/img
+          docker inspect --format '{{range $i,$l := .RootFS.Layers}}{{$i}} {{$l}}{{"\n"}}{{end}}' manus-sandbox:ci
+          for f in /tmp/img/blobs/sha256/*; do
+            if tar -tf "$f" >/dev/null 2>&1; then
+              n=$(tar -tf "$f" 2>/dev/null | grep -ci 'setuptools' || true)
+              if [ "$n" -gt 0 ]; then echo "== $(basename $f) hits=$n"; tar -tf "$f" 2>/dev/null | grep -i 'setuptools' | grep -v '/setuptools/' | head -15; fi
+            fi
+          done || true
 
       - name: Publish versioned sandbox image
         if: github.event_name != 'pull_request'
