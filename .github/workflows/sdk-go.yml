@@ -2,9 +2,9 @@ name: sdk-go
 on:
   push:
     branches: [master]
-    paths: ["packages/sdk-go/**", "packages/sdk-conformance/**"]
+    paths: ["packages/sdk-go/**", "packages/sdk-conformance/**", ".github/workflows/sdk-go.yml"]
   pull_request:
-    paths: ["packages/sdk-go/**"]
+    paths: ["packages/sdk-go/**", ".github/workflows/sdk-go.yml"]
 permissions:
   contents: read
 jobs:

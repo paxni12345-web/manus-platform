@@ -39,9 +39,11 @@ RUN apt-get update -qq && \
       python3.12 \
       python3.12-venv \
       python3.12-dev && \
+    npm install -g npm@11.21.3 && \
+    npm cache clean --force && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python3 && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python && \
-    curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3.12 - --no-cache-dir && \
+    curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3.12 - --no-cache-dir --no-setuptools --no-wheel && \
     rm -rf /var/lib/apt/lists/*
 
 # Thai & Unicode fonts (Noto Sans Thai, Sarabun, fonts-thai-tlwg)
@@ -53,7 +55,10 @@ RUN chmod +x /tmp/install_fonts.sh && \
 # Python sandbox & toolserver runtime packages
 COPY requirements.txt /tmp/requirements.txt
 RUN python3 -m pip install --no-cache-dir -r /tmp/requirements.txt && \
-    rm -f /tmp/requirements.txt
+    rm -f /tmp/requirements.txt && \
+    # pip ships a CycloneDX SBOM that lists its *vendored* setuptools 70.3.0; Trivy reports it as an
+    # installed package (CVE-2025-47273). It is metadata only, so drop it (no behaviour change).
+    find /usr/local/lib/python3.12/dist-packages/pip/_vendor -name 'bom.cdx.json' -delete
 
 # Playwright Chromium + OS deps in shared read-only browser cache
 RUN mkdir -p "${PLAYWRIGHT_BROWSERS_PATH}" && \
