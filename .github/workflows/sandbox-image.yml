@@ -86,14 +86,6 @@ jobs:
           vuln-type: os,library
           severity: CRITICAL,HIGH
 
-      - name: TEMP debug - where is setuptools 70.3.0
-        if: always()
-        run: |
-          export PATH="$HOME/.local/bin/trivy-bin:$PATH"
-          trivy image --quiet --format json --scanners vuln --pkg-types library --severity HIGH,CRITICAL manus-sandbox:ci \
-            | jq -r '.Results[]? | select(.Vulnerabilities) | .Vulnerabilities[] | ["VULN", .PkgName, .InstalledVersion, (.PkgPath // "NO-PATH")] | @tsv' || true
-          docker run --rm --user 0 --entrypoint /bin/bash manus-sandbox:ci -c 'grep -rlE --include=METADATA --include=PKG-INFO "^Name: setuptools" / 2>/dev/null | head -20' || true
-
       - name: Publish versioned sandbox image
         if: github.event_name != 'pull_request'
         uses: docker/build-push-action@v6

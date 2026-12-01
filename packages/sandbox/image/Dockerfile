@@ -43,7 +43,7 @@ RUN apt-get update -qq && \
     npm cache clean --force && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python3 && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python && \
-    curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3.12 - --no-cache-dir && \
+    curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3.12 - --no-cache-dir --no-setuptools --no-wheel && \
     rm -rf /var/lib/apt/lists/*
 
 # Thai & Unicode fonts (Noto Sans Thai, Sarabun, fonts-thai-tlwg)
