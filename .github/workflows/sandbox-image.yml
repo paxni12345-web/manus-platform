@@ -89,14 +89,7 @@ jobs:
       - name: TEMP debug - locate setuptools 70.3.0
         if: always()
         run: |
-          mkdir -p /tmp/img && docker save manus-sandbox:ci | tar -xC /tmp/img
-          docker inspect --format '{{range $i,$l := .RootFS.Layers}}{{$i}} {{$l}}{{"\n"}}{{end}}' manus-sandbox:ci
-          for f in /tmp/img/blobs/sha256/*; do
-            if tar -tf "$f" >/dev/null 2>&1; then
-              n=$(tar -tf "$f" 2>/dev/null | grep -ci 'setuptools' || true)
-              if [ "$n" -gt 0 ]; then echo "== $(basename $f) hits=$n"; tar -tf "$f" 2>/dev/null | grep -i 'setuptools' | grep -v '/setuptools/' | head -15; fi
-            fi
-          done || true
+          docker run --rm --user 0 --entrypoint /bin/bash manus-sandbox:ci -c 'grep -rIlE "setuptools(@|==|-| )70\.3\.0|pkg:pypi/setuptools@70" / --exclude-dir=proc --exclude-dir=sys --exclude-dir=dev 2>/dev/null | head -30; echo ---; find / -xdev -type f \( -name "*.spdx*" -o -name "*bom*.json" -o -name "*sbom*" -o -name "uv.lock" -o -name "requirements*.txt" -o -name "Pipfile.lock" -o -name "poetry.lock" \) 2>/dev/null | head -40' || true
 
       - name: Publish versioned sandbox image
         if: github.event_name != 'pull_request'
