@@ -36,12 +36,12 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browsers
-        run: pnpm --filter @manus/web exec playwright install --with-deps chromium
+        run: pnpm --filter @agent/web exec playwright install --with-deps chromium
 
       - name: Run Playwright E2E suite
         env:
           CI: "true"
-        run: pnpm --filter @manus/web exec playwright test
+        run: pnpm --filter @agent/web exec playwright test
 
       - name: Upload Playwright report
         if: always()
@@ -80,10 +80,13 @@ jobs:
 
       - name: Validate Maestro flows
         run: |
-          if [ -d apps/mobile/e2e ]; then
-            for flow in apps/mobile/e2e/*.yaml apps/mobile/e2e/**/*.yaml; do
-              [ -f "$flow" ] || continue
-              echo "Checking Maestro flow: $flow"
-            done
-          fi
+          python3 - <<'PY'
+          import glob, pathlib
+          flows = sorted(glob.glob("apps/mobile/e2e/**/*.yaml", recursive=True))
+          assert flows, "No Maestro E2E flows found under apps/mobile/e2e"
+          for flow in flows:
+              text = pathlib.Path(flow).read_text(encoding="utf-8")
+              assert text.strip(), f"Empty Maestro flow: {flow}"
+              print(f"Validated Maestro flow: {flow}")
+          PY
           maestro --version

@@ -59,3 +59,21 @@ def test_gui_service_concurrent_limit_and_stream_token_expiry() -> None:
     )
     assert taken.state == GuiSessionState.takeover_active
     assert taken.takeover_reason == GuiTakeoverTrigger.captcha
+
+
+def test_gui_service_production_secret_resolution(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Production mode requires SANDBOX_TOKEN_SECRET or JWT_SECRET."""
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.delenv("SANDBOX_TOKEN_SECRET", raising=False)
+    monkeypatch.delenv("JWT_SECRET", raising=False)
+    with pytest.raises(AppError):
+        GuiService()
+
+    monkeypatch.setenv("SANDBOX_TOKEN_SECRET", "prod-secret-xyz")
+    svc = GuiService()
+    sess = svc.start_session(user_id="u1", task_id="t1")
+    token, _ = svc.issue_stream_token(sess.id, "u1")
+    claims = svc.verify_stream_token(token, sess.id)
+    assert claims["session_id"] == sess.id

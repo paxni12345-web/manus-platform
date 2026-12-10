@@ -7,8 +7,11 @@ Constraints: Pure Python stdlib; <= 180 LOC; NEVER statically imports evals or a
 from __future__ import annotations
 
 import argparse
+import importlib.metadata as im
 import json
+import re
 import sys
+import tomllib
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -122,6 +125,89 @@ def load_license_items(input_path: Path) -> list[LicenseItem]:
     ]
 
 
+def _norm_lic(raw: str) -> str:
+    s = raw.strip().strip("()")
+    aliases = {
+        "MIT LICENSE": "MIT",
+        "APACHE SOFTWARE LICENSE": "APACHE-2.0",
+        "BSD LICENSE": "BSD-3-CLAUSE",
+        "THE UNLICENSE (UNLICENSE)": "UNLICENSE",
+    }
+    if s.upper() in aliases:
+        return aliases[s.upper()]
+    if " OR " in s:
+        parts = [_norm_lic(p) for p in s.split(" OR ")]
+        return next((p for p in parts if p.upper() in ALLOWED_LICENSES), parts[0])
+    if " AND " in s:
+        parts = [_norm_lic(p) for p in s.split(" AND ")]
+        return (
+            parts[0] if all(p.upper() in ALLOWED_LICENSES for p in parts) else "UNKNOWN"
+        )
+    return s
+
+
+def discover_workspace_licenses(root: Path = Path(".")) -> list[LicenseItem]:
+    """Scan declared dependencies from pyproject.toml and workspace package.json."""
+    items: list[LicenseItem] = []
+    seen: set[str] = set()
+    pp = root / "pyproject.toml"
+    if pp.is_file():
+        data = tomllib.loads(pp.read_text(encoding="utf-8"))
+        for dep in data.get("project", {}).get("dependencies", []):
+            name = re.split(r"[<>=!~;\[\s]", dep, maxsplit=1)[0]
+            if not name or name.lower() in seen:
+                continue
+            seen.add(name.lower())
+            try:
+                m = im.metadata(name)
+            except im.PackageNotFoundError:
+                continue
+            lic = m.get("License-Expression") or m.get("License")
+            if not lic:
+                cls = [
+                    c.split("::")[-1].strip()
+                    for c in m.get_all("Classifier", [])
+                    if "License ::" in c
+                ]
+                lic = cls[0] if cls else "UNKNOWN"
+            items.append(
+                LicenseItem(
+                    name=name, kind="dependency", license_id=_norm_lic(str(lic))
+                )
+            )
+    pjs = [
+        root / "package.json",
+        *sorted((root / "apps").glob("*/package.json")),
+        *sorted((root / "packages").glob("*/package.json")),
+    ]
+    for pj in pjs:
+        if not pj.is_file():
+            continue
+        j = json.loads(pj.read_text(encoding="utf-8"))
+        for dep, ver in {
+            **j.get("dependencies", {}),
+            **j.get("devDependencies", {}),
+        }.items():
+            if dep in seen or str(ver).startswith("workspace:"):
+                continue
+            for nm in (
+                pj.parent / "node_modules" / dep / "package.json",
+                root / "node_modules" / dep / "package.json",
+            ):
+                if nm.is_file():
+                    seen.add(dep)
+                    lic = json.loads(nm.read_text(encoding="utf-8")).get(
+                        "license", "UNKNOWN"
+                    )
+                    items.append(
+                        LicenseItem(
+                            name=dep, kind="dependency", license_id=_norm_lic(str(lic))
+                        )
+                    )
+                    break
+    return items
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entrypoint for scripts/check_licenses_ext2.py."""
     parser = argparse.ArgumentParser(description="Check ext2 asset/dependency licenses")
@@ -129,7 +215,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
-    items = load_license_items(args.input) if args.input else []
+    items = (
+        load_license_items(args.input) if args.input else discover_workspace_licenses()
+    )
     report = check_licenses(items)
     if args.as_json:
         print(

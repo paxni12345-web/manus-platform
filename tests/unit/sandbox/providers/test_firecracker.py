@@ -106,3 +106,13 @@ async def test_http_firecracker_agent_client_mock_transport() -> None:
     assert len(calls) == 5
     with pytest.raises(SandboxProviderError):
         await client.create_vm("bad", {})
+
+
+def test_firecracker_registry_and_production_guard() -> None:
+    from packages.sandbox.providers import create_provider
+
+    prov = create_provider("firecracker", settings=_settings())
+    assert isinstance(prov, FirecrackerProvider)
+    prod_cfg = _settings().model_copy(update={"app_env": "production"})
+    with pytest.raises(SandboxProviderError, match="production"):
+        FirecrackerProvider(settings=prod_cfg)

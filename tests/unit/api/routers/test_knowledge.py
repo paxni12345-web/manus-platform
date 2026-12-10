@@ -28,3 +28,35 @@ def test_knowledge_router_documents_crud() -> None:
     did = created.json()["id"]
     assert len(client.get("/v1/knowledge/documents").json()["documents"]) == 1
     assert client.delete(f"/v1/knowledge/documents/{did}").json()["deleted"] is True
+
+
+def test_knowledge_router_web_docs_aliases() -> None:
+    """Web `/v1/knowledge/docs` endpoints support list, upload, and delete."""
+    app = FastAPI()
+    register_exception_handlers(app)
+    app.include_router(router)
+    app.dependency_overrides[get_current_user] = lambda: AuthenticatedUser(
+        id="u1", email="u1@test", name="U1"
+    )
+    client = TestClient(app)
+
+    created = client.post(
+        "/v1/knowledge/docs",
+        json={
+            "title": "Handbook",
+            "filename": "handbook.md",
+            "mime": "text/markdown",
+            "content": "# Welcome",
+        },
+    )
+    assert created.status_code == 200
+    body = created.json()
+    assert body["title"] == "Handbook"
+    assert body["status"] == "pending"
+
+    listed = client.get("/v1/knowledge/docs")
+    assert listed.status_code == 200
+    assert len(listed.json()) == 1
+
+    assert client.delete(f"/v1/knowledge/docs/{body['id']}").json()["deleted"] is True
+    assert client.get("/v1/knowledge/docs").json() == []

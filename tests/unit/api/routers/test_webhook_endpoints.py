@@ -76,5 +76,19 @@ async def test_webhook_endpoints_router_ssrf_and_secret_once(
 
         test_resp = client.post(f"/v1/webhooks/endpoints/{body['id']}/test")
         assert test_resp.status_code == 200
+
+        web_created = client.post(
+            "/v1/webhooks",
+            json={"url": "https://hooks.example.com/web", "events": ["task.failed"]},
+        )
+        assert web_created.status_code == 200
+        assert web_created.json()["active"] is True
+        web_list = client.get("/v1/webhooks")
+        assert web_list.status_code == 200
+        assert len(web_list.json()) == 2
+        assert (
+            client.delete(f"/v1/webhooks/{web_created.json()['id']}").json()["deleted"]
+            is True
+        )
     finally:
         await close_engine(engine)
