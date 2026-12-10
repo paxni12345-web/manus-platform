@@ -15,6 +15,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 # System utilities, build essentials for PPA/pip, media & document tools
 RUN apt-get update -qq && \
+    apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
       software-properties-common \
       ca-certificates \
