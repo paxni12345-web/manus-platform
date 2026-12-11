@@ -20,4 +20,4 @@ jobs:
       - name: Run SDK parity and conformance tests
         run: |
           .venv/bin/python scripts/check_sdk_parity.py
-          .venv/bin/pytest --import-mode=importlib tests/unit/sdk_conformance
+          .venv/bin/pytest --import-mode=importlib tests/unit/sdk-conformance

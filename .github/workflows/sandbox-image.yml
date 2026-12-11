@@ -74,10 +74,108 @@ jobs:
             python3 --version | grep "3.12" >/dev/null
             node --version | grep "v20" >/dev/null
             fc-list :lang=th | grep . >/dev/null
+            cd /tmp
+            npm pack is-number@7.0.0
+            npm install ./is-number-7.0.0.tgz
+            node -e "require(\"is-number\")"
           '
+
+      - name: Write time-limited Trivy exceptions
+        run: |
+          cat > "$RUNNER_TEMP/trivyignore.yaml" <<'YAML'
+          # Temporary exceptions: node-tar bundled inside npm. No npm release ships a fixed
+          # version yet, and swapping in tar 8 breaks `npm install`. Remove once npm updates.
+          vulnerabilities:
+            - id: CVE-2026-140118
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140119
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140229
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140230
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140231
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140234
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140235
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140236
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140238
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140239
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140240
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140241
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140244
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140245
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140246
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140247
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140248
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140249
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140250
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140251
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+            - id: CVE-2026-140252
+              paths:
+                - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+              expired_at: 2027-01-10
+          YAML
 
       - name: Scan sandbox image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
+        env:
+          TRIVY_IGNOREFILE: ${{ runner.temp }}/trivyignore.yaml
         with:
           image-ref: manus-sandbox:ci
           format: table
