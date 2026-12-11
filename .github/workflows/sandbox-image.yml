@@ -74,10 +74,16 @@ jobs:
             python3 --version | grep "3.12" >/dev/null
             node --version | grep "v20" >/dev/null
             fc-list :lang=th | grep . >/dev/null
+            cd /tmp
+            npm pack is-number@7.0.0
+            npm install ./is-number-7.0.0.tgz
+            node -e "require(\"is-number\")"
           '
 
       - name: Scan sandbox image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
+        env:
+          TRIVY_IGNOREFILE: .trivyignore.yaml
         with:
           image-ref: manus-sandbox:ci
           format: table
