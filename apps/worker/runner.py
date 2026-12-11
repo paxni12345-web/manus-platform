@@ -210,6 +210,11 @@ class TaskRunner:
         except asyncio.CancelledError:
             raise
         except Exception as exc:
+            if token.is_cancelled:
+                # task.cancel already stored the final state; a late write that
+                # collides with it must not turn the outcome into a failure.
+                st = _tk.TaskStatus.cancelled
+                return TaskRunOutcome(tid, mt, st, reason=token.reason)
             err = {"error": {"code": "INTERNAL_ERROR", "message": str(exc)}}
             pl = _evl.TaskFailed.model_validate(err).model_dump(mode="json")
             st = _tk.TaskStatus.failed
