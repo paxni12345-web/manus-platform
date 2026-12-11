@@ -17,6 +17,16 @@ jobs:
     name: Full Playwright Web E2E
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # Feature flags default to off; enable the ones the specs exercise. These are
+    # inlined at build time and affect this test build only.
+    env:
+      NEXT_PUBLIC_FF_CONNECTORS: "true"
+      NEXT_PUBLIC_FF_MEMORY: "true"
+      NEXT_PUBLIC_FF_KNOWLEDGE: "true"
+      NEXT_PUBLIC_FF_SCHEDULES: "true"
+      NEXT_PUBLIC_FF_ORG: "true"
+      NEXT_PUBLIC_FF_PRIVACY: "true"
+      NEXT_PUBLIC_FF_TAKEOVER: "true"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
