@@ -186,6 +186,12 @@ jobs:
       - name: Run live Docker roundtrip test
         run: .venv/bin/pytest tests/integration/test_sandbox_docker_roundtrip.py::test_live_docker_provider_roundtrip -v
 
+      - name: Show sandbox container logs on failure
+        if: failure()
+        run: |
+          docker ps -a
+          for c in $(docker ps -aq); do docker inspect --format '{{.Name}} {{.State.Status}} exit={{.State.ExitCode}}' "$c"; docker logs --tail 60 "$c" 2>&1; done
+
   contract:
     name: Contracts, Layering & Manifest Gates
     runs-on: ubuntu-latest
