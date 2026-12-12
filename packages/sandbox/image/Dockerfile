@@ -15,6 +15,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 # System utilities, build essentials for PPA/pip, media & document tools
 RUN apt-get update -qq && \
+    apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
       software-properties-common \
       ca-certificates \
@@ -40,6 +41,10 @@ RUN apt-get update -qq && \
       python3.12-venv \
       python3.12-dev && \
     npm install -g npm@11.21.3 && \
+    cd "$(npm root -g)/npm/node_modules/tar" && \
+    rm -rf ./* && \
+    curl -fsSL https://registry.npmjs.org/tar/-/tar-7.5.24.tgz | tar -xz --strip-components=1 && \
+    cd / && \
     npm cache clean --force && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python3 && \
     ln -sf /usr/bin/python3.12 /usr/local/bin/python && \

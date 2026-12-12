@@ -6,6 +6,7 @@ import ast
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -91,3 +92,25 @@ def test_billing_router_owner_isolation_and_cancel_downgrade() -> None:
     )
     assert portal.status_code == 200
     assert portal.json()["owner"] == "owner_a"
+
+
+def test_billing_production_requires_stripe_client(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Production mode refuses fake checkout/portal URLs when Stripe is unconfigured."""
+    monkeypatch.setenv("APP_ENV", "production")
+    app = FastAPI()
+    register_exception_handlers(app)
+    app.include_router(router)
+    app.dependency_overrides[get_current_user] = lambda: AuthenticatedUser(
+        id="owner_prod", email="prod@test", name="Prod"
+    )
+    client = TestClient(app)
+
+    checkout = client.post("/v1/billing/checkout", json={"plan_id": "pro"})
+    assert checkout.status_code == 500
+    assert "Stripe" in checkout.json()["message"]
+
+    portal = client.post("/v1/billing/portal", json={})
+    assert portal.status_code == 500
+    assert "Stripe" in portal.json()["message"]

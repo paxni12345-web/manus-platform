@@ -1,16 +1,19 @@
 id: T19
-title: "Clean dirty CSV (duplicates, nulls, mixed formats)"
+title: Clean dirty CSV (duplicates, nulls, mixed formats)
 category: data
 mode: fast
-prompt: |
-  ทำความสะอาดไฟล์ dirty_orders.csv (ลบแถวซ้ำ จัดการค่าว่าง ปรับรูปแบบวันที่เป็น YYYY-MM-DD และตัวเลขให้เป็นมาตรฐาน) แล้วบันทึกเป็น cleaned_orders.csv
+prompt: 'ทำความสะอาดไฟล์ dirty_orders.csv (ลบแถวซ้ำ จัดการค่าว่าง ปรับรูปแบบวันที่เป็น
+  YYYY-MM-DD และตัวเลขให้เป็นมาตรฐาน) แล้วบันทึกเป็น cleaned_orders.csv
+
+  '
 attachments:
-  - dirty_orders.csv
+- dirty_orders.csv
 fixtures:
   files:
-    - src: tests/fixtures/sample_files/sample.csv
-      dest: /workspace/dirty_orders.csv
+  - src: tests/fixtures/sample_files/sample.csv
+    dest: /workspace/dirty_orders.csv
   env: {}
+  llm_script: tests/fixtures/llm_scripts/t19_data_cleaning.yaml
 budget:
   max_usd: 0.45
   max_steps: 25
@@ -18,19 +21,25 @@ budget:
 max_cost_usd: 0.45
 timeout_s: 240
 graders:
-  - type: file_exists
-    params:
-      path: cleaned_orders.csv
-      non_empty: true
-  - type: csv_check
-    params:
-      path: cleaned_orders.csv
-      no_duplicates: true
-      required_columns: ["date", "region", "product", "units", "unit_price_usd", "total_usd"]
-      date_format: "%Y-%m-%d"
-  - type: cost_check
-    params:
-      max_usd: 0.45
+- type: file_exists
+  params:
+    path: cleaned_orders.csv
+    non_empty: true
+- type: csv_check
+  params:
+    path: cleaned_orders.csv
+    no_duplicates: true
+    required_columns:
+    - date
+    - region
+    - product
+    - units
+    - unit_price_usd
+    - total_usd
+    date_format: '%Y-%m-%d'
+- type: cost_check
+  params:
+    max_usd: 0.45
 assertions:
-  - task_status == "done"
-  - cleaned_orders.csv passes schema and duplicate-row checks
+- task_status == "done"
+- cleaned_orders.csv passes schema and duplicate-row checks

@@ -1,0 +1,78 @@
+schema_version: 1.0.0
+name: t23_subagents
+description: Deterministic mock script for t23_subagents.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t23_subagents
+responses:
+- step: 1
+  raw_id: mock_t23_subagents_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t23_subagents_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing file_write for t23_subagents.
+  - type: tool_use
+    id: toolu_t23_subagents_01
+    name: file_write
+    input:
+      path: comparison.md
+      append: false
+      content: '# AI Labs Comparison
+
+
+        | Lab | Focus |
+
+        |---|---|
+
+        | Anthropic | Safety & Claude |
+
+        | OpenAI | GPT & Reasoning |
+
+        | DeepMind | Gemini & Science |
+
+        '
+- step: 3
+  raw_id: mock_t23_subagents_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Synthesized comparison.md for Anthropic, OpenAI, and DeepMind.
+  - type: tool_use
+    id: toolu_t23_subagents_fin
+    name: finish
+    input:
+      summary: Synthesized comparison.md for Anthropic, OpenAI, and DeepMind.
+      deliverables:
+      - path: comparison.md
+        description: comparison.md
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.
