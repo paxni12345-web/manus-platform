@@ -10,6 +10,9 @@ permissions:
 jobs:
   dependency-review:
     name: Review New Dependencies & Licenses
+    # GitHub Advanced Security (required by dependency-review-action) is not
+    # available for this private repository, so skip instead of failing.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

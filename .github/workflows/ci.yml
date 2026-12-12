@@ -88,6 +88,9 @@ jobs:
       - name: Install Node dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build shared contracts
+        run: pnpm --filter @agent/contracts run build
+
       - name: Run mypy strict check
         run: |
           .venv/bin/mypy --strict --namespace-packages --explicit-package-bases packages
@@ -131,6 +134,9 @@ jobs:
       - name: Install Node dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build shared contracts
+        run: pnpm --filter @agent/contracts run build
+
       - name: Run Python unit tests
         run: .venv/bin/pytest -m unit
 
@@ -166,8 +172,8 @@ jobs:
 
       - name: Check manifest integrity & LOC report
         run: |
-          python3 scripts/check_manifest.py
-          python3 scripts/loc_report.py
+          .venv/bin/python scripts/check_manifest.py
+          .venv/bin/python scripts/loc_report.py --max-loc 300 --strict
 
   build:
     name: Build Workspace Packages

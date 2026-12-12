@@ -121,6 +121,7 @@ export function VncViewer({
         )}
       >
         {resolvedSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element -- live base64/blob VNC stream frame
           <img
             src={resolvedSrc}
             alt="Remote browser frame"

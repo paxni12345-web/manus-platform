@@ -16,10 +16,11 @@ WORKDIR /app
 
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY packages/contracts-ts/package.json ./packages/contracts-ts/package.json
+COPY packages/ui/package.json ./packages/ui/package.json
 COPY apps/web/package.json ./apps/web/package.json
 
 RUN pnpm install --frozen-lockfile && \
-    mkdir -p /app/packages/contracts-ts/node_modules /app/apps/web/node_modules
+    mkdir -p /app/packages/contracts-ts/node_modules /app/packages/ui/node_modules /app/apps/web/node_modules
 
 FROM base AS builder
 WORKDIR /app
@@ -31,9 +32,11 @@ ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL} \
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/packages/contracts-ts/node_modules ./packages/contracts-ts/node_modules
+COPY --from=deps /app/packages/ui/node_modules ./packages/ui/node_modules
 COPY --from=deps /app/apps/web/node_modules ./apps/web/node_modules
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY packages/contracts-ts ./packages/contracts-ts
+COPY packages/ui ./packages/ui
 COPY apps/web ./apps/web
 
 RUN pnpm --filter @agent/contracts run build && \

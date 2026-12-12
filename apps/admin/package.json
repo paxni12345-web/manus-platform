@@ -8,9 +8,9 @@
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "eslint .",
+    "lint": "eslint . --config ../web/eslint.config.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --environment jsdom --globals",
+    "test": "vitest run --config ../web/vitest.config.ts --root .",
     "test:e2e": "playwright test",
     "clean": "rm -rf .next dist coverage tsconfig.tsbuildinfo"
   },

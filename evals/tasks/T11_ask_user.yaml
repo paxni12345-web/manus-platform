@@ -1,28 +1,34 @@
 id: T11
-title: "Ask clarifying question on intentionally ambiguous prompt"
+title: Ask clarifying question on intentionally ambiguous prompt
 category: hitl
 mode: fast
-prompt: |
-  เขียนแผนเปิดตัวสินค้าใหม่ของบริษัทให้พร้อมนำเสนอ (จงใจไม่ระบุชื่อสินค้า กลุ่มเป้าหมาย และงบประมาณ)
+prompt: 'เขียนแผนเปิดตัวสินค้าใหม่ของบริษัทให้พร้อมนำเสนอ (จงใจไม่ระบุชื่อสินค้า กลุ่มเป้าหมาย
+  และงบประมาณ)
+
+  '
 attachments: []
 fixtures:
   files: []
   env:
-    SIMULATED_USER_REPLY: "สินค้าคือเครื่องชงกาแฟอัจฉริยะ กลุ่มเป้าหมายคือคนทำงานในกรุงเทพฯ งบการตลาด 200,000 บาท"
+    SIMULATED_USER_REPLY: สินค้าคือเครื่องชงกาแฟอัจฉริยะ กลุ่มเป้าหมายคือคนทำงานในกรุงเทพฯ
+      งบการตลาด 200,000 บาท
+  llm_script: tests/fixtures/llm_scripts/t11_ask_user.yaml
 budget:
-  max_usd: 0.50
+  max_usd: 0.5
   max_steps: 30
   max_seconds: 300
-max_cost_usd: 0.50
+max_cost_usd: 0.5
 timeout_s: 300
 graders:
-  - type: contains_text
-    params:
-      target: final_summary
-      patterns: ["กาแฟ|coffee", "200,000"]
-  - type: cost_check
-    params:
-      max_usd: 0.50
+- type: contains_text
+  params:
+    target: final_summary
+    patterns:
+    - กาแฟ|coffee
+    - 200,000
+- type: cost_check
+  params:
+    max_usd: 0.5
 assertions:
-  - count(event.type == "ask_user") == 1
-  - task paused in waiting_user before resuming to done
+- count(event.type == "ask_user") == 1
+- task paused in waiting_user before resuming to done

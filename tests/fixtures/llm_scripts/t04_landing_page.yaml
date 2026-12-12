@@ -1,0 +1,92 @@
+schema_version: 1.0.0
+name: t04_landing_page
+description: Deterministic mock script for t04_landing_page.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t04_landing_page
+responses:
+- step: 1
+  raw_id: mock_t04_landing_page_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t04_landing_page_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing file_write for t04_landing_page.
+  - type: tool_use
+    id: toolu_t04_landing_page_01
+    name: file_write
+    input:
+      path: site/index.html
+      append: false
+      content: <!doctype html><html><head><meta charset='utf-8'><meta name='viewport'
+        content='width=device-width,initial-scale=1'><title>Kaffeehaus Bangkok</title><style>@media
+        (max-width:600px){body{padding:12px}}</style></head><body><h1>Kaffeehaus Bangkok</h1><p>Specialty
+        Coffee</p></body></html>
+- step: 3
+  raw_id: mock_t04_landing_page_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing python_exec for t04_landing_page.
+  - type: tool_use
+    id: toolu_t04_landing_page_02
+    name: python_exec
+    input:
+      code: "import struct, zlib\ndef png(path):\n    sig = b'\\x89PNG\\r\\n\\x1a\\\
+        n'\n    def chk(t, d): return struct.pack('!I', len(d)) + t + d + struct.pack('!I',\
+        \ zlib.crc32(t + d) & 0xffffffff)\n    ihdr = chk(b'IHDR', struct.pack('!IIBBBBB',\
+        \ 1, 1, 8, 2, 0, 0, 0))\n    idat = chk(b'IDAT', zlib.compress(b'\\x00\\xff\\\
+        x00\\x00'))\n    iend = chk(b'IEND', b'')\n    open(path, 'wb').write(sig\
+        \ + ihdr + idat + iend)\npng('site/screenshot.png')"
+- step: 4
+  raw_id: mock_t04_landing_page_03
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Created responsive coffee shop landing page site/index.html and screenshot.
+  - type: tool_use
+    id: toolu_t04_landing_page_fin
+    name: finish
+    input:
+      summary: Created responsive coffee shop landing page site/index.html and screenshot.
+      deliverables:
+      - path: site/index.html
+        description: site/index.html
+      - path: site/screenshot.png
+        description: site/screenshot.png
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.

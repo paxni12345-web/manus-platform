@@ -143,9 +143,19 @@ class FirecrackerProvider:
         settings: Settings | None = None,
         *,
         agent_client: FirecrackerAgentClient | None = None,
+        agent_url: str | None = None,
     ) -> None:
         self._settings = settings or get_settings()
-        self._client: FirecrackerAgentClient = agent_client or _InMemoryAgentClient()
+        if agent_client is not None:
+            self._client: FirecrackerAgentClient = agent_client
+        elif agent_url and agent_url.strip():
+            self._client = HttpFirecrackerAgentClient(agent_url.strip())
+        elif self._settings.app_env == "production":
+            raise SandboxProviderError(
+                "FirecrackerProvider requires agent_client or agent_url in production"
+            )
+        else:
+            self._client = _InMemoryAgentClient()
         self._sandboxes: dict[str, SandboxInfo] = {}
 
     def _require(self, sandbox_id: str) -> SandboxInfo:

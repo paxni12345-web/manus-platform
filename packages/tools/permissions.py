@@ -10,7 +10,7 @@ from collections.abc import Iterable
 from enum import StrEnum
 from typing import Final
 
-from packages.config.feature_flags import FeatureFlags
+from packages.config.feature_flags import TOOL_FEATURE_FLAGS, FeatureFlags
 from packages.config.limits import MAX_SUBAGENT_DEPTH
 from packages.contracts.task import TaskMode
 from packages.tools.base import Tool
@@ -145,6 +145,12 @@ def is_tool_allowed(
         return resolved_role in MAIN_ROLES and bool(
             getattr(resolved_flags, "ext_connectors", False)
         )
+    if (flag := TOOL_FEATURE_FLAGS.get(tool_name)) and flag.startswith(
+        ("ext_", "ext2_")
+    ):
+        return resolved_role in MAIN_ROLES and resolved_flags.is_tool_enabled(
+            tool_name, mode=resolved_mode
+        )
 
     if tool_name not in ROLE_TOOL_MATRIX[resolved_role]:
         return False
@@ -173,11 +179,17 @@ def allowed_tool_names(
     resolved_mode = normalize_mode(mode)
     resolved_role = normalize_role(role)
     resolved_flags = flags if flags is not None else FeatureFlags()
-    pool = (
-        set(candidate_names)
-        if candidate_names is not None
-        else ROLE_TOOL_MATRIX[resolved_role]
-    )
+    if candidate_names is not None:
+        pool = set(candidate_names)
+    else:
+        pool = set(ROLE_TOOL_MATRIX[resolved_role])
+        if resolved_role in MAIN_ROLES:
+            pool.update(
+                name
+                for name, flag in TOOL_FEATURE_FLAGS.items()
+                if flag.startswith(("ext_", "ext2_"))
+                and resolved_flags.is_enabled(flag, mode=resolved_mode)
+            )
     allow_set = set(explicit_allowlist) if explicit_allowlist is not None else None
     return frozenset(
         name

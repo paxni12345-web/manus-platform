@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import { ConsentStatus } from "@/components/mlops/ConsentStatus";
-import { DatasetCard } from "@/components/mlops/DatasetCard";
+import { ConsentStatus } from "../../components/mlops/ConsentStatus";
+import { DatasetCard } from "../../components/mlops/DatasetCard";
 import {
   type ExperimentRunRow,
   RunCompareTable,
-} from "@/components/mlops/RunCompareTable";
+} from "../../components/mlops/RunCompareTable";
 
 const DEFAULT_RUNS: readonly ExperimentRunRow[] = [
   {
