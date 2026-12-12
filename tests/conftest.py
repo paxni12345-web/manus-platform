@@ -244,3 +244,10 @@ async def fake_redis() -> AsyncIterator[Any]:
         yield client
     finally:
         await client.aclose()
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Automatically apply `unit` marker to all tests collected under `tests/`."""
+    for item in items:
+        if "tests/" in item.path.as_posix():
+            item.add_marker(pytest.mark.unit)

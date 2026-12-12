@@ -9,9 +9,17 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
+from pydantic import BaseModel, Field
 
-from apps.api.deps import AuthenticatedUser, get_pagination, get_uow, require_admin
+from apps.api.deps import (
+    AuthenticatedUser,
+    _state_attr,
+    get_optional_uow,
+    get_pagination,
+    get_uow,
+    require_admin,
+)
 from apps.api.routers.share import task_to_summary
 from packages.contracts.api import AdminKillResponse, Page, PageParams, TaskSummary
 from packages.contracts.common import SandboxId, TaskId
@@ -41,7 +49,6 @@ def sandbox_to_info(row: Any) -> SandboxInfo:
     )
 
 
-@router.get("/tasks", response_model=Page[TaskSummary])
 async def admin_list_tasks(
     admin: Annotated[AuthenticatedUser, Depends(require_admin)],
     uow: Annotated[Any, Depends(get_uow)],
@@ -81,7 +88,6 @@ async def admin_list_tasks(
     )
 
 
-@router.get("/sandboxes", response_model=list[SandboxInfo])
 async def admin_list_sandboxes(
     admin: Annotated[AuthenticatedUser, Depends(require_admin)],
     uow: Annotated[Any, Depends(get_uow)],
@@ -98,7 +104,6 @@ async def admin_list_sandboxes(
     return [sandbox_to_info(r) for r in rows]
 
 
-@router.post("/tasks/{task_id}/kill", response_model=AdminKillResponse)
 async def admin_kill_task(
     task_id: str,
     admin: Annotated[AuthenticatedUser, Depends(require_admin)],
@@ -138,6 +143,124 @@ async def admin_kill_task(
         status=final_status,
         killed=True,
     )
+
+
+class AnnouncementCreateIn(BaseModel):
+    """Payload to publish an operator announcement."""
+
+    title: str = Field(min_length=1, max_length=200)
+    body: str = Field(min_length=1, max_length=2000)
+    variant: str = Field(default="info", pattern="^(info|warning|danger|success)$")
+    active: bool = True
+
+
+def _get_announcements_store(request: Request) -> list[dict[str, Any]]:
+    store = _state_attr(request, "admin_announcements")
+    if isinstance(store, list):
+        return store
+    created: list[dict[str, Any]] = []
+    if getattr(request, "app", None) is not None:
+        request.app.state.admin_announcements = created
+    return created
+
+
+@router.get("/overview")
+async def admin_overview(
+    admin: Annotated[AuthenticatedUser, Depends(require_admin)],
+    uow: Annotated[Any | None, Depends(get_optional_uow)],
+) -> dict[str, Any]:
+    """Return operational overview metrics for the Admin dashboard."""
+    _ = admin
+    running = 0
+    queued = 0
+    active_sbx = 0
+    if uow is not None:
+        if hasattr(uow, "tasks") and hasattr(uow.tasks, "admin_list"):
+            tasks_res = await uow.tasks.admin_list(
+                status=None, user_id=None, cursor=None, limit=200
+            )
+            for t in getattr(tasks_res, "items", ()):
+                st = str(getattr(t, "status", ""))
+                if st == "running":
+                    running += 1
+                elif st == "queued":
+                    queued += 1
+        if hasattr(uow, "sandboxes") and hasattr(uow.sandboxes, "admin_list_sandboxes"):
+            sbx_rows = await uow.sandboxes.admin_list_sandboxes(status=None, limit=200)
+            active_sbx = sum(
+                1
+                for s in sbx_rows
+                if str(getattr(s, "status", "")) in {"running", "busy", "ready"}
+            )
+    return {
+        "running_tasks": running,
+        "queued_tasks": queued,
+        "active_sandboxes": active_sbx,
+        "cost_today_usd": "0.00",
+        "error_rate_percent": 0.0,
+    }
+
+
+@router.get("/announcements")
+def list_announcements(
+    admin: Annotated[AuthenticatedUser, Depends(require_admin)],
+    store: Annotated[list[dict[str, Any]], Depends(_get_announcements_store)],
+) -> dict[str, list[dict[str, Any]]]:
+    """List platform announcements for the Admin console."""
+    _ = admin
+    return {"items": list(store)}
+
+
+@router.post("/announcements")
+def create_announcement(
+    body: AnnouncementCreateIn,
+    admin: Annotated[AuthenticatedUser, Depends(require_admin)],
+    store: Annotated[list[dict[str, Any]], Depends(_get_announcements_store)],
+) -> dict[str, Any]:
+    """Create a platform announcement."""
+    _ = admin
+    item = {
+        "id": f"ann-{len(store) + 1}",
+        "title": body.title,
+        "body": body.body,
+        "variant": body.variant,
+        "active": body.active,
+        "created_at": datetime.now(UTC).isoformat(),
+    }
+    store.append(item)
+    return item
+
+
+@router.get("/audit")
+async def list_admin_audit_logs(
+    admin: Annotated[AuthenticatedUser, Depends(require_admin)],
+    uow: Annotated[Any | None, Depends(get_optional_uow)],
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+) -> dict[str, list[dict[str, Any]]]:
+    """List recent audit log entries for the Admin console."""
+    _ = admin
+    items: list[dict[str, Any]] = []
+    if uow is not None and hasattr(uow, "audit") and hasattr(uow.audit, "list"):
+        rows = await uow.audit.list(limit=limit)
+        for r in rows:
+            created = getattr(r, "created_at", None) or datetime.now(UTC)
+            items.append(
+                {
+                    "id": str(getattr(r, "id", "")),
+                    "actor_id": str(getattr(r, "actor", getattr(r, "actor_id", ""))),
+                    "actor_email": str(getattr(r, "actor_email", "")),
+                    "action": str(getattr(r, "action", "")),
+                    "target_type": str(getattr(r, "target_type", "resource")),
+                    "target_id": str(getattr(r, "target", getattr(r, "target_id", ""))),
+                    "reason": getattr(r, "reason", None),
+                    "created_at": (
+                        created.isoformat()
+                        if isinstance(created, datetime)
+                        else str(created)
+                    ),
+                }
+            )
+    return {"items": items}
 
 
 __all__ = [

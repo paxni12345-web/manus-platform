@@ -11,7 +11,12 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 
-from apps.api.deps import AuthenticatedUser, _state_attr, get_current_user
+from apps.api.deps import (
+    AuthenticatedUser,
+    _state_attr,
+    get_current_user,
+    get_optional_uow,
+)
 from apps.api.services.connector_service import ConnectorService
 from packages.contracts.errors import AppError, ErrorCode
 
@@ -36,36 +41,42 @@ def get_connector_service(request: Request) -> ConnectorService:
 
 
 @router.get("")
-def list_connectors(
+async def list_connectors(
     user: Annotated[AuthenticatedUser, Depends(get_current_user)],
     service: Annotated[ConnectorService, Depends(get_connector_service)],
+    uow: Annotated[Any | None, Depends(get_optional_uow)],
 ) -> dict[str, Any]:
     """List connected accounts for the authenticated user."""
-    return {"accounts": service.list_accounts(user.id)}
+    return {"accounts": await service.list_accounts_async(user.id, uow=uow)}
 
 
 @router.post("/connect")
-def connect_connector(
+async def connect_connector(
     body: ConnectRequest,
     user: Annotated[AuthenticatedUser, Depends(get_current_user)],
     service: Annotated[ConnectorService, Depends(get_connector_service)],
+    uow: Annotated[Any | None, Depends(get_optional_uow)],
 ) -> dict[str, Any]:
     """Connect a new connector account after OrgPolicy check."""
-    return service.connect_account(
+    return await service.connect_account_async(
         user_id=user.id,
         connector_id=body.connector_id,
         scopes=body.scopes,
+        uow=uow,
     )
 
 
 @router.delete("/{account_id}")
-def revoke_connector(
+async def revoke_connector(
     account_id: str,
     user: Annotated[AuthenticatedUser, Depends(get_current_user)],
     service: Annotated[ConnectorService, Depends(get_connector_service)],
+    uow: Annotated[Any | None, Depends(get_optional_uow)],
 ) -> dict[str, bool]:
     """Revoke a connected account owned by the authenticated user."""
-    if not service.revoke_account(user_id=user.id, account_id=account_id):
+    if not await service.revoke_account_async(
+        user_id=user.id, account_id=account_id, uow=uow
+    ):
         raise AppError(ErrorCode.NOT_FOUND_TASK, "Connector account not found")
     return {"revoked": True}
 

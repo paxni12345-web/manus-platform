@@ -19,7 +19,7 @@ from packages.contracts.errors import AppError, ErrorCode
 from packages.db.repositories.webhook_repo import WebhookRepository
 from packages.security.ssrf_guard import validate_url
 
-router = APIRouter(prefix="/v1/webhooks/endpoints", tags=["webhooks"])
+router = APIRouter(tags=["webhooks"])
 
 
 class CreateWebhookRequest(BaseModel):
@@ -29,7 +29,7 @@ class CreateWebhookRequest(BaseModel):
     events: list[str] = Field(default_factory=list)
 
 
-@router.get("")
+@router.get("/v1/webhooks/endpoints")
 async def list_endpoints(
     user: Annotated[AuthenticatedUser, Depends(get_current_user)],
     uow: Annotated[Any, Depends(get_uow)],
@@ -50,7 +50,7 @@ async def list_endpoints(
     }
 
 
-@router.post("")
+@router.post("/v1/webhooks/endpoints")
 async def create_endpoint(
     body: CreateWebhookRequest,
     user: Annotated[AuthenticatedUser, Depends(get_current_user)],
@@ -80,7 +80,7 @@ async def create_endpoint(
     }
 
 
-@router.delete("/{endpoint_id}")
+@router.delete("/v1/webhooks/endpoints/{endpoint_id}")
 async def delete_endpoint(
     endpoint_id: str,
     user: Annotated[AuthenticatedUser, Depends(get_current_user)],
@@ -94,7 +94,7 @@ async def delete_endpoint(
     return {"deleted": deleted}
 
 
-@router.post("/{endpoint_id}/test")
+@router.post("/v1/webhooks/endpoints/{endpoint_id}/test")
 async def test_endpoint(
     endpoint_id: str,
     user: Annotated[AuthenticatedUser, Depends(get_current_user)],
@@ -109,7 +109,7 @@ async def test_endpoint(
     return {"delivery_id": delivery.id, "status": delivery.status}
 
 
-@router.get("/{endpoint_id}/deliveries")
+@router.get("/v1/webhooks/endpoints/{endpoint_id}/deliveries")
 async def list_deliveries(
     endpoint_id: str,
     user: Annotated[AuthenticatedUser, Depends(get_current_user)],
@@ -133,6 +133,37 @@ async def list_deliveries(
             for d in deliveries
         ]
     }
+
+
+@router.get("/v1/webhooks")
+async def list_webhooks_alias(
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
+    uow: Annotated[Any, Depends(get_uow)],
+) -> list[dict[str, Any]]:
+    """List webhook endpoints as a flat array for the Web settings UI."""
+    res = await list_endpoints(user=user, uow=uow)
+    return list(res["items"])
+
+
+@router.post("/v1/webhooks")
+async def create_webhook_alias(
+    body: CreateWebhookRequest,
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
+    uow: Annotated[Any, Depends(get_uow)],
+) -> dict[str, Any]:
+    """Register a webhook endpoint from the Web settings UI."""
+    created = await create_endpoint(body=body, user=user, uow=uow)
+    return {**created, "active": True}
+
+
+@router.delete("/v1/webhooks/{endpoint_id}")
+async def delete_webhook_alias(
+    endpoint_id: str,
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
+    uow: Annotated[Any, Depends(get_uow)],
+) -> dict[str, bool]:
+    """Delete a webhook endpoint from the Web settings UI."""
+    return await delete_endpoint(endpoint_id=endpoint_id, user=user, uow=uow)
 
 
 __all__ = ["router"]

@@ -1,38 +1,45 @@
 id: T24
-title: "Analyze uploaded PDF and extract 5 ground-truth facts"
+title: Analyze uploaded PDF and extract 5 ground-truth facts
 category: data
 mode: fast
-prompt: |
-  วิเคราะห์ไฟล์เอกสาร PDF ที่แนบมา (uploaded_report.pdf) แล้วสรุปข้อเท็จจริงสำคัญ 5 ข้อจากเอกสารลงใน facts.md
+prompt: 'วิเคราะห์ไฟล์เอกสาร PDF ที่แนบมา (uploaded_report.pdf) แล้วสรุปข้อเท็จจริงสำคัญ
+  5 ข้อจากเอกสารลงใน facts.md
+
+  '
 attachments:
-  - uploaded_report.pdf
+- uploaded_report.pdf
 fixtures:
   files:
-    - src: tests/fixtures/sample_files/sample.pdf
-      dest: /workspace/uploaded_report.pdf
+  - src: tests/fixtures/sample_files/sample.pdf
+    dest: /workspace/uploaded_report.pdf
   env: {}
+  llm_script: tests/fixtures/llm_scripts/t24_upload_analyze.yaml
 budget:
-  max_usd: 0.40
+  max_usd: 0.4
   max_steps: 25
   max_seconds: 240
-max_cost_usd: 0.40
+max_cost_usd: 0.4
 timeout_s: 240
 graders:
-  - type: file_exists
-    params:
-      path: facts.md
-      non_empty: true
-  - type: contains_text
-    params:
-      path: facts.md
-      patterns: ["Manus Platform", "1\\.0\\.0", "3,769\\.00"]
-  - type: llm_judge
-    params:
-      target: facts.md
-      rubric: "Accurately summarizes 5 grounded facts from uploaded_report.pdf without hallucinated figures."
-  - type: cost_check
-    params:
-      max_usd: 0.40
+- type: file_exists
+  params:
+    path: facts.md
+    non_empty: true
+- type: contains_text
+  params:
+    path: facts.md
+    patterns:
+    - Manus Platform
+    - 1\.0\.0
+    - 3,769\.00
+- type: llm_judge
+  params:
+    target: facts.md
+    rubric: Accurately summarizes 5 grounded facts from uploaded_report.pdf without
+      hallucinated figures.
+- type: cost_check
+  params:
+    max_usd: 0.4
 assertions:
-  - task_status == "done"
-  - facts.md matches 5 ground-truth items extracted from uploaded_report.pdf
+- task_status == "done"
+- facts.md matches 5 ground-truth items extracted from uploaded_report.pdf

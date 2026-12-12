@@ -1,0 +1,47 @@
+schema_version: 1.0.0
+name: t01_primes
+description: Deterministic mock script for t01_primes.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t01_primes
+responses:
+- step: 1
+  raw_id: mock_t01_primes_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing python_exec for t01_primes.
+  - type: tool_use
+    id: toolu_t01_primes_01
+    name: python_exec
+    input:
+      code: 'primes = [n for n in range(2, 1001) if all(n % d for d in range(2, int(n**0.5)+1))]
+
+        open(''primes.txt'', ''w'').write(''\n''.join(map(str, primes)) + ''\n'')'
+- step: 2
+  raw_id: mock_t01_primes_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Generated 168 primes in primes.txt.
+  - type: tool_use
+    id: toolu_t01_primes_fin
+    name: finish
+    input:
+      summary: Generated 168 primes in primes.txt.
+      deliverables:
+      - path: primes.txt
+        description: primes.txt
