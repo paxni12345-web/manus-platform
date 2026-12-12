@@ -58,6 +58,19 @@ def _to_item_out(raw: dict[str, Any]) -> ModerationItemOut:
     )
 
 
+@router.get("")
+async def admin_list_moderation_wrapped(
+    admin: Annotated[AuthenticatedUser, Depends(require_admin)],
+    request: Request,
+    status: Annotated[str | None, Query()] = None,
+) -> dict[str, list[ModerationItemOut]]:
+    """List moderation queue items wrapped in `{items}` for Admin UI."""
+    items = await admin_list_moderation_queue(
+        admin=admin, request=request, status=status
+    )
+    return {"items": items}
+
+
 @router.get("/queue", response_model=list[ModerationItemOut])
 async def admin_list_moderation_queue(
     admin: Annotated[AuthenticatedUser, Depends(require_admin)],
@@ -93,6 +106,21 @@ async def admin_moderation_decision(
         reason=body.reason,
     )
     return _to_item_out(updated)
+
+
+@router.post("/{item_id}/decide")
+async def admin_moderation_decide_alias(
+    item_id: str,
+    body: ModerationDecisionIn,
+    admin: Annotated[AuthenticatedUser, Depends(require_admin)],
+    request: Request,
+    uow: Annotated[Any, Depends(get_uow)],
+) -> dict[str, Any]:
+    """Apply a moderation decision for Admin UI."""
+    out = await admin_moderation_decision(
+        item_id=item_id, body=body, admin=admin, request=request, uow=uow
+    )
+    return {"ok": True, "audit_id": f"mod-{out.id}"}
 
 
 __all__ = [

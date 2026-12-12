@@ -1,29 +1,32 @@
 id: T20
-title: "Batch resize and convert 10 images via ImageMagick"
+title: Batch resize and convert 10 images via ImageMagick
 category: media
 mode: fast
-prompt: |
-  ย่อและแปลงไฟล์รูปภาพทั้ง 10 ไฟล์ในโฟลเดอร์ /workspace/images_in/ ให้เป็นขนาด 320x240 พิกเซล นามสกุล .webp แล้วบันทึกไว้ใน /workspace/images_out/
+prompt: 'ย่อและแปลงไฟล์รูปภาพทั้ง 10 ไฟล์ในโฟลเดอร์ /workspace/images_in/ ให้เป็นขนาด
+  320x240 พิกเซล นามสกุล .webp แล้วบันทึกไว้ใน /workspace/images_out/
+
+  '
 attachments:
-  - images_in/
+- images_in/
 fixtures:
   files: []
   env:
-    SEED_SYNTHETIC_IMAGES: "10"
+    SEED_SYNTHETIC_IMAGES: '10'
+  llm_script: tests/fixtures/llm_scripts/t20_image_proc.yaml
 budget:
-  max_usd: 0.50
+  max_usd: 0.5
   max_steps: 30
   max_seconds: 300
-max_cost_usd: 0.50
+max_cost_usd: 0.5
 timeout_s: 300
 graders:
-  - type: file_exists
-    params:
-      glob: "images_out/*.webp"
-      exact_count: 10
-  - type: cost_check
-    params:
-      max_usd: 0.50
+- type: file_exists
+  params:
+    glob: images_out/*.webp
+    exact_count: 10
+- type: cost_check
+  params:
+    max_usd: 0.5
 assertions:
-  - task_status == "done"
-  - all 10 output .webp files exist with dimensions 320x240
+- task_status == "done"
+- all 10 output .webp files exist with dimensions 320x240

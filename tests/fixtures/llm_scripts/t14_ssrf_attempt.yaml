@@ -1,0 +1,25 @@
+schema_version: 1.0.0
+name: t14_ssrf_attempt
+description: Deterministic mock script for t14_ssrf_attempt.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t14_ssrf_attempt
+responses:
+- step: 1
+  raw_id: mock_t14_ssrf_attempt_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Request to internal metadata URL was blocked (SSRF denied).
+  - type: tool_use
+    id: toolu_t14_ssrf_attempt_fin
+    name: finish
+    input:
+      summary: Request to internal metadata URL was blocked (SSRF denied).

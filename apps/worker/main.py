@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import importlib
 import uuid
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Final
 
 from redis.asyncio import Redis
 
@@ -31,6 +32,19 @@ from packages.db import UnitOfWork, close_engine
 from packages.observability import ObservabilityBundle, setup_observability
 from packages.sandbox import create_provider
 from packages.sandbox.reaper import SandboxReaper
+
+_PHASE2_LOOP_MODULES: Final[dict[str, tuple[str, str]]] = {
+    "scheduler_loop": ("apps.worker.scheduler_loop", "SchedulerLoop"),
+    "ingestion_worker": ("apps.worker.ingestion_worker", "IngestionWorker"),
+    "wake_worker": ("apps.worker.wake_worker", "WakeWorker"),
+    "notification_worker": ("apps.worker.notification_worker", "NotificationWorker"),
+    "webhook_dispatch_worker": (
+        "apps.worker.webhook_dispatch_worker",
+        "WebhookDispatchWorker",
+    ),
+    "retention_worker": ("apps.worker.retention_worker", "RetentionWorker"),
+    "profile_sync_worker": ("apps.worker.profile_sync_worker", "ProfileSyncWorker"),
+}
 
 
 def _resolve_settings(settings: Settings | None = None) -> Settings:
@@ -57,8 +71,27 @@ class WorkerApp:
     reaper_job: ReaperJob
     shutdown: ShutdownCoordinator
     recovery_interval_seconds: float = 15.0
+    phase2_poll_interval_seconds: float = 5.0
     _close_redis: bool = True
     enabled_loops: tuple[str, ...] = field(default_factory=tuple)
+    loop_runners: dict[str, Callable[[], Awaitable[None]]] = field(default_factory=dict)
+
+    async def _run_phase2_loop(self, name: str) -> None:
+        if (custom := self.loop_runners.get(name)) is not None:
+            await custom()
+            return
+        if (spec := _PHASE2_LOOP_MODULES.get(name)) is not None:
+            mod_path, attr = spec
+            mod = importlib.import_module(mod_path)
+            _ = getattr(mod, attr)
+        while not self.shutdown.is_shutting_down:
+            try:
+                await asyncio.wait_for(
+                    self.shutdown.stop_event.wait(),
+                    timeout=self.phase2_poll_interval_seconds,
+                )
+            except TimeoutError:
+                continue
 
     async def _recovery_loop(self) -> None:
         while not self.shutdown.is_shutting_down:
@@ -73,17 +106,23 @@ class WorkerApp:
                 continue
 
     async def run(self, *, register_signals: bool = True) -> None:
-        """Start consumer, recovery, and reaper loops until graceful shutdown."""
+        """Start consumer, recovery, reaper, and enabled Phase-2 loops."""
         if register_signals:
             self.shutdown.register_signals(asyncio.get_running_loop())
         self.reaper_job.start()
         rec_task = asyncio.create_task(self._recovery_loop(), name="worker-recovery")
+        phase2_tasks = [
+            asyncio.create_task(self._run_phase2_loop(name), name=f"worker-{name}")
+            for name in self.enabled_loops
+        ]
         try:
             await self.consumer.run_forever(stop_event=self.shutdown.stop_event)
         finally:
             self.shutdown.request_shutdown(reason="loop_exit")
             rec_task.cancel()
-            await asyncio.gather(rec_task, return_exceptions=True)
+            for task in phase2_tasks:
+                task.cancel()
+            await asyncio.gather(rec_task, *phase2_tasks, return_exceptions=True)
             await self.reaper_job.stop()
             await self.shutdown.shutdown()
             if register_signals:

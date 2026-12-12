@@ -82,6 +82,33 @@ async def get_uow(request: Request = _NO_REQUEST) -> AsyncIterator[Any]:
         yield uow
 
 
+async def get_optional_uow(request: Request = _NO_REQUEST) -> AsyncIterator[Any | None]:
+    """Yield UnitOfWork when a DB session_factory or override exists, else None."""
+    import inspect
+
+    app = getattr(request, "app", None)
+    overrides = getattr(app, "dependency_overrides", {}) if app is not None else {}
+    if get_uow in overrides:
+        fn = overrides[get_uow]
+        sig = inspect.signature(fn)
+        res = fn(request) if sig.parameters else fn()
+        if inspect.isawaitable(res):
+            res = await res
+        if hasattr(res, "__aiter__"):
+            async for uow in res:
+                yield uow
+            return
+        yield res
+        return
+    sf = _state_attr(request, "session_factory")
+    if sf is None:
+        yield None
+        return
+    uow_cls = importlib.import_module("packages.db.unit_of_work").UnitOfWork
+    async with uow_cls(session_factory=sf) as uow:
+        yield uow
+
+
 async def get_db(request: Request = _NO_REQUEST) -> AsyncIterator[Any]:
     """Yield the underlying SQLAlchemy AsyncSession from UnitOfWork."""
     async for uow in get_uow(request):
