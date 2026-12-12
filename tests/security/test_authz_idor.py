@@ -13,6 +13,8 @@ from apps.api.deps import AuthenticatedUser, get_app_settings, get_current_user
 from apps.api.middleware.auth import AuthPrincipal, require_auth
 from apps.api.middleware.error_handler import register_exception_handlers
 from apps.api.routers.admin import router as admin_router
+from apps.api.routers.admin_sandboxes import router as admin_sandboxes_router
+from apps.api.routers.admin_tasks import router as admin_tasks_router
 from apps.api.routers.api_keys import router as api_keys_router
 from apps.api.routers.files import router as files_router
 from apps.api.routers.share import router as share_router
@@ -96,6 +98,8 @@ async def test_cross_tenant_idor_blocked_across_files_uploads_share_keys_and_adm
     app.include_router(share_router)
     app.include_router(api_keys_router)
     app.include_router(admin_router)
+    app.include_router(admin_tasks_router)
+    app.include_router(admin_sandboxes_router)
     app.dependency_overrides[get_current_user] = lambda: actor[0]
     app.dependency_overrides[require_auth] = lambda: AuthPrincipal(
         user_id=actor[0].id, email=actor[0].email, role=actor[0].role

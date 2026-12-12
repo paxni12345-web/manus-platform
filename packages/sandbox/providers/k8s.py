@@ -180,7 +180,14 @@ class KubernetesProvider:
         runtime_class: str = DEFAULT_RUNTIME_CLASS,
     ) -> None:
         self._settings = settings or get_settings()
-        self._client: K8sClient = client or _InMemoryK8sClient()
+        if client is not None:
+            self._client: K8sClient = client
+        elif self._settings.app_env == "production":
+            raise SandboxProviderError(
+                "KubernetesProvider requires an explicit K8sClient in production"
+            )
+        else:
+            self._client = _InMemoryK8sClient()
         self._namespace = namespace
         self._runtime_class = runtime_class
         self._sandboxes: dict[str, SandboxInfo] = {}

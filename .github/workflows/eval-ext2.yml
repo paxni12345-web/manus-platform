@@ -30,7 +30,7 @@ jobs:
           uv venv .venv
           uv pip install --python .venv/bin/python -e ".[dev]" || uv pip install --python .venv/bin/python pytest pyyaml pydantic
 
-      - name: Validate ext2 eval suites and tasks YAML
+      - name: Validate ext2 eval suites and run eval verification
         run: |
           .venv/bin/python - <<'PY'
           from pathlib import Path
@@ -42,3 +42,5 @@ jobs:
               yaml.safe_load(p.read_text(encoding="utf-8"))
           print("All ext2 suites and tasks parsed cleanly.")
           PY
+          .venv/bin/pytest --import-mode=importlib tests/unit/evals
+          .venv/bin/python -m evals.runner --suite all --mode mock

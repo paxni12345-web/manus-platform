@@ -85,3 +85,42 @@ async def test_middleware_stack_adds_security_cors_and_request_id_headers(
             preflight.headers.get("access-control-allow-origin")
             == "http://localhost:3000"
         )
+
+
+def test_all_71_routers_mounted_with_no_duplicate_routes(
+    test_settings: Settings,
+) -> None:
+    """Every router in apps/api/routers is mounted with zero route conflicts."""
+    from collections import Counter
+
+    from apps.api.routers import all_routers
+
+    assert len(all_routers) == 71
+    app = create_app(test_settings, lifespan=_noop_lifespan)
+    route_keys: list[tuple[str, str]] = []
+    for route in app.routes:
+        path = getattr(route, "path", None)
+        if not path:
+            continue
+        for method in getattr(route, "methods", None) or {"WS"}:
+            route_keys.append((method, path))
+    duplicates = {k: v for k, v in Counter(route_keys).items() if v > 1}
+    assert duplicates == {}
+
+    paths = set(app.openapi()["paths"].keys())
+    for expected in (
+        "/v1/memories",
+        "/v1/knowledge/docs",
+        "/v1/notifications/read-all",
+        "/v1/notifications/push-token",
+        "/v1/privacy/consents",
+        "/v1/profile-vault",
+        "/v1/admin/overview",
+        "/v1/admin/announcements",
+        "/v1/admin/audit",
+        "/v1/admin/system/kill-switch",
+        "/v1/admin/system/maintenance",
+        "/v1/admin/system/dlq",
+        "/v1/billing/plans",
+    ):
+        assert expected in paths

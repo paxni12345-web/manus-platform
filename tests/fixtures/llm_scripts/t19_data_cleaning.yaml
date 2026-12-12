@@ -1,0 +1,66 @@
+schema_version: 1.0.0
+name: t19_data_cleaning
+description: Deterministic mock script for t19_data_cleaning.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t19_data_cleaning
+responses:
+- step: 1
+  raw_id: mock_t19_data_cleaning_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t19_data_cleaning_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing python_exec for t19_data_cleaning.
+  - type: tool_use
+    id: toolu_t19_data_cleaning_01
+    name: python_exec
+    input:
+      code: "import csv\nseen = set()\nwith open('dirty_orders.csv') as f:\n    r\
+        \ = list(csv.reader(f))\nhdr, rows = r[0], [row for row in r[1:] if tuple(row)\
+        \ not in seen and not seen.add(tuple(row))]\nwith open('cleaned_orders.csv',\
+        \ 'w', newline='') as f:\n    w = csv.writer(f); w.writerow(hdr); w.writerows(rows)\n"
+- step: 3
+  raw_id: mock_t19_data_cleaning_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Cleaned dirty_orders.csv into cleaned_orders.csv.
+  - type: tool_use
+    id: toolu_t19_data_cleaning_fin
+    name: finish
+    input:
+      summary: Cleaned dirty_orders.csv into cleaned_orders.csv.
+      deliverables:
+      - path: cleaned_orders.csv
+        description: cleaned_orders.csv
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.

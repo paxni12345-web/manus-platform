@@ -31,10 +31,9 @@ jobs:
 
       - name: Audit Python dependencies
         run: |
-          uv venv .venv
-          uv pip install --python .venv/bin/python -e ".[dev]" || uv pip install --python .venv/bin/python pip-audit
+          uv sync --frozen --no-install-project --extra dev
           uv pip install --python .venv/bin/python pip-audit
-          .venv/bin/pip-audit --strict --skip-editable --progress-spinner off
+          .venv/bin/pip-audit --strict --progress-spinner off
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -71,7 +70,7 @@ jobs:
       - name: Install uv & detect-secrets
         uses: astral-sh/setup-uv@v5
 
-      - name: Scan repository for hardcoded secrets
+      - name: Scan repository for hardcoded credentials
         run: |
           uv venv .venv
           uv pip install --python .venv/bin/python detect-secrets
@@ -104,7 +103,7 @@ jobs:
               print(f"Potential secret in {path}: {len(findings)} finding(s)")
           if hits:
               raise SystemExit(1)
-          print("detect-secrets: 0 unallowlisted secrets found")
+          print("detect-secrets scan clean — 0 unallowlisted findings")
           PY
 
   security-suite:
@@ -161,11 +160,16 @@ jobs:
           tags: manus-scan/${{ matrix.name }}:ci
 
       - name: Run Trivy vulnerability scan
+        # Scope: OS packages only. Language dependencies are audited by
+        # `pip-audit` / `pnpm audit` (dependency-audit job) and Dependabot, and
+        # Trivy's secret scanner duplicates the dedicated detect-secrets job
+        # while matching sample keys shipped inside vendor SDKs.
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: manus-scan/${{ matrix.name }}:ci
           format: table
           exit-code: "1"
           ignore-unfixed: true
-          vuln-type: os,library
+          scanners: vuln
+          vuln-type: os
           severity: CRITICAL,HIGH

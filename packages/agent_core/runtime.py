@@ -35,9 +35,12 @@ import packages.contracts.common as _cc
 import packages.llm as _lm
 import packages.sandbox as _sx
 import packages.tools as _tl
+from packages.agent_core.verify.finish_gate import FinishGate, FinishGateDecision
 from packages.config.settings import DatabaseSettings, Settings, get_settings
 from packages.contracts.llm import LLMMessage, LLMRole, TextBlock
-from packages.contracts.task import Task, TaskBudget, TaskMode
+from packages.contracts.task import Task, TaskBudget, TaskMode, TaskStatus
+from packages.contracts.tool import FinishValidation
+from packages.contracts.verify import AcceptanceCriteria, Verdict
 from packages.observability.cost_tracker import CostTracker
 from packages.sandbox.toolserver.app import create_toolserver_app
 from packages.sandbox.toolserver.config import ToolServerConfig
@@ -115,6 +118,12 @@ class AgentRuntime:
         self._extra_ports: dict[str, Any] = {
             k: val for k in _ports if (val := g(k)) is not None
         }
+        fg = g("finish_gate")
+        self.finish_gate: FinishGate | None = (
+            fg
+            if fg is not None
+            else (FinishGate() if cfg.features.is_enabled("ext2_verify") else None)
+        )
 
     @classmethod
     def from_settings(cls, settings: Settings | None = None, **kw: Any) -> AgentRuntime:
@@ -188,11 +197,35 @@ class AgentRuntime:
         t = None if task_id is None else str(task_id)
         return [e for e in self.event_repo.events if t is None or str(e.task_id) == t]
 
+    def evaluate_finish_gate(
+        self,
+        finish_validation: FinishValidation,
+        *,
+        criteria: AcceptanceCriteria | None = None,
+        verdict: Verdict | None = None,
+        repair_rounds_used: int = 0,
+        max_repair_rounds: int = 2,
+    ) -> FinishGateDecision:
+        """Evaluate FinishGate using runtime feature flags."""
+        gate = self.finish_gate or FinishGate()
+        return gate.evaluate(
+            self.settings.features,
+            finish_validation,
+            criteria=criteria,
+            verdict=verdict,
+            repair_rounds_used=repair_rounds_used,
+            max_repair_rounds=max_repair_rounds,
+        )
+
     async def _exec(
         self, st: _St, ctx: _Ctx, tok: _C, skip: bool, max_steps: int | None = None
     ) -> _Lp:
         lp = self.build_loop(cancel_token=tok, max_steps=max_steps)
-        return await lp.run(st, tool_context=ctx, cancel_token=tok, skip_planning=skip)
+        res = await lp.run(st, tool_context=ctx, cancel_token=tok, skip_planning=skip)
+        if self.finish_gate is not None and res.status == TaskStatus.done:
+            fv = FinishValidation(ok=True, deliverables=list(res.deliverables))
+            self.evaluate_finish_gate(fv)
+        return res
 
     async def run_task(
         self,
