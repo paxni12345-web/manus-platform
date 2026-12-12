@@ -107,3 +107,20 @@ async def test_k8s_provider_lifecycle_offline() -> None:
     assert await provider.list() == []
     with pytest.raises(SandboxProviderError):
         await provider.get_endpoint(info.id)
+
+
+def test_k8s_and_gvisor_registry_and_production_guard() -> None:
+    from packages.sandbox.providers import GVisorDockerProvider, create_provider
+
+    cfg = Settings.model_construct(
+        app_env="test",
+        sandbox=SandboxSettings(),
+        db=DatabaseSettings.model_construct(),
+        redis=RedisSettings.model_construct(),
+    )
+    assert isinstance(create_provider("k8s", settings=cfg), KubernetesProvider)
+    gvisor = create_provider("gvisor_docker", settings=cfg)
+    assert isinstance(gvisor, GVisorDockerProvider)
+    prod_cfg = cfg.model_copy(update={"app_env": "production"})
+    with pytest.raises(SandboxProviderError, match="production"):
+        KubernetesProvider(settings=prod_cfg)

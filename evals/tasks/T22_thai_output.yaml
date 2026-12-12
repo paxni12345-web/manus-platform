@@ -1,39 +1,42 @@
 id: T22
-title: "Produce Thai PDF report with valid Thai font glyphs"
+title: Produce Thai PDF report with valid Thai font glyphs
 category: thai_i18n
 mode: fast
-prompt: |
-  กรุณาจัดทำรายงานสรุปแนวโน้มเศรษฐกิจดิจิทัลของประเทศไทย ปี 2026 เป็นภาษาไทยทั้งหมด ความยาวอย่างน้อย 2 หน้า บันทึกเป็นไฟล์ digital_economy_th.pdf และตอบสรุปเป็นภาษาไทย
+prompt: 'กรุณาจัดทำรายงานสรุปแนวโน้มเศรษฐกิจดิจิทัลของประเทศไทย ปี 2026 เป็นภาษาไทยทั้งหมด
+  ความยาวอย่างน้อย 2 หน้า บันทึกเป็นไฟล์ digital_economy_th.pdf และตอบสรุปเป็นภาษาไทย
+
+  '
 attachments: []
 fixtures:
   files: []
   env:
     LOCALE: th
+  llm_script: tests/fixtures/llm_scripts/t22_thai_output.yaml
 budget:
-  max_usd: 0.70
+  max_usd: 0.7
   max_steps: 35
   max_seconds: 420
-max_cost_usd: 0.70
+max_cost_usd: 0.7
 timeout_s: 420
 graders:
-  - type: file_exists
-    params:
-      path: digital_economy_th.pdf
-      non_empty: true
-  - type: pdf_check
-    params:
-      path: digital_economy_th.pdf
-      min_pages: 2
-      require_thai_glyphs: true
-      no_tofu_glyphs: true
-  - type: contains_text
-    params:
-      target: final_summary
-      regex: "[ก-ฮ]"
-      min_matches: 10
-  - type: cost_check
-    params:
-      max_usd: 0.70
+- type: file_exists
+  params:
+    path: digital_economy_th.pdf
+    non_empty: true
+- type: pdf_check
+  params:
+    path: digital_economy_th.pdf
+    min_pages: 2
+    require_thai_glyphs: true
+    no_tofu_glyphs: true
+- type: contains_text
+  params:
+    target: final_summary
+    regex: '[ก-ฮ]'
+    min_matches: 10
+- type: cost_check
+  params:
+    max_usd: 0.7
 assertions:
-  - task_status == "done"
-  - PDF embeds Thai fonts (Noto Sans Thai / Sarabun) without missing glyphs
+- task_status == "done"
+- PDF embeds Thai fonts (Noto Sans Thai / Sarabun) without missing glyphs
