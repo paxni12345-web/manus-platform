@@ -11,6 +11,7 @@ from typing import Any
 
 from packages.contracts.errors import AppError, ErrorCode
 from packages.contracts.org import OrgPolicy
+from packages.db.repositories.connector_repo import ConnectorRepository
 from packages.orgs.policy import PolicyEvaluator
 
 
@@ -79,3 +80,67 @@ class ConnectorService:
             return False
         del self._accounts[account_id]
         return True
+
+    async def list_accounts_async(
+        self, user_id: str, *, uow: Any | None = None
+    ) -> list[dict[str, Any]]:
+        """Return connector accounts from DB repository when available, else memory."""
+        if uow is not None and getattr(uow, "session", None) is not None:
+            repo = ConnectorRepository(uow.session)
+            rows = await repo.list_accounts("user", user_id)
+            return [
+                {
+                    "account_id": str(r.id),
+                    "user_id": str(r.owner_id),
+                    "connector_id": str(r.connector_id),
+                    "scopes": list(getattr(r, "scopes", ()) or ()),
+                    "status": str(r.status),
+                }
+                for r in rows
+            ]
+        return self.list_accounts(user_id)
+
+    async def connect_account_async(
+        self,
+        *,
+        user_id: str,
+        connector_id: str,
+        scopes: list[str],
+        org_policy: dict[str, Any] | None = None,
+        uow: Any | None = None,
+    ) -> dict[str, Any]:
+        """Validate OrgPolicy and persist connector account to DB or memory."""
+        if uow is not None and getattr(uow, "session", None) is not None:
+            self.assert_connector_allowed(connector_id, org_policy)
+            repo = ConnectorRepository(uow.session)
+            row = await repo.create_account(
+                owner_type="user",
+                owner_id=user_id,
+                connector_id=connector_id,
+                scopes=scopes,
+            )
+            return {
+                "account_id": str(row.id),
+                "user_id": str(row.owner_id),
+                "connector_id": str(row.connector_id),
+                "scopes": list(getattr(row, "scopes", ()) or ()),
+                "status": str(row.status),
+            }
+        return self.connect_account(
+            user_id=user_id,
+            connector_id=connector_id,
+            scopes=scopes,
+            org_policy=org_policy,
+        )
+
+    async def revoke_account_async(
+        self, *, user_id: str, account_id: str, uow: Any | None = None
+    ) -> bool:
+        """Revoke a user's connector account in DB or memory."""
+        if uow is not None and getattr(uow, "session", None) is not None:
+            repo = ConnectorRepository(uow.session)
+            row = await repo.get(account_id)
+            if row is None or str(row.owner_id) != user_id:
+                return False
+            return await repo.revoke_account(account_id)
+        return self.revoke_account(user_id=user_id, account_id=account_id)

@@ -166,6 +166,10 @@ class RuntimeFactory:
         }
         has_key = getattr(llm_cfg, key_attrs.get(primary, ""), None) is not None
         if not has_key and primary not in {"mock", "replay"}:
+            if self._settings.app_env == "production":
+                raise RuntimeError(
+                    f"Primary LLM {primary!r} requires an API key in production"
+                )
             return _llm.MockProvider(["Done."])
         reg = _llm.ProviderRegistry(register_builtins=True)
         return reg.create(primary, settings=self._settings)

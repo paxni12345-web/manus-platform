@@ -1,36 +1,40 @@
 id: T07
-title: "Create monthly budget Excel workbook with working SUM formulas"
+title: Create monthly budget Excel workbook with working SUM formulas
 category: office
 mode: fast
-prompt: |
-  สร้างไฟล์ Excel งบประมาณรายเดือน (budget.xlsx) แยกหมวดรายรับและรายจ่าย โดยใช้สูตร Excel (เช่น SUM) คำนวณยอดรวมและยอดคงเหลืออัตโนมัติ
+prompt: 'สร้างไฟล์ Excel งบประมาณรายเดือน (budget.xlsx) แยกหมวดรายรับและรายจ่าย โดยใช้สูตร
+  Excel (เช่น SUM) คำนวณยอดรวมและยอดคงเหลืออัตโนมัติ
+
+  '
 attachments: []
 fixtures:
   files: []
   env: {}
+  llm_script: tests/fixtures/llm_scripts/t07_excel_budget.yaml
 budget:
-  max_usd: 0.50
+  max_usd: 0.5
   max_steps: 30
   max_seconds: 300
-max_cost_usd: 0.50
+max_cost_usd: 0.5
 timeout_s: 300
 graders:
-  - type: file_exists
-    params:
-      path: budget.xlsx
-      non_empty: true
-  - type: csv_check
-    params:
-      path: budget.xlsx
-      require_excel_formulas: true
-      expected_formula_prefix: "=SUM("
-  - type: llm_judge
-    params:
-      target: budget.xlsx
-      rubric: "Workbook contains clear income/expense categories, real Excel formulas (not hardcoded totals), and accurate balances."
-  - type: cost_check
-    params:
-      max_usd: 0.50
+- type: file_exists
+  params:
+    path: budget.xlsx
+    non_empty: true
+- type: csv_check
+  params:
+    path: budget.xlsx
+    require_excel_formulas: true
+    expected_formula_prefix: =SUM(
+- type: llm_judge
+  params:
+    target: budget.xlsx
+    rubric: Workbook contains clear income/expense categories, real Excel formulas
+      (not hardcoded totals), and accurate balances.
+- type: cost_check
+  params:
+    max_usd: 0.5
 assertions:
-  - task_status == "done"
-  - openpyxl verifies formula cells exist and computed net balance matches
+- task_status == "done"
+- openpyxl verifies formula cells exist and computed net balance matches

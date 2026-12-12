@@ -53,6 +53,7 @@ export function StepTimeline({
               }`}
             >
               {step.thumbnailUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element -- dynamic/blob/data-URL step thumbnail
                 <img
                   src={step.thumbnailUrl}
                   alt={`Step ${step.stepIndex} thumbnail`}

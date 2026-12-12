@@ -36,6 +36,8 @@ function buildContentSecurityPolicy(apiOrigin: string): string {
 }
 
 const nextConfig: NextConfig = {
+  // Required by infra/docker/web.Dockerfile (runner copies .next/standalone).
+  output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ["@agent/ui", "@agent/contracts"],

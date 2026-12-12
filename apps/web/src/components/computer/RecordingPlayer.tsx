@@ -89,6 +89,7 @@ export function RecordingPlayer({
     >
       <div className="flex min-h-[220px] items-center justify-center bg-slate-950">
         {activeFrame ? (
+          // eslint-disable-next-line @next/next/no-img-element -- dynamic/blob/data-URL recording frame
           <img
             src={activeFrame.src}
             alt={`Recording frame at ${formatTime(currentTime)}`}

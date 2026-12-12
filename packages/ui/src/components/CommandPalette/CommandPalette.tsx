@@ -71,7 +71,9 @@ export function CommandPalette({
     if (isOpen) {
       setQuery("");
       setActiveIndex(0);
-      requestAnimationFrame(() => inputRef.current?.focus());
+      // Focus synchronously: a rAF-deferred focus races with user input (e.g.
+      // Escape right after opening lands on <body> and never reaches the dialog).
+      inputRef.current?.focus();
     }
   }, [isOpen]);
 
