@@ -116,7 +116,10 @@ class _SyncSchedulesResource:
     ) -> m.Schedule:
         """Create a new cron schedule."""
         payload = {
-            "name": name, "cron_expr": cron_expr, "prompt": prompt, "timezone": timezone
+            "name": name,
+            "cron_expr": cron_expr,
+            "prompt": prompt,
+            "timezone": timezone,
         }
         return m.Schedule.model_validate(
             self._client._request("POST", "/v1/schedules", json=payload)

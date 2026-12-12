@@ -26,10 +26,34 @@ BROWSER_TOOL_NAMES: Final[frozenset[str]] = frozenset(
     }
 )
 
+_EXT_TOOL_GROUPS: Final[tuple[tuple[str, str], ...]] = (
+    (
+        "ext_docgen",
+        "docx_create xlsx_create pdf_create pptx_create "
+        "chart_create data_profile file_convert sql_query",
+    ),
+    ("ext_memory", "memory_save memory_search memory_forget"),
+    ("ext_knowledge", "knowledge_search"),
+    ("ext_scheduler", "schedule_create schedule_list schedule_cancel"),
+    ("ext_connectors", "email_send"),
+    ("ext_takeover", "request_takeover"),
+    (
+        "ext_media",
+        "image_generate image_edit ocr_extract "
+        "audio_transcribe tts_speak video_compose",
+    ),
+    (
+        "ext2_browser",
+        "browser_download_wait browser_drag browser_hover browser_screenshot_full "
+        "browser_select_option browser_tabs browser_upload_file",
+    ),
+)
+
 TOOL_FEATURE_FLAGS: Final[dict[str, str]] = {
     "spawn_subagent": "subagents",
     "deploy_site": "deploy_site",
     **dict.fromkeys(BROWSER_TOOL_NAMES, "browser"),
+    **{name: flag for flag, names in _EXT_TOOL_GROUPS for name in names.split()},
 }
 
 _BUILTIN_FLAGS: Final[frozenset[str]] = frozenset(

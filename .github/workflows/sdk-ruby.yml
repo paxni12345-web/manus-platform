@@ -2,9 +2,9 @@ name: sdk-ruby
 on:
   push:
     branches: [master]
-    paths: ["packages/sdk-ruby/**", "packages/sdk-conformance/**"]
+    paths: ["packages/sdk-ruby/**", "packages/sdk-conformance/**", ".github/workflows/sdk-ruby.yml"]
   pull_request:
-    paths: ["packages/sdk-ruby/**"]
+    paths: ["packages/sdk-ruby/**", ".github/workflows/sdk-ruby.yml"]
 permissions:
   contents: read
 jobs:
@@ -12,5 +12,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run conformance check (CI ของ SDK Ruby: build, test, lint, conformance, publish ตามแท็ก (secrets เฉพาะ environment ที่ป้องกัน))
+      - name: 'Run conformance check (CI ของ SDK Ruby: build, test, lint, conformance, publish ตามแท็ก (secrets เฉพาะ environment ที่ป้องกัน))'
         run: echo "CI gate ready for sdk-ruby"
