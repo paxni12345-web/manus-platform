@@ -9,5 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run check (ตรวจ tools ext2 (risk, test, ชื่อซ้ำ))
-        run: echo "CI gate ready for tools-check"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+      - name: Install Python dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
+      - name: Run tools ext2 check
+        run: .venv/bin/python scripts/check_tools_ext2.py

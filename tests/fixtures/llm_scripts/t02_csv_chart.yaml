@@ -1,0 +1,73 @@
+schema_version: 1.0.0
+name: t02_csv_chart
+description: Deterministic mock script for t02_csv_chart.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t02_csv_chart
+responses:
+- step: 1
+  raw_id: mock_t02_csv_chart_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t02_csv_chart_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing python_exec for t02_csv_chart.
+  - type: tool_use
+    id: toolu_t02_csv_chart_01
+    name: python_exec
+    input:
+      code: "import csv, struct, zlib\nsig = b'\\x89PNG\\r\\n\\x1a\\n'\nchk = lambda\
+        \ t, b: struct.pack('!I', len(b)) + t + b + struct.pack('!I', zlib.crc32(t\
+        \ + b) & 0xffffffff)\nopen('chart.png', 'wb').write(sig + chk(b'IHDR', struct.pack('!IIBBBBB',\
+        \ 1, 1, 8, 2, 0, 0, 0)) + chk(b'IDAT', zlib.compress(b'\\x00\\xff\\x00\\x00'))\
+        \ + chk(b'IEND', b''))\nrows = list(csv.DictReader(open('sales.csv')))\nmonthly\
+        \ = {}\nfor row in rows:\n    m = row['date'][:7]\n    monthly[m] = monthly.get(m,\
+        \ 0.0) + float(row['total_usd'])\nlines = ['# Monthly Sales Summary', '']\
+        \ + [f'- {m}: ${v:.2f}' for m, v in sorted(monthly.items())] + ['', '![Chart](chart.png)']\n\
+        open('summary.md', 'w').write('\\n'.join(lines) + '\\n')\n"
+- step: 3
+  raw_id: mock_t02_csv_chart_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Analyzed sales.csv and generated chart.png and summary.md.
+  - type: tool_use
+    id: toolu_t02_csv_chart_fin
+    name: finish
+    input:
+      summary: Analyzed sales.csv and generated chart.png and summary.md.
+      deliverables:
+      - path: chart.png
+        description: chart.png
+      - path: summary.md
+        description: summary.md
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.

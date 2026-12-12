@@ -5,7 +5,7 @@ import {
   type RolloutGuardrails,
   type RolloutStageName,
   RolloutStepper,
-} from "@/components/mlops/RolloutStepper";
+} from "../../components/mlops/RolloutStepper";
 
 export interface RolloutItem {
   readonly id: string;

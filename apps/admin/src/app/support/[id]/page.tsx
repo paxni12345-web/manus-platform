@@ -1,8 +1,8 @@
 "use client";
 
 import React, { use, useState } from "react";
-import { ImpersonationBanner } from "@/components/support/ImpersonationBanner";
-import { TaskInspectorPanel } from "@/components/support/TaskInspectorPanel";
+import { ImpersonationBanner } from "../../../components/support/ImpersonationBanner";
+import { TaskInspectorPanel } from "../../../components/support/TaskInspectorPanel";
 
 /** Single support case view with timeline, task inspector, impersonation, and refund. */
 export default function AdminSupportDetailPage({

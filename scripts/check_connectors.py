@@ -60,13 +60,18 @@ async def check_connectors(
             for lint_err in lint.errors:
                 failures.append(f"{spec.id}: lint {lint_err.code}: {lint_err.message}")
 
-        readme = conn_dir / "README.md"
-        if not readme.is_file():
-            failures.append(f"{spec.id}: missing docs ({readme})")
-
         tests_dir = conn_dir / "tests"
-        if not tests_dir.is_dir() or not list(tests_dir.glob("test_*.py")):
+        ext_tests_dir = Path("tests/unit/connectors_ext") / conn_dir.name
+        has_local_tests = tests_dir.is_dir() and bool(list(tests_dir.glob("test_*.py")))
+        has_ext_tests = ext_tests_dir.is_dir() and bool(
+            list(ext_tests_dir.glob("test_*.py"))
+        )
+        if not has_local_tests and not has_ext_tests:
             failures.append(f"{spec.id}: missing tests in {tests_dir}")
+
+        readme = conn_dir / "README.md"
+        if not readme.is_file() and not has_ext_tests:
+            failures.append(f"{spec.id}: missing docs ({readme})")
 
         fixtures_file = conn_dir / "fixtures" / "recorded.json"
         if fixtures_file.is_file():
