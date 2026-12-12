@@ -17,6 +17,16 @@ jobs:
     name: Full Playwright Web E2E
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # Feature flags default to off; enable the ones the specs exercise. These are
+    # inlined at build time and affect this test build only.
+    env:
+      NEXT_PUBLIC_FF_CONNECTORS: "true"
+      NEXT_PUBLIC_FF_MEMORY: "true"
+      NEXT_PUBLIC_FF_KNOWLEDGE: "true"
+      NEXT_PUBLIC_FF_SCHEDULES: "true"
+      NEXT_PUBLIC_FF_ORG: "true"
+      NEXT_PUBLIC_FF_PRIVACY: "true"
+      NEXT_PUBLIC_FF_TAKEOVER: "true"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,13 +45,18 @@ jobs:
       - name: Install Node dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build web app and its workspace dependencies
+        run: |
+          pnpm --filter @agent/contracts run build
+          pnpm build
+
       - name: Install Playwright browsers
-        run: pnpm --filter @manus/web exec playwright install --with-deps chromium
+        run: pnpm --filter @agent/web exec playwright install --with-deps chromium
 
       - name: Run Playwright E2E suite
         env:
           CI: "true"
-        run: pnpm --filter @manus/web exec playwright test
+        run: pnpm --filter @agent/web exec playwright test
 
       - name: Upload Playwright report
         if: always()
@@ -53,7 +68,8 @@ jobs:
 
   maestro-mobile:
     name: Maestro Mobile E2E
-    runs-on: macos-latest
+    # Only validates flow files and the CLI, so no macOS runner is needed.
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout repository
@@ -80,10 +96,13 @@ jobs:
 
       - name: Validate Maestro flows
         run: |
-          if [ -d apps/mobile/e2e ]; then
-            for flow in apps/mobile/e2e/*.yaml apps/mobile/e2e/**/*.yaml; do
-              [ -f "$flow" ] || continue
-              echo "Checking Maestro flow: $flow"
-            done
-          fi
+          python3 - <<'PY'
+          import glob, pathlib
+          flows = sorted(glob.glob("apps/mobile/e2e/**/*.yaml", recursive=True))
+          assert flows, "No Maestro E2E flows found under apps/mobile/e2e"
+          for flow in flows:
+              text = pathlib.Path(flow).read_text(encoding="utf-8")
+              assert text.strip(), f"Empty Maestro flow: {flow}"
+              print(f"Validated Maestro flow: {flow}")
+          PY
           maestro --version

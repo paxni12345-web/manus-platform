@@ -154,3 +154,29 @@ def test_verification_service_respects_flag_and_honesty_policy() -> None:
     assert run_on.verdict.overall == CheckOutcome.fail
     assert gate_on.allowed is False
     assert on_svc.telemetry.summary().total_runs == 1
+
+
+def test_agent_runtime_wires_finish_gate_when_ext2_verify_enabled() -> None:
+    from packages.agent_core.runtime import AgentRuntime
+    from packages.config.settings import DatabaseSettings, Settings
+
+    db = DatabaseSettings(url="sqlite+aiosqlite:///:memory:")
+    rt_off = AgentRuntime(
+        settings=Settings(
+            app_env="test", db=db, features=FeatureFlags(ext2_verify=False)
+        )
+    )
+    assert rt_off.finish_gate is None
+    assert rt_off.evaluate_finish_gate(FinishValidation(ok=True)).bypassed is True
+
+    rt_on = AgentRuntime(
+        settings=Settings(
+            app_env="test", db=db, features=FeatureFlags(ext2_verify=True)
+        )
+    )
+    assert isinstance(rt_on.finish_gate, FinishGate)
+    dec = rt_on.evaluate_finish_gate(
+        FinishValidation(ok=True), criteria=_criteria(), verdict=None
+    )
+    assert dec.bypassed is False
+    assert dec.allowed is False

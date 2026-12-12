@@ -173,9 +173,7 @@ class TaskService:
             await uow.session.execute(
                 delete(MessageModel).where(MessageModel.task_id == task_id)
             )
-            await uow.session.execute(
-                delete(TaskModel).where(TaskModel.id == task_id)
-            )
+            await uow.session.execute(delete(TaskModel).where(TaskModel.id == task_id))
             await uow.commit()
             raise
         return task_to_response(row)

@@ -87,3 +87,46 @@ tools:
             )
             assert "Buy milk" in output
             assert "extra" not in output
+
+
+async def test_spec_connector_db_tool_proxy_dry_run_and_prod_guard(
+    monkeypatch: object,
+) -> None:
+    import pytest
+
+    raw = """
+spec_version: "1.0"
+id: pg_ro
+name: Postgres RO
+mode: db
+auth:
+  type: none
+db:
+  engine: postgres
+  proxy_url: https://proxy.example.com/v1/query
+tools:
+  - name: query_users
+    description: Query users
+    mode: db
+    sql_template: "SELECT id FROM users"
+"""
+    spec_file = parse_spec_yaml(raw)
+    with respx.mock(assert_all_mocked=True) as router:
+        router.post("https://proxy.example.com/v1/query").mock(
+            return_value=httpx.Response(200, json={"rows": [{"id": 7}]})
+        )
+        async with httpx.AsyncClient() as raw_client:
+            http_client = ConnectorHttpClient(connector_id="pg_ro", client=raw_client)
+            conn = SpecConnector(spec_file, http_client=http_client)
+            out = await conn.tools(_ACCOUNT)[0].handler({})
+            assert '"id": 7' in out
+
+    default_yaml = raw.replace("  proxy_url: https://proxy.example.com/v1/query\n", "")
+    default_spec = parse_spec_yaml(default_yaml)
+    offline_conn = SpecConnector(default_spec)
+    dry_out = await offline_conn.tools(_ACCOUNT)[0].handler({})
+    assert "https://db-proxy.internal/v1/query" in dry_out
+
+    monkeypatch.setenv("APP_ENV", "production")  # type: ignore[attr-defined]
+    with pytest.raises(ValueError, match="production"):
+        await offline_conn.tools(_ACCOUNT)[0].handler({})

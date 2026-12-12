@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import os
 import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from packages.config.settings import get_settings
 from packages.contracts.common import TaskId, new_ulid, utc_now
 from packages.contracts.errors import AppError, ErrorCode
 from packages.contracts.gui import (
@@ -36,6 +38,27 @@ class GuiSessionStore:
     steps: dict[str, list[GuiStepRecord]] = field(default_factory=dict)
 
 
+def _resolve_signing_secret(explicit: bytes | None) -> bytes:
+    if explicit is not None:
+        return explicit
+    env_secret = os.environ.get("SANDBOX_TOKEN_SECRET") or os.environ.get("JWT_SECRET")
+    if env_secret:
+        return env_secret.encode("utf-8")
+    try:
+        settings = get_settings()
+        if settings.auth.jwt_secret is not None:
+            return settings.auth.jwt_secret.get_secret_value().encode("utf-8")
+        app_env = os.environ.get("APP_ENV") or settings.app_env
+    except Exception:
+        app_env = os.environ.get("APP_ENV", "development")
+    if app_env == "production":
+        raise AppError(
+            ErrorCode.INTERNAL_ERROR,
+            "SANDBOX_TOKEN_SECRET or JWT_SECRET must be configured in production.",
+        )
+    return b"gui-stream-signing-key"
+
+
 class GuiService:
     """Service managing GUI session lifecycle, ownership, limits, and stream tokens."""
 
@@ -43,11 +66,11 @@ class GuiService:
         self,
         store: GuiSessionStore | None = None,
         *,
-        signing_secret: bytes = b"gui-stream-signing-key",
+        signing_secret: bytes | None = None,
         max_active_per_user: int = _DEFAULT_MAX_ACTIVE_PER_USER,
     ) -> None:
         self._store = store if store is not None else GuiSessionStore()
-        self._secret = signing_secret
+        self._secret = _resolve_signing_secret(signing_secret)
         self._max_active = max_active_per_user
 
     def _require_owned(self, session_id: str, user_id: str) -> GuiSession:
