@@ -3,7 +3,7 @@
 # ==============================================================================
 # Multi-stage, non-root runtime, worker-only dependencies (no docker.sock).
 
-FROM python:3.12-slim AS builder
+FROM python:3.13-slim AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -24,7 +24,7 @@ RUN uv venv /opt/venv && \
     uv pip install --python /opt/venv/bin/python --no-cache -e ".[worker]" || \
     uv pip install --python /opt/venv/bin/python --no-cache -e .
 
-FROM python:3.12-slim AS runtime
+FROM python:3.13-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
