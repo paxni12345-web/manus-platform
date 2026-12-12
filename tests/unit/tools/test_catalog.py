@@ -22,8 +22,8 @@ from packages.tools.permissions import (
 )
 
 
-def test_catalog_discovers_all_26_builtin_tools_and_specs() -> None:
-    assert len(BUILTIN_TOOL_MODULES) == 26
+def test_catalog_discovers_all_builtin_tools_and_specs() -> None:
+    assert len(BUILTIN_TOOL_MODULES) == 56
     tools = discover_builtin_tools()
     specs = discover_tool_specs()
 
@@ -60,3 +60,29 @@ def test_catalog_build_toolset_counts_by_mode_role_and_flags() -> None:
     )
     assert len(no_browser) == 19
     assert not any(name.startswith("browser_") for name in no_browser.names())
+
+
+def test_catalog_activates_extra_tools_when_feature_flags_enabled() -> None:
+    docgen = build_toolset(mode=TaskMode.deep, flags=FeatureFlags(ext_docgen=True))
+    assert "docx_create" in docgen
+    assert "sql_query" in docgen
+    assert "memory_save" not in docgen
+
+    mem = build_toolset(mode=TaskMode.deep, flags=FeatureFlags(ext_memory=True))
+    assert {"memory_save", "memory_search", "memory_forget"} <= set(mem.names())
+
+    all_ext = build_toolset(
+        mode=TaskMode.deep,
+        flags=FeatureFlags(
+            deploy_site=True,
+            ext_docgen=True,
+            ext_memory=True,
+            ext_knowledge=True,
+            ext_scheduler=True,
+            ext_connectors=True,
+            ext_takeover=True,
+            ext_media=True,
+            ext2_browser=True,
+        ),
+    )
+    assert len(all_ext) == 56

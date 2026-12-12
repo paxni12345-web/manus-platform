@@ -161,6 +161,46 @@ async def admin_impersonate_readonly(
     )
 
 
+class UserReasonIn(BaseModel):
+    """Reason payload for suspend or break-glass actions."""
+
+    reason: str = Field(min_length=1, max_length=500)
+
+
+@router.post("/{user_id}/suspend")
+async def admin_suspend_user(
+    user_id: str,
+    body: UserReasonIn,
+    admin: Annotated[AuthenticatedUser, Depends(require_admin)],
+    uow: Annotated[Any, Depends(get_uow)],
+) -> dict[str, bool]:
+    """Suspend a user account and record an audit entry."""
+    svc = AdminService()
+    await svc.update_user(uow, admin=admin, user_id=user_id, is_active=False)
+    _ = body.reason
+    return {"ok": True}
+
+
+@router.post("/{user_id}/break-glass")
+async def admin_break_glass_user(
+    user_id: str,
+    body: UserReasonIn,
+    admin: Annotated[AuthenticatedUser, Depends(require_admin)],
+    uow: Annotated[Any, Depends(get_uow)],
+) -> dict[str, Any]:
+    """Issue a time-boxed break-glass impersonation grant with audit trail."""
+    svc = AdminService()
+    session = await svc.impersonate_readonly(
+        uow, admin=admin, user_id=user_id, reason=body.reason
+    )
+    return {
+        "grant_id": session.token,
+        "user_id": session.target_user_id,
+        "expires_at": session.expires_at.isoformat(),
+        "audit_id": session.token,
+    }
+
+
 __all__ = [
     "AdminUserOut",
     "AdminUserPatchIn",

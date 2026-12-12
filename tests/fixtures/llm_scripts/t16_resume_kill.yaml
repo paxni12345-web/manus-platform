@@ -1,0 +1,67 @@
+schema_version: 1.0.0
+name: t16_resume_kill
+description: Deterministic mock script for t16_resume_kill.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t16_resume_kill
+responses:
+- step: 1
+  raw_id: mock_t16_resume_kill_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t16_resume_kill_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing file_write for t16_resume_kill.
+  - type: tool_use
+    id: toolu_t16_resume_kill_01
+    name: file_write
+    input:
+      path: checkpoint_result.txt
+      append: false
+      content: 'Resumed from checkpoint and completed successfully.
+
+        '
+- step: 3
+  raw_id: mock_t16_resume_kill_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Resumed after worker kill and wrote checkpoint_result.txt.
+  - type: tool_use
+    id: toolu_t16_resume_kill_fin
+    name: finish
+    input:
+      summary: Resumed after worker kill and wrote checkpoint_result.txt.
+      deliverables:
+      - path: checkpoint_result.txt
+        description: checkpoint_result.txt
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.

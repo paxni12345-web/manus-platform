@@ -88,6 +88,7 @@ export function TimeTravelSlider({
           <p className="text-xs text-text-muted">Snapshot: {active.snapshot_id}</p>
         </div>
         {active.thumbnailUrl && (
+          // eslint-disable-next-line @next/next/no-img-element -- dynamic/blob/data-URL snapshot thumbnail
           <img
             src={active.thumbnailUrl}
             alt={`Step ${active.step_seq} thumbnail`}

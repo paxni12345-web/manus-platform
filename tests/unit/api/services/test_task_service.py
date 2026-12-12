@@ -104,9 +104,7 @@ async def test_create_task_commits_before_enqueue(
             async with UnitOfWork(
                 session_factory=uow_factory, autocommit=False
             ) as other_uow:
-                seen_in_db.append(
-                    await other_uow.tasks.get(str(task_id)) is not None
-                )
+                seen_in_db.append(await other_uow.tasks.get(str(task_id)) is not None)
             return await super().enqueue_task_run(task_id, *args, **kwargs)
 
     service = TaskService(quota_service=QuotaService(redis_client=fake_redis))
