@@ -1,6 +1,14 @@
 name: Connectors Check
 
 on:
+  push:
+    branches:
+      - master
+    paths:
+      - "packages/connectors_ext/**"
+      - "packages/connectors/spec_engine/**"
+      - "scripts/check_connectors.py"
+      - "tests/integration/test_all_connector_fixtures.py"
   pull_request:
     paths:
       - "packages/connectors_ext/**"

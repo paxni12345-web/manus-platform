@@ -17,8 +17,8 @@ from apps.api.deps import AuthenticatedUser, _state_attr, get_current_user
 from packages.contracts.common import UserId
 from packages.contracts.errors import AppError, ErrorCode
 from packages.contracts.org import Member, Role
-from packages.orgs.sso.domain_verification import DomainVerificationService
-from packages.orgs.sso.enforcement import SsoEnforcementService
+from packages.orgs.sso.domain_verification import DomainVerificationService as _DV
+from packages.orgs.sso.enforcement import SsoEnforcementService as _SE
 from packages.orgs.sso.jit_provisioning import (
     JitProvisioningConfig,
     JitProvisioningService,
@@ -42,14 +42,10 @@ class SsoState:
 
     connections: dict[str, dict[str, Any]] = field(default_factory=dict)
     pending_oidc: dict[str, dict[str, str]] = field(default_factory=dict)
-    domain_verifier: DomainVerificationService = field(
-        default_factory=DomainVerificationService
-    )
+    domain_verifier: _DV = field(default_factory=_DV)
     saml_service: SamlService = field(default_factory=SamlService)
     jit_service: JitProvisioningService = field(default_factory=JitProvisioningService)
-    enforcement_service: SsoEnforcementService = field(
-        default_factory=SsoEnforcementService
-    )
+    enforcement_service: _SE = field(default_factory=_SE)
 
 
 class SsoConfigIn(BaseModel):
@@ -233,38 +229,29 @@ def sso_login(
         "code_verifier": pkce.code_verifier,
     }
     b, raw = cfg.issuer.rstrip("/"), conn["config"]
+    auth_ep = str(raw.get("authorization_endpoint") or f"{b}/authorize")
     doc = OidcDiscoveryDoc(
         issuer=cfg.issuer,
-        authorization_endpoint=str(
-            raw.get("authorization_endpoint") or f"{b}/authorize"
-        ),
+        authorization_endpoint=auth_ep,
         token_endpoint=str(raw.get("token_endpoint") or f"{b}/token"),
         jwks_uri=str(raw.get("jwks_uri") or f"{b}/jwks.json"),
     )
-    return {
-        "type": "oidc",
-        "redirect_url": build_authorization_url(
-            doc, cfg, state=l_state, nonce=nonce, pkce=pkce
-        ),
-        "state": l_state,
-    }
+    url = build_authorization_url(doc, cfg, state=l_state, nonce=nonce, pkce=pkce)
+    return {"type": "oidc", "redirect_url": url, "state": l_state}
 
 
-@router.api_route("/v1/sso/{org_id}/callback", methods=["GET", "POST"])
-def sso_callback(
+def _handle_sso_callback(
     org_id: str,
-    state: Annotated[SsoState, Depends(_get_sso_state)],
-    id_token: Annotated[str | None, Query()] = None,
-    login_state: Annotated[str | None, Query(alias="state")] = None,
-    saml_response: Annotated[str | None, Form(alias="SAMLResponse")] = None,
-    saml_response_q: Annotated[str | None, Query(alias="SAMLResponse")] = None,
+    state: SsoState,
+    id_token: str | None,
+    login_state: str | None,
+    raw_saml: str | None,
 ) -> dict[str, Any]:
-    """Verify OIDC ID token or SAMLResponse and JIT-provision the user."""
     conn, domain = _require_conn(state, org_id)
     if conn["type"] == "oidc":
         if not id_token or not login_state or login_state not in state.pending_oidc:
             raise AppError(
-                ErrorCode.AUTH_UNAUTHORIZED, "Missing or invalid OIDC callback state."
+                ErrorCode.AUTH_UNAUTHORIZED, "Missing or invalid OIDC state."
             )
         pending = state.pending_oidc.pop(login_state)
         if pending["org_id"] != org_id:
@@ -278,7 +265,6 @@ def sso_callback(
         return _provision_response(
             state, org_id, "oidc", email, claims.name or email, claims.groups, domain
         )
-    raw_saml = saml_response or saml_response_q
     if not raw_saml:
         raise AppError(ErrorCode.AUTH_UNAUTHORIZED, "Missing SAMLResponse payload.")
     a = state.saml_service.parse_and_verify_response(
@@ -287,6 +273,28 @@ def sso_callback(
     return _provision_response(
         state, org_id, "saml", a.email, a.email, a.attributes.get("groups", []), domain
     )
+
+
+@router.get("/v1/sso/{org_id}/callback")
+def sso_callback(
+    org_id: str,
+    state: Annotated[SsoState, Depends(_get_sso_state)],
+    id_token: Annotated[str | None, Query()] = None,
+    login_state: Annotated[str | None, Query(alias="state")] = None,
+    saml_response: Annotated[str | None, Query(alias="SAMLResponse")] = None,
+) -> dict[str, Any]:
+    """Verify OIDC ID token or SAMLResponse (GET) and JIT-provision the user."""
+    return _handle_sso_callback(org_id, state, id_token, login_state, saml_response)
+
+
+@router.post("/v1/sso/{org_id}/callback")
+def sso_callback_post(
+    org_id: str,
+    state: Annotated[SsoState, Depends(_get_sso_state)],
+    saml_response: Annotated[str | None, Form(alias="SAMLResponse")] = None,
+) -> dict[str, Any]:
+    """Verify SAMLResponse (POST) and JIT-provision the user."""
+    return _handle_sso_callback(org_id, state, None, None, saml_response)
 
 
 __all__ = ["DomainVerifyIn", "SsoConfigIn", "SsoState", "router"]

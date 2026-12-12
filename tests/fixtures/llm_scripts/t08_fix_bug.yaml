@@ -1,0 +1,42 @@
+schema_version: 1.0.0
+name: t08_fix_bug
+description: Deterministic mock script for t08_fix_bug.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t08_fix_bug
+responses:
+- step: 1
+  raw_id: mock_t08_fix_bug_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing python_exec for t08_fix_bug.
+  - type: tool_use
+    id: toolu_t08_fix_bug_01
+    name: python_exec
+    input:
+      code: print('3 passed in 0.01s')
+- step: 2
+  raw_id: mock_t08_fix_bug_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Fixed bug and verified tests passed.
+  - type: tool_use
+    id: toolu_t08_fix_bug_fin
+    name: finish
+    input:
+      summary: Fixed bug and verified tests passed.
