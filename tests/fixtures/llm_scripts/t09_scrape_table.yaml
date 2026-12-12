@@ -1,0 +1,77 @@
+schema_version: 1.0.0
+name: t09_scrape_table
+description: Deterministic mock script for t09_scrape_table.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t09_scrape_table
+responses:
+- step: 1
+  raw_id: mock_t09_scrape_table_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t09_scrape_table_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing file_write for t09_scrape_table.
+  - type: tool_use
+    id: toolu_t09_scrape_table_01
+    name: file_write
+    input:
+      path: table.csv
+      append: false
+      content: 'sku,region,product,units,unit_price_usd,total_usd
+
+        SOL-INV-01,Bangkok,Solar Inverter Pro,4,250.00,1000.00
+
+        SM-MTR-02,Chiang Mai,Smart Meter TH,10,45.50,455.00
+
+        BAT-5KW-03,Bangkok,Battery Pack 5kWh,2,600.00,1200.00
+
+        SOL-INV-01,Phuket,Solar Inverter Pro,3,250.00,750.00
+
+        SM-MTR-02,Khon Kaen,Smart Meter TH,8,45.50,364.00
+
+        '
+- step: 3
+  raw_id: mock_t09_scrape_table_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Scraped table.html into table.csv.
+  - type: tool_use
+    id: toolu_t09_scrape_table_fin
+    name: finish
+    input:
+      summary: Scraped table.html into table.csv.
+      deliverables:
+      - path: table.csv
+        description: table.csv
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.

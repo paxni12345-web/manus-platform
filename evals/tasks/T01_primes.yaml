@@ -1,12 +1,14 @@
 id: T01
-title: "Generate prime numbers 1-1000 via Python script"
+title: Generate prime numbers 1-1000 via Python script
 category: coding
 mode: fast
-prompt: |
-  เขียนสคริปต์ Python หาจำนวนเฉพาะตั้งแต่ 1 ถึง 1000 แล้วบันทึกผลลงไฟล์ primes.txt (หนึ่งตัวต่อหนึ่งบรรทัด)
+prompt: 'เขียนสคริปต์ Python หาจำนวนเฉพาะตั้งแต่ 1 ถึง 1000 แล้วบันทึกผลลงไฟล์ primes.txt
+  (หนึ่งตัวต่อหนึ่งบรรทัด)
+
+  '
 attachments: []
 fixtures:
-  llm_script: tests/fixtures/llm_scripts/simple_file_task.yaml
+  llm_script: tests/fixtures/llm_scripts/t01_primes.yaml
   files: []
   env: {}
 budget:
@@ -16,18 +18,20 @@ budget:
 max_cost_usd: 0.15
 timeout_s: 180
 graders:
-  - type: file_exists
-    params:
-      path: primes.txt
-      non_empty: true
-  - type: contains_text
-    params:
-      path: primes.txt
-      patterns: ["^2$", "^997$"]
-      line_count: 168
-  - type: cost_check
-    params:
-      max_usd: 0.15
+- type: file_exists
+  params:
+    path: primes.txt
+    non_empty: true
+- type: contains_text
+  params:
+    path: primes.txt
+    patterns:
+    - ^2$
+    - ^997$
+    line_count: 168
+- type: cost_check
+  params:
+    max_usd: 0.15
 assertions:
-  - task_status == "done"
-  - primes.txt contains exact 168 primes from 2 to 997
+- task_status == "done"
+- primes.txt contains exact 168 primes from 2 to 997

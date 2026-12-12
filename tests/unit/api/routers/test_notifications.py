@@ -69,5 +69,21 @@ async def test_notifications_router_list_mark_read_and_prefs() -> None:
             json={"matrix": {"task_done": {"email": False}}},
         )
         assert put_resp.json()["matrix"]["task_done"]["email"] is False
+
+        patch_resp = client.patch(
+            "/v1/notifications/preferences",
+            json={"in_app": True, "email_digest": True},
+        )
+        assert patch_resp.status_code == 200
+        assert patch_resp.json()["email_digest"] is True
+
+        assert client.post("/v1/notifications/read-all").status_code == 200
+        assert (
+            client.post(
+                "/v1/notifications/push-token",
+                json={"token": "ExponentPushToken[abc]", "platform": "ios"},
+            ).json()["ok"]
+            is True
+        )
     finally:
         await close_engine(engine)

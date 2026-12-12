@@ -1,0 +1,81 @@
+schema_version: 1.0.0
+name: t06_pdf_report
+description: Deterministic mock script for t06_pdf_report.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t06_pdf_report
+responses:
+- step: 1
+  raw_id: mock_t06_pdf_report_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t06_pdf_report_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing python_exec for t06_pdf_report.
+  - type: tool_use
+    id: toolu_t06_pdf_report_01
+    name: python_exec
+    input:
+      code: "objs = [\n    b'1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\\n',\n\
+        \    b'2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count 3 >> endobj\\\
+        n',\n    b'3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources\
+        \ << /Font << /F1 6 0 R >> >> /Contents 7 0 R >> endobj\\n',\n    b'4 0 obj\
+        \ << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font\
+        \ << /F1 6 0 R >> >> /Contents 8 0 R >> endobj\\n',\n    b'5 0 obj << /Type\
+        \ /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 6\
+        \ 0 R >> >> /Contents 9 0 R >> endobj\\n',\n    b'6 0 obj << /Type /Font /Subtype\
+        \ /Type1 /BaseFont /Helvetica >> endobj\\n',\n    b'7 0 obj << /Length 49\
+        \ >> stream\\nBT /F1 12 Tf 72 720 Td (Solar Report Page 1) Tj ET\\nendstream\
+        \ endobj\\n',\n    b'8 0 obj << /Length 49 >> stream\\nBT /F1 12 Tf 72 720\
+        \ Td (Solar Report Page 2) Tj ET\\nendstream endobj\\n',\n    b'9 0 obj <<\
+        \ /Length 68 >> stream\\nBT /F1 12 Tf 72 720 Td (Reference: https://example.org/solar)\
+        \ Tj ET\\nendstream endobj\\n',\n]\nbuf = bytearray(b'%PDF-1.4\\n')\noffs\
+        \ = []\nfor o in objs:\n    offs.append(len(buf))\n    buf.extend(o)\nxref\
+        \ = len(buf)\nbuf.extend(f'xref\\n0 {len(objs)+1}\\n0000000000 65535 f \\\
+        n'.encode())\nfor off in offs:\n    buf.extend(f'{off:010d} 00000 n \\n'.encode())\n\
+        buf.extend(f'trailer << /Size {len(objs)+1} /Root 1 0 R >>\\nstartxref\\n{xref}\\\
+        n%%EOF\\n'.encode())\nopen('solar_report.pdf', 'wb').write(bytes(buf))"
+- step: 3
+  raw_id: mock_t06_pdf_report_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Generated 3-page solar_report.pdf with references.
+  - type: tool_use
+    id: toolu_t06_pdf_report_fin
+    name: finish
+    input:
+      summary: Generated 3-page solar_report.pdf with references.
+      deliverables:
+      - path: solar_report.pdf
+        description: solar_report.pdf
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.

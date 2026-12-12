@@ -1,0 +1,70 @@
+schema_version: 1.0.0
+name: t15_long_research
+description: Deterministic mock script for t15_long_research.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t15_long_research
+responses:
+- step: 1
+  raw_id: mock_t15_long_research_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t15_long_research_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing file_write for t15_long_research.
+  - type: tool_use
+    id: toolu_t15_long_research_01
+    name: file_write
+    input:
+      path: report.md
+      append: false
+      content: '# ASEAN Digital Economy Report
+
+
+        Covers Thailand, Singapore, Indonesia, Vietnam, Malaysia, and Philippines.
+
+        '
+- step: 3
+  raw_id: mock_t15_long_research_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Completed long-horizon ASEAN research in report.md.
+  - type: tool_use
+    id: toolu_t15_long_research_fin
+    name: finish
+    input:
+      summary: Completed long-horizon ASEAN research in report.md.
+      deliverables:
+      - path: report.md
+        description: report.md
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.

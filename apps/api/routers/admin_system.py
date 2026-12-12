@@ -24,6 +24,7 @@ router = APIRouter(prefix="/v1/admin", tags=["admin-system"])
 class KillSwitchIn(BaseModel):
     """Payload to update global kill switch controls."""
 
+    enabled: bool | None = None
     disable_new_tasks: bool | None = None
     disable_all_connectors: bool | None = None
     tool_name: str | None = None
@@ -34,6 +35,8 @@ class KillSwitchIn(BaseModel):
 class KillSwitchOut(BaseModel):
     """Current global kill switch state."""
 
+    ok: bool = True
+    enabled: bool = False
     disable_new_tasks: bool
     disable_all_connectors: bool
     disabled_tools: list[str]
@@ -50,6 +53,7 @@ class MaintenanceIn(BaseModel):
 class MaintenanceOut(BaseModel):
     """Current maintenance mode state."""
 
+    ok: bool = True
     enabled: bool
     message: str
 
@@ -74,6 +78,7 @@ class DlqReplayIn(BaseModel):
 class DlqReplayOut(BaseModel):
     """Result of replaying a DLQ message."""
 
+    ok: bool = True
     dlq_id: str
     new_stream_id: str
     replayed: bool = True
@@ -130,6 +135,7 @@ def _get_dlq(request: Request) -> DlqLike:
 
 
 @router.post("/kill-switch", response_model=KillSwitchOut)
+@router.post("/system/kill-switch", response_model=KillSwitchOut)
 async def admin_set_kill_switch(
     body: KillSwitchIn,
     request: Request,
@@ -139,17 +145,21 @@ async def admin_set_kill_switch(
     """Update emergency kill-switch controls (super-admin only)."""
     ks = _get_kill_switch(request)
     svc = AdminService()
+    disable_tasks = (
+        body.disable_new_tasks if body.disable_new_tasks is not None else body.enabled
+    )
     state = await svc.set_kill_switch(
         uow,
         admin=admin,
         kill_switch=ks,
-        disable_new_tasks=body.disable_new_tasks,
+        disable_new_tasks=disable_tasks,
         disable_all_connectors=body.disable_all_connectors,
         tool_name=body.tool_name,
         tool_disabled=body.tool_disabled,
         reason=body.reason,
     )
     return KillSwitchOut(
+        enabled=state.disable_new_tasks,
         disable_new_tasks=state.disable_new_tasks,
         disable_all_connectors=state.disable_all_connectors,
         disabled_tools=sorted(state.disabled_tools),
@@ -158,6 +168,7 @@ async def admin_set_kill_switch(
 
 
 @router.post("/maintenance", response_model=MaintenanceOut)
+@router.post("/system/maintenance", response_model=MaintenanceOut)
 async def admin_set_maintenance(
     body: MaintenanceIn,
     request: Request,
@@ -200,7 +211,19 @@ async def admin_list_dlq(
     ]
 
 
+@router.get("/system/dlq")
+async def admin_list_system_dlq(
+    request: Request,
+    admin: Annotated[AuthenticatedUser, Depends(require_super_admin)],
+    count: Annotated[int, Query(ge=1, le=200)] = 50,
+) -> dict[str, list[DlqEntryOut]]:
+    """List dead-letter queue entries wrapped in `{items}` for Admin UI."""
+    items = await admin_list_dlq(request=request, admin=admin, count=count)
+    return {"items": items}
+
+
 @router.post("/dlq/{dlq_id}/replay", response_model=DlqReplayOut)
+@router.post("/system/dlq/{dlq_id}/replay", response_model=DlqReplayOut)
 async def admin_replay_dlq(
     dlq_id: str,
     request: Request,
