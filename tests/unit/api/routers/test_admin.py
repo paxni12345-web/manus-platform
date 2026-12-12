@@ -14,6 +14,8 @@ from fastapi import FastAPI
 from apps.api.deps import AuthenticatedUser, get_current_user, get_uow
 from apps.api.middleware.error_handler import register_exception_handlers
 from apps.api.routers.admin import router
+from apps.api.routers.admin_sandboxes import router as admin_sandboxes_router
+from apps.api.routers.admin_tasks import router as admin_tasks_router
 from packages.contracts.sandbox import SandboxStatus
 from packages.contracts.task import TaskStatus
 
@@ -111,6 +113,8 @@ async def test_regular_user_rejected_with_403_and_admin_can_inspect_and_kill() -
     app = FastAPI()
     register_exception_handlers(app)
     app.include_router(router)
+    app.include_router(admin_tasks_router)
+    app.include_router(admin_sandboxes_router)
     app.dependency_overrides[get_current_user] = lambda: current_actor[0]
     app.dependency_overrides[get_uow] = lambda: uow
 
@@ -147,3 +151,18 @@ async def test_regular_user_rejected_with_403_and_admin_can_inspect_and_kill() -
         }
         assert uow.sandbox.status == "stopped"
         assert uow.audit_records == [("usr_admin", "admin.kill_task", "tsk_01")]
+
+        ov = await client.get("/v1/admin/overview")
+        assert ov.status_code == 200
+        assert "running_tasks" in ov.json()
+
+        ann_post = await client.post(
+            "/v1/admin/announcements",
+            json={"title": "Maintenance", "body": "Soon", "variant": "info"},
+        )
+        assert ann_post.status_code == 200
+        assert len((await client.get("/v1/admin/announcements")).json()["items"]) == 1
+
+        audit_resp = await client.get("/v1/admin/audit")
+        assert audit_resp.status_code == 200
+        assert "items" in audit_resp.json()

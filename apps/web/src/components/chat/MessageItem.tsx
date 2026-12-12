@@ -10,7 +10,7 @@
 import type { AttachmentRef, FileRef } from "@agent/contracts";
 import { clsx } from "clsx";
 import { Bot, Check, Copy, Download, Info, Loader2, Paperclip, User } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { Locale } from "@/i18n/config";
 import { apiClient } from "@/lib/api-client";
@@ -49,6 +49,15 @@ export function MessageItem({
 
   const [copied, setCopied] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const isUser = message.role === "user";
   const isSystem = message.role === "system";
@@ -63,8 +72,14 @@ export function MessageItem({
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       await navigator.clipboard.writeText(message.content);
     }
+    if (copyTimerRef.current !== null) {
+      clearTimeout(copyTimerRef.current);
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    copyTimerRef.current = setTimeout(() => {
+      copyTimerRef.current = null;
+      setCopied(false);
+    }, 1500);
   };
 
   const handleDownload = async (file: FileRef): Promise<void> => {

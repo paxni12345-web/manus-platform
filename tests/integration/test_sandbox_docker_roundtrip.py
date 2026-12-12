@@ -6,6 +6,7 @@ Constraints: Runs FakeProvider + ASGI ToolServer always; skips live Docker if no
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -151,8 +152,8 @@ async def test_fake_provider_and_asgi_toolserver_full_roundtrip(
 
 @pytest.mark.integration
 @pytest.mark.skipif(
-    not _DOCKER_SOCK.exists(),
-    reason="Live Docker daemon socket (/var/run/docker.sock) is not present",
+    not _DOCKER_SOCK.exists() or os.environ.get("RUN_LIVE_DOCKER_TESTS") != "1",
+    reason="Set RUN_LIVE_DOCKER_TESTS=1 with Docker, a sandbox image and app env",
 )
 async def test_live_docker_provider_roundtrip(tmp_path: Path) -> None:
     provider = DockerProvider()

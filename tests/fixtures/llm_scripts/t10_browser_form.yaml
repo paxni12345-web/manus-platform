@@ -1,0 +1,43 @@
+schema_version: 1.0.0
+name: t10_browser_form
+description: Deterministic mock script for t10_browser_form.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t10_browser_form
+responses:
+- step: 1
+  raw_id: mock_t10_browser_form_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t10_browser_form_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: 'Form submitted successfully (confirmed). Confirmation code: CONF-2026-001.'
+  - type: tool_use
+    id: toolu_t10_browser_form_fin
+    name: finish
+    input:
+      summary: 'Form submitted successfully (confirmed). Confirmation code: CONF-2026-001.'
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.

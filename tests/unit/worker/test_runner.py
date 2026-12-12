@@ -247,3 +247,35 @@ async def test_runner_cancels_active_task_and_handles_missing_task(
         assert exc_info.value.code == ErrorCode.NOT_FOUND_TASK
     finally:
         await engine.dispose()
+
+
+async def test_runner_reports_cancelled_when_late_error_follows_cancel(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An error raised after task.cancel must not be reported as a failure."""
+    _patch_sqlite_utc(monkeypatch)
+    engine, uow_fn, cfg = await _setup_db(tmp_path / "run_race.db")
+    try:
+        async with uow_fn() as uow:
+            row = TaskModel(id="tsk_race", user_id="usr_run1", title="R", prompt="p")
+            uow.session.add(row)
+
+        factory = RuntimeFactory(
+            settings=cfg,
+            llm_provider=MockProvider(),
+            sandbox_provider=FakeProvider(cfg),
+            uow_factory=uow_fn,
+            workspace_base_dir=tmp_path / "ws",
+        )
+        runner = TaskRunner(runtime_factory=factory, uow_factory=uow_fn)
+
+        async def _cancel_then_raise(*args: Any) -> Any:
+            await args[-1].cancel("stop_now")
+            raise RuntimeError("late write collided with cancel")
+
+        monkeypatch.setattr(runner, "_run_or_resume", _cancel_then_raise)
+        out = await runner.handle(_env("tsk_race", QueueMessageType.task_run, "k-r"))
+        assert out.status == TaskStatus.cancelled
+        assert out.reason == "stop_now"
+    finally:
+        await engine.dispose()

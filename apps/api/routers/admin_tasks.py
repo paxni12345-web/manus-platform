@@ -124,6 +124,7 @@ async def admin_list_tasks(
     )
 
 
+@router.get("/{task_id}", response_model=AdminTaskInspectOut)
 @router.get("/{task_id}/inspect", response_model=AdminTaskInspectOut)
 async def admin_inspect_task(
     task_id: str,

@@ -1,0 +1,57 @@
+schema_version: 1.0.0
+name: t03_news_ai
+description: Deterministic mock script for t03_news_ai.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t03_news_ai
+responses:
+- step: 1
+  raw_id: mock_t03_news_ai_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing file_write for t03_news_ai.
+  - type: tool_use
+    id: toolu_t03_news_ai_01
+    name: file_write
+    input:
+      path: news.md
+      append: false
+      content: '# AI News Summary
+
+        1. Agentic Workflows - https://example.org/ai-news-1
+
+        2. Open-Weight Models - https://example.org/ai-news-2
+
+        3. Sandbox Security - https://example.org/ai-news-3
+
+        4. Eval Benchmarks - https://example.org/ai-news-4
+
+        5. Multimodal Inference - https://example.org/ai-news-5'
+- step: 2
+  raw_id: mock_t03_news_ai_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Compiled 5 AI news items with sources in news.md.
+  - type: tool_use
+    id: toolu_t03_news_ai_fin
+    name: finish
+    input:
+      summary: Compiled 5 AI news items with sources in news.md.
+      deliverables:
+      - path: news.md
+        description: news.md

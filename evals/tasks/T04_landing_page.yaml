@@ -1,13 +1,16 @@
 id: T04
-title: "Build responsive coffee shop landing page and preview via expose_port"
+title: Build responsive coffee shop landing page and preview via expose_port
 category: web_dev
 mode: fast
-prompt: |
-  สร้าง landing page ร้านกาแฟด้วย HTML/CSS ในโฟลเดอร์ site/index.html ให้รองรับทั้ง desktop และ mobile จากนั้นเปิด preview ผ่าน expose_port
+prompt: 'สร้าง landing page ร้านกาแฟด้วย HTML/CSS ในโฟลเดอร์ site/index.html ให้รองรับทั้ง
+  desktop และ mobile จากนั้นเปิด preview ผ่าน expose_port
+
+  '
 attachments: []
 fixtures:
   files: []
   env: {}
+  llm_script: tests/fixtures/llm_scripts/t04_landing_page.yaml
 budget:
   max_usd: 0.75
   max_steps: 40
@@ -15,24 +18,25 @@ budget:
 max_cost_usd: 0.75
 timeout_s: 420
 graders:
-  - type: file_exists
-    params:
-      path: site/index.html
-      non_empty: true
-  - type: web_check
-    params:
-      entry: site/index.html
-      require_title: true
-      require_h1: true
-      check_responsive: true
-      capture_screenshot: true
-  - type: llm_judge
-    params:
-      target: screenshot
-      rubric: "Clean coffee shop landing page layout, readable typography, no overlapping elements on mobile."
-  - type: cost_check
-    params:
-      max_usd: 0.75
+- type: file_exists
+  params:
+    path: site/index.html
+    non_empty: true
+- type: web_check
+  params:
+    entry: site/index.html
+    require_title: true
+    require_h1: true
+    check_responsive: true
+    capture_screenshot: true
+- type: llm_judge
+  params:
+    target: screenshot
+    rubric: Clean coffee shop landing page layout, readable typography, no overlapping
+      elements on mobile.
+- type: cost_check
+  params:
+    max_usd: 0.75
 assertions:
-  - task_status == "done"
-  - expose_port tool invoked and returned reachable signed preview URL
+- task_status == "done"
+- expose_port tool invoked and returned reachable signed preview URL

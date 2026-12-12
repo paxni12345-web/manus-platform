@@ -17,7 +17,10 @@ if TYPE_CHECKING:
     from packages.sandbox.providers.docker import DockerProvider
     from packages.sandbox.providers.e2b import E2BProvider
     from packages.sandbox.providers.fake import FakeProvider
+    from packages.sandbox.providers.firecracker import FirecrackerProvider
     from packages.sandbox.providers.fly import FlyProvider
+    from packages.sandbox.providers.gvisor_docker import GVisorDockerProvider
+    from packages.sandbox.providers.k8s import KubernetesProvider
 
 ProviderFactory = Callable[[Settings], SandboxProvider]
 
@@ -26,6 +29,12 @@ _PROVIDER_MODULES: dict[str, tuple[str, str]] = {
     "fake": ("packages.sandbox.providers.fake", "FakeProvider"),
     "e2b": ("packages.sandbox.providers.e2b", "E2BProvider"),
     "fly": ("packages.sandbox.providers.fly", "FlyProvider"),
+    "firecracker": ("packages.sandbox.providers.firecracker", "FirecrackerProvider"),
+    "k8s": ("packages.sandbox.providers.k8s", "KubernetesProvider"),
+    "gvisor_docker": (
+        "packages.sandbox.providers.gvisor_docker",
+        "GVisorDockerProvider",
+    ),
 }
 _CUSTOM_PROVIDERS: dict[str, ProviderFactory] = {}
 
@@ -78,7 +87,10 @@ __all__ = [
     "DockerProvider",
     "E2BProvider",
     "FakeProvider",
+    "FirecrackerProvider",
     "FlyProvider",
+    "GVisorDockerProvider",
+    "KubernetesProvider",
     "ProviderFactory",
     "SandboxProvider",
     "SandboxProviderError",

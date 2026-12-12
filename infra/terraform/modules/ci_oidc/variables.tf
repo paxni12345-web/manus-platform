@@ -22,3 +22,23 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "account_id" {
+  description = "AWS account ID for ARN references"
+  type        = string
+  default     = "123456789012"
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.account_id))
+    error_message = "account_id must be a 12-digit AWS account ID."
+  }
+}
+
+variable "region" {
+  description = "AWS region for ARN references"
+  type        = string
+  default     = "ap-southeast-1"
+  validation {
+    condition     = length(var.region) > 0
+    error_message = "region must be non-empty."
+  }
+}

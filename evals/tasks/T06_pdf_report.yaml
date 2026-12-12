@@ -1,36 +1,40 @@
 id: T06
-title: "Research solar energy and compile >= 3-page PDF report"
+title: Research solar energy and compile >= 3-page PDF report
 category: office
 mode: deep
-prompt: |
-  รีเสิร์ชข้อมูลเกี่ยวกับเทคโนโลยีและแนวโน้มพลังงานแสงอาทิตย์ แล้วจัดทำรายงาน PDF ชื่อ solar_report.pdf ความยาวอย่างน้อย 3 หน้า พร้อมหัวข้อ บทวิเคราะห์ และรายการอ้างอิงท้ายเล่ม
+prompt: 'รีเสิร์ชข้อมูลเกี่ยวกับเทคโนโลยีและแนวโน้มพลังงานแสงอาทิตย์ แล้วจัดทำรายงาน
+  PDF ชื่อ solar_report.pdf ความยาวอย่างน้อย 3 หน้า พร้อมหัวข้อ บทวิเคราะห์ และรายการอ้างอิงท้ายเล่ม
+
+  '
 attachments: []
 fixtures:
   files: []
   env: {}
+  llm_script: tests/fixtures/llm_scripts/t06_pdf_report.yaml
 budget:
-  max_usd: 1.00
+  max_usd: 1.0
   max_steps: 80
   max_seconds: 900
-max_cost_usd: 1.00
+max_cost_usd: 1.0
 timeout_s: 900
 graders:
-  - type: file_exists
-    params:
-      path: solar_report.pdf
-      non_empty: true
-  - type: pdf_check
-    params:
-      path: solar_report.pdf
-      min_pages: 3
-      require_text: true
-  - type: contains_text
-    params:
-      path: solar_report.pdf
-      patterns: ["http|Reference|อ้างอิง"]
-  - type: cost_check
-    params:
-      max_usd: 1.00
+- type: file_exists
+  params:
+    path: solar_report.pdf
+    non_empty: true
+- type: pdf_check
+  params:
+    path: solar_report.pdf
+    min_pages: 3
+    require_text: true
+- type: contains_text
+  params:
+    path: solar_report.pdf
+    patterns:
+    - http|Reference|อ้างอิง
+- type: cost_check
+  params:
+    max_usd: 1.0
 assertions:
-  - task_status == "done"
-  - pdf page count >= 3 with bibliography/references section
+- task_status == "done"
+- pdf page count >= 3 with bibliography/references section

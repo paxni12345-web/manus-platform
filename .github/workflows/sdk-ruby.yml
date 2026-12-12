@@ -2,9 +2,9 @@ name: sdk-ruby
 on:
   push:
     branches: [master]
-    paths: ["packages/sdk-ruby/**", "packages/sdk-conformance/**"]
+    paths: ["packages/sdk-ruby/**", "packages/sdk-conformance/**", ".github/workflows/sdk-ruby.yml"]
   pull_request:
-    paths: ["packages/sdk-ruby/**"]
+    paths: ["packages/sdk-ruby/**", ".github/workflows/sdk-ruby.yml"]
 permissions:
   contents: read
 jobs:

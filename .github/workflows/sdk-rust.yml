@@ -2,9 +2,9 @@ name: sdk-rust
 on:
   push:
     branches: [master]
-    paths: ["packages/sdk-rust/**", "packages/sdk-conformance/**"]
+    paths: ["packages/sdk-rust/**", "packages/sdk-conformance/**", ".github/workflows/sdk-rust.yml"]
   pull_request:
-    paths: ["packages/sdk-rust/**"]
+    paths: ["packages/sdk-rust/**", ".github/workflows/sdk-rust.yml"]
 permissions:
   contents: read
 jobs:
