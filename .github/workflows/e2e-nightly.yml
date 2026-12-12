@@ -17,6 +17,16 @@ jobs:
     name: Full Playwright Web E2E
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # Feature flags default to off; enable the ones the specs exercise. These are
+    # inlined at build time and affect this test build only.
+    env:
+      NEXT_PUBLIC_FF_CONNECTORS: "true"
+      NEXT_PUBLIC_FF_MEMORY: "true"
+      NEXT_PUBLIC_FF_KNOWLEDGE: "true"
+      NEXT_PUBLIC_FF_SCHEDULES: "true"
+      NEXT_PUBLIC_FF_ORG: "true"
+      NEXT_PUBLIC_FF_PRIVACY: "true"
+      NEXT_PUBLIC_FF_TAKEOVER: "true"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -34,6 +44,11 @@ jobs:
 
       - name: Install Node dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Build web app and its workspace dependencies
+        run: |
+          pnpm --filter @agent/contracts run build
+          pnpm build
 
       - name: Install Playwright browsers
         run: pnpm --filter @agent/web exec playwright install --with-deps chromium
@@ -53,7 +68,8 @@ jobs:
 
   maestro-mobile:
     name: Maestro Mobile E2E
-    runs-on: macos-latest
+    # Only validates flow files and the CLI, so no macOS runner is needed.
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout repository
