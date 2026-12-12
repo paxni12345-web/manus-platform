@@ -2,9 +2,9 @@ name: sdk-csharp
 on:
   push:
     branches: [master]
-    paths: ["packages/sdk-csharp/**", "packages/sdk-conformance/**"]
+    paths: ["packages/sdk-csharp/**", "packages/sdk-conformance/**", ".github/workflows/sdk-csharp.yml"]
   pull_request:
-    paths: ["packages/sdk-csharp/**"]
+    paths: ["packages/sdk-csharp/**", ".github/workflows/sdk-csharp.yml"]
 permissions:
   contents: read
 jobs:

@@ -7,6 +7,7 @@ Constraints: Never imports agent_core, tools, llm, context, or sandbox.
 from __future__ import annotations
 
 import importlib
+import os
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from typing import Annotated, Any
@@ -14,7 +15,12 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 
-from apps.api.deps import AuthenticatedUser, _state_attr, get_current_user
+from apps.api.deps import (
+    AuthenticatedUser,
+    _state_attr,
+    get_app_settings,
+    get_current_user,
+)
 from packages.contracts.billing import Plan
 from packages.contracts.errors import AppError, ErrorCode
 
@@ -106,6 +112,20 @@ def list_plans() -> dict[str, Any]:
     return {"plans": plans}
 
 
+def _require_non_production_stripe_fallback() -> None:
+    app_env = os.environ.get("APP_ENV")
+    if app_env is None:
+        try:
+            app_env = get_app_settings().app_env
+        except Exception:
+            app_env = "development"
+    if app_env == "production":
+        raise AppError(
+            ErrorCode.INTERNAL_ERROR,
+            "Stripe billing client is not configured in production.",
+        )
+
+
 @router.post("/checkout")
 async def create_checkout(
     body: CheckoutRequestIn,
@@ -139,6 +159,7 @@ async def create_checkout(
             "url": str(session["url"]),
         }
 
+    _require_non_production_stripe_fallback()
     sid = f"cs_{user.id}_{body.plan_id or 'topup'}"
     if body.plan_id is not None:
         subs[user.id] = {
@@ -170,6 +191,7 @@ async def create_portal(
         )
         return {"owner": user.id, "url": str(session["url"])}
 
+    _require_non_production_stripe_fallback()
     return {
         "owner": user.id,
         "url": f"https://billing.stripe.test/p/session/{user.id}",

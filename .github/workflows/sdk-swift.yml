@@ -2,9 +2,9 @@ name: sdk-swift
 on:
   push:
     branches: [master]
-    paths: ["packages/sdk-swift/**", "packages/sdk-conformance/**"]
+    paths: ["packages/sdk-swift/**", "packages/sdk-conformance/**", ".github/workflows/sdk-swift.yml"]
   pull_request:
-    paths: ["packages/sdk-swift/**"]
+    paths: ["packages/sdk-swift/**", ".github/workflows/sdk-swift.yml"]
 permissions:
   contents: read
 jobs:

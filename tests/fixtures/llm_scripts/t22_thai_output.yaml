@@ -1,0 +1,83 @@
+schema_version: 1.0.0
+name: t22_thai_output
+description: Deterministic mock script for t22_thai_output.
+mode: fast
+locale: th
+model: claude-sonnet-4-6
+task_prompt: t22_thai_output
+responses:
+- step: 1
+  raw_id: mock_t22_thai_output_plan
+  model: claude-sonnet-4-6
+  stop_reason: end_turn
+  usage:
+    tokens_in: 150
+    tokens_out: 50
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: '1. Analyze task
+
+      2. Execute steps
+
+      3. Verify and finish'
+- step: 2
+  raw_id: mock_t22_thai_output_01
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 80
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: Executing python_exec for t22_thai_output.
+  - type: tool_use
+    id: toolu_t22_thai_output_01
+    name: python_exec
+    input:
+      code: "cmap = b'/CIDInit /ProcSet findresource begin 12 dict begin begincmap\
+        \ /CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\
+        \ /CMapName /Adobe-Identity-UCS def /CMapType 2 def 1 begincodespacerange\
+        \ <00> <FF> endcodespacerange 4 beginbfchar <41> <0E40> <42> <0E28> <43> <0E23>\
+        \ <44> <0E29> endbfchar endcmap CMapName currentdict /CMap defineresource\
+        \ pop end end'\nobjs = [\n    b'1 0 obj << /Type /Catalog /Pages 2 0 R >>\
+        \ endobj\\n',\n    b'2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2\
+        \ >> endobj\\n',\n    b'3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0\
+        \ 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >> endobj\\\
+        n',\n    b'4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources\
+        \ << /Font << /F1 5 0 R >> >> /Contents 6 0 R >> endobj\\n',\n    b'5 0 obj\
+        \ << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /ToUnicode 7 0 R >>\
+        \ endobj\\n',\n    b'6 0 obj << /Length 31 >> stream\\nBT /F1 12 Tf 72 720\
+        \ Td (ABCD) Tj ET\\nendstream endobj\\n',\n    b'7 0 obj << /Length ' + str(len(cmap)).encode()\
+        \ + b' >> stream\\n' + cmap + b'\\nendstream endobj\\n',\n]\nbuf = bytearray(b'%PDF-1.4\\\
+        n')\noffs = []\nfor o in objs:\n    offs.append(len(buf))\n    buf.extend(o)\n\
+        xref = len(buf)\nbuf.extend(f'xref\\n0 {len(objs)+1}\\n0000000000 65535 f\
+        \ \\n'.encode())\nfor off in offs:\n    buf.extend(f'{off:010d} 00000 n \\\
+        n'.encode())\nbuf.extend(f'trailer << /Size {len(objs)+1} /Root 1 0 R >>\\\
+        nstartxref\\n{xref}\\n%%EOF\\n'.encode())\nopen('digital_economy_th.pdf',\
+        \ 'wb').write(bytes(buf))\n"
+- step: 3
+  raw_id: mock_t22_thai_output_02
+  model: claude-sonnet-4-6
+  stop_reason: tool_use
+  usage:
+    tokens_in: 200
+    tokens_out: 60
+    cache_read_tokens: 0
+    cache_write_tokens: 0
+  content:
+  - type: text
+    text: สร้างรายงานเศรษฐกิจดิจิทัลของประเทศไทยในรูปแบบไฟล์ PDF เรียบร้อยแล้ว
+  - type: tool_use
+    id: toolu_t22_thai_output_fin
+    name: finish
+    input:
+      summary: สร้างรายงานเศรษฐกิจดิจิทัลของประเทศไทยในรูปแบบไฟล์ PDF เรียบร้อยแล้ว
+      deliverables:
+      - path: digital_economy_th.pdf
+        description: digital_economy_th.pdf
+      assumptions:
+      - Completed step-1, step-2, and step-3 in deterministic mock execution.
