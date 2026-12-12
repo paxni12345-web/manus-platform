@@ -180,6 +180,9 @@ jobs:
       - name: Build sandbox image
         run: docker build -t manus-sandbox:latest -f packages/sandbox/image/Dockerfile packages/sandbox/image
 
+      - name: Create sandbox network
+        run: docker network create manus_sandbox_net
+
       - name: Run live Docker roundtrip test
         run: .venv/bin/pytest tests/integration/test_sandbox_docker_roundtrip.py::test_live_docker_provider_roundtrip -v
 
