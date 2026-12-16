@@ -1,7 +1,7 @@
 # ==============================================================================
 # Manus Platform — Hardened Linux Sandbox Image (B07)
 # ==============================================================================
-# Build context: packages/sandbox/image (matches `make sandbox-image`)
+# Build context: repo root (matches `make sandbox-image`) — toolserver code is copied from packages/
 # Contains: Ubuntu 22.04, Python 3.12, Node 20, Chromium + Playwright, ffmpeg,
 # LibreOffice, pandoc, ImageMagick, git, ripgrep, Thai fonts, non-root user.
 
@@ -52,13 +52,13 @@ RUN apt-get update -qq && \
     rm -rf /var/lib/apt/lists/*
 
 # Thai & Unicode fonts (Noto Sans Thai, Sarabun, fonts-thai-tlwg)
-COPY install_fonts.sh /tmp/install_fonts.sh
+COPY packages/sandbox/image/install_fonts.sh /tmp/install_fonts.sh
 RUN chmod +x /tmp/install_fonts.sh && \
     /tmp/install_fonts.sh && \
     rm -f /tmp/install_fonts.sh
 
 # Python sandbox & toolserver runtime packages
-COPY requirements.txt /tmp/requirements.txt
+COPY packages/sandbox/image/requirements.txt /tmp/requirements.txt
 RUN python3 -m pip install --no-cache-dir -r /tmp/requirements.txt && \
     rm -f /tmp/requirements.txt && \
     # pip ships a CycloneDX SBOM that lists its *vendored* setuptools 70.3.0; Trivy reports it as an
@@ -77,7 +77,14 @@ RUN groupadd --gid 10001 sandbox && \
     mkdir -p /workspace /opt/toolserver && \
     chown -R sandbox:sandbox /workspace /opt/toolserver
 
-COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+# Toolserver runtime (PYTHONPATH=/opt/toolserver:/app in entrypoint.sh) and the
+# shared packages it imports: contracts (pydantic models) and security.path_guard.
+COPY --chown=sandbox:sandbox packages/sandbox/__init__.py /opt/toolserver/packages/sandbox/__init__.py
+COPY --chown=sandbox:sandbox packages/sandbox/toolserver /opt/toolserver/packages/sandbox/toolserver
+COPY --chown=sandbox:sandbox packages/contracts /opt/toolserver/packages/contracts
+COPY --chown=sandbox:sandbox packages/security/__init__.py packages/security/path_guard.py /opt/toolserver/packages/security/
+
+COPY packages/sandbox/image/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod 0755 /usr/local/bin/entrypoint.sh
 
 USER sandbox
