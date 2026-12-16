@@ -143,6 +143,55 @@ jobs:
       - name: Run Node/Web tests
         run: pnpm test
 
+  live-docker:
+    name: Live Docker Sandbox Roundtrip
+    runs-on: ubuntu-latest
+    needs: [typecheck]
+    timeout-minutes: 30
+    env:
+      RUN_LIVE_DOCKER_TESTS: "1"
+      APP_ENV: test
+      DATABASE_URL: "sqlite+aiosqlite:///:memory:"
+      REDIS_URL: redis://localhost:6379/15
+      S3_ENDPOINT: http://localhost:9000
+      S3_BUCKET: manus-test
+      S3_ACCESS_KEY_ID: test-minio-access
+      S3_SECRET_ACCESS_KEY: test-minio-secret-key
+      JWT_SECRET: "test-jwt-secret-key-at-least-32-bytes-long!"
+      SANDBOX_TOKEN_SECRET: "test-sandbox-token-secret-32-bytes!"
+      SEARXNG_URL: http://localhost:8080
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Python dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]" docker
+
+      - name: Build sandbox image
+        run: docker build -t manus-sandbox:latest -f packages/sandbox/image/Dockerfile .
+
+      - name: Create sandbox network
+        run: docker network create manus_sandbox_net
+
+      - name: Run live Docker roundtrip test
+        run: .venv/bin/pytest tests/integration/test_sandbox_docker_roundtrip.py::test_live_docker_provider_roundtrip -v
+
+      - name: Show sandbox container logs on failure
+        if: failure()
+        run: |
+          docker ps -a
+          for c in $(docker ps -aq); do docker inspect --format '{{.Name}} {{.State.Status}} exit={{.State.ExitCode}}' "$c"; docker logs --tail 60 "$c" 2>&1; done
+
   contract:
     name: Contracts, Layering & Manifest Gates
     runs-on: ubuntu-latest
