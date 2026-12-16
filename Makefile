@@ -61,4 +61,4 @@ build:
 	$(PNPM) build
 
 sandbox-image:
-	docker build -t manus-sandbox:latest packages/sandbox/image
+	docker build -t manus-sandbox:latest -f packages/sandbox/image/Dockerfile .
