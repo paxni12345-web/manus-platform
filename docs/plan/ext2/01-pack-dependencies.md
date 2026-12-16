@@ -58,7 +58,7 @@ flowchart TD
 | 8 | `api`, `worker`, `cli`, `evals`, `web-e2e` | `apps/api` ห้าม import `agent_core`/`sandbox`/`tools`/`llm`/`context` (dispatch ผ่าน repo + queue/gateway เท่านั้น) |
 | 9 | `eval-tasks`, `tests` | Test และ YAML evals เท่านั้น |
 
-> **หมายเหตุ `.importlinter`**: ไฟล์ [.importlinter](file:///root/.gemini/antigravity-cli/scratch/manus-platform/.importlinter) จะยังไม่ถูกแก้ไขใน Stage 1 เนื่องจากแพ็กเกจใหม่ (`packages.thai`, `packages.billing`, `packages.connectors_ext`, `packages.channels`) ยังไม่มีบนดิสก์ มิฉะนั้น `lint-imports` จะฟ้อง missing package โดยจะเพิ่ม contract ใหม่เข้า `.importlinter` ทันทีใน Batch แรกของแต่ละแพ็กเกจ (`B467`–`B673`)
+> **หมายเหตุ `.importlinter`**: ไฟล์ [.importlinter](../../../.importlinter) จะยังไม่ถูกแก้ไขใน Stage 1 เนื่องจากแพ็กเกจใหม่ (`packages.thai`, `packages.billing`, `packages.connectors_ext`, `packages.channels`) ยังไม่มีบนดิสก์ มิฉะนั้น `lint-imports` จะฟ้อง missing package โดยจะเพิ่ม contract ใหม่เข้า `.importlinter` ทันทีใน Batch แรกของแต่ละแพ็กเกจ (`B467`–`B673`)
 
 ## 3. การปรับปรุงไฟล์เดิมที่มีอยู่ (Scoped Base/Ext1 Edits จาก Guide §7)
 จาก 63 ไฟล์ใน Guide §7 รอบนี้แตะเฉพาะไฟล์ที่เกี่ยวข้องกับ **12 packs ที่เลือก** (~28 ไฟล์ — ไม่เพิ่ม imports/config สำหรับ `gui_agent`, `voice`, `mlops`, `marketplace`, `partners`, `enterprise` ที่เลื่อนไว้):

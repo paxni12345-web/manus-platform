@@ -86,6 +86,7 @@ from packages.sandbox.tokens import (
     SandboxTokenClaims,
     SandboxTokenError,
     SandboxTokenManager,
+    derive_sandbox_auth_secret,
     derive_sandbox_secret,
     is_sandbox_token_valid,
     mint_sandbox_token,

@@ -25,7 +25,10 @@ from packages.sandbox.health import SandboxHealthTimeoutError
 from packages.sandbox.manager import SandboxLeaseStore, SandboxManager
 from packages.sandbox.providers.base import SandboxProviderError
 from packages.sandbox.providers.fake import FakeProvider
-from packages.sandbox.tokens import verify_sandbox_token
+from packages.sandbox.tokens import (
+    derive_sandbox_auth_secret,
+    verify_sandbox_token,
+)
 
 pytestmark = pytest.mark.unit
 
@@ -177,8 +180,9 @@ async def test_lazy_exec_file_and_browser_operations(test_settings: Settings) ->
         assert wr["written"] is True and rd["content"] == "hi"
         assert nav["url"] == "https://example.com" and shot["png_base64"] == "AAAA"
 
+        derived = derive_sandbox_auth_secret(str(info.id), master_secret=secret_str)
         claims = verify_sandbox_token(
-            seen_rpc[0][2], sandbox_id=str(info.id), task_id="t_http", secret=secret_str
+            seen_rpc[0][2], sandbox_id=str(info.id), task_id="t_http", secret=derived
         )
         assert claims.task_id == "t_http"
         assert [p[:2] for p in seen_rpc] == [

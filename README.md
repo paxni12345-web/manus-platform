@@ -76,8 +76,8 @@ docs/                   # Stage 1 plan documents, guides, runbooks, security doc
 - [Vision & Milestones](docs/plan/00-vision.md)
 - [Architecture & Threat Model](docs/plan/01-architecture.md)
 - [Contracts & Versioning](docs/plan/CONTRACTS.md)
-- [File Manifest (961 files)](docs/plan/MANIFEST.md)
-- [Execution Batches (B01–B50)](docs/plan/BATCHES.md)
+- [File Manifest — Base 961 files](docs/plan/MANIFEST.md) · Ext1 1,449 files · Ext2 1,816 files
+- [Execution Batches (B01–B502)](docs/plan/BATCHES.md)
 - [Architecture Decision Records](docs/plan/DECISIONS.md)
 - [Glossary & Naming](docs/plan/GLOSSARY.md)
 - [Risk Register](docs/plan/05-risks.md)
