@@ -37,6 +37,13 @@ jobs:
         run: |
           mkdir -p _site
           cp -r docs/* _site/
+          python3 - <<'PY'
+          import html, pathlib
+          root = pathlib.Path("_site")
+          items = sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and p.suffix in {".md", ".html", ".json", ".yaml", ".yml"})
+          links = "\n".join(f'<li><a href="{html.escape(i)}">{html.escape(i)}</a></li>' for i in items if i != "index.html")
+          (root / "index.html").write_text(f"<!doctype html><meta charset=utf-8><title>Manus Platform docs</title><h1>Manus Platform docs</h1><ul>{links}</ul>", encoding="utf-8")
+          PY
           echo "Docs bundle prepared from docs/"
 
       - name: Upload GitHub Pages artifact
