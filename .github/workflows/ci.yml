@@ -155,10 +155,6 @@ jobs:
       REDIS_URL: redis://localhost:6379/15
       S3_ENDPOINT: http://localhost:9000
       S3_BUCKET: manus-test
-      S3_ACCESS_KEY_ID: test-minio-access
-      S3_SECRET_ACCESS_KEY: test-minio-secret-key
-      JWT_SECRET: "test-jwt-secret-key-at-least-32-bytes-long!"
-      SANDBOX_TOKEN_SECRET: "test-sandbox-token-secret-32-bytes!"
       SEARXNG_URL: http://localhost:8080
     steps:
       - name: Checkout repository
@@ -176,6 +172,15 @@ jobs:
         run: |
           uv venv .venv
           uv pip install --python .venv/bin/python -e ".[dev]" docker
+
+      - name: Generate throwaway test credentials
+        run: |
+          {
+            echo "S3_ACCESS_KEY_ID=ci$(openssl rand -hex 8)"
+            echo "S3_SECRET_ACCESS_KEY=$(openssl rand -hex 24)"
+            echo "JWT_SECRET=$(openssl rand -hex 32)"
+            echo "SANDBOX_TOKEN_SECRET=$(openssl rand -hex 32)"
+          } >> "$GITHUB_ENV"
 
       - name: Build sandbox image
         run: docker build -t manus-sandbox:latest -f packages/sandbox/image/Dockerfile .
