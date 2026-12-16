@@ -4,6 +4,7 @@ fastapi==0.165.0
 starlette==1.10.0
 uvicorn==0.34.0
 pydantic==2.10.4
+python-ulid==3.0.0
 httpx==0.28.1
 playwright==1.49.1
 psutil==6.1.1
