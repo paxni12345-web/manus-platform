@@ -144,6 +144,7 @@ __all__ = [
     "check_sandbox_health",
     "create_provider",
     "default_client_timeout_s",
+    "derive_sandbox_auth_secret",
     "derive_sandbox_secret",
     "evaluate_expiration",
     "get_provider",
