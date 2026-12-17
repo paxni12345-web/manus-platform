@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from packages.contracts.sandbox import ResourceLimits
@@ -24,6 +24,9 @@ class ToolServerConfig(BaseSettings):
     )
 
     auth_token: str = ""
+    sandbox_id: str = Field(
+        default="", validation_alias=AliasChoices("SANDBOX_ID", "sandbox_id")
+    )
     auth_header: str = Field(default="Authorization", min_length=1)
     workspace_root: Path = Path("/workspace")
     host: str = Field(default="127.0.0.1", min_length=1)

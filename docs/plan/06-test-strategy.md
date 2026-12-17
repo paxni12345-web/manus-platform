@@ -1,6 +1,6 @@
 # 06 — Test Strategy, Deterministic Mock LLM, Fixtures & 25 Agent-Eval Matrix
 
-> **เอกสารแผน Stage 1 (`06-test-strategy.md`)** · ครอบคลุม 361 test files + 25 eval tasks ใน [MANIFEST.md](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/MANIFEST.md)
+> **เอกสารแผน Stage 1 (`06-test-strategy.md`)** · ครอบคลุม 361 test files + 25 eval tasks ใน [MANIFEST.md](MANIFEST.md)
 
 ---
 

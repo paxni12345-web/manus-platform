@@ -1,6 +1,6 @@
 # 00 — Vision, Personas, Use Cases, Non-Goals & Milestones
 
-> **เอกสารแผน Stage 1 (`00-vision.md`)** · สอดคล้องกับ [สเปกความต้องการ](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/MANIFEST.md) และระบบงานแบบ **Plan → Act → Observe → Reflect**
+> **เอกสารแผน Stage 1 (`00-vision.md`)** · สอดคล้องกับ [สเปกความต้องการ](MANIFEST.md) และระบบงานแบบ **Plan → Act → Observe → Reflect**
 
 ---
 

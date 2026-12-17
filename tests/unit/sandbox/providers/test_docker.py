@@ -23,6 +23,7 @@ from packages.contracts.sandbox import (
 )
 from packages.sandbox.providers.base import SandboxProviderError
 from packages.sandbox.providers.docker import DockerProvider, build_docker_run_kwargs
+from packages.sandbox.tokens import derive_sandbox_auth_secret
 
 pytestmark = [pytest.mark.unit, pytest.mark.security]
 
@@ -133,6 +134,7 @@ def test_build_docker_run_kwargs_enforces_adr005_isolation(tmp_path: Path) -> No
     assert kw["network"] == "manus_sandbox_net"
     assert kw["environment"]["SAFE_VAR"] == "123"
     assert kw["environment"]["SANDBOX_AUTH_TOKEN"] == "tok-abc"
+    assert kw["environment"]["SANDBOX_ID"] == "sbx_1234567890abcdef"
     for leaked in ("OPENAI_API_KEY", "DATABASE_URL", "JWT_SECRET"):
         assert leaked not in kw["environment"]
 
@@ -165,6 +167,13 @@ async def test_docker_provider_lifecycle_with_mock_client(
     assert info.endpoint == "http://127.0.0.1:49152"
     assert client.last_run_kwargs is not None
     assert client.last_run_kwargs["cap_drop"] == ["ALL"]
+    env = client.last_run_kwargs["environment"]
+    sec = test_settings.sandbox.token_secret
+    master = sec.get_secret_value() if sec else ""
+    expected = derive_sandbox_auth_secret(sid, master_secret=master)
+    assert env["SANDBOX_AUTH_TOKEN"] == expected
+    assert env["SANDBOX_AUTH_TOKEN"] != master
+    assert env["SANDBOX_ID"] == sid
 
     assert await provider.get_endpoint(sid) == "http://127.0.0.1:49152"
     assert len(await provider.list()) == 1

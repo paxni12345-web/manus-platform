@@ -10,6 +10,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from packages.sandbox.tokens import derive_sandbox_auth_secret, mint_sandbox_token
 from packages.sandbox.toolserver.app import create_toolserver_app
 from packages.sandbox.toolserver.auth import (
     extract_bearer_token,
@@ -36,6 +37,18 @@ def test_extract_bearer_and_hmac_token_lifecycle() -> None:
     assert verify_toolserver_token(signed, secret, now_s=1_030) is True
     assert verify_toolserver_token(signed, secret, now_s=1_061) is False
     assert verify_toolserver_token(signed, "other-secret", now_s=1_030) is False
+
+
+def test_host_minted_sbx1_token_verifies_with_derived_secret() -> None:
+    master = "master-secret-32-bytes-long!!!!"
+    derived = derive_sandbox_auth_secret("sbx-9", master_secret=master)
+    token = mint_sandbox_token("sbx-9", "task_9", secret=derived, ttl_s=60, now_s=1_000)
+    assert verify_toolserver_token(token, derived, sandbox_id="sbx-9", now_s=1_030)
+    assert not verify_toolserver_token(
+        token, derived, sandbox_id="sbx-other", now_s=1_030
+    )
+    assert not verify_toolserver_token(token, derived, now_s=1_100)
+    assert not verify_toolserver_token(token, master, now_s=1_030)
 
 
 def test_toolserver_auth_middleware_returns_401_without_valid_token(

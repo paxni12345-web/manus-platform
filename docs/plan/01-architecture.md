@@ -1,6 +1,6 @@
 # 01 — Architecture, Data Flow, Sequence Diagrams & Threat Model
 
-> **เอกสารแผน Stage 1 (`01-architecture.md`)** · สอดคล้องกับโครงสร้าง 961 ไฟล์ใน [MANIFEST.md](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/MANIFEST.md)
+> **เอกสารแผน Stage 1 (`01-architecture.md`)** · สอดคล้องกับโครงสร้าง 961 ไฟล์ใน [MANIFEST.md](MANIFEST.md)
 
 ---
 

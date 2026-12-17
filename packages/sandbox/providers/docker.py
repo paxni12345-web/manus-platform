@@ -25,6 +25,7 @@ from packages.contracts.sandbox import (
     SandboxStatus,
 )
 from packages.sandbox.providers.base import SandboxProviderError
+from packages.sandbox.tokens import derive_sandbox_auth_secret
 
 CONTAINER_TOOLSERVER_PORT = 8081
 SANDBOX_UID_GID = "10001:10001"
@@ -81,6 +82,8 @@ def build_docker_run_kwargs(
         if net.internal_only
         else ("network", net.docker_network_name)
     )
+    env = _filter_sandbox_env(spec.env, auth_token)
+    env["SANDBOX_ID"] = sandbox_id
     return {
         "image": spec.image,
         "name": f"manus-sbx-{sandbox_id[:16]}",
@@ -98,7 +101,7 @@ def build_docker_run_kwargs(
         "memswap_limit": f"{lim.memory_mb}m",
         "pids_limit": lim.pids_limit,
         "ports": {f"{CONTAINER_TOOLSERVER_PORT}/tcp": ("127.0.0.1", 0)},
-        "environment": _filter_sandbox_env(spec.env, auth_token),
+        "environment": env,
         "labels": {
             "manus.managed": "true",
             "manus.sandbox_id": sandbox_id,
@@ -183,11 +186,15 @@ class DockerProvider:
         """Provision and start an isolated hardened sandbox container."""
         sid = new_ulid()
         sec = self._settings.sandbox.token_secret
+        master = sec.get_secret_value() if sec else ""
+        auth_token = (
+            derive_sandbox_auth_secret(sid, master_secret=master) if master else ""
+        )
         kwargs = build_docker_run_kwargs(
             sid,
             task_id,
             spec,
-            auth_token=sec.get_secret_value() if sec else "",
+            auth_token=auth_token,
             network_name=self._settings.sandbox.docker_network,
             seccomp_path=self._seccomp_path,
         )

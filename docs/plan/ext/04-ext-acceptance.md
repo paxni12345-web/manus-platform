@@ -3,7 +3,7 @@
 > **Stage 1 Planning Deliverable** · แยกเกณฑ์ **Offline/CI Gate** ออกจาก **Live/Staging Gate** ชัดเจน เพื่อความซื่อสัตย์ก่อนเปิด feature flag ของแต่ละ pack (`false -> true`)
 
 ## 1. Prerequisites ก่อนเปิด Flag ใดๆ ใน Production (Base Gate Completion)
-แม้การเขียนโค้ด Phase 2 (`B51+`) จะเริ่มได้ภายใต้ flag `False` ตาม Base Gate Waiver ใน [00-ext-vision.md](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/ext/00-ext-vision.md) **ห้ามเปิด flag ของส่วนขยายใน production** จนกว่าฐาน Phase 1 (`961` ไฟล์) จะผ่านเกณฑ์ที่ยังค้างอยู่ครบ:
+แม้การเขียนโค้ด Phase 2 (`B51+`) จะเริ่มได้ภายใต้ flag `False` ตาม Base Gate Waiver ใน [00-ext-vision.md](00-ext-vision.md) **ห้ามเปิด flag ของส่วนขยายใน production** จนกว่าฐาน Phase 1 (`961` ไฟล์) จะผ่านเกณฑ์ที่ยังค้างอยู่ครบ:
 - [ ] Live Docker Sandbox Roundtrip + Security Escape Suite ผ่านบน Docker daemon จริง (`SANDBOX_PROVIDER=docker`)
 - [ ] Agent-Eval Base 25 งาน (`T01`–`T25`) ผ่านเกณฑ์คะแนนและต้นทุนบน live LLM provider
 - [ ] ซ้อม worker/sandbox crash recovery + deploy smoke test บน target runtime + pilot user feedback รวบรวมแล้ว

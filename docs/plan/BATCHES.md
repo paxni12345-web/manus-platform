@@ -1,6 +1,6 @@
 # BATCHES — แผนการทำงานแบบ Batch (B01–B50) ตามลำดับ Dependency
 
-> **เอกสารแผน Stage 1 (`BATCHES.md`)** · ครอบคลุมครบทั้ง 50 batches และ 961 ไฟล์จาก [MANIFEST.md](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/MANIFEST.md)
+> **เอกสารแผน Stage 1 (`BATCHES.md`)** · ครอบคลุมครบทั้ง 50 batches และ 961 ไฟล์จาก [MANIFEST.md](MANIFEST.md)
 > หมายเหตุ: `B01` (70) และ `B03` (81) และ `B47` (58) รวบรวมโมดูลที่ผูก batch เดียวกันในไฟล์ 3–4 (เช่น `contracts` B01, `db`+`observability` B03, `evals`+`25 tasks` B47) เพื่อคงเลข batch ตรงตามตาราง MANIFEST ส่วน batch อื่นแบ่งละเอียดช่วง 4–38 ไฟล์ตาม topological order
 
 ## สรุปตาราง 50 Batches
@@ -316,7 +316,7 @@
 
 # Phase 2 Extension Batches (`B51`–`B130` · Selected Packs)
 
-> ต่อยอดจาก Base (`B01`–`B50`, `961` ไฟล์) ตาม [manifest-ext.json](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/manifest-ext.json) และ [00-ext-vision.md](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/ext/00-ext-vision.md) · รวม **55 active batches (`1,449` ไฟล์ใหม่)** + `25` skipped batch slots (`E9`, `E8-ent`, `E11`, `E12-admin`, `E13`, `E14`, `E15`, และ 9 connectors)
+> ต่อยอดจาก Base (`B01`–`B50`, `961` ไฟล์) ตาม [manifest-ext.json](manifest-ext.json) และ [00-ext-vision.md](ext/00-ext-vision.md) · รวม **55 active batches (`1,449` ไฟล์ใหม่)** + `25` skipped batch slots (`E9`, `E8-ent`, `E11`, `E12-admin`, `E13`, `E14`, `E15`, และ 9 connectors)
 
 ## สรุปตาราง 55 Active Extension Batches (`B51`–`B130`)
 
@@ -409,7 +409,7 @@
 
 # Phase 3 (Extension Set 2 · `E17`–`E39` Selected Scope) — ลำดับสร้างจริงตามชั้น (Layer A → B → C)
 
-> **Confirmed Target (ผู้ใช้ไทยทั่วไป, ไม่ขายองค์กร)** · **`12` Selected Packs** · **`44` Active Batches (`B466` Stage 1 + `43` Code/Test Batches)** · **`1,816` ไฟล์ใหม่ (`~138,374` est. LOC)** · รวม 3 Manifests = **`4,226` ไฟล์** · รายการไฟล์ทั้งหมดอยู่ใน [manifest-ext2.json](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/manifest-ext2.json)
+> **Confirmed Target (ผู้ใช้ไทยทั่วไป, ไม่ขายองค์กร)** · **`12` Selected Packs** · **`44` Active Batches (`B466` Stage 1 + `43` Code/Test Batches)** · **`1,816` ไฟล์ใหม่ (`~138,374` est. LOC)** · รวม 3 Manifests = **`4,226` ไฟล์** · รายการไฟล์ทั้งหมดอยู่ใน [manifest-ext2.json](manifest-ext2.json)
 > **ข้อกำหนดเรียงลำดับ**: เรียงตาม **Layer A → Layer B → Layer C** (Guide §3) ไม่ใช่เรียงตามเลข Batch; แอดเฟสถัดไปหลังผู้ใช้ยืนยัน Stage 1 เท่านั้น และทุก feature flag ใหม่เริ่มต้นเป็น `False`
 
 ## ตารางภาพรวม Ext2 Active Batches (ตามลำดับสร้างจริง · 44 Batches)

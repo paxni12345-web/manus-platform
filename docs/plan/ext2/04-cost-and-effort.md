@@ -1,6 +1,6 @@
 # 04 · Estimated Cost, Effort & Generation Strategy
 
-> **Stage 1 Planning Deliverable (`B466`)** · ใช้ตารางน้ำหนักเฉลี่ยจาก Guide §12 คำนวณบน **`1,816` ไฟล์** จริงใน [manifest-ext2.json](file:///root/.gemini/antigravity-cli/scratch/manus-platform/docs/plan/manifest-ext2.json)
+> **Stage 1 Planning Deliverable (`B466`)** · ใช้ตารางน้ำหนักเฉลี่ยจาก Guide §12 คำนวณบน **`1,816` ไฟล์** จริงใน [manifest-ext2.json](../manifest-ext2.json)
 
 ## 1. ประมาณการจำนวนไฟล์และบรรทัดต่อ Pack (`1,816` ไฟล์ / `~138,374` LOC)
 

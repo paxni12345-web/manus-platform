@@ -81,6 +81,13 @@ def derive_sandbox_secret(
     return hmac.new(master.encode("utf-8"), msg, hashlib.sha256).hexdigest()
 
 
+def derive_sandbox_auth_secret(
+    sandbox_id: str, *, master_secret: str | None = None
+) -> str:
+    """Derive one stable tool-server secret per sandbox (independent of task)."""
+    return derive_sandbox_secret(sandbox_id, "toolserver", master_secret=master_secret)
+
+
 def mint_sandbox_token(
     sandbox_id: str,
     task_id: str,
@@ -238,6 +245,7 @@ __all__ = [
     "SandboxTokenClaims",
     "SandboxTokenError",
     "SandboxTokenManager",
+    "derive_sandbox_auth_secret",
     "derive_sandbox_secret",
     "is_sandbox_token_valid",
     "mint_sandbox_token",

@@ -27,7 +27,11 @@ from packages.sandbox.network_policy import validate_network_policy
 from packages.sandbox.providers import create_provider
 from packages.sandbox.providers.base import SandboxProvider, SandboxProviderError
 from packages.sandbox.resource_limits import bound_exec_request, resolve_resource_limits
-from packages.sandbox.tokens import SandboxTokenManager
+from packages.sandbox.tokens import (
+    SandboxTokenManager,
+    derive_sandbox_auth_secret,
+    mint_sandbox_token,
+)
 
 _BROWSER = frozenset("screenshot navigate view click type scroll key console".split())
 _INACTIVE = frozenset({SandboxStatus.stopped, SandboxStatus.deleted})
@@ -81,6 +85,7 @@ class SandboxManager:
             if cfg.sandbox.token_secret
             else ""
         )
+        self._secret = sec
         self._tokens = SandboxTokenManager(secret=sec) if sec else None
         self._transport, self._probe = client_transport, readiness_probe
         self._wait_ready, self._ready_timeout_s = wait_ready, ready_timeout_s
@@ -97,7 +102,10 @@ class SandboxManager:
         return None
 
     def _mint(self, sid: str, tid: str) -> str:
-        return self._tokens.mint(sid, tid) if self._tokens else ""
+        if self._tokens is None:
+            return ""
+        derived = derive_sandbox_auth_secret(sid, master_secret=self._secret)
+        return mint_sandbox_token(sid, tid, secret=derived)
 
     def get_client(
         self, info: SandboxInfo, *, task_id: str | None = None
