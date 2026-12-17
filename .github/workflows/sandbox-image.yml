@@ -62,7 +62,7 @@ jobs:
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
 
       - name: Build sandbox image for local scan & smoke test
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: packages/sandbox/image/Dockerfile
@@ -190,7 +190,7 @@ jobs:
 
       - name: Publish versioned sandbox image
         if: github.event_name != 'pull_request'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: packages/sandbox/image/Dockerfile
