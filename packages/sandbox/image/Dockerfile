@@ -79,10 +79,14 @@ RUN groupadd --gid 10001 sandbox && \
 
 # Toolserver runtime (PYTHONPATH=/opt/toolserver:/app in entrypoint.sh) and the
 # shared packages it imports: contracts (pydantic models) and security.path_guard.
-COPY --chown=sandbox:sandbox packages/sandbox/__init__.py /opt/toolserver/packages/sandbox/__init__.py
+# The package __init__ files are intentionally empty here: the real ones are barrels
+# that import the host-side manager/providers, which do not belong in the sandbox.
+RUN mkdir -p /opt/toolserver/packages/sandbox /opt/toolserver/packages/security && \
+    touch /opt/toolserver/packages/sandbox/__init__.py /opt/toolserver/packages/security/__init__.py && \
+    chown -R sandbox:sandbox /opt/toolserver
 COPY --chown=sandbox:sandbox packages/sandbox/toolserver /opt/toolserver/packages/sandbox/toolserver
 COPY --chown=sandbox:sandbox packages/contracts /opt/toolserver/packages/contracts
-COPY --chown=sandbox:sandbox packages/security/__init__.py packages/security/path_guard.py /opt/toolserver/packages/security/
+COPY --chown=sandbox:sandbox packages/security/path_guard.py /opt/toolserver/packages/security/path_guard.py
 
 COPY packages/sandbox/image/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod 0755 /usr/local/bin/entrypoint.sh
