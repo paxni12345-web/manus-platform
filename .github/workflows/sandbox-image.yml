@@ -5,11 +5,15 @@ on:
     branches: [main, master]
     paths:
       - "packages/sandbox/image/**"
+      - "packages/sandbox/toolserver/**"
+      - "packages/contracts/**"
       - ".github/workflows/sandbox-image.yml"
   pull_request:
     branches: [main, master]
     paths:
       - "packages/sandbox/image/**"
+      - "packages/sandbox/toolserver/**"
+      - "packages/contracts/**"
       - ".github/workflows/sandbox-image.yml"
   workflow_dispatch:
     inputs:
@@ -60,7 +64,7 @@ jobs:
       - name: Build sandbox image for local scan & smoke test
         uses: docker/build-push-action@v6
         with:
-          context: packages/sandbox/image
+          context: .
           file: packages/sandbox/image/Dockerfile
           load: true
           push: false
@@ -188,7 +192,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: docker/build-push-action@v6
         with:
-          context: packages/sandbox/image
+          context: .
           file: packages/sandbox/image/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.tags }}

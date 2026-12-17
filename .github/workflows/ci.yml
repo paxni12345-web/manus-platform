@@ -143,6 +143,72 @@ jobs:
       - name: Run Node/Web tests
         run: pnpm test
 
+  live-docker:
+    name: Live Docker Sandbox Roundtrip
+    runs-on: ubuntu-latest
+    needs: [typecheck]
+    timeout-minutes: 30
+    env:
+      RUN_LIVE_DOCKER_TESTS: "1"
+      APP_ENV: test
+      DATABASE_URL: "sqlite+aiosqlite:///:memory:"
+      REDIS_URL: redis://localhost:6379/15
+      S3_ENDPOINT: http://localhost:9000
+      S3_BUCKET: manus-test
+      SEARXNG_URL: http://localhost:8080
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Python dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]" docker
+
+      - name: Generate throwaway test credentials
+        run: |
+          {
+            echo "S3_ACCESS_KEY_ID=ci$(openssl rand -hex 8)"
+            echo "S3_SECRET_ACCESS_KEY=$(openssl rand -hex 24)"
+            echo "JWT_SECRET=$(openssl rand -hex 32)"
+            echo "SANDBOX_TOKEN_SECRET=$(openssl rand -hex 32)"
+          } >> "$GITHUB_ENV"
+
+      - name: Build sandbox image
+        run: docker build -t manus-sandbox:latest -f packages/sandbox/image/Dockerfile .
+
+      - name: Create sandbox network
+        run: docker network create manus_sandbox_net
+
+      - name: Smoke-run toolserver in the image (diagnostics)
+        run: |
+          docker run -d --name smoke --user 10001:10001 --read-only --cap-drop ALL \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=512m --tmpfs /workspace:rw,nosuid,nodev,size=256m \
+            -e SANDBOX_WORKSPACE_ROOT=/workspace -e TOOLSERVER_PORT=8081 -e SANDBOX_AUTH_TOKEN=smoke \
+            -p 127.0.0.1:18081:8081 manus-sandbox:latest
+          sleep 10
+          docker ps -a
+          docker logs smoke 2>&1 | tail -60
+          curl -sS -i http://127.0.0.1:18081/healthz || true
+          docker rm -f smoke
+
+      - name: Run live Docker roundtrip test
+        run: .venv/bin/pytest tests/integration/test_sandbox_docker_roundtrip.py::test_live_docker_provider_roundtrip -v
+
+      - name: Show sandbox container logs on failure
+        if: failure()
+        run: |
+          docker ps -a
+          for c in $(docker ps -aq); do docker inspect --format '{{.Name}} {{.State.Status}} exit={{.State.ExitCode}}' "$c"; docker logs --tail 60 "$c" 2>&1; done
+
   contract:
     name: Contracts, Layering & Manifest Gates
     runs-on: ubuntu-latest

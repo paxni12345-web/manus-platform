@@ -144,7 +144,7 @@ jobs:
             context: .
             dockerfile: infra/docker/web.Dockerfile
           - name: sandbox
-            context: packages/sandbox/image
+            context: .
             dockerfile: packages/sandbox/image/Dockerfile
     steps:
       - name: Checkout repository
