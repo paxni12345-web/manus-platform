@@ -17,7 +17,7 @@
   "dependencies": {
     "@agent/contracts": "workspace:*",
     "@agent/ui": "workspace:*",
-    "@tanstack/react-query": "^5.71.0",
+    "@tanstack/react-query": "^5.108.8",
     "clsx": "^2.1.1",
     "lucide-react": "^0.487.0",
     "next": "^15.2.4",
